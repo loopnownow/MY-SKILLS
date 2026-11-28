@@ -2,6 +2,8 @@
 
 Newest first. One short line per recent change. Full history is in git.
 
+- 2026-11-28 t2299u: load-pipeline 的 `map.csv` / `qc_codes.tsv` 落点改为 `{DEL}\_by-function\<batch>\_work\<slug|family>\`（库根与家族目录不建 `_work`），与 MY-RULES zone-database §8、契 1 同步。
+
 - 2026-11-28 t2314u: CI maps lab-paths git roots onto sibling checkouts, installs matplotlib, checks out the PR head (not the merge ref) for ticket-id checks, and does not treat a hollow `{doc_root}` that only exists as the parent of those junctions as the lab `_Docs` tree.
 
 - 2026-11-28 t2311u: add F15 `rules-mirror-of` header on the project-ref-layout runtime index; point manuscript-name / submission-pack rows at manuscript-docx.md; add GitHub Actions CI.
