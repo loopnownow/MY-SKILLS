@@ -187,7 +187,7 @@ python -B tools/db-library/db5t/mkphi.py --root <stage> --family <FAM> --slug <s
 8. 派生与模块（`_modules_*` + `*_value`）
 
 ```
-python -B tools/db-library/db5t/fill.py --map <批次>\_work\map.csv \
+python -B tools/db-library/db5t/fill.py --map <批次>\_work\<slug>\map.csv \
     --root <stage> --family <FAM> --slug <slug> --src-root <批次父目录> [--dry-run]
 ```
 
@@ -313,7 +313,7 @@ python -B tools/sync/gen_code_manifest.py
 | 模态列 | 旧库有 `_modules_nmr`、`_modules_qpcr`、`_modules_plate` 等非 7 模态表 | 用 `sqlite_master.sql` 克隆 `_modules_radiomics` 表与索引，只换表名与模态后缀；同一模态的两张表（如 `nmr`/`nmr2`）都映射到 `_modules_mri` |
 | 同源多表 | 一个源文件的多张表并进同一目标表 | `fill.py` 的「按 src_id 清表」只做一次（`cleaned` 集合），否则第二遍把第一遍删掉 |
 | 空表/空列 | map 里有、目标表没有该列，或源 sheet 只有表头 | `fill.py` 打印跳过提示并继续；不要让 `executemany([])` 抛 `near ")": syntax error` |
-| 旧值表 `feature IS NULL` | 新表 `feature` NOT NULL | 复制一份旧库到 `_work/<fam>/<slug>/src/` 再删这些行（不就地改退役库），删掉的值行记 `qc(ROWS_DROPPED)` |
+| 旧值表 `feature IS NULL` | 新表 `feature` NOT NULL | 复制一份旧库到 `{DEL}\_work\replay\<fam>\<slug>\src\` 再删这些行（不就地改退役库），删掉的值行记 `qc(ROWS_DROPPED)` |
 | 旧模块行挂在占位身份上 | 旧库把检查挂在 9 段占位 uid 上，`person` 里没有 | 在副本里补 `person` 行（`id_status='label_only'`、note `repaired: module owner missing from person`），保住检查与值 |
 | 家族级 `subject_types` | `mkid` 按 slug 写，后一个覆盖前一个 | 已改成并集合并；回放后再按每库 person 的 `id_status` 多数派复核一遍 |
 | 段位 | 0 段 = 有人身份键，8 段 = 动物，9 段 = 仅标签 | 旧库常见「0 段 label_only」「9 段却有号码」；用重编号脚本一次性对齐，再跑 gates |
