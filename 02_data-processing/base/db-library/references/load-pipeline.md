@@ -323,3 +323,48 @@ python -B tools/sync/gen_code_manifest.py
 | 收尾顺序 | `fill` → `mkid` → 写 qc → `fix_sha` → `gates` | 写 qc 会改库，sha 必须最后算 |
 
 回放脚本与修复脚本按批次放在 `{DEL}\_work\replay\`（`replay_all.py` / `renumber.py` / `fixmeta.py` / `repair.py` / `add_qc.py`），**不入三仓**；它们依赖 `RETIRED` 与 `STAGE` 两个常数，换批次时改常量。
+
+## 13 清洗裁定手册（2026-11-28 实测，照此办）
+
+依据：`{RULES}/db-build-contract.md` 契 11。这里只写**动手步骤**与**判据**，遇到与契 11 冲突以契 11 为准。
+
+### 13.1 先分四类，再动手
+
+| 情形 | 判据 | 动作 |
+|---|---|---|
+| 统计量进库 | 值是「均值±SD」「p」「r」「n」这类对一组病人的汇总 | 整列删（`qc(COLS_DROPPED)`）；混进个别格 → 置 NULL（`qc(STAT_NULLED)`） |
+| PHI 进业务表 | 姓名 / 院号 / 身份证 / 电话 / 地址出现在 `clin`、`person.subject_label`、注释列 | 脱敏写 `id.*` + `id_number`，原列改名 `*_masked` 或移走（`qc(PHI_RELOCATED)`，detail 只写条数） |
+| 同指标双列 | 两列语义相同、行上互斥（无一行同时有值） | `coalesce` 合并、删另一列、旧名进 `dict.aliases`（`qc(COLS_MERGED)`） |
+| 一列两种语义 | 同格有时是数值有时是文本/整段叙述 | 拆到各自语义列、原列删（`qc(COLS_SPLIT)` / `qc(CELL_MOVED)`） |
+
+### 13.2 常见六种再分类
+
+1. **列名与内容不符** → 按内容改名，原名进 `aliases`，单位进 `dict.unit`（`qc(COLS_RENAMED)`）。例：`hist_text`（装「4天」）→ `disease_course_days`（列类型改 INTEGER）。
+2. **元组/列表串**（`[('', '80'), ('80', '')]`） → 取首个非空值；年龄取数字、日期取最早、诊断取最长文本（`qc(TUPLE_PARSED)`）。
+3. **编码混编**（`1/male`、`0/female`、`0`=WBC） → 按论文口径归一，映射写 `dict.enum_values`（`qc(ENUM_MAPPED)`）；拿不准留 `unknown`。
+4. **字面 `0`** → 可能是真实取值（0 期），保留并记 `qc` 待作者确认；`#N/A` / `#VALUE!` 才置 NULL。
+5. **结局列错位**（`survival_months` 装死亡说明、`died` 装日期） → 改名 + 按日期重算真实生存时间（月精度取 15 日），`qc(DATE_SEMANTICS)` / `qc(SURVIVAL_RECOMPUTED)`。
+6. **重复读片**（`*_read_first` / `*_read_second`） → 保留、`role='aux'`，description 写「第 N 位阅片者」，不合并。
+
+### 13.3 动手的最小步骤（每列改写都照这个序）
+
+```bash
+# 1) 改结构（SQLite 3.35+；一次只改一列，先备份 dict 行）
+sqlite3 "<proj>" "ALTER TABLE clin RENAME COLUMN old_name TO new_name;"
+sqlite3 "<proj>" "ALTER TABLE clin DROP COLUMN bad_col;"
+# 2) 改 dict（全局，不写子库）
+#    scope='proj:<slug>'，columns: table_name/column_name/role/dtype/unit/aliases/description
+# 3) 记 qc 一行（先确认 code 已在 db5t/qc_codes.tsv；detail 全 ASCII，中文进 目录说明.md）
+# 4) 收尾（顺序不能反）
+python -B tools/db-library/db5t/fix_sha.py <FAM>
+python -B tools/db-library/db5t/preview.py --family <FAM> --slug <slug> --gates
+DB5T_ROOT="<root>" python -B tools/db-library/db5t/gates.py <FAM>   # 必须 0 违规
+```
+
+### 13.4 新 qc.code 先入词表
+
+新增任何 `qc.code` 之前，先加到 `{code_root}\tools\db-library\db5t\qc_codes.tsv`（列：`code` / `severity` / `meaning` / `since`），否则 D94 报「未登记码」。词表是给人看的判据字典，不是自由文本：meaning 写清「什么情况下写这一行」，severity 用 P0/P1/P2。
+
+### 13.5 不许自行决定的四类（记 qc + 交付时回告作者）
+
+标签方向与稿件相反、相邻完全复制行、同一概念两列键（两列病理号）、字面 `0` 的真实含义。
