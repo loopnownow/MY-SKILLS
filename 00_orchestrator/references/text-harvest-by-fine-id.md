@@ -1,13 +1,15 @@
 # text-harvest-by-fine-id
 
-**Standing (2026-10-23, 城城):** when the owner gives free-form text to harvest, classify by **fine-ID** and extract only three buckets per lane.
+**Standing (2026-11-29, t2378u):** harvest tracks are not fine-id-only. A draft may sit on a live fine id, a rules / docs / codes destination class, or 待定 (procedure: `00_orchestrator/harvest/SKILL.md` §3). This file remains the thin card for **fine-id** tracks. Reusable how-to with no live fine id is 待定, not H2. Do not invent a fine id.
+
+**Standing (2026-10-23, 城城):** when the owner gives free-form text to harvest onto a fine-id track, classify by **fine-ID** and extract only three buckets per track.
 
 **Standing (2026-10-24, 城城):** harvest **task flow** lives in the harvest pack (`00_orchestrator/harvest/SKILL.md`); this file is the thin lane card. Candidate/evidence fields → collection standard §8.
 
 
 **Workspace (t1840u):** when/where harvest may run, and harvest ≠ closeout → `{RULES}/zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」 (same-turn owner auth; pointer only).
 
-**Decide first (t1952u):** classify H1–H4 before extracting; **H2 (data / PHI / third-party source / build output / profiles / single-use one-off patches / logs) is never harvested — it goes straight to `harvested`**. Objects: `.Del`, `_library`, `_DataBase`; lanes = existing fine-ids only; no mirror snapshots. Authority: `{RULES}\zone-docs.md` §1（H1–H4）+ §3（对象与布局）.
+**Decide first (t1952u):** classify H1–H4 before extracting; **H2 (data / PHI / third-party source / build output / profiles / single-use one-off patches / logs) is never harvested — it goes straight to `harvested`**. Objects: `.Del`, `_library`, `_DataBase` (scope: harvest skill §1); fine-id tracks use existing fine ids only; destination-class and 待定 tracks follow harvest skill §3; no mirror snapshots. Authority: `{RULES}\zone-docs.md` §1（H1–H4）+ §3（对象与布局）.
 
 **Standing (2026-11-19, t155u, 城城; corrects t2073u):** Word comments (批注) and tracked changes (修订/订正) whose author is **Adm** are the owner's own marks and first-class harvest content. Harvest the marks (decisions, wording, traps), never the full manuscript body. Helper/agent author **A** is not the owner and is not this lane's primary source.
 
@@ -39,10 +41,10 @@ Optional add-on (does not replace the three buckets): `## candidates` — eviden
 
 ## Rules
 
-1. Resolve fine-ID via `00_orchestrator` / skill tree (`NN_slug/base/<fine-id>/`).
-2. One text → possibly many fine-IDs; **split** — do not paste the whole text into every lane.
-3. Draft under `harvest/` (prefer `<fine-id>-harvest.md` with the three bucket `##` headings). Absorb into skills only when the owner says 「进skills」 (promote into live skills) (**extract ≠ promote**).
-4. Drop sentences that fit no bucket for any fine-ID (or park as owner triage notes).
+1. For a fine-id track, resolve the fine-ID via `00_orchestrator` / skill tree (`NN_slug/base/<fine-id>/`). Never invent a fine id.
+2. One text → possibly many tracks; **split** — do not paste the whole text into every track.
+3. Draft under `{DEL}\harvest-park\` (prefer `<fine-id>-harvest.md` with the three bucket `##` headings for fine-id tracks). Do not treat `harvest\rounds` + `by-fine-id` as a live SSOT under `{doc_root}`. Absorb into skills only when the owner says 「进skills」 (promote into live skills) (**extract ≠ promote**). Promoting updates the ledger and destinations; moving the round folder is closeout and waits for the owner.
+4. Drop sentences that fit no bucket for the claimed track (or park as owner triage notes). Reusable how-to with no live fine id is 待定, not dropped for lack of a fine id.
 5. Never harvest ethics/PHI, full grant/manuscript bodies, or `_code` `.py` trees into skills.
 6. Success cases default into bank; AI hypotheses never auto-change runtime. Dispatch and regression four questions → `00_orchestrator/harvest/SKILL.md`.
 

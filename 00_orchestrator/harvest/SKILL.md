@@ -22,8 +22,8 @@ SSOT (`{RULES}`, `{SKILLS}`, `_Docs`, `_DataBase`); harvest is not their steward
 
 | Gate | Pass condition |
 |---|---|
-| Same-turn authorization | the owner named this round, this source, and this lane set in the current turn |
-| Source in scope | `.Del` move-outs, `_library` (schema and how-to only), `_DataBase` (`_PHI` / `__zip` / leaf readme), project or archived tree, downloads folder; each named |
+| Same-turn authorization | the owner named this round, this source, and this track set in the current turn |
+| Source in scope | standing focuses: `{DEL}`, `_Docs\_library` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase\Family` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
 | Not closeout | no byte move, rename, delete, or warehouse ingest in this run |
 | No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **Adm** comments and tracked changes may be harvested (marks only) |
 
@@ -44,16 +44,29 @@ Owner rule: `{RULES}\zone-docs.md` §1（H1–H4）. Classify the batch first; o
 
 Repeatedly used, functionally similar one-off scripts are harvest objects (H1): extract the reusable procedure, interface and traps, and propose them to MY-CODES. Do not class them as H2 just because they were written or filed as one-offs. A truly single-use patch remains H2.
 
-## 3 Lanes
+Reusable how-to with no live fine id is parked as 待定, not classed H2 and discarded. A 2026-11-13 follow-up
+round treated no-fine-id as H2 (wrong). A later round correctly parked a glossary with no live fine id as
+待定. Do not invent a fine id (including a `vocab` id) to force a home; that glossary stays 待定.
 
-A lane is an **existing fine id** (today 22; `{SKILLS}\00_orchestrator\registry.yaml`). Never invent a lane: one
-2026-11-10 round used non-existent lanes in five of six sections and was fully reworked. One source may feed many
-lanes: split by lane, never paste the whole text into every lane. Cross-cutting house rules go to that seat's
-`advanced/`; pure policy goes to `{RULES}`.
+## 3 Tracks
+
+Harvest organization is not fine-id-only. A draft sits on a **track** that is one of:
+
+| Track | What it is |
+|---|---|
+| Live fine id | one of the current fine ids (today 22; `{SKILLS}\00_orchestrator\registry.yaml`). Never invent a fine id. |
+| Destination class | a rules / docs / codes class: library contracts, taxonomy or layout, or reusable scripts. These go to `{RULES}`, `_Docs`, or `{code_root}` by destination; they do not have to be forced into a fine id first. |
+| 待定 | reusable how-to that has no live fine id and no ready destination class. Park it as 待定. This is not H2 and must not be discarded for lack of a fine id. |
+
+One source may feed many tracks: split by track, never paste the whole text into every track. Cross-cutting
+house rules that belong to a fine-id seat go to that seat's `advanced/`; pure policy goes to `{RULES}`.
+Never invent a track name that looks like a new fine id. One 2026-11-10 round used non-existent fine-id
+lanes in five of six sections and was fully reworked.
 
 ## 4 Three buckets
 
-Per lane, extract exactly three buckets (definitions: `HARVEST-STANDARD.md` §7.1):
+Per claimed track (a live fine id, a destination class, or 待定), extract exactly three buckets
+(definitions: `HARVEST-STANDARD.md` §7.1):
 
 | Bucket | What goes in |
 |---|---|
@@ -61,8 +74,9 @@ Per lane, extract exactly three buckets (definitions: `HARVEST-STANDARD.md` §7.
 | 过程 (process) | ordered how-to: gates, checklists, rebuild order, inputs to outputs, path pointers |
 | 注意事项 (cautions) | hard bans, failure modes, PHI and ethics walls, look-alike traps |
 
-A sentence that fits no bucket for a concrete fine id is dropped, or parked as owner-triage notes. Do not open a
-fourth bucket.
+A sentence that fits no bucket for a claimed track is dropped, or parked as owner-triage notes. Do not open a
+fourth bucket. Reusable how-to with no live fine id is not dropped for that reason: it stays 待定 and still
+gets three buckets.
 
 ## 5 Evidence
 
@@ -81,10 +95,10 @@ fourth bucket.
 
 Run these before handing the round to 00 for review:
 
-1. Authorization recorded in the round index (who, when, source, lanes).
+1. Authorization recorded in the round index (who, when, source, tracks).
 2. Not closeout: the round moved no bytes.
 3. PHI / PII free: drafts and round files carry no patient identifiers, ethics material, or unpublished bodies.
-4. Three buckets present for every lane the round claims.
+4. Three buckets present for every claimed track (fine id, destination-class, or 待定).
 5. Evidence recomputable from `evidence/`.
 6. Destination assigned for every draft: rules / skills / library-level criterion / discard. Unknown stays `待定`
    and the round keeps it.
@@ -107,7 +121,7 @@ route and the close. Nothing is absorbed before that review.
 
 Deposit by type (still propose-only; live `{SKILLS}` needs 「进skills」, live `{RULES}` needs a PR):
 
-- Runnable, reusable scripts → `{code_root}\tools\<fine-id>\` (script plus that group's README). A one-off
+- Runnable, reusable scripts → `{code_root}\tools\<group>\` (script plus that group's README). A one-off
   script stays out of the code repo: record its SHA and move it to `{DEL}` unless it has already been reused
   and is functionally similar (then it is H1, same as `{RULES}\zone-docs.md` §1).
 - Cross-skill hard contracts, gates, aliases, or disk policy → `{RULES}`.
@@ -139,13 +153,17 @@ An H3 batch that a live report, handoff, or rule still cites by literal path is 
 records `keep_due_to`. A batch already promoted is not harvested again: add a ledger row and an
 「已 promote」destination only.
 
-Once a round is promoted, or judged H2, the whole folder moves to `{DEL}\harvested\rounds\<round>\` and
-`{doc_root}\harvest\LEDGER.tsv` keeps one row (round / date / source / lanes / promote PR / left date /
-`{DEL}` path / owner wording / retro). Put the recomputable evidence summary in the PR description before
-the folder leaves. After the content has entered rules or skills, the owner may delete these round
-directories. Only the owner clears `{DEL}`; the executor must not empty it. PHI / PII, name lists, image
-binaries, HIS scrape scripts, and unpublished full texts are H2: leave a decision row in `MANIFEST.tsv`,
-do not extract them.
+Promoting a round updates `{doc_root}\harvest\LEDGER.tsv` and the destinations only. It does not move
+the round folder. Moving the working directory from `{DEL}\harvest-park\rounds\<round>\` to
+`{DEL}\harvested\rounds\<round>\` is **closeout**. Closeout waits for the owner to name it, or for
+the owner to clear `{DEL}` themselves. The executor must not auto-move bytes at promote, and must not empty
+`{DEL}`. The ledger row records round / date / source / tracks / promote PR / left date / `{DEL}` path /
+owner wording / retro; `left date` and the harvested path stay empty until closeout. Put the recomputable
+evidence summary in the PR description when promoting. After the content has entered rules or skills, the
+owner may delete these round directories.
+
+PHI / PII, name lists, image binaries, HIS scrape scripts, and unpublished full texts are H2: leave a
+decision row in `MANIFEST.tsv`, do not extract them.
 
 The previous machine half of the old live-floor shape is `{doc_root}\test\structure_check.py` S29
 (`harvest-rounds`). That gate still has to be realigned to this `{DEL}` working-directory policy; until then
@@ -155,9 +173,10 @@ do not treat S29 as proof that a `{doc_root}\harvest\rounds\` live floor is requ
 
 - **Owner wording**: one ledger row per owner correction that changes harvest behaviour (date, owner wording,
   affected rule, round). Repeated wording becomes a proposal; a single event does not.
-- **Round retro**: the `retro` column of the round's `rounds\LEDGER.tsv` row is filled before the folder leaves
-  the floor (gap, over-abstraction, wrong lane, QC miss, candidate for a machine check). A retro is written for
-  the next owner reading the ledger, not for the current round.
+- **Round retro**: the `retro` column of the round's `{doc_root}\harvest\LEDGER.tsv` row is filled when the
+  round is promoted or judged (gap, over-abstraction, wrong track, QC miss, candidate for a machine check),
+  even if the folder is still on the harvest-park floor. A retro is written for the next owner reading the
+  ledger, not for the current round.
 - **QC feeding back**: a miss that a script can decide becomes a gate in `{doc_root}\test\structure_check.py` plus a
   `**SNN**` row in `{doc_root}\test\QC-REQUIREMENTS.md` with the incident it prevents; a miss that needs judgement stays a manual
   gate. First instance: S29 `harvest-rounds`, 2026-11-14, prevents promoted rounds and dead round pointers from
@@ -170,16 +189,18 @@ do not treat S29 as proof that a `{doc_root}\harvest\rounds\` live floor is requ
 1. `sources\` is a durable park, not an empty folder: `{doc_lab_ste}`, `{doc_grants}`, `{doc_ethics}` still
    point into it. Never delete the folder; re-point the aliases before any move.
 2. Round directories are not a live SSOT under `{doc_root}\harvest`; see §8.
-3. Never invent a lane or a fine id.
+3. Never invent a track or a fine id.
 4. Never harvest a data body, full manuscript or grant text, or PHI. Author **Adm** comments and tracked changes are marks, not the body.
 5. Never present an LLM hypothesis as lab practice.
 6. No mirror snapshots, no second evolution log, no fifth knowledge base.
 7. A round with no `evidence/` is not a finished round.
+8. 待定 is not H2: reusable how-to with no live fine id is parked as 待定, not discarded. Do not invent a fine id to force a home.
+9. Promote updates the ledger and destinations; it does not move the round folder. Folder move is closeout and waits for the owner.
 
 ## 11 Pointers
 
 - Collection standard (disk SSOT): `HARVEST-STANDARD.md` under `{doc_skill_harvest}`.
-- Thin lane card: `00_orchestrator/references/text-harvest-by-fine-id.md` (notes only; the files themselves land in `{DEL}`).
+- Thin fine-id track card: `00_orchestrator/references/text-harvest-by-fine-id.md` (notes only; the files themselves land in `{DEL}`). Other tracks follow §3.
 - Rules gate: `{RULES}\skills.md` §3 and `{RULES}\zone-docs.md` §3; source and stage authority: `{RULES}\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」.
 - Library-shape gates: `{doc_root}\test\structure_check.py` with `{doc_root}\test\QC-REQUIREMENTS.md`; database
   criteria: `{doc_root}\test\DB-QC-STANDARD.md`. Durable ledger: `{doc_root}\harvest\LEDGER.tsv`. S29 still
@@ -197,3 +218,4 @@ do not treat S29 as proof that a `{doc_root}\harvest\rounds\` live floor is requ
 - 1.3 (2026-11-19, t155u): the owner's Word author mark is **Adm**, not **A** (corrects 1.2 / t2073u); harvest Adm revisions and comments (marks only). Helper comments/TC remain author **A**.
 - 1.4 (2026-11-19, t2154u): repeatedly used, functionally similar one-off scripts are harvest objects (H1); single-use patches remain H2.
 - 1.5: round working directories move to `{DEL}`; `harvest\rounds` + `by-fine-id` is not a live SSOT under `{doc_root}`; three-way deposit to skills / rules / code; after promote, the owner may delete the round folder.
+- 1.6 (2026-11-29, t2378u): tracks are a live fine id, a destination class, or 待定 (not fine-id-only). 待定 is not H2. Family extract scope includes contracts, QC/how-to, readmes, schema notes, and reusable scripts (still no identity DBs, dict rows, measured values, or PHI). Promote updates the ledger and destinations; moving the round folder is closeout and waits for the owner. Script deposit is `tools\<group>\`. Ledger path is `{doc_root}\harvest\LEDGER.tsv`.
