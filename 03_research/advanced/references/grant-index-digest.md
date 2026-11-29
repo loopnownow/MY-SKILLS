@@ -50,4 +50,4 @@
 - Do **not** paste full grant/application bodies into GitHub / skills.
 - Ethics / PHI: out of FTS/GitHub (NOT_APPLICABLE for these nine unless PHI found — then park only).
 - Prefer `intake.md` § Grant Voice B chapter skeleton + this index for structure; open `{doc_grants}` (Word originals) only when needing verbatim paragraphs（`_bank` retired 2026-11-01）。
-- Historical removal ledger lived at `grants/_index/01-removal-log.md` (now in the retired park copy under `{DEL}\_by-function\harvest-park-retired-20261114\`); `{raw_root}\…` paths in that log are **void**.
+- Historical removal ledger lived at `grants/_index/01-removal-log.md` (now in the retired park copy under `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\`); `{raw_root}\…` paths in that log are **void**.

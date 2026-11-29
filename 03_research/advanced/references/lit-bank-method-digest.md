@@ -9,10 +9,10 @@
 | Role | Path |
 |---|---|
 | Durable original | a retired harvest-sources park under `{del_root}` |
-| Park (retired originals; `{DEL}\_by-project\library-methods-20261023\lit-bank-method\` **absent**) | `{DEL}\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; live bank name remains **lit-bank**) |
+| Park (retired originals; `{DEL}\_by-project\library-methods-20261023\lit-bank-method\` **absent**) | `{DEL}\_keep-do-not-purge\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; live bank name remains **lit-bank**) |
 | Data SSOT (stays live) | `{lib_root}\lit-bank\` (`index.csv`, `themes.md`, layer READMEs) |
 | CSV header template | `03_research/advanced/references/lit-bank-index.template.csv` |
-| One-shot scripts (not in skills; archive leftover) | `{DEL}\_lab\originals\_leftover-20261024\_by-project\lit-corpus\*.py` (working park `{DEL}\_by-project\lit-bank\` **absent**; leftover folder still named lit-corpus) |
+| One-shot scripts (not in skills; archive leftover) | `{DEL}\_keep-do-not-purge\_lab\originals\_leftover-20261024\_by-project\lit-corpus\*.py` (working park `{DEL}\_by-project\lit-bank\` **absent**; leftover folder still named lit-corpus) |
 
 ## Invariant rules
 
@@ -36,7 +36,7 @@
 7  check_index / validate_index / make_report
 ```
 
-Batch artifacts (`ann-NN.tsv`, `batch-NN.txt`, `base-todo.csv`) live under the **archive leftover** `{DEL}\_lab\originals\_leftover-20261024\_by-project\lit-corpus\` (working park `{DEL}\_by-project\lit-bank\` **absent**; leftover still named lit-corpus) — never inside `{lib_root}\lit-bank\`.
+Batch artifacts (`ann-NN.tsv`, `batch-NN.txt`, `base-todo.csv`) live under the **archive leftover** `{DEL}\_keep-do-not-purge\_lab\originals\_leftover-20261024\_by-project\lit-corpus\` (working park `{DEL}\_by-project\lit-bank\` **absent**; leftover still named lit-corpus) — never inside `{lib_root}\lit-bank\`.
 
 ## Script groups (26 one-shots — path pointers only)
 
