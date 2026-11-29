@@ -15,3 +15,5 @@ Capability body: [MODULE.md](MODULE.md).
 - Deliver **NLM citation format + abstract list**.
 - Store under `ref/refer/` (formerly「参考文献」 / `materials/citation`).
 - `ref/citation/` remains audit ledger only (`CITATION_AUDIT` etc.); do not conflate with `ref/refer/`.
+
+Lit-bank verification keys and tokens: [references/lit-bank-verify.md](references/lit-bank-verify.md).

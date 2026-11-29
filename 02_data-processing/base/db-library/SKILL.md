@@ -7,7 +7,7 @@ description: >
   <family>\_PHI\<family>db; archives to <family>\__zip\<leaf>\ (in-archive tables
   unpacked into the db, non-table members stay with the archive; __zip hierarchy ≤2
   except the thesis branch __zip\thesis\<slug>\; no ethics/raw subfolders; do not
-  create _thesis), leaf keeps only 目录说明.md, leaf raw packed per unit,
+  create _thesis), live leaf keeps the five-file set (db, workbook, preview, map.csv, 目录说明.md), leaf raw packed per unit,
   originals to {DEL} with sha256 ledger. Single-lab merge (multi-family → 1 lib,
   core-6t schema: 7 real tables + 5 read-only compat views) and in-place db repair
   (entity rebuild/drop, derived sheets, PHI pseudonymisation).
@@ -27,6 +27,8 @@ Recipes:
 - [references/single-lab-db.md](references/single-lab-db.md) — 单库化与 core-6t（结构、身份键 PRIO、分流、拼接四档、7 步、迁移四验）
 - [references/db-fix.md](references/db-fix.md) — 库内修库（铁律、四类修法、修后自检、假名纪律）
 - [references/load-pipeline.md](references/load-pipeline.md) — 新建库（契约驱动）：先冻结 `map.csv` / `qc_codes.tsv` / `schema.sql`，再建空库、登记源、建身份、清洗、回填、收口。硬约束见 `{RULES}\db-build-contract.md`，判据见 `{RULES}\db-gates.md` D93–D99（尚未机器化 / report-only）
+- [references/precheck.md](references/precheck.md) — 建库前 15 条自查（列名与队列、合并守恒、PHI 双判据、生成说明）
+- [references/leaf-and-align.md](references/leaf-and-align.md) — 叶内现行五件套、官方模态空桩与自定义对、只读化验对齐脚本
 
 Hard pointers:
 

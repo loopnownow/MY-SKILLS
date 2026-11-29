@@ -57,3 +57,5 @@ Minimum: a DOI / PMID / arXiv ID, a `.bib` file, or a reference list to audit. I
 | `references/retraction-audit.md`, `references/library-pointer-sync.md` | integrity pass and pointer layer |
 | `references/best_practices.md`, `references/example_workflows.md` | quality rules / end-to-end examples |
 | `references/api_contracts.md` | upstream API contracts and the MIT source note |
+
+Lit-bank verification keys and tokens: [references/lit-bank-verify.md](references/lit-bank-verify.md).

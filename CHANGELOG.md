@@ -2,6 +2,8 @@
 
 Newest first. One short line per recent change. Full history is in git.
 
+- 2026-11-28 t2373u: promote harvest 20261129a how-to into db-library (precheck + leaf five-file set + lab-align pointer), preprocess-imaging (imaging-library source/stage + scanner-registry), fill-protocol / find-journal / lit-search / verify-refs / lit-fulltext, and self-review / peer-review lab-ref hooks. Glossary / vocab remains pending.
+
 - 2026-11-28 t2299u: load-pipeline 的 `map.csv` / `qc_codes.tsv` 落点改为 `{DEL}\_by-function\<batch>\_work\<slug|family>\`（库根与家族目录不建 `_work`），与 MY-RULES zone-database §8、契 1 同步。
 
 - 2026-11-28 t2314u: CI maps lab-paths git roots onto sibling checkouts, installs matplotlib, checks out the PR head (not the merge ref) for ticket-id checks, and does not treat a hollow `{doc_root}` that only exists as the parent of those junctions as the lab `_Docs` tree.

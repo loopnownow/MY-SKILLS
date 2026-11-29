@@ -56,13 +56,13 @@ find "/d/MyProjects/_DataBase/<FAMILY>" -maxdepth 2 -type f \
 - `99_来源清单`：`文件 / 大小 / mtime / sha256_12 / 工作表 / 行数 / 列数 / 处理 / 目标sheet`。
 - 原样保留 sheet 只保单元格值——**不保公式 / 样式 / 列宽 / 合并单元格**（说明段必须写明；原貌靠 `.Del` 原件）。
 - 文件名 `<项目名>_merged_YYYYMMDD.xlsx`；项目名 = 叶 slug（无叶例外用家族名）。
-- 合并簿默认是**入库中间件**：入 `<family>\_PHI\<family>db`，入库后不留可读副本（Q5 默认）；只有用户点名交付才另存一份到叶根 / 家族根，并在 `目录说明.md` 写明交付口径。中间簿与源表同批落批次 staging，不落 `_DataBase`。
+- 合并簿默认是**入库中间件**：入 `<family>\_PHI\<family>db`，入库后不留可读副本（Q5 默认）；只有用户点名交付才把现行工作簿留在叶内五件套中，并在 `目录说明.md` 写明交付口径。中间簿与源表同批落批次 staging，不落 `_DataBase`。
 
 ## 6 落盘 + 留痕
 
-1. 合并簿默认入 `<family>\_PHI\<family>db`；点名交付的副本落叶根 / 家族根，其余不留（叶内最终只留 `目录说明.md`）。原件移 `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\`（保留相对路径）。
+1. 合并簿默认入 `<family>\_PHI\<family>db`；点名交付的现行工作簿留在叶内五件套中，其余散表不留。原件移 `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\`（保留相对路径）。
 2. `*-MOVED-YYYYMMDD.tsv` 列：`from / to / bytes / sha256 / status`；移动后逐件复核 sha256（100% 通过才报完成）。
-3. 叶 / 家族 `目录说明.md` 末尾追加「## 散表归并（YYYY-MM-DD）」段：口径、重算文件数 / 大小、合并簿名 / 入库去向、台账指针；叶内只留说明，未入库例外写明原因。
+3. 叶 / 家族 `目录说明.md` 末尾追加「## 散表归并（YYYY-MM-DD）」段：口径、重算文件数 / 大小、合并簿名 / 入库去向、台账指针；叶内收口为五件套，未入库例外写明原因。
 4. `_index.csv` note：`YYYY-MM-DD 散表归并 → <family>\_PHI\<family>db`（有点名交付副本时另注 `<叶>/<项目>_merged_YYYYMMDD.xlsx`）。
 5. `structure_check.py` 全门 PASS。
 

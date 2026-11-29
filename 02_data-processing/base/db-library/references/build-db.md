@@ -5,7 +5,7 @@
 ## 1 硬约束
 
 - 只收表格（xlsx / xls / csv）；压缩档本身**不入库**（原档进 `<family>\__zip\<leaf>\`，不入 `_PHI`、不留叶），**档内表格须解出入库**（`doc.rel_path` 带档名 + 成员），档内非表格件不入库；解包树逐件 sha256 校验后移 `{DEL}`（不就地解压）。
-- 入库后叶内只留 `目录说明.md`（未入库例外写明原因）；不得留散表 / 压缩档。
+- 入库后叶内现行五件套（`<slug>db`、`<slug>.xlsx`、`<slug>-库预览.html`、`map.csv`、`目录说明.md`；未入库例外写明原因）；不得留散表 / 压缩档。
 - 值保真即可：不存公式 / 样式 / 列宽 / 合并单元格；原貌靠 `{DEL}` 原件回溯。
 - 库与 `目录说明.md` 同目录；`_PHI` 是 `_` 前缀桶，不参与 S23，但改完仍跑 `structure_check.py` 全门 PASS。
 - 同家族多短码共用一个库；不要按短码拆库或拆子目录。
@@ -66,7 +66,7 @@ IDCOL = re.compile(r"^(医技号|样本编号|样本号|编号|case\s*no\.?|mid|
 python tools/db-library/build_code_db.py --family MHE_AN --code ly            # dry：只建 out/，不动盘
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --apply    # + 移原件到 {DEL}、档移 __zip、写台账
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --share-archives  # 档内表格解出入库（G13 待落地）
-python tools/db-library/build_code_db.py --family MHE_AN --code ly --strict-leaf     # 叶内只留目录说明.md 门（G13 待落地）
+python tools/db-library/build_code_db.py --family MHE_AN --code ly --strict-leaf     # 叶内现行五件套门（G13 待落地）
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --from-originals  # 从 {DEL}/originals 重建
 python tools/db-library/verify_db.py --db "D:/MyProjects/_DataBase/MHE_AN/_PHI/MHE_ANdb"
 ```
@@ -88,12 +88,12 @@ python tools/db-library/verify_db.py --db "D:/MyProjects/_DataBase/MHE_AN/_PHI/M
 - [ ] `_PHI` 根 `目录说明.md`：口径 / 表结构 / 查询示例 / 重建 / 限制；`## QC` 段齐全（日期 / 标准 / 结论 / 未过项 / `- PHI：` / 影响 / 下次检查 / 明细报告路径）
 - [ ] 库内无 `sqlite_stat1`、无伦理表（D19）；`verify_db --quiet` 的 exit / P0 / P1 / P2 记入 QC 段
 - [ ] 修过库时 6 项自检全过：`integrity_check`、`Σdoc.n_sheets == COUNT(sheet)`、dup + subset 行数 = `COUNT(sheet_dup)`、五组孤儿 = 0、`dup_groups = 0`、`fact.entity_id` 键 100%
-- [ ] 相关叶 / 家族 `目录说明.md` 追加「表格数据入库」段，叶内只留说明 + 未入库例外原因；`__zip` 根 `目录说明.md` 件数 / MiB 与实盘一致；`_index.csv` note 追加
+- [ ] 相关叶 / 家族 `目录说明.md` 追加「表格数据入库」段，叶内收口为五件套并写明未入库例外原因；`__zip` 根 `目录说明.md` 件数 / MiB 与实盘一致；`_index.csv` note 追加
 - [ ] `structure_check.py` 全门 PASS
 
 ## 7 `{DEL}` 三根与台账（t1952u）
 
-- **三根**：`db_core.DEL = D:\MyProjects\.Del`；`DEL_ROOT = {DEL}\harvested`（台账 / 历史）；`WORK_ROOT = {DEL}\_by-function`（新批次写入，勿写终弃档）。
+- **三根**：`db_core.DEL = {DEL}`；`DEL_ROOT = {DEL}\harvested`（台账 / 历史）；`WORK_ROOT = {DEL}\_by-function`（新批次写入，勿写终弃档）。
 - 取批次目录用 `core.batch_dir(name)`；回放历史批次用 `core.find_batch(name)`（依次 `WORK_ROOT` → `DEL_ROOT` → `<name>__bulk-*`）。
 - `verify_db` 缺省**同时扫**两个根；`--del-root` 仍可只指一个。
 - 台账 glob **一层深**（`*/*MOVED*.tsv`，即 `<batch>\*.tsv`）→ 批次可「留台账、搬 bulk」；搬走后台账 `dst` 缺失只报 warn、不 FAIL。

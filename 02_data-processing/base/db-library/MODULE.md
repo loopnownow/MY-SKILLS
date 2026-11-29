@@ -4,7 +4,7 @@ domain: "02_data-processing"
 trigger: ["散表", "合并", "去重", "_PHI", "SQLite", "入库", "台账", "REVOKED", "压缩档", "__zip", "解档", "家族库", "叶说明", "单库", "6t", "修库", "verify_db"]
 inputs: ["loose_tables", "family_tree", "share_archives"]
 outputs: ["merged_workbook", "family_db", "move_ledger", "archive_map"]
-quality_control: "三层去重; sha256 台账; 行数守恒; 叶内只留说明; __zip 层级 ≤2; structure_check 全门 PASS; verify_db P0=0"
+quality_control: "三层去重; sha256 台账; 行数守恒; 叶内现行五件套; __zip 层级 ≤2; structure_check 全门 PASS; verify_db P0=0"
 owner: "02_data-processing/base/db-library/MODULE.md"
 ---
 
@@ -14,7 +14,7 @@ trigger is documentation only; not independently discoverable.
 
 Contract only for db-library: scope, phases, bans, verification, and pointers. Recipes live in
 [references/merge-tables.md](references/merge-tables.md)（散表归并）、[references/build-db.md](references/build-db.md)（建库）、
-[references/single-lab-db.md](references/single-lab-db.md)（单库化与 core-6t）、[references/db-fix.md](references/db-fix.md)（库内修库）、[references/load-pipeline.md](references/load-pipeline.md)（契约驱动建库）。
+[references/single-lab-db.md](references/single-lab-db.md)（单库化与 core-6t）、[references/db-fix.md](references/db-fix.md)（库内修库）、[references/load-pipeline.md](references/load-pipeline.md)（契约驱动建库）、[references/precheck.md](references/precheck.md)（建库前自查）、[references/leaf-and-align.md](references/leaf-and-align.md)（叶内五件套与化验对齐）。
 Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）；build contract in `{RULES}\db-build-contract.md` — do not restate them here.
 
 ## Scope
@@ -25,7 +25,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 | 三类型判定：同构纵并 / 一簿多 sheet / 单件只改名 | 统计分析、建模、图 → `stats-analysis` / `model-evaluation` / `plot-figures` |
 | 去重三层（文件 sha → 整表重复/子集 → 行/实体） | 影像 DICOM / NIfTI 处理 → `preprocess-imaging` |
 | 合并成 `<项目名>_merged_YYYYMMDD.xlsx`（默认入库中间件 / 点名交付，不落叶根） | 压缩档原档入库（`_PHI` 放库 + 说明 + 可重建预览；档一律 `__zip`） |
-| 建 `<family>\_PHI\<family>db` + `目录说明.md`；叶内只留 `目录说明.md` | 档内**非表格**件入库（随档留 `__zip`） |
+| 建 `<family>\_PHI\<family>db` + `目录说明.md`；叶内现行五件套（`<slug>db` / 现行工作簿 / 预览 / `map.csv` / `目录说明.md`） | 档内**非表格**件入库（随档留 `__zip`） |
 | 单库化（多家族库 → 1 库，core-6t 结构）与库内修库（entity / 结果表 / PHI 整改）；单库切换门同批改 | 先切库后补门（绕过门禁）；库内语义级判断代替人工 QC |
 | 压缩档归档 `<family>\__zip\<leaf>\`；档内表格解出入库；解包树校验后移 `{DEL}` | 改 `_diseases.csv` / `_index.csv` 的**语义**（只按既有格式登记事实） |
 | 叶内非表格 raw 按单元压档上收 `__zip\<leaf>\` | 删除原件（禁删；只移 `{DEL}`） |
@@ -37,8 +37,8 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 2. **P1 判定** — 逐项目定处理类型；三层去重预判；列出「需开表核对」清单（版本簇、可疑重复）。
 3. **P2 构建（dry-run）** — 只写 `out/`，不动 `_DataBase`；先给用户看清单 / 抽样。
 4. **P3 校验** — 行数守恒、键唯一、缺失盘点、sha256 100%、`PRAGMA integrity_check`、抽样查询；档内表另核「档名 + 成员」映射可回溯。
-5. **P4 落盘** — 库落 `<family>\_PHI\<family>db`；压缩档移 `__zip\<leaf>\`（原档不进 `_PHI`、不留叶）；解包树校验后移 `{DEL}`；原件移 `{DEL}\...\originals\<code>\<family>\<leaf>\` + 台账；叶 `目录说明.md` 改为「只留说明 + 档→表映射」；`_index.csv` note。
-6. **P5 收口** — `cd D:\MyProjects\_Docs && python -B test/structure_check.py` 全门 PASS；批次报告 `<batch>-REPORT.md`。
+5. **P4 落盘** — 库落 `<family>\_PHI\<family>db`；压缩档移 `__zip\<leaf>\`（原档不进 `_PHI`、不留叶）；解包树校验后移 `{DEL}`；原件移 `{DEL}\...\originals\<code>\<family>\<leaf>\` + 台账；叶内收口为五件套并在 `目录说明.md` 记档→表映射；`_index.csv` note。
+6. **P5 收口** — `cd {doc_root} && python -B test/structure_check.py` 全门 PASS；批次报告 `<batch>-REPORT.md`。
 
 ## 契约驱动建库（与 P0–P5 并列）
 
@@ -97,7 +97,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 - 不得覆盖 / 删除源文件；原件只移 `{DEL}` 并留 sha256 台账。
 - 不得把压缩档原档入库；归档不进 `_PHI`、不留叶，一律 `<family>\__zip\<leaf>\`。
 - 不得就地解压：解包只到 `{DEL}` staging，校验后整树移 `{DEL}`，`_DataBase` 不留解包副本。
-- 叶内不得留散表 / 压缩档：入库后叶内只 `目录说明.md`；未入库例外（PHI 花名册、模板、解析失败件）留叶并在 readme 写明原因，不另存副本。
+- 叶内不得留散表 / 压缩档：入库后叶内现行五件套为 `<slug>db`、`<slug>.xlsx`、`<slug>-库预览.html`、`map.csv`、`目录说明.md`；未入库例外（PHI 花名册、模板、解析失败件）留叶并在 readme 写明原因，不另存副本。
 - `__zip` 普通叶层级 ≤2：`__zip\<leaf>\<文件>`；一级只 `<leaf>/` 与 `目录说明.md`（无叶家族可 `__zip\<family>/`，须登记例外）。学位支例外为 `__zip\thesis\<slug>\<文件>`；勿再新建 `_thesis`。伦理材料不落 `_DataBase`。
 - 不得把 `_DataBase` 的件回流项目树（用户口径：不回流）。
 - 未获当轮点名不得写 `_DataBase`（写盘总闸）；不确定即停、先问。
@@ -105,7 +105,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 - 不得把 `ANALYZE` 生成的 `sqlite_stat1` 留在库内（`verify_db` D2 会判 schema 额外表）；确需统计信息时用完即 `DROP` 并 `VACUUM`。
 - 不得为「每行都有唯一标识」硬塞 `person_id` / `entity`：无可靠个体键时宁可不建（置 NULL + 记理由）。
 - 出库归档原件须两份异盘；库内 blob 保留的明文 PHI 外发前必须再脱敏（假名 ≠ 已脱敏）。
-- 手工发现「台账 dst 不存在」时：先取证（回收站 → `E:\Aitor` 冻结快照 → 全盘落点），问过主人再动；确认清除才写 `REVOKED-*.tsv`，不得静默恢复或删除。
+- 手工发现「台账 dst 不存在」时：先取证（回收站 → 本机冻结快照 → 全盘落点），问过主人再动；确认清除才写 `REVOKED-*.tsv`，不得静默恢复或删除。
 - 契约未齐不得建表、dict 无行不得 ALTER：见 `{RULES}\db-build-contract.md` 契 1、律 4。
 - 中文映射与换算系数不进 `dict` / `qc`：见 `{RULES}\db-build-contract.md` 律 1。
 
@@ -137,7 +137,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 - [ ] 单库化迁移四验：`src` 与 `sheet` 1:1；blob SHA1 全等；每表 `(row_ix, item, num, text)` 多重集 0 差异；兼容视图计数与旧表一致
 - [ ] 修库后 6 项自检：`integrity_check` ok、`Σdoc.n_sheets == COUNT(sheet)`、dup+subset 行数 = `COUNT(sheet_dup)`、五组孤儿 = 0、`dup_groups = 0`、`fact.entity_id` 键 100% 存在
 - [ ] 库内无 `sqlite_stat1`、无伦理表（D19）；`verify_db --quiet` 的 exit / P0 / P1 / P2 记进 `目录说明.md` 的 QC 段
-- [ ] 叶内只留 `目录说明.md`；未入库例外在 readme 固定段写明（可机器判定）
+- [ ] 叶内现行五件套（库 / 工作簿 / 预览 / `map.csv` / `目录说明.md`）；未入库例外在 readme 固定段写明（可机器判定）
 - [ ] 归档不在叶内：家族桶 depth≥2 无压缩档，压缩档只在 `__zip`
 - [ ] `__zip` 普通叶层级 ≤2（`__zip\<leaf>\<文件>`）；学位支允许 `__zip\thesis\<slug>\<文件>`；一级无 `ethics` / `raw` 子夹，勿再新建 `_thesis`
 - [ ] 台账号对齐：`doc.rel_path` ↔ 台账逐条对齐，档内表带档名 + 成员；`__zip` 根 `目录说明.md` 件数 / MiB 与实盘一致

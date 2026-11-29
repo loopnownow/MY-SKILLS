@@ -111,3 +111,5 @@ When `fetch.py` cannot land OA:
 - Need search expansion -> `lit-search`
 - Design change after reading full text -> `design-study`
 - Paywalled after OA fail -> owner library portal / OpenURL (Vault) / ILL; **not** Sci-Hub
+
+Full-text cataloguing addendum: [references/fulltext-catalog.md](references/fulltext-catalog.md).

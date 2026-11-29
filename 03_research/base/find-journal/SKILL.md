@@ -78,3 +78,5 @@ Minimum: the manuscript (or its abstract + design), and the target layer order d
 ## Annual refresh and provenance
 
 New JCR workbook → follow `rules/annual-update.md` (July, after the JCR release); keep `rules/policy.md` unless blacklist/layers/10-per-layer rules also change. Advice provenance: merged Gemini + ChatGPT private advice (2026-09); absorb/query/delete table in `rules/persistence.md`.
+
+Central journal-pool columns and year-refresh landing in `_library\journals`: [references/library-journal-pool.md](references/library-journal-pool.md).

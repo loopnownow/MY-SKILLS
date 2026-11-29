@@ -16,3 +16,5 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 - If related to the owner's prior publications, cite **at most 5** of those.
 - Chain order: after `design-study`, then `verify-refs`, then `lit-fulltext`.
 - Project-start deliverables land under `ref/refer/` (not the `ref/citation/` audit ledger).
+
+Bibliographic intake in `_library\lit-bank`: [references/lit-bank-index.md](references/lit-bank-index.md).

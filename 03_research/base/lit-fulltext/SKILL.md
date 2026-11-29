@@ -11,3 +11,5 @@ Capability body: [MODULE.md](MODULE.md).
 - Output root: always `ref/refer/`.
 - Contact email: Vault only. No Zotero / lit-sync. No PDF→md in this pack.
 - OA fail: list in `manual_needed.txt` → owner library portal / OpenURL (Vault login); never Sci-Hub; never put library credentials in this pack.
+
+Full-text cataloguing addendum: [references/fulltext-catalog.md](references/fulltext-catalog.md).

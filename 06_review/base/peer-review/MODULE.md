@@ -80,3 +80,5 @@ Principles extracted from cross-package research (not a fine id; rule reference 
 |---|---|
 | `references/manuscript-quality.md` | What "quality" means in an other-paper review report |
 | `references/journal-review-form.md` | The journal supplies a review form, severity tiers are expected, or a contested claim needs the Claim / Challenge / Recommendation schema |
+
+Reviewer comments for claimed reference intervals and units: [lab-ref-review-hooks.md](references/lab-ref-review-hooks.md).

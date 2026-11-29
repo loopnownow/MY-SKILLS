@@ -89,3 +89,5 @@ count the four attachment classes (approval, protocol, ICF, other) and mark ever
 - Never fabricate references, clinical definitions, or numerical results.
 - Never invent paths to `setup.sh` / `scripts/*.py` / `examples/` until they exist on disk.
 - If a reporting guideline or form field is uncertain, flag `[VERIFY]` rather than guessing.
+
+Library ethics intake (approvals, sections, rebuild order): [references/ethics-library.md](references/ethics-library.md).

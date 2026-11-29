@@ -148,6 +148,9 @@ rule sync. Do not write a "convert every series" policy.
 Imaging formats, labels, masks, privacy, repositories, and availability wording:
 [data.md](references/data.md). That file is **not** the `clean-data` clinical-Excel front.
 
+Imaging-library source rules and the five-step stage: [imaging-library.md](references/imaging-library.md).
+Scanner-parameter registry (methods vs DICOM inventory): [scanner-registry.md](references/scanner-registry.md).
+
 Clinical Excel/CSV (headers, missingness, ID, cohort) - `clean-data`.
 
 Backup sources (not vendored): Scientific `pydicom` / `bids` / `imaging-data-commons`.
