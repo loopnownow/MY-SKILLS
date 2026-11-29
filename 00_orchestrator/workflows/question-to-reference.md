@@ -51,8 +51,8 @@ Every stage **must** leave a card. The next stage consumes cards, not chat memor
 
 | Stage | Core question | 03 does | Card |
 |---|---|---|---|
-| **R1** | What am I studying? | Split question; PICO/PECO; hypothesis; search keywords | **Question Card** |
-| **R2** | What does existing work say? | Retrieve (via tools); screen; verify claims; mechanism map; conflicts / gaps | **Evidence & Mechanism Map** |
+| **R1** | What am I studying? | Split question; PICO/PECO; hypothesis; search keywords; name the bottleneck (why current methods do not solve it) | **Question Card** |
+| **R2** | What does existing work say? | Retrieve (via tools); screen; verify claims; mechanism map; conflicts / gaps; compare closest prior work on the medical comparison matrix | **Evidence & Mechanism Map** |
 | **R3** | How should we test it? | Design type; exposure/intervention; outcomes; confounders; bias; reporting guideline | **Study Design Card** |
 | **R4** | Can current data support it? | List variables / imaging / timepoints / follow-up / missing; ask 02 | **Data Requirement Card** |
 | **R5** | What can we conclude *for planning*? | Synthesize evidence + design + data conditions | **Research Brief** (reference conclusion) |
@@ -65,6 +65,9 @@ question_card:
   pico_or_peco: ""
   hypothesis: ""
   keywords: []
+  bottleneck: ""    # why current methods do not solve the question
+  # falsification: optional strengthening; not required in the R1 contract until the owner so decides
+  falsification: ""
   status: draft | locked | blocked
   stop_reason: ""   # if blocked
 ```
@@ -75,6 +78,8 @@ evidence_map:
   claims: []        # claim → source → population → endpoint → effect → conflict
   mechanisms: []    # claim → source → class: direct | indirect | hypothesis | unknown
   gaps: []
+  # comparison: optional rows using the medical comparison matrix in lit-search references/literature.md
+  comparison: []    # citation → overlap axes → difference → grade High|Moderate|Low|Uncertain
   status: draft | locked | blocked
 ```
 
@@ -116,6 +121,9 @@ research_brief:
   feasible_design: ""
   data_limits_or_stops: ""
   reference_conclusion: ""
+  # optional strengthening — not required in the R5 contract until the owner so decides
+  falsification: ""
+  contribution_comparison: ""
   status: draft | locked | handoff
 ```
 
@@ -167,6 +175,9 @@ Reuse rule: completed card with intact sources → do not re-run that stage with
 ### R1 — Question Card
 
 - Output a testable question (PICO/PECO) + hypothesis + keyword set.
+- Name the bottleneck: why current methods do not adequately solve the question.
+- Do not choose a model or algorithm first and then back-fill the question.
+- Optional strengthening (not required in the R1 contract until the owner so decides): name observations that would falsify the primary hypothesis, and distinguish confirmatory from exploratory analyses.
 - **STOP** if the question cannot be made testable after one clarify round.
 
 ### R2 — Evidence & Mechanism Map (`lit-search` is a tool here only)
@@ -191,6 +202,8 @@ Mechanism claim
 ```
 
 03 **may** propose a mechanism hypothesis. 03 **must not** write a guess as literature fact.
+
+Retrieval uses fine id `lit-search` only (plus session-picked helpers such as `verify-refs`). Follow complementary search directions and the medical comparison matrix in `03_research/base/lit-search/references/literature.md`. Do not claim "first" or "fills a gap" solely because a search returned no exact match. Keep contrary or negative studies on the record. This is not a new fine id and not a 05 writing task.
 
 **STOP / RETURN R1** if core hypothesis has no usable support and cannot be reframed.
 
@@ -227,6 +240,8 @@ Answer only:
 5. Data limitations / stopping conditions
 
 Then **HANDOFF** (02/05 as appropriate). Never emit Introduction/Discussion prose here.
+
+Optional strengthening (not required in the R5 brief contract until the owner so decides): (6) falsification conditions for the primary hypothesis; (7) a contribution comparison against closest verified prior work, using the medical comparison matrix in `03_research/base/lit-search/references/literature.md`. Do not raise these optional fields to a second brief schema.
 
 ---
 

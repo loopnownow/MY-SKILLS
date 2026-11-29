@@ -100,6 +100,44 @@ manuscript because this list is a curated starting point, not an exhaustive revi
 | Low-data generative AI segmentation | Nature Communications, PMID 40659619 |
 | Distributed medical imaging heterogeneity | Nature Communications, PMID 41136442 |
 
+## Complementary search directions
+
+When judging relatedness or novelty of a study question, organize at least three complementary searches:
+
+1. **Question search**: disease or population + clinical question or endpoint.
+2. **Method search**: core method, model, modality, feature, or mechanism.
+3. **Adjacent-field search**: a related disease, a related endpoint, or a similar technical path.
+
+Record the database, search date, query, and screening scope. Do not claim exhaustive coverage unless the pre-specified strategy was actually run. Citations recalled from model memory stay unverified until a real search confirms them; confirmation uses `verify-refs`, not a second literature skill.
+
+## Medical comparison matrix (prior-art)
+
+When comparing the planned study with retrieved work, use these axes. This is a qualitative comparison, not a novelty score, and not a new fine id.
+
+| Axis | What to check | Common misjudgement |
+|---|---|---|
+| Clinical or scientific question | Disease, clinical scene, purpose, and target population | Same or different disease name alone decides overlap or novelty |
+| Population and setting | Inclusion, disease stage, centre, and clinical scene | Ignoring population or setting differences |
+| Data or modality | CT, MRI, US, PET, pathology, omics, clinical variables | Treating a modality change as scientific novelty |
+| Feature or measurement | ROI, imaging feature, quantitative index, measurement protocol | Comparing model names only |
+| Core mechanism | Biological mechanism, pathophysiological chain, or algorithm mechanism | Reading association as a causal mechanism |
+| Method or model | Statistics, machine-learning model, feature selection, fusion | Calling a classifier swap a method innovation |
+| Endpoint | Diagnosis, typing, prognosis, treatment response, survival | Ignoring endpoint-definition differences |
+| Validation | Internal, temporal, external, multicentre, prospective | Calling a random split external validation |
+| Clinical utility | Decision effect, net benefit, workflow, cost, access | Reading an AUC gain as clinical value |
+| Evidence strength | Sample size, bias risk, confidence interval, independent repetition | Judging strength by paper count only |
+
+Overlap grade (must name the overlapping axes and cite evidence):
+
+- **High**: question, core method or mechanism, and endpoint are close, and population or data differences are not enough to make a clear contribution.
+- **Moderate**: some key axes overlap, but a verifiable difference remains in population, mechanism, data, or validation.
+- **Low**: the core question or mechanism is clearly different, and the difference has literature support.
+- **Uncertain**: the abstract is insufficient or the key full text is unavailable; do not force a grade.
+
+Do not treat a model-generated similarity score as objective evidence of novelty. Do not claim "first" or "fills a gap" solely because a search returned no exact match. Closest similar studies, and contrary or negative studies, stay on the record.
+
+Honest definitions of "external" remain in `03_research/base/design-study/references/validation-strategy.md`. Do not restate that ladder here.
+
 ## Output
 
 ```text
@@ -124,3 +162,6 @@ Actionable gap
 - Ignoring negative, external-validation, or reproducibility papers.
 - Using outdated guidelines when the user asks for current reporting standards.
 - Equating "published in a high-impact journal" with suitability for the user's data.
+- Claiming novelty from a single-database miss, or from "no exact title match".
+- Equating a modality change or a classifier swap with scientific innovation.
+- Calling a random split "external validation".

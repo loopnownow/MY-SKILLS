@@ -2,6 +2,8 @@
 
 Newest first. One short line per recent change. Full history is in git.
 
+- 2026-11-29 t2385u: absorb confirmed ResearchStudio gaps into lit-search, design-study, question-to-reference, and 00 change-impact; falsification and contribution comparison stay optional in design-lock / R5.
+
 - 2026-11-29 t20261129a: align `fulltext-catalog.md` to `<L1>\_unmapped` (`needs_owner=l2_unmapped`, do not hard-index), matching MY-RULES #199.
 
 - 2026-11-29 t2381u: harvest skill pointers: S29 is aligned with the {DEL} working-directory policy (no longer pending).

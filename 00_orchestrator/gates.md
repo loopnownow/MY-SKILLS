@@ -103,6 +103,29 @@ ChatGPT-style Route/Fine id/Boundary/Evidence/Consistency/Artifact map onto exis
 
 Execution QC is diagnostic only: detect → name responsible node → local re-run. Never auto-edit user files or fill missing numbers.
 
+## Change impact (recheck scope — not a new gate)
+
+Use the existing Impact path on `runtime-flow.mmd`: locate the minimal responsible node, then local rework or roll back to the earliest affected node. This table only names typical recheck scope when an **upstream definition or result** changes. It does not add a gate id, a workflow engine, or a new status vocabulary. Keep `pipeline.stage`, card status, `defects[]`, and `issue-ledger` as they are.
+
+If a change touches a protected design-lock item (inclusion or exclusion, primary endpoint, cutoff, covariates, missingness, imaging preprocessing, or the planned statistical path), do not silently continue. Seat 03 (`design-study`) amends `ref/design-lock.md` and waits for the owner to accept it again (`done` is not `accepted`). Do not run **G-STATS** on the new definition until that acceptance.
+
+Record the change object, before, after, and reason. Only re-run affected nodes. If the scope is unclear, widen the check; do not assume no impact.
+
+| Upstream change | Must recheck | Usually no automatic redo | Typical seats / fine ids |
+|---|---|---|---|
+| Inclusion or exclusion | Sample flow, baseline, analyses, models, results, abstract, discussion; amend design-lock | Layout-only typography | 03 `design-study`; 02 `clean-data` / `stats-analysis` / `draw-flowchart`; 05 `write-paper`; **G-FACT** / **G-STATS** |
+| Primary endpoint | Event definition, statistical plan, models, results, conclusions, abstract; amend design-lock | Unrelated figure polish | 03 `design-study`; 02 `stats-analysis`; 05 `write-paper`; **G-FACT** / **G-STATS** |
+| Cutoff | Grouping, sensitivity analyses, models, tables and figures, interpretation | Reference formatting | 02 `stats-analysis`; 05 `write-paper`; **G-FACT** |
+| Covariates | Model estimates, diagnostics, result tables, discussion | Data import, if raw data are unchanged | 02 `stats-analysis`; 05 `write-paper` |
+| Missingness strategy | Missingness description, analysis sample, models, sensitivity analyses | Unrelated citations | 02 `clean-data` / `stats-analysis`; 05 `write-paper` |
+| Imaging preprocessing | Image QC, features or indices, statistics, models, interpretation | Typography only | 02 `preprocess-imaging`, then later 02 / 05 as affected |
+| Feature selection or model | Feature stability, training and validation, performance, calibration, interpretation, clinical utility | Unaffected background prose | 02 `model-evaluation` / `stats-analysis`; 05 `write-paper` |
+| Statistical numbers | Results, Abstract, Tables, Figures, Discussion, Conclusion, and the response letter if one exists | Format that does not involve those numbers | 05 `write-paper`; 07 `revise` / `tighten-response` if a letter exists (not 06); **G-FACT**; 06 re-review only when already in R&R |
+| References | Citation numbers, claim-to-citation match, reference list | Original statistical analysis | 03 `verify-refs` (**G-LIT**); 05 `write-paper`. 05 and 06 do not self-certify literature |
+| Title or wording polish | Title accuracy, contribution wording, consistent terms | Raw data and statistical models | 05 `write-paper` |
+
+Response-letter wording and point-by-point tracking stay on 07. 06 comments or re-reviews; it does not write the letter. Literature search and novelty comparison stay on 03; 05 consumes verified evidence and does not open a parallel literature route.
+
 ## Manuscript local QC checklists
 
 Science pre-submit checks: `05_manuscript/qc/manuscript-local-qc.md` (QCS). Style scorecards and the QCV report: `05_manuscript/qc/style-qc/style-qc.md` (S4 only; report-only; never merged into a science score and never a G-05 blocker). Additional 05 qc standards: `reporting-guideline-route.md` + `reporting-guidelines-router.json`, `claim-number-align.md`, `anti-leak-placeholders.md` (incl. AL-5 disclaimer→comment annotation+suggested rewrite; compose 06/07 `disclaimer-comment-only.md`), `style-spotcheck.md`, `figure-stats-legend.md`, `figure-qa-minima.md`, `refs-verified.md`, `venue-compliance-minima.md`, `venue-currency.md`, `data-code-availability.md`. Cross-manuscript: `06_review/qc/cross-manuscript-qc.md`. Additional 06 qc standards: `editorial-decision-matrix.md`, `rr-re-review.md`, `stats-reporting-spotcheck.md`, `stats-failure-modes.md`, `forensic-consistency.md`, `technical-concern-coverage.md`, `review-release-gates.md`, `appraisal-tool-route.md`. Domain `qc/` holds WHAT to check (standards only; pass/fail + fail→rollback); this file holds WHEN / PASS-FAIL / who repairs. Formal Gate ownership stays here in 00.

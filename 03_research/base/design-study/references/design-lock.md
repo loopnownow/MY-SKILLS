@@ -64,3 +64,19 @@ Write from actual variables in the data table(s). Do not invent n.
 - Validation / split:
 - Binding constraint:
 - Unknowns:
+
+## 7. Falsification (optional strengthening — not yet a required lock field)
+
+Pending owner confirmation whether this section becomes required. Until then, filling it does not change lock acceptance. The experiment-QC check `ML-H-1` / `ML-H-2` in `02_data-processing/qc/ml-experiment-checklist.md` already asks for a falsifiable hypothesis when one is stated; this section is the 03 design-time record, not a new fine id.
+
+- Observations or results that would refute the primary hypothesis:
+- Confirmatory vs exploratory analyses:
+
+## 8. Contribution comparison (optional strengthening — not yet a required lock field)
+
+Pending owner confirmation whether this section becomes required. Until then, filling it does not change lock acceptance. Compare the planned study with the closest verified prior work using the medical comparison matrix in `03_research/base/lit-search/references/literature.md`. Do not claim novelty solely because a search returned no exact match. Do not invent citations.
+
+- Closest prior work (verified citations only):
+- Overlap axes:
+- Demonstrable differences:
+- Overlap grade (High / Moderate / Low / Uncertain) and the evidence for it:

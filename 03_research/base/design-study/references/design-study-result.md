@@ -57,3 +57,5 @@ Priority list. Questions only the owner can answer go here.
 ## 8. Design lock
 
 The pre-stats lock lives in `ref/design-lock.md`. Formal statistics start only after the owner accepts that file. `done` is not `accepted`.
+
+Optional lock sections 7–8 (falsification; contribution comparison) may be filled in `ref/design-lock.md`. They are not part of lock acceptance until the owner so decides. Do not invent a second result schema for them here.
