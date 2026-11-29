@@ -2,6 +2,8 @@
 
 Newest first. One short line per recent change. Full history is in git.
 
+- 2026-11-29 t20261129a: align `fulltext-catalog.md` to `<L1>\_unmapped` (`needs_owner=l2_unmapped`, do not hard-index), matching MY-RULES #199.
+
 - 2026-11-29 t2381u: harvest skill pointers: S29 is aligned with the {DEL} working-directory policy (no longer pending).
 
 - 2026-11-29 t2378u: harvest 1.6: tracks are a live fine id, a destination class, or 待定 (待定 is not H2); Family extract scope is broader than leaf readmes; promote updates the ledger and destinations, and moving the round folder is closeout; scripts deposit under tools\<group>\.
