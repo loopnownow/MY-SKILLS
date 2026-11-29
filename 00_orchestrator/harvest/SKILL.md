@@ -165,9 +165,9 @@ owner may delete these round directories.
 PHI / PII, name lists, image binaries, HIS scrape scripts, and unpublished full texts are H2: leave a
 decision row in `MANIFEST.tsv`, do not extract them.
 
-The previous machine half of the old live-floor shape is `{doc_root}\test\structure_check.py` S29
-(`harvest-rounds`). That gate still has to be realigned to this `{DEL}` working-directory policy; until then
-do not treat S29 as proof that a `{doc_root}\harvest\rounds\` live floor is required.
+The machine gate for this layout is `{doc_root}\test\structure_check.py` S29 (`harvest-rounds`).
+S29 is aligned with this `{DEL}` working-directory policy: a `{doc_root}\harvest\rounds\` live floor is
+not required, and is a FAIL if it returns. The checker is read-only and does not move bytes.
 
 ## 9 Self-evolution (owner habits and round QC)
 
@@ -203,8 +203,8 @@ do not treat S29 as proof that a `{doc_root}\harvest\rounds\` live floor is requ
 - Thin fine-id track card: `00_orchestrator/references/text-harvest-by-fine-id.md` (notes only; the files themselves land in `{DEL}`). Other tracks follow §3.
 - Rules gate: `{RULES}\skills.md` §3 and `{RULES}\zone-docs.md` §3; source and stage authority: `{RULES}\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」.
 - Library-shape gates: `{doc_root}\test\structure_check.py` with `{doc_root}\test\QC-REQUIREMENTS.md`; database
-  criteria: `{doc_root}\test\DB-QC-STANDARD.md`. Durable ledger: `{doc_root}\harvest\LEDGER.tsv`. S29 still
-  describes an older live-floor layout and needs a follow-up in `_Docs`.
+  criteria: `{doc_root}\test\DB-QC-STANDARD.md`. Durable ledger: `{doc_root}\harvest\LEDGER.tsv`. S29
+  (`harvest-rounds`) is aligned with the `{DEL}` working-directory policy in §8.
 - Task flow scheduling and the round review: 00 (`00_orchestrator/SKILL.md` §3). This body does not schedule.
 
 ## Version

@@ -2,6 +2,8 @@
 
 Newest first. One short line per recent change. Full history is in git.
 
+- 2026-11-29 t2381u: harvest skill pointers: S29 is aligned with the {DEL} working-directory policy (no longer pending).
+
 - 2026-11-29 t2378u: harvest 1.6: tracks are a live fine id, a destination class, or 待定 (待定 is not H2); Family extract scope is broader than leaf readmes; promote updates the ledger and destinations, and moving the round folder is closeout; scripts deposit under tools\<group>\.
 
 - 2026-11-28 t2373u: promote harvest 20261129a how-to into db-library (precheck + leaf five-file set + lab-align pointer), preprocess-imaging (imaging-library source/stage + scanner-registry), fill-protocol / find-journal / lit-search / verify-refs / lit-fulltext, and self-review / peer-review lab-ref hooks. Glossary / vocab remains pending.
