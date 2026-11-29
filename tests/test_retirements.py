@@ -14,6 +14,7 @@ from tests.support import (
     GATES,
     ONE,
     ROOT,
+    codes_root,
     require_resolved,
 )
 from tests.retired_ids import BANNED_UNALIASED_IDS, RETIRED_FINE_IDS
@@ -333,9 +334,8 @@ class Absorbed03Packs(unittest.TestCase):
 
     def test_lit_fulltext_script_resolves_in_my_codes(self) -> None:
         """t1521u P3-B: fetch.py leaves this repo; resolve it through {code_stats}."""
-        data = yaml.safe_load((ONE / "references" / "lab-paths.yaml").read_text(encoding="utf-8")) or {}
-        root = str((data.get("aliases") or {}).get("code_stats") or "")
-        script = Path(root) / "tools" / "lit-fulltext" / "fetch.py" if root else None
+        root = codes_root()
+        script = root / "tools" / "lit-fulltext" / "fetch.py" if root else None
         script = require_resolved(
             script if script is not None and script.is_file() else None,
             "MY-CODES tools/lit-fulltext/fetch.py ({code_stats})",
@@ -360,10 +360,9 @@ class HumanizeRetired(unittest.TestCase):
 
     def test_manuscript_qc_scripts_resolve_in_my_codes(self) -> None:
         """t1521u P3-C: the two detectors leave this repo; resolve them via {code_stats}."""
-        data = yaml.safe_load((ONE / "references" / "lab-paths.yaml").read_text(encoding="utf-8")) or {}
-        root = str((data.get("aliases") or {}).get("code_stats") or "")
+        root = codes_root()
         for name in ("check_rewrite_fidelity.py", "check_sentence_variety.py"):
-            script = Path(root) / "tools" / "manuscript-qc" / name if root else None
+            script = root / "tools" / "manuscript-qc" / name if root else None
             script = require_resolved(
                 script if script is not None and script.is_file() else None,
                 "MY-CODES tools/manuscript-qc/%s ({code_stats})" % name,

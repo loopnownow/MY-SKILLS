@@ -10,7 +10,7 @@
 2. L1/L2 层级。
 3. `source_project` 登记（这条文献是为哪个项目收的）。
 
-三件齐才写 `references\index.csv` 并同步 `_library/INDEX.md` 计数（+N 后核对总数）。
+三件齐才写 `references\index.csv` 并同步 `{lib_root}/INDEX.md` 计数（+N 后核对总数）。
 
 ## L1/L2 取家族口径
 

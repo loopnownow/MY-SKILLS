@@ -1,4 +1,4 @@
-<!-- rules-mirror-of: project-ref-layout.md src-sha256-8: 36f7810d -->
+<!-- rules-mirror-of: project-ref-layout.md src-sha256-8: e4cf22f5 -->
 # Project `ref/` layout — runtime index
 
 **Owner:** `00_orchestrator`.

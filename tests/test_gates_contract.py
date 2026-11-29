@@ -12,6 +12,7 @@ from pathlib import Path
 import yaml
 
 from tests.support import (
+    codes_root,
     GATES,
     ONE,
     ROOT,
@@ -323,11 +324,10 @@ class AdvancedNamingAndFigureEngine(unittest.TestCase):
 
 def _resolve_generator() -> Path | None:
     """The generator lives in MY-CODES (t1521u P3-A); resolve {code_stats} from lab-paths."""
-    data = yaml.safe_load((ONE / "references" / "lab-paths.yaml").read_text(encoding="utf-8")) or {}
-    root = str((data.get("aliases") or {}).get("code_stats") or "")
-    if not root:
+    root = codes_root()
+    if root is None:
         return None
-    hit = Path(root) / "tools" / "visualization" / "gen_visualization.py"
+    hit = root / "tools" / "visualization" / "gen_visualization.py"
     return hit if hit.is_file() else None
 
 

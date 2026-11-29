@@ -1,6 +1,6 @@
 # lab-ref-method-digest
 
-**Absorbed:** 2026-10-23 from `_library/lab-ref-method/ADVICE.md` (methodology only; no RI values).
+**Absorbed:** 2026-10-23 from `{lib_root}/lab-ref-method/ADVICE.md` (methodology only; no RI values).
 **Role:** 稿件 / 同行评审数字合理性核对 — **不是**临床决策，**不替代**医院 LIS RI。
 
 ## Live pointers (after move)
@@ -9,7 +9,7 @@
 |---|---|
 | Durable original | a retired harvest-sources park under `{del_root}` |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\lab-ref-method\`~~ |
-| Data SSOT (stays live) | `{doc_root}\_library\lab-ref-ranges\` (`README` + `schema.yaml` + xlsx + `qc\gate-hooks.md`) |
+| Data SSOT (stays live) | `{lib_root}\lab-ref-ranges\` (`README` + `schema.yaml` + xlsx + `qc\gate-hooks.md`) |
 | Related method | `scanner-registry-digest.md`（抽取结构先例）; Lab-STE = 语言 only |
 
 ## Bank facts (snapshot 2026-10-19; not estimates)

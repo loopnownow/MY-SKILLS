@@ -1,7 +1,7 @@
 # scanner-registry-digest
 
-**Absorbed (historical):** 2026-10-23 from then-live `_library/scanner-registry/README.md` (method only). Method README/seat **retired 2026-10-23**; live workbook folder **restored 2026-11-01 t1553u** at `_library\scanner-registry\` (xlsx only — not the old method seat).
-**Data workbook:** live copy under `{doc_root}\_library\scanner-registry\scanner-parameter-registry.xlsx` (refreshing query table — not vendored into GitHub).
+**Absorbed (historical):** 2026-10-23 from then-live `{lib_root}/scanner-registry/README.md` (method only). Method README/seat **retired 2026-10-23**; live workbook folder **restored 2026-11-01 t1553u** at `{lib_root}\scanner-registry\` (xlsx only — not the old method seat).
+**Data workbook:** live copy under `{lib_root}\scanner-registry\scanner-parameter-registry.xlsx` (refreshing query table — not vendored into GitHub).
 
 ## Live pointers (after move)
 
@@ -9,7 +9,7 @@
 |---|---|
 | Durable original (README + xlsx) | a retired harvest-sources park under `{del_root}` |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\scanner-registry\`~~ |
-| Live xlsx (query) | `{doc_root}\_library\scanner-registry\scanner-parameter-registry.xlsx` |
+| Live xlsx (query) | `{lib_root}\scanner-registry\scanner-parameter-registry.xlsx` |
 | Build scripts (MY-CODES tools) | `{code_data_processing}\lab-reference\scanner_registry_{extract,build,rows}.py` |
 | Word archives | `{doc_word_archive}`（原 word-sources park 已清） |
 
@@ -56,7 +56,7 @@ See workbook `05_gaps` (and parked README) for known missing device/params — n
 
 ## Named gap — MAGNETOM Skyra / SOMATOM Sensation (search 2026-10-19)
 
-Search scope then: _Docs lab-reference scanner-registry, related manuscripts, and the raw DB (`{raw_root}`). Record only what that search stated. Do **not** invent protocol parameters.
+Search scope then: `{lib_root}` scanner-registry, related manuscripts, and the raw DB (`{raw_root}`). Record only what that search stated. Do **not** invent protocol parameters.
 
 - **Not found:** the literal model names MAGNETOM Skyra and SOMATOM Sensation, and no protocol table for either.
 - Closest hit in that search: manuscripts that name SOMATOM only (64-row / 128-slice). No Sensation subtype. No complete Ultravist / iopromide protocol.

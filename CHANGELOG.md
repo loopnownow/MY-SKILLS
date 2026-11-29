@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-11-29 t2397u: retarget live path SSOT: `{github_root}=D:\MyProjects\_GitHub`, `{doc_root}` / `{lib_root}=D:\MyProjects\_Library` (former `_library` flattened), `{mem_root}=D:\MyProjects\.Mem`. Disk cutover waits for merge.
 Newest first. One short line per recent change. Full history is in git.
 
 - 2026-11-29 t20261129c: retarget retired 03-07 seat, library-methods, and structure originals pointers from `{raw_root}\_lab\originals` to `{DEL}\_by-function\20261129-intake\_lab\originals\_Docs-03-07-seats-20261023`, `_Docs-library-methods-20261023`, and `_Docs-struct-20261022`.

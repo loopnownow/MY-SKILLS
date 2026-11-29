@@ -2,21 +2,21 @@
 
 **Standing (2026-10-21 owner):** maintain a reusable citation bank — **no PDF/full text**. Store bibliographic records in **NLM** form; when inserting into a manuscript, render as **Vancouver**. Every record must carry a short **主要结果|结论** line for next-time reuse.
 
-**Owner:** Victor (ingest / QC / theme tags). **Router:** Aitor. **Path lookup in _Docs:** Bai.
+**Owner:** Victor (ingest / QC / theme tags). **Router:** Aitor. **Path lookup in `{doc_root}`:** Bai.
 
-## SSOT location (_Docs)
+## SSOT location (`{doc_root}`)
 
 ```
-{doc_root}\_library\lit-bank\
+{lib_root}\lit-bank\
   README.md
   index.csv                 # master ledger (one row per DOI)
 ```
 
-Skills hold **this procedure only** — never mirror the CSV into MY-SKILLS. Create the `lit-bank\` tree on _Docs only after owner consent (folder-create rule).
+Skills hold **this procedure only** — never mirror the CSV into MY-SKILLS. Create the `lit-bank\` tree on `{doc_root}` only after owner consent (folder-create rule).
 
 ## Layout note (2026-10-23)
 
-On disk under `_library\lit-bank\` the old `advanced\` / `base\` **directory wrappers were flattened**. `layer=advanced|base` remains a **CSV column**, not a folder. Method docs: skill `advanced/references/lit-bank-method-digest.md` (absorbed 2026-10-23; originals in `{DEL}\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; `{DEL}` methods park / lit-bank-method path **absent**; live bank name remains **lit-bank**).
+On disk under `{lib_root}\lit-bank\` the old `advanced\` / `base\` **directory wrappers were flattened**. `layer=advanced|base` remains a **CSV column**, not a folder. Method docs: skill `advanced/references/lit-bank-method-digest.md` (absorbed 2026-10-23; originals in `{DEL}\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; `{DEL}` methods park / lit-bank-method path **absent**; live bank name remains **lit-bank**).
 
 ## Layers
 
@@ -87,14 +87,14 @@ Optional per-DOI note file (still no PDF): `advanced\<doi-or-slug>.md` or `base\
 
 ## Prefer-cite (standing)
 
-When drafting Introduction / Related Work / Discussion needs **group evidence**, **prefer citing `layer=advanced`** (owner-group published SCI in `{doc_root}\_library\lit-bank\index.csv`) **before** external `layer=base`. Still verify claim↔source; do not invent results; do not dump the CSV into skills.
+When drafting Introduction / Related Work / Discussion needs **group evidence**, **prefer citing `layer=advanced`** (owner-group published SCI in `{lib_root}\lit-bank\index.csv`) **before** external `layer=base`. Still verify claim↔source; do not invent results; do not dump the CSV into skills.
 
 ## Cite-time use
 
 1. Filter `index.csv` by `themes` / `layer` / `year`. For group evidence, apply **Prefer-cite** (`advanced` before `base`).
 2. Read `result_conclusion` to decide if the claim fits.
 3. Emit **Vancouver** in the manuscript; keep NLM in the bank unchanged.
-4. Literature search still → Victor; path inventory in _Docs → Bai.
+4. Literature search still → Victor; path inventory in `{doc_root}` → Bai.
 
 ## Out of scope
 
@@ -105,12 +105,12 @@ When drafting Introduction / Related Work / Discussion needs **group evidence**,
 ## ORCID / advanced publication pointer
 
 - ORCID iD (public): `0000-0001-5062-0230` — works via `https://pub.orcid.org/v3.0/0000-0001-5062-0230/works`
-- Data SSOT: `{doc_root}\_library\lit-bank\index.csv` (`layer=advanced`). Skills hold **procedure only** — never mirror the paper list here.
-- ORCID iD roster: 城城指定的一份含 ORCID 列的表格（不在 repo 内，旧文件名已失效；取数走下文 `index.csv` 与 disposition ledger）。Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{doc_root}\_library\lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
+- Data SSOT: `{lib_root}\lit-bank\index.csv` (`layer=advanced`). Skills hold **procedure only** — never mirror the paper list here.
+- ORCID iD roster: 城城指定的一份含 ORCID 列的表格（不在 repo 内，旧文件名已失效；取数走下文 `index.csv` 与 disposition ledger）。Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{lib_root}\lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
 - Prefer-cite: see section above (`layer=advanced` before `base`).
 
 ## Pointers
 
 - Verify body: `03_research/base/verify-refs/`
 - Advanced verify protocol: `03_research/advanced/verify-refs.md`
-- _Docs map: `{doc_root}\README.md` (add lit-bank row when folder exists)
+- `{doc_root}` map: `{doc_root}\README.md` (add lit-bank row when folder exists)

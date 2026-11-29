@@ -18,23 +18,15 @@ from pathlib import Path
 
 import yaml
 
-from tests.support import ROOT, require_resolved
+from tests.support import ROOT, codes_root, require_resolved
 
 
 def _resolve_office() -> Path | None:
-    """The office package lives in MY-CODES (t1521u P3-D); resolve {code_stats} from lab-paths."""
-    data = (
-        yaml.safe_load(
-            (ROOT / "00_orchestrator" / "references" / "lab-paths.yaml").read_text(
-                encoding="utf-8"
-            )
-        )
-        or {}
-    )
-    root = str((data.get("aliases") or {}).get("code_stats") or "")
-    if not root:
+    """The office package lives in MY-CODES (t1521u P3-D); resolve {code_stats} or the sibling clone."""
+    root = codes_root()
+    if root is None:
         return None
-    hit = Path(root) / "tools" / "office"
+    hit = root / "tools" / "office"
     return hit if hit.is_dir() else None
 
 

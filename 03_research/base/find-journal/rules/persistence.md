@@ -12,7 +12,7 @@
 | BMC/Medicine/MDPI priority whitelist | `whitelist-bmc-medicine.csv` |
 | 投过/选刊/审稿 whitelist | `{find_journal_submission}\whitelist-submitted.csv` (seed / sync from `data/2026/submission-urls.csv`, and from review-invite / reviewed titles that have a JCR quartile; t2016u) |
 | Graylist (not recommended) | `graylist.csv` / `graylist-names.csv` |
-| Yearly screening cache (layer membership + metrics) | _Docs `{find_journal_submission}` = `_library\journals\index.csv` (+ `index.xlsx`, `l1-l2-map.csv`) — rebuilt annually; archive under `journals\archive\<year>\` |
+| Yearly screening cache (layer membership + metrics) | `{doc_root}` `{find_journal_submission}` = `{lib_root}\journals\index.csv` (+ `index.xlsx`, `l1-l2-map.csv`) — rebuilt annually; archive under `journals\archive\<year>\` |
 | Absorbed methodology (rewrite, not copy) | Fit / Risk / Evidence / Submission Tier logic in modules 04 path (`modules.md`, `jesi-model.md`) |
 
 ## DO NOT SAVE into CSV / DB-like persist files
@@ -25,7 +25,7 @@
 
 These metrics may appear in **HTML or Markdown delivery reports only**, queried or joined at **run time** from the yearly screening cache or live sources. They must **not** be merged into `data/2026/submission-urls.csv` or baked into skill text as durable delivery data. Retain **query capability** only (`query-sources.md` / module 03 path).
 
-**Single approved exception (2026-10-31, t1458u):** the yearly screening cache `_library\journals\index.csv` (rebuilt in July, never hand-edited) may carry `jif_2025`, quartiles, `articles` and `layer`. It is a screening pool, not a submission ledger; the ban above still applies to `submission-urls.csv`, `submission-prior.jsonl` and skill prose.
+**Single approved exception (2026-10-31, t1458u):** the yearly screening cache `{lib_root}\journals\index.csv` (rebuilt in July, never hand-edited) may carry `jif_2025`, quartiles, `articles` and `layer`. It is a screening pool, not a submission ledger; the ban above still applies to `submission-urls.csv`, `submission-prior.jsonl` and skill prose.
 
 ## Candidate shortlist (project-side process file)
 
@@ -34,7 +34,7 @@ Two layers, never merged:
 | Layer | Lives where | Role |
 |---|---|---|
 | Candidate shortlist | project side, beside the manuscript's `ref/` working files | the decision trail for one paper: which titles were considered and why |
-| Global screening pool | `_library\journals\index.csv` (yearly cache, see SAVE) | the titles that exist and are citable; the only verifiable source for a recommendation |
+| Global screening pool | `{lib_root}\journals\index.csv` (yearly cache, see SAVE) | the titles that exist and are citable; the only verifiable source for a recommendation |
 
 - Shortlist form: one journal per line, `<full journal name> (IF: x.xxx)`; observed 5–7 lines per paper. Add quartile, APC, review cycle only when confirmed — leave the field blank otherwise, never fill by guess.
 - Align the shortlist against `index.csv` by **normalized journal name**, never by IF value; a name that does not match a pool row is either misnamed or out of scope and does not get recommended.

@@ -1,4 +1,4 @@
-# Response-letter structure digest (_Docs base absorb)
+# Response-letter structure digest (former _Docs base absorb)
 
 > Digested 2026-10-23 from park `…/07-response/base/response-structure/README.md`.
 > Provenance（原件公园 2026-11-14 退役并迁入 `{DEL}`；本文件才是耐久摘要，不再引用原件路径）。
@@ -26,7 +26,7 @@ Editor comments (if any) go **first** (`To the Editor` / `Additional Editor Comm
 
 Already covered in `../response.md` Hard rules — **do not fork:** no invent format; comments verbatim; no invented subheadings; Track Changes; typography locked to gold.
 
-**Also enforce (from _Docs structure):**
+**Also enforce (from former _Docs structure):**
 
 1. **No promised-but-undone edits.** If not changed: write decline + reason (not "we will…").
 2. **No unread citations** in the letter; DOI / pages must be verified.

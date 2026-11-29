@@ -1,6 +1,6 @@
 # 扫描参数登记
 
-本席与 `_library\lab-ref-ranges` 分立：实验室参考区间不进扫描登记。写 methods 时先查稿件摘录工作簿，再用 DICOM 头汇总核对，不要把 csv 当作唯一 SSOT 覆盖稿件摘录。
+本席与 `{lib_root}\lab-ref-ranges` 分立：实验室参考区间不进扫描登记。写 methods 时先查稿件摘录工作簿，再用 DICOM 头汇总核对，不要把 csv 当作唯一 SSOT 覆盖稿件摘录。
 
 ## 两个互补件
 
@@ -14,6 +14,6 @@
 1. methods 写扫描参数时先查 xlsx 登记，再用 csv 对 DICOM 头汇总。
 2. 已合并同一采集的派生参数图和 MIP 重建，避免重复行。
 3. 不同层厚 / 矩阵 / 螺距的重建仍应分行。
-4. 新机型或新 DICOM 清单入库即追加；复查节奏见 `_library\INDEX.md` Harvest watch。
+4. 新机型或新 DICOM 清单入库即追加；复查节奏见 `{lib_root}\INDEX.md` Harvest watch。
 
 工作簿数值行是数据体，本技能只保留 sheet 名、列名与用法。

@@ -30,4 +30,4 @@ Advanced search logs and the lit bank stay in `03_research/advanced/`.
 - 选刊 → `find-journal` (not this pack)
 - Advanced lit bank and intake → `03_research/advanced/lit-bank.md`, `03_research/advanced/intake.md`
 
-Bibliographic intake in `_library\lit-bank`: [references/lit-bank-index.md](references/lit-bank-index.md).
+Bibliographic intake in `{lib_root}\lit-bank`: [references/lit-bank-index.md](references/lit-bank-index.md).

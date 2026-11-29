@@ -82,12 +82,12 @@ def _alias_problems(rel: str, tok: str) -> list[str]:
             continue
         if not root.exists():
             continue
-        # {doc_root} is also the parent of GitHub clones. CI junctions create
-        # D:\MyProjects\_Docs as a hollow parent (only GitHub\). Inventory
-        # off-git lab files only when the real _Docs tree is present.
+        # {github_root} holds the three clones. {doc_root} is the library root
+        # (former _Docs, with _library flattened). Inventory off-git library
+        # files only when the real {doc_root} tree is present.
         if key == "doc_root" and not any(
             (root / marker).exists()
-            for marker in ("STRUCTURE.md", "harvest", "templates", "_library")
+            for marker in ("STRUCTURE.md", "harvest", "templates")
         ):
             continue
         if not (root / rest).exists():
@@ -204,7 +204,7 @@ HIST_LINE = re.compile(
     re.I,
 )
 
-# Documents that live on the lab disk (_Docs), in an upstream skill, in MY-RULES,
+# Documents that live on the lab disk (`{doc_root}`), in an upstream skill, in MY-RULES,
 # or in a dated snapshot note, not in this repo.
 EXTERNAL = {
     "Lab-STE-SPEC.md",
@@ -288,10 +288,11 @@ class BareMdCites(unittest.TestCase):
 
 # Bare relative tokens (`references/x.md`, `advanced/y.md`) are resolved against the
 # citing file's directory first. When that fails they must carry an explicit seat or
-# module prefix, name an alias/_Docs root, or sit on a line that marks the target as
+# module prefix, name an alias/{doc_root} root, or sit on a line that marks the target as
 # history. Guards the 2026-10-26 pointer sweep from regressing.
 BARE_SKIP_PREFIXES = (
     "ref/",
+    "{lib_root}/",
     "_library/",
     "_meta/",
     "MY-SKILLS/",
@@ -303,7 +304,7 @@ BARE_SKIP_PREFIXES = (
     "04_analysis/",
     "03-research/",
 )
-BARE_ALIAS_ROOTS = ("{doc_root}", "{RULES}", "{SKILLS}", "{DEL}", "{RAW}", "{code_")
+BARE_ALIAS_ROOTS = ("{doc_root}", "{lib_root}", "{github_root}", "{mem_root}", "{RULES}", "{SKILLS}", "{DEL}", "{RAW}", "{code_")
 BARE_HISTORY = re.compile(
     r"former|prior path|moved from|now in park|lived at|not vendored|not on disk|no longer|"
     r"deleted|removed|archived|historical|absorbed|pruned|retired|distill of|used to live|"

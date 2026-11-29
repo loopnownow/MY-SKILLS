@@ -10,8 +10,8 @@ owner: "00_orchestrator/harvest/SKILL.md"
 # harvest
 
 Turn an authorized source into **how-to drafts**, route each draft to its one authority home, and stop there.
-This body owns the harvest procedure only. Rules, the skill tree, `_Docs` and `_DataBase` each keep their own
-SSOT (`{RULES}`, `{SKILLS}`, `_Docs`, `_DataBase`); harvest is not their steward.
+This body owns the harvest procedure only. Rules, the skill tree, `{doc_root}` and `_DataBase` each keep their own
+SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their steward.
 
 - `extract ≠ promote`: extraction writes drafts only. Only the owner saying 「进skills」 may change live skills.
 - `harvest ≠ closeout`: harvest never moves, renames, deletes, or ingests bytes. Closeout does that, separately.
@@ -23,7 +23,7 @@ SSOT (`{RULES}`, `{SKILLS}`, `_Docs`, `_DataBase`); harvest is not their steward
 | Gate | Pass condition |
 |---|---|
 | Same-turn authorization | the owner named this round, this source, and this track set in the current turn |
-| Source in scope | standing focuses: `{DEL}`, `_Docs\_library` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase\Family` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
+| Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase\Family` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
 | Not closeout | no byte move, rename, delete, or warehouse ingest in this run |
 | No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **Adm** comments and tracked changes may be harvested (marks only) |
 
@@ -55,7 +55,7 @@ Harvest organization is not fine-id-only. A draft sits on a **track** that is on
 | Track | What it is |
 |---|---|
 | Live fine id | one of the current fine ids (today 22; `{SKILLS}\00_orchestrator\registry.yaml`). Never invent a fine id. |
-| Destination class | a rules / docs / codes class: library contracts, taxonomy or layout, or reusable scripts. These go to `{RULES}`, `_Docs`, or `{code_root}` by destination; they do not have to be forced into a fine id first. |
+| Destination class | a rules / docs / codes class: library contracts, taxonomy or layout, or reusable scripts. These go to `{RULES}`, `{doc_root}`, or `{code_root}` by destination; they do not have to be forced into a fine id first. |
 | 待定 | reusable how-to that has no live fine id and no ready destination class. Park it as 待定. This is not H2 and must not be discarded for lack of a fine id. |
 
 One source may feed many tracks: split by track, never paste the whole text into every track. Cross-cutting
@@ -212,7 +212,7 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 - 1.0 (2026-11-14, t20261114a): first body, split out of the «Harvest task flow» section of
   `00_orchestrator/references/skill-evolution.md`; 00 keeps scheduling, gates and the round review and points here.
 - 1.1 (2026-11-14, t20261114c): round shape and exit consistency become the machine gate S29 in
-  `_Docs\test\structure_check.py`; the round retro is the `rounds\LEDGER.tsv` retro column; QC misses that a
+  `{doc_root}\test\structure_check.py`; the round retro is the `rounds\LEDGER.tsv` retro column; QC misses that a
   script can decide become gates, judgement misses stay manual.
 - 1.2 (2026-11-15, t2073u): author **A** Word comments and tracked changes are the owner's marks and first-class harvest sources; extract marks only, never the full body.
 - 1.3 (2026-11-19, t155u): the owner's Word author mark is **Adm**, not **A** (corrects 1.2 / t2073u); harvest Adm revisions and comments (marks only). Helper comments/TC remain author **A**.

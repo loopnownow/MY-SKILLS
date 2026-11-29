@@ -38,7 +38,7 @@ class RetiredLabTree(unittest.TestCase):
     def test_no_numbered_doc_root_subtree(self) -> None:
         bad = [f"{p.relative_to(ROOT)}: {m.group(0)}" for p in live_files()
                for m in self.PAT.finditer(p.read_text(encoding="utf-8", errors="ignore"))]
-        self.assertEqual(bad, [], "retired {doc_root}\\0N-* tree still cited; use an alias or _library")
+        self.assertEqual(bad, [], "retired {doc_root}\\0N-* tree still cited; use an alias or {lib_root}")
 
 
 class MarkdownAnchors(unittest.TestCase):

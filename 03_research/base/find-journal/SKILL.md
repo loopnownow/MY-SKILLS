@@ -67,7 +67,7 @@ Minimum: the manuscript (or its abstract + design), and the target layer order d
 | `data/2026/whitelist-bmc-medicine.csv` | pattern boost (LWW MEDICINE excluded) |
 | `{find_journal_submission}\whitelist-submitted.csv` | submitted / review-invite boost |
 | `data/2026/submission-urls.csv` | portal URLs only |
-| `{find_journal_submission}\index.csv` (+ `l1-l2-map.csv`) | single pool table in _Docs; select by `layer` |
+| `{find_journal_submission}\index.csv` (+ `l1-l2-map.csv`) | single pool table in `{doc_root}`; select by `layer` |
 | `{find_journal_submission}\<year>\` | per-year submission priors |
 | `rules/recommendation-workflow.md`, `rules/jesi-model.md` | workflow; JESI/JEI/JDI/JCI-C/MJF |
 | `rules/policy.md`, `rules/persistence.md`, `rules/modules.md` | stable rules; absorb/query/delete; four logical modules |
@@ -79,4 +79,4 @@ Minimum: the manuscript (or its abstract + design), and the target layer order d
 
 New JCR workbook → follow `rules/annual-update.md` (July, after the JCR release); keep `rules/policy.md` unless blacklist/layers/10-per-layer rules also change. Advice provenance: merged Gemini + ChatGPT private advice (2026-09); absorb/query/delete table in `rules/persistence.md`.
 
-Central journal-pool columns and year-refresh landing in `_library\journals`: [references/library-journal-pool.md](references/library-journal-pool.md).
+Central journal-pool columns and year-refresh landing in `{lib_root}\journals`: [references/library-journal-pool.md](references/library-journal-pool.md).

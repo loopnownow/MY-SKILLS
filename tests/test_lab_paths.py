@@ -18,7 +18,7 @@ from tests.support import (
 
 LAB_PATHS = ROOT / "00_orchestrator" / "references" / "lab-paths.yaml"
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "tests"}
-RAW_RE = re.compile(r"[A-Za-z]:\\{1,2}(0Grok|0del|00db|00used)\b")
+RAW_RE = re.compile(r"[A-Za-z]:\\{1,2}(0Grok|0del|00db|00used|MyProjects\\+_Docs)\b")
 HIST_LINE = re.compile(
     r"archived|historical|legacy|former|formerly|pruned|relocated|absorbed|retired|"
     r"勿建|do not recreate|归档|archive|archived|历史|historical|moved to",
@@ -37,6 +37,9 @@ class LabPaths(unittest.TestCase):
         aliases = data["aliases"]
         for key in (
             "lab_root",
+            "github_root",
+            "mem_root",
+            "lib_root",
             "code_root",
             "doc_root",
             "skills_git",
@@ -147,7 +150,7 @@ class AliasMapIsTight(unittest.TestCase):
     nothing at read time. Both were found in the 2026-10-27 deep QC.
     """
 
-    PATH_PREFIXES = ("code_", "doc_", "find_journal_", "jcr", "lab_", "raw_", "del_", "rules_", "skills_")
+    PATH_PREFIXES = ("code_", "doc_", "find_journal_", "jcr", "lab_", "raw_", "del_", "rules_", "skills_", "github_", "mem_", "lib_")
     # Retired names may still appear in dated history lines (CHANGELOG.md).
     HISTORY_ONLY = {"code_06_review", "doc_xml", "code_md_bank"}
 
@@ -255,7 +258,7 @@ class LabPalettesDrift(unittest.TestCase):
     """`references/lab-palettes.md` must mirror `style.py` `FIG_PALETTES`.
 
     2026-11-01 (t1560u) / 2026-11-06 (t1712u): the 20-set table was absorbed from
-    ``_library/figures/lab-palettes.md``; the numeric SSOT stays in MY-CODES, so the
+    former ``_library/figures/lab-palettes.md``; the numeric SSOT stays in MY-CODES, so the
     absorbed copy is allowed to repeat the hexes but never to disagree with them.
     """
 

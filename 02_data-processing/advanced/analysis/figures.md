@@ -9,7 +9,7 @@
 
 **Owner:** `02_data-processing/base/plot-figures/references/lab-palettes.md` — 20 console sets
 (`FIG_PALETTE`); hex must match `{code_modules}\config\style.py` `FIG_PALETTES` and
-`modules\console\console_schema.js` `PALETTES` (drift-tested). The `_library\figures` mirror was
+`modules\console\console_schema.js` `PALETTES` (drift-tested). The `{lib_root}\figures` mirror was
 absorbed there on 2026-11-01 (t1560u) / landed 2026-11-06 (t1712u); that library folder is retired.
 
 One palette per manuscript. Main roles in order: **Combined, RadScore, Clinical, Reader, Age**.

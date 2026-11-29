@@ -1,6 +1,6 @@
 # papers-card-schema
 
-**Absorbed:** 2026-10-23 from `_library/papers/` (9 short cards). Schema + section union only.
+**Absorbed:** 2026-10-23 from `{lib_root}/papers/` (9 short cards). Schema + section union only.
 
 ## YAML frontmatter fields (all cards)
 

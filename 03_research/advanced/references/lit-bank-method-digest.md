@@ -1,6 +1,6 @@
 # lit-bank-method-digest
 
-**Absorbed:** 2026-10-23 from `_library/lit-bank-method/README.md`.
+**Absorbed:** 2026-10-23 from `{lib_root}/lit-bank-method/README.md`.
 **Role:** how to rebuild / verify the lit bank. **No literature rows, no author names.**
 **Procedure SSOT (skills):** `03_research/advanced/lit-bank.md`
 
@@ -10,7 +10,7 @@
 |---|---|
 | Durable original | a retired harvest-sources park under `{del_root}` |
 | Park (retired originals; `{DEL}\_by-project\library-methods-20261023\lit-bank-method\` **absent**) | `{DEL}\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; live bank name remains **lit-bank**) |
-| Data SSOT (stays live) | `{doc_root}\_library\lit-bank\` (`index.csv`, `themes.md`, layer READMEs) |
+| Data SSOT (stays live) | `{lib_root}\lit-bank\` (`index.csv`, `themes.md`, layer READMEs) |
 | CSV header template | `03_research/advanced/references/lit-bank-index.template.csv` |
 | One-shot scripts (not in skills; archive leftover) | `{DEL}\_lab\originals\_leftover-20261024\_by-project\lit-corpus\*.py` (working park `{DEL}\_by-project\lit-bank\` **absent**; leftover folder still named lit-corpus) |
 
@@ -36,7 +36,7 @@
 7  check_index / validate_index / make_report
 ```
 
-Batch artifacts (`ann-NN.tsv`, `batch-NN.txt`, `base-todo.csv`) live under the **archive leftover** `{DEL}\_lab\originals\_leftover-20261024\_by-project\lit-corpus\` (working park `{DEL}\_by-project\lit-bank\` **absent**; leftover still named lit-corpus) — never inside `_library\lit-bank\`.
+Batch artifacts (`ann-NN.tsv`, `batch-NN.txt`, `base-todo.csv`) live under the **archive leftover** `{DEL}\_lab\originals\_leftover-20261024\_by-project\lit-corpus\` (working park `{DEL}\_by-project\lit-bank\` **absent**; leftover still named lit-corpus) — never inside `{lib_root}\lit-bank\`.
 
 ## Script groups (26 one-shots — path pointers only)
 
@@ -59,4 +59,4 @@ Hosts when `--net`: `eutils.ncbi.nlm.nih.gov:443`, `api.crossref.org:443` only. 
 ## Related
 
 - Skill procedure: `../lit-bank.md`
-- Needs-owner shortlist (data tree): `_library\lit-bank\needs-owner-check.md`
+- Needs-owner shortlist (data tree): `{lib_root}\lit-bank\needs-owner-check.md`

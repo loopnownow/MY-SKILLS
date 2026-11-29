@@ -116,10 +116,11 @@ class CrossRepoContract(unittest.TestCase):
     def test_rules_skills_cited_paths_exist(self) -> None:
         """Rules docs that cite concrete Skills files / seats must resolve."""
         rules = _require_sibling(self, "MY-RULES")
+        check_paths = _load_check_paths(rules)
         missing: list[str] = []
         for name in ("skills.md", "My rule.md", "README.md"):
-            path = rules / name
-            if not path.is_file():
+            path = check_paths.resolve_rule(name, rules)
+            if path is None or not path.is_file():
                 missing.append(f"required Rules file missing: {name}")
                 continue
             text = path.read_text(encoding="utf-8")
@@ -151,12 +152,13 @@ class CrossRepoContract(unittest.TestCase):
         for key in ("code_stats", "code_modules", "rules_git"):
             self.assertIn(key, aliases)
         stats = _require_sibling(self, "MY-CODES")
-        modules = Path(str(aliases["code_modules"]))
+        modules_alias = Path(str(aliases["code_modules"]))
+        stats_alias = Path(str(aliases["code_stats"]))
         for rel in REQUIRED_STATS_REL:
             self.assertTrue((stats / rel).exists(), f"code_stats missing {rel}")
         self.assertEqual(
-            modules.resolve(),
-            (stats / "modules").resolve(),
+            modules_alias,
+            stats_alias / "modules",
             "code_modules must be code_stats/modules",
         )
         init = (stats / "modules" / "__init__.py").read_text(encoding="utf-8")
@@ -194,19 +196,19 @@ class CrossRepoContract(unittest.TestCase):
             "lab-paths still points at retired figures path:\n" + "\n".join(stale_fig),
         )
         fig = Path(str(aliases["code_figures"]))
-        codes = _require_sibling(self, "MY-CODES")
-        expected_fig = (codes / "tools" / "draw-flowchart").resolve()
+        stats_alias = Path(str(aliases["code_stats"]))
         self.assertEqual(
-            fig.resolve(),
-            expected_fig,
+            fig,
+            stats_alias / "tools" / "draw-flowchart",
             "code_figures must be MY-CODES tools/draw-flowchart (t1521u P3-A)",
         )
+        codes = _require_sibling(self, "MY-CODES")
         for name in ("draw_strobe_flow.py", "draw_strobe_flow_expanded.py"):
             self.assertTrue(
-                (fig / name).is_file(),
+                (codes / "tools" / "draw-flowchart" / name).is_file(),
                 f"code_figures/{name} missing",
             )
-        stats = _require_sibling(self, "MY-CODES")
+        stats = codes
         prov = (stats / "modules" / "provenance.py").read_text(encoding="utf-8")
         self.assertIn("RAD_MODULES_STRICT", prov)
         self.assertIn("def enforce", prov)
@@ -221,8 +223,11 @@ class CrossRepoContract(unittest.TestCase):
         self.assertIn("{code_stats}", readme)
         # Rules pointers must not contradict public stats path.
         rules = _require_sibling(self, "MY-RULES")
+        check_paths = _load_check_paths(rules)
         for name in ("workspace-layout.md", "My rule.md", "skills.md", "README.md"):
-            text = (rules / name).read_text(encoding="utf-8")
+            path = check_paths.resolve_rule(name, rules)
+            self.assertIsNotNone(path, f"required Rules file missing: {name}")
+            text = path.read_text(encoding="utf-8")
             for i, line in enumerate(text.splitlines(), 1):
                 if not RETIRED_STATS_PATH.search(line):
                     continue

@@ -4,7 +4,7 @@
 
 ## 工作簿契约
 
-工作簿 SSOT：`_library\lab-ref-ranges\lab-reference-ranges.xlsx`，与 `schema.yaml` 一致。六张表：`01_query` / `02_alias_map` / `03_sources` / `04_gaps` / `05_dictionary` / `06_qc_rules`。
+工作簿 SSOT：`{lib_root}\lab-ref-ranges\lab-reference-ranges.xlsx`，与 `schema.yaml` 一致。六张表：`01_query` / `02_alias_map` / `03_sources` / `04_gaps` / `05_dictionary` / `06_qc_rules`。
 
 - `record_id` 模式：`^(LAB|CLN|PTH)\d{2}-\d{2}([a-z0-9-]*)?$`。
 - 枚举：`category` = lab|clinical|pathology|score；`context` = ri_normal|cohort_control|cohort_disease|study_cutoff|path_category；`population` 按地区或 `unspecified`；`confidence` = quoted|mapped|lit_filled|gap；`source_tier` 区分稿件、论文、现场规程、指南与文献；`check_role` = unit_guard|physio_ceiling|claim_crosscheck|display_only。

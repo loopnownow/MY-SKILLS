@@ -1,4 +1,4 @@
-# _Docs writing-rules (pointer)
+# former _Docs writing-rules (pointer)
 
 Lab hard constraints + authority map live in advanced:
 

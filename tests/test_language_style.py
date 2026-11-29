@@ -21,6 +21,7 @@ from tests.support import (
     GATES,
     ONE,
     ROOT,
+    codes_root,
     require_resolved,
 )
 
@@ -30,11 +31,10 @@ os.environ.setdefault("SKILLS_ROOT", str(REPO_ROOT))  # the linter reads the ban
 
 def _resolve_script() -> Path | None:
     """The linter lives in MY-CODES (t1521u P3); resolve {code_stats} from lab-paths."""
-    data = yaml.safe_load((ONE / "references" / "lab-paths.yaml").read_text(encoding="utf-8")) or {}
-    root = str((data.get("aliases") or {}).get("code_stats") or "")
-    if not root:
+    root = codes_root()
+    if root is None:
         return None
-    hit = Path(root) / "tools" / "orchestrator" / "style_lint.py"
+    hit = root / "tools" / "orchestrator" / "style_lint.py"
     return hit if hit.is_file() else None
 
 

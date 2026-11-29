@@ -36,4 +36,4 @@ Contract only: this pack states scope, bans, and pointers. The generic review en
 4. Do not invent rescue experiments. Prose rewrite → `write-paper`.
 5. For number fidelity vs primary tables → [paper-claim-audit.md](references/paper-claim-audit.md).
 
-Numeric compressibility audit against `_library\lab-ref-ranges`: [lab-ref-audit.md](references/lab-ref-audit.md).
+Numeric compressibility audit against `{lib_root}\lab-ref-ranges`: [lab-ref-audit.md](references/lab-ref-audit.md).

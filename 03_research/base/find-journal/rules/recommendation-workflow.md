@@ -55,7 +55,7 @@ Score inside a layer by **稿件匹配度** (MJF/MFI, highest) → **submitted/�
 
 When the ask is "which journals should I target" for one paper, the decision trail is a shortlist file on the project side; the pack's tables are not the trail.
 
-1. Filter the yearly pool (`_library\journals\index.csv`) by the paper's L1/L2 and quartile band, take 5–7 titles, write one per line: `<full journal name> (IF: x.xxx)`.
+1. Filter the yearly pool (`{lib_root}\journals\index.csv`) by the paper's L1/L2 and quartile band, take 5–7 titles, write one per line: `<full journal name> (IF: x.xxx)`.
 2. Add quartile basis, APC and review cycle per title only when confirmed; uncertain fields stay blank (no invented numbers).
 3. Normalize names against `index.csv` and confirm each shortlist row matches a pool row; a name without a pool row is not recommended outward.
 4. After the author picks a target, move to author instructions and format for that one journal (`journal-format-compliance`); the shortlist stops being an output at that point.

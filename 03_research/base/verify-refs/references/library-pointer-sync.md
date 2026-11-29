@@ -6,7 +6,7 @@
 
 - 指针 `DOI_<doi>.md` 与实体同目录同级；DOI 的 `/` 落盘转 `_`，例：`DOI_10.1016_s0140-6736(10)60279-6.md`。
 - 指针 `.md` 与实体 `.pdf` 同名不同扩展名，是设计，不要统一成同名文件。
-- 无 DOI 件 `NOID_<sha8>_<slug>.pdf` 归 `other/theses`，入 index 后 `_library/INDEX.md` 计数同步。
+- 无 DOI 件 `NOID_<sha8>_<slug>.pdf` 归 `other/theses`，入 index 后 `{lib_root}/INDEX.md` 计数同步。
 
 ## DOI 修正三段同步
 

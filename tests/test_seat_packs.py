@@ -12,6 +12,7 @@ import unittest
 import yaml
 
 from tests.support import (
+    codes_root,
     GATES,
     ONE,
     ROOT,
@@ -970,11 +971,10 @@ HARVEST_SCRIPT_NAME = "harvest_write_phrases.py"
 
 def _harvest_script() -> Path | None:
     """The counter lives in MY-CODES (t1521u P3-C); resolve {code_stats} from lab-paths."""
-    data = yaml.safe_load((ONE / "references" / "lab-paths.yaml").read_text(encoding="utf-8")) or {}
-    root = str((data.get("aliases") or {}).get("code_stats") or "")
-    if not root:
+    root = codes_root()
+    if root is None:
         return None
-    hit = Path(root) / "tools" / "vocab-harvest" / HARVEST_SCRIPT_NAME
+    hit = root / "tools" / "vocab-harvest" / HARVEST_SCRIPT_NAME
     return hit if hit.is_file() else None
 
 

@@ -28,7 +28,7 @@ Fixed order (do not skip when this id is on the chain):
 
 ## Step 0 — gate (every run)
 
-Before any download, inspect `ref/refer/` (pointers) **and** the library (`_library\references\index.csv`) for non-duplicate fulltext entities (`.pdf` | `.html`).
+Before any download, inspect `ref/refer/` (pointers) **and** the library (`{lib_root}\references\index.csv`) for non-duplicate fulltext entities (`.pdf` | `.html`).
 Deduplicate by DOI, PMID, and file hash (sha256).
 
 **Skip download and only ledger/account** when **all** hold:
@@ -60,7 +60,7 @@ Otherwise fill **gaps only** (do not blindly download a ~30-item abstract/NLM ci
 ## Library accounting gate
 
 Every landing run ends with three equal numbers: entity files on disk, rows in
-`{doc_library_references}\index.csv`, and the count in `_library/INDEX.md`. If they differ,
+`{doc_library_references}\index.csv`, and the count in `{lib_root}/INDEX.md`. If they differ,
 stop and reconcile before continuing — do not add rows to make the numbers agree. Never
 create a 0-byte placeholder PDF for a failed fetch; record `unavailable` with the sources
 tried. Full landing recipe and naming rules: [references/library-landing.md](references/library-landing.md).
@@ -82,7 +82,7 @@ This fine id does **not** convert PDF to Markdown; use a separate skill when nee
 ```bash
 python {code_stats}\tools\lit-fulltext\fetch.py worklist.tsv --output "{doc_library_references}\<L1>\<L2>" --email "$(vault-contact-email)" --allow-network
 ```
-Then write `DOI_<doi>.md` pointers into `ref/refer/` and append rows to `_library\references\index.csv`.
+Then write `DOI_<doi>.md` pointers into `ref/refer/` and append rows to `{lib_root}\references\index.csv`.
 
 ## Hard rules
 

@@ -24,15 +24,15 @@ Visualization is rendered locally from the repository's own IR. It is not a skil
 
 ## New folders (2026-10-24 · t1107u/t1108u/t1109u)
 
-**All new folders** assistants need → only under `{DEL}` (`_by-project` / `_by-function`). **Default: no mkdir under `{doc_root}`**; the **only** exception is when 城城 **explicitly agrees that turn**. Scratch → `{DEL}`. ACCEPT notes → `{DEL}` only. Authority: `{RULES}/My rule.md` §2 写盘与授权; `{RULES}/workspace-layout.md`; mem `{doc_root}/mem/README.md`.
+**All new folders** assistants need → only under `{DEL}` (`_by-project` / `_by-function`). **Default: no mkdir under `{doc_root}`**; the **only** exception is when 城城 **explicitly agrees that turn**. Scratch → `{DEL}`. ACCEPT notes → `{DEL}` only. Authority: `{RULES}/My rule.md` §2 写盘与授权; `{RULES}/workspace-layout.md`; mem `{mem_root}/README.md`.
 
 ## New files outside `{DEL}` (2026-10-24 · t1098u)
 
-**Do not create new files** outside `{DEL}`. Editing existing files is OK. New drafts / ACCEPT / digests / notes / intermediates → `{DEL}\_by-function\…` or `{DEL}\_by-project\…`. Final drop points in the table above still apply when the user names a deliverable this turn (prefer overwrite-in-place of an existing final). Authority: `{RULES}/My rule.md` §2 写盘与授权; `{RULES}/workspace-layout.md`; mem `{doc_root}/mem/README.md`.
+**Do not create new files** outside `{DEL}`. Editing existing files is OK. New drafts / ACCEPT / digests / notes / intermediates → `{DEL}\_by-function\…` or `{DEL}\_by-project\…`. Final drop points in the table above still apply when the user names a deliverable this turn (prefer overwrite-in-place of an existing final). Authority: `{RULES}/My rule.md` §2 写盘与授权; `{RULES}/workspace-layout.md`; mem `{mem_root}/README.md`.
 
 - Temporary / non-deliverable → `{DEL}\<task>` only; never delivered as output.
 - Downloads **only** when the user names 「下载」 (Downloads) this run.
-- Write a project into `_Docs` (or `{doc_root}`) only when the user says 「放 _Docs」.
+- Write a project into `{doc_root}` (or `{doc_root}`) only when the user says 「放 _Library」.
 - Never delete. Files removed from a project move into `{DEL}` with the relative path kept.
 - No retired workspace classes (former Workspace-A / Workspace-B) or WORK_* path aliases (retired 2026-10-24).
 - Subprojects do **not** use a live `0result\` folder as the standard deliverable seat.
@@ -59,7 +59,7 @@ Disease shortcode + family L1 SSOT: `_DataBase\_diseases.csv` (`family` column).
 ## ethics retention (t1849u)
 
 Pointer only. **Retention / retire `_lab\ethics`** → `{RULES}/library-taxonomy.md` §3:
-批件原件 only date ≥ 2023-11-10 into `_Docs\_library\ethics\approvals\`（`_DataBase` 侧不留伦理夹）;
+批件原件 only date ≥ 2023-11-10 into `{lib_root}\ethics\approvals\`（`_DataBase` 侧不留伦理夹）;
 clinical protocol + ICF keep all there; `_DataBase\_lab\ethics` retired → `.Del` (Bai moves disk).
-`_library\ethics\approvals` remains library SSOT for indexed 批件 PDF.
+`{lib_root}\ethics\approvals` remains library SSOT for indexed 批件 PDF.
 

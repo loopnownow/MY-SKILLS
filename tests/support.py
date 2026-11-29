@@ -15,6 +15,8 @@ import os
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 ONE = ROOT / "00_orchestrator"
 GATES = ROOT / "00_orchestrator" / "gates.md"
@@ -50,3 +52,22 @@ def require_resolved(value, what: str, hint: str = ""):
         f"{what} not found{hint}; clone the sibling repo or set "
         f"{ALLOW_MISSING_SIBLINGS_ENV}=1 only on a partial checkout"
     )
+
+
+def codes_root() -> Path | None:
+    """MY-CODES root: lab-paths `{code_stats}` if that tree exists, else the sibling clone.
+
+    Live aliases may name `{github_root}` before the disk cutover; sibling lookup
+    must still find the current checkout (ROOT.parent / MY-CODES).
+    """
+    lab = ONE / "references" / "lab-paths.yaml"
+    aliases = (yaml.safe_load(lab.read_text(encoding="utf-8")) or {}).get("aliases") or {}
+    raw = str(aliases.get("code_stats") or "").strip()
+    if raw:
+        path = Path(raw)
+        if path.is_dir():
+            return path
+    sibling = ROOT.parent / "MY-CODES"
+    if sibling.is_dir():
+        return sibling
+    return None

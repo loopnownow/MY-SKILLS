@@ -20,8 +20,8 @@
 | Lane | Primary | Secondary | Last resort |
 |---|---|---|---|
 | `calc-sample-size` | **LLM-derived** (formula / assumption set / worked example) | — | own archives |
-| `design-study` | **LLM-derived** | `_library\\references` method sections | our own published methods |
-| `draw-flowchart`, `plot-figures` | **our published Figure 1** (`_library\\references` full text) | — | — |
+| `design-study` | **LLM-derived** | `{lib_root}\\references` method sections | our own published methods |
+| `draw-flowchart`, `plot-figures` | **our published Figure 1** (`{lib_root}\\references` full text) | — | — |
 | `track-changes` | **Adm's 批注 and 订正/修改痕迹** in our manuscripts / replies (author **Adm** = owner; live or `archived`) | project `ref\\review` | — |
 
 **LLM-sourced drafts are not evidence of our practice.** Header must carry `evidence_type: AI假设` and

@@ -11,4 +11,4 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
 Number/claim vs primary evidence: [paper-claim-audit.md](references/paper-claim-audit.md) (listed under When to open in MODULE).
 
-Numeric compressibility audit against `_library\lab-ref-ranges`: [lab-ref-audit.md](references/lab-ref-audit.md).
+Numeric compressibility audit against `{lib_root}\lab-ref-ranges`: [lab-ref-audit.md](references/lab-ref-audit.md).

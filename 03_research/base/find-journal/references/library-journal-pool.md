@@ -1,4 +1,4 @@
-# 期刊池库形（`_library\journals`）
+# 期刊池库形（`{lib_root}\journals`）
 
 选刊流程与名单本体仍以本技能 `rules\` 与 `data\<year>\` 为准。本页只补中央期刊池的列契约与年更口径。不要把期刊全量行或源工作簿正文抽进技能。
 
@@ -17,7 +17,7 @@
 ## 过程
 
 1. 跨年后 **7 月**（新 JCR 发布后）按当年版整表重建 `index.csv`，同步改 `jcr_year` / `metric_year` / `queried_at`，不逐行手改。
-2. 重建前把旧 `index.csv`（及若有的分层 CSV）移 `{DEL}`，在 `{doc_root}\_library\MOVED-FROM.md` 记一行。库内不留 `archive\`。
+2. 重建前把旧 `index.csv`（及若有的分层 CSV）移 `{DEL}`，在 `{lib_root}\MOVED-FROM.md` 记一行。库内不留 `archive\`。
 3. `reviewed` 标签在 7 月年更时写入 `index.csv`；日常追加只改白名单表。
 4. 选刊时读本库 `index.csv` + 技能侧 list gates / 投稿 URL，不要把分区写回 URL 表。
 5. 子工程候选刊只用表格 + 笔记，被替代原稿进 `ref\tmp\`。

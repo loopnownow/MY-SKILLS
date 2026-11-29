@@ -1,6 +1,6 @@
 # grant-fulltext-skeleton
 
-**Absorbed:** 2026-10-23 from `_library/fulltext/` (9 md). **Only section outlines** — no narrative bodies.
+**Absorbed:** 2026-10-23 from `{lib_root}/fulltext/` (9 md). **Only section outlines** — no narrative bodies.
 
 Reuse with `intake.md` § Grant Voice B chapter skeleton / `intake.md` § Grant Voice B. Do not triplicate Voice B prose here.
 

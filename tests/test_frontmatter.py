@@ -14,6 +14,7 @@ from tests.support import (
     GATES,
     ONE,
     ROOT,
+    codes_root,
     require_resolved,
 )
 
@@ -23,11 +24,10 @@ os.environ.setdefault("SKILLS_ROOT", str(ROOT))
 
 def _resolve_script() -> Path | None:
     """Resolve {code_stats} from lab-paths; the generator is a MY-CODES tool now."""
-    data = yaml.safe_load((ONE / "references" / "lab-paths.yaml").read_text(encoding="utf-8")) or {}
-    root = str((data.get("aliases") or {}).get("code_stats") or "")
-    if not root:
+    root = codes_root()
+    if root is None:
         return None
-    hit = Path(root) / "tools" / "visualization" / "gen_visualization.py"
+    hit = root / "tools" / "visualization" / "gen_visualization.py"
     return hit if hit.is_file() else None
 FORBIDDEN_FACT_SOURCES = (
     "LLM inference",

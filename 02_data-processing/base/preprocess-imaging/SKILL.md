@@ -12,7 +12,7 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 Recipes:
 
 - [references/imaging-library.md](references/imaging-library.md) — 影像库源定义、批次键、源格数四桶、目录名即 PHI、固定组学参数、五步 stage
-- [references/scanner-registry.md](references/scanner-registry.md) — `_library\scanner-registry` 工作簿与 DICOM 头汇总的取用
+- [references/scanner-registry.md](references/scanner-registry.md) — `{lib_root}\scanner-registry` 工作簿与 DICOM 头汇总的取用
 - [references/acquisition-and-parametric-maps.md](references/acquisition-and-parametric-maps.md) — 采集与参数图
 - [references/data.md](references/data.md) — 影像格式、标签与可及性措辞
 - [references/delta-habitat-radiomics.md](references/delta-habitat-radiomics.md) — 纵向 delta-habitat
