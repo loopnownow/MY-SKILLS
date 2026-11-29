@@ -2,7 +2,7 @@
 
 **Standing (2026-10-21 owner):** maintain a reusable citation bank — **no PDF/full text**. Store bibliographic records in **NLM** form; when inserting into a manuscript, render as **Vancouver**. Every record must carry a short **主要结果|结论** line for next-time reuse.
 
-**Owner:** Victor (ingest / QC / theme tags). **Router:** Aitor. **Path lookup in `{doc_root}`:** Bai.
+**Owner:** Victor (ingest / QC / theme tags). **Router:** Aitor. **Path lookup in `{doc_root}`:** Victor.
 
 ## SSOT location (`{doc_root}`)
 
@@ -94,7 +94,7 @@ When drafting Introduction / Related Work / Discussion needs **group evidence**,
 1. Filter `index.csv` by `themes` / `layer` / `year`. For group evidence, apply **Prefer-cite** (`advanced` before `base`).
 2. Read `result_conclusion` to decide if the claim fits.
 3. Emit **Vancouver** in the manuscript; keep NLM in the bank unchanged.
-4. Literature search still → Victor; path inventory in `{doc_root}` → Bai.
+4. Literature search still → Victor; path inventory in `{doc_root}` → Victor.
 
 ## Out of scope
 

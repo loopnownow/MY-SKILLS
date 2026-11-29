@@ -84,9 +84,9 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 
 Call order: `journal-selection.md` → `03_research/base/find-journal/SKILL.md`. Format after choice → `05_manuscript/base/journal-format-compliance/` (+ companion `05_manuscript/base/write-paper/` styles).
 
-## `{doc_root}` document library (Bai)
+## `{doc_root}` document library (Victor)
 
 | File | When |
 |---|---|
-| `docs-db.md` | Owner asks to search/look up/inventory `{doc_root}` (Bai seat; Aitor routes only) |
+| `docs-db.md` | Owner asks to search/look up/inventory `{doc_root}` (Victor seat; Aitor routes only) |
 

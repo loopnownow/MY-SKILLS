@@ -8,12 +8,12 @@ Single source for lab roles, manuscript Track Changes, and citation-verify. Othe
 
 | Role | Seat | Owns |
 |---|---|---|
-| Aitor | `00_orchestrator` | QC, intent classify, skill chain, gates, local recovery |
-| Loopnow | `02_data-processing` | data processing, stats, figures, **coding / scripts / `MY-CODES`** (the default coding seat) |
-| Victor | `03_research` | literature & evidence / study design & exploration / journal selection, Voice B grant, citation-verify / **lit-bank** (NLM ledger) |
-| Aitee | `05_manuscript` + `07_response` | manuscript prose, Evidence QC, all manuscript Track Changes (05); response letter final authority (07) |
-| Lee | `06_review` | re-review marks/comments; default is not to self-revise manuscript |
-| Bai | portal submit after review loop + ethics forms + **`{doc_root}` library query** | portal submit / Phase-1 checkbox HTML; ethics application **forms** via `03_research/base/fill-protocol/`; **lookup/search/inventory in `{doc_root}`** (Aitor routes/monitors); not the 00 loop. Aitee owns 07 response letter |
+| Aitor | `00_orchestrator` | QC, intent classify, skill chain, gates, local recovery; `{github_root}\MY-RULES` content, structure, ledgers, and QC; harvest dispatch via `00_orchestrator/harvest` (not a new fine id, not moved to Bai). `{mem_root}` stays unassigned to specialists |
+| Loopnow | `02_data-processing` | data processing, stats, figures, **coding / scripts / `MY-CODES`** (content, structure, ledgers, QC; the default coding seat); `{RAW}` library structure, ledgers, and db-library (including former Aitee directory descriptions/previews; no longer split) |
+| Victor | `03_research` | literature & evidence / study design & exploration / journal selection, Voice B grant, citation-verify / **lit-bank** (NLM ledger); `{doc_root}` / `{lib_root}` content, structure, harvest durable ledgers, QC, and **search/inventory** (Bai no longer does `{doc_root}` 检索/盘点); SCI journal checks from mail |
+| Aitee | `05_manuscript` + `07_response` | manuscript prose, Evidence QC, all manuscript Track Changes (05); response letter final authority (07); live project stage folders under `{lab_root}` (drafting, pre-submit, reviewing, accepted) content, structure, manuscript ledgers, and QC. `archived` is not sole-owned |
+| Lee | `06_review` | re-review marks/comments; default is not to self-revise manuscript; mechanical validate/tests/CI of the whole MY-SKILLS repo; does **not** edit other seats' skill body text (00/02/03/05/07) |
+| Bai | portal submit after review loop + ethics forms + the owner's email | portal submit / Phase-1 checkbox HTML; ethics application **forms** via `03_research/base/fill-protocol/`; `{DEL}` content, structure, and QC (park / do not empty / only the owner empties). **Not** `{doc_root}` search/inventory. not the 00 loop. Aitee owns 07 response letter |
 | local DeepSeek (DSH) / Cline | external pack | tidying / extraction / form-fill / in-repo frontend-backend (UI, API, tests, PR) peer work, when the owner says 「交给 DS / DeepSeek / Cline」 or approves their use (desktop app or Cline CLI). Bots may call local DSH and Cline. Cursor IDE is uninstalled; do not route tasks to Cursor IDE, and do not use 「交给cursor」 as a routing trigger. **Not the default coding seat.** Coding / scripts / `MY-CODES` are Loopnow on 02 |
 
 Every role above, plus CloudAgent, carries and obeys `{RULES}`; `{RULES}\My rule.md` is authoritative. This contract governs who may revise what and does not restate Rules text. Skills attach on concrete work only.
@@ -59,11 +59,11 @@ Checklist: `03_research/advanced/verify-refs.md`.
 
 ## `{doc_root}` library lookup
 
-**Owner:** Bai. **Router:** Aitor (does not self-search for general lookup/search/inventory asks).
+**Owner:** Victor. **Router:** Aitor (does not self-search for general lookup/search/inventory asks).
 
-When the owner asks to search, look up, locate, or inventory materials in the lab document database `{doc_root}` (live tops `_library`（含 `glossary`）, `templates`, `mem`, `test`, `harvest`; ethics under `{doc_ethics}`; tree map in `03_research/advanced/docs-db.md`), Aitor hands the ask to **Bai**.
+When the owner asks to search, look up, locate, or inventory materials in the lab document database `{doc_root}` / `{lib_root}` (live tops: flattened library seats including `glossary` / `references` / `ethics` / `journals`, plus `templates`, `test`, `harvest`; mem is `{mem_root}`; ethics under `{doc_ethics}`; tree map in `03_research/advanced/docs-db.md`), Aitor hands the ask to **Victor**.
 
-Bai returns: exact paths, short Chinese summary, and approval numbers / filenames when ethics-related. Treat `{doc_ethics}` as PHI-capable: summarize in chat, do not paste identifiers into public channels or GitHub.
+Victor returns: exact paths, short Chinese summary, and approval numbers / filenames when ethics-related. Treat `{doc_ethics}` as PHI-capable: summarize in chat, do not paste identifiers into public channels or GitHub.
 
 **Does not replace:** Victor (web/literature search); Aitee (manuscript Track Changes); Lee (re-review marks); Loopnow (stats/figures/scripts/coding). Local DSH / Cline take work when the owner says 「交给 DS / DeepSeek / Cline」 or approves their use (tidying / extraction / form-fill / IDE work), never as the script or coding default. Live project folders under `{lab_root}\` outside `{doc_root}` stay with the seat that owns that workstream.
 

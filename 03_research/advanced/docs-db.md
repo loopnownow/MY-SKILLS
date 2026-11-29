@@ -1,6 +1,6 @@
-# `{doc_root}` document-library lookup (Bai)
+# `{doc_root}` document-library lookup (Victor)
 
-**Standing rule (2026-10-21 owner):** searching / looking up / inventorying `{doc_root}` is **Bai’s** job. Aitor routes and monitors.
+**Standing rule (2026-11-29 t2405u):** searching / looking up / inventorying `{doc_root}` / `{lib_root}` is **Victor’s** job. Aitor routes and monitors. (2026-10-21 Bai assignment retired.)
 
 **Tree revision (2026-10-23):** machine library is **`{lib_root}`** (same as `{doc_root}` after flatten; former nested `{lib_root}/`, itself renamed from `03-research/`; skill seat `03_research` unchanged). SSOT lit index: `{lib_root}\lit-bank\index.csv`. **Method absorb (2026-10-23):** `{lib_root}\{lab-ref-method,lit-bank-method,lab-ste,scanner-registry}` + `study-design\fill-protocol\ethics-form-pack.md`（已吸收；原路径已不在 `_library`） → digests in `03_research/advanced/references/` + `fill-protocol/ethics-form-pack-digest.md` + expanded `05_manuscript/base/vocab/L3/`; methods originals `{DEL}\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023` (retired library-methods originals) (`lit-corpus-method\` etc.; `{DEL}\_by-project\library-methods-20261023\` **absent**); durable a retired harvest-sources park under `{del_root}` (includes `lit-bank-method\`). Live scanner xlsx → `{lib_root}\scanner-registry\scanner-parameter-registry.xlsx` (t1553u; was briefly under `templates\`). Figure palettes **absorbed 2026-11-01 (t1560u) / landed t1712u** → `{SKILLS}\02_data-processing\base\plot-figures\references\lab-palettes.md` （`{lib_root}\figures` 已退役）. Ethics / lab-ref-ranges / lit-bank data **untouched**.
 

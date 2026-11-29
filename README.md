@@ -75,7 +75,8 @@ Grants (Voice A reviewing others' proposals / Voice B your own) is an advanced 0
 | Batch / Excel folders | `{RULES}/workspace-layout.md` |
 | VAL_MODE / pairwise compare / subgroup ROC | `02_data-processing` → `02_data-processing/advanced/analysis/pipeline.md` |
 | Ethics application form fill | `03_research` → `base/fill-protocol/` — **executor Bai** (`a_domain` `03_research`, the one route exception) |
-| Library lookup / portal submit | **Bai** (routed off the 00 main loop; `03_research/advanced/docs-db.md`) |
+| Library lookup | **Victor** (`{doc_root}` / `{lib_root}` search and inventory; `03_research/advanced/docs-db.md`) |
+| Portal submit | **Bai** (routed off the 00 main loop) |
 | Clinical extraction (exported text) | `02_data-processing` → `02_data-processing/advanced/extract.md` |
 | Translational / reader study | `03_research` → `clinical-translation/` |
 | Journal-grade ROC/calibration/DCA figures | `02_data-processing` (`plot-figures`; palettes: `02_data-processing/base/plot-figures/references/lab-palettes.md`) |
