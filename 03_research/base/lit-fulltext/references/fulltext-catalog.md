@@ -20,5 +20,5 @@
 ## 注意事项
 
 - 不在此库存书目卡片、伦理批件、稿件或投稿件。
-- README 内 L2 枚举可能滞后；以 `{RULES}\library-taxonomy.md` 与主人点名的新 L2 为准。盘上 `pending-L2` 与规则中的 `_unmapped` 命名不一致，未编目件保持待主人裁决，不要硬编进 index。
+- README 内 L2 枚举可能滞后；以 `{RULES}\library-taxonomy.md` 与主人点名的新 L2 为准。L2 判不出时目录落 `<L1>\_unmapped\`，索引标 `needs_owner=l2_unmapped`，不要硬编进 index。
 - 中文期刊无 DOI 等「整批不入库」是主人裁定，不要用自动规则覆盖。
