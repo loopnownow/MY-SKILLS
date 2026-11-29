@@ -18,7 +18,7 @@
 
 ### 1.1 `map.csv`（13 列固定）
 
-列定义见 `{RULES}\db-build-contract.md` 契 1。文件名即 `map.csv`（目录名已含 slug）；开工落 `{DEL}\_by-function\<batch>\_work\<slug>\`，收口后随库（见 `{RULES}\zone-database.md` §8）。写法要点：
+列定义见 `{RULES}\db-build-contract.md` 契 1。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库（见 `{RULES}\zone-database.md` §8）。写法要点：
 
 - `src_header` 写**源文件里的原文**（可以是中文，这是唯一允许中文的位置）；`target_column` 写英文。
 - 多行表头：`src_header_row` 写起始行，`src_column` 写拼接后的子列（`行1|行2`）。
@@ -27,7 +27,7 @@
 - 枚举：`enum_values` 写英文（`M|F|U`）；中文映射写在 `transform`，例如 `enum(male:男/男性/M;female:女/女性/F;unknown:其它,U,-)`。
 - `expect_rows` 是收口对账用，不许估——从源文件数出来。
 
-### 1.2 `qc_codes.tsv`（家族级，落 `{DEL}\_by-function\<batch>\_work\<family>\`）
+### 1.2 `qc_codes.tsv`（家族级，落 `{RAW}\_lab\db-runtime\db5t\_work\<family>\`）
 
 | 列 | 说明 |
 |---|---|
@@ -251,9 +251,10 @@ clin 抽样、门禁摘要。`--gates` 才就地跑门禁（默认不跑，避�
 ## 9 试点（验收用）
 
 按本轮决策，试点两处的操作口径是**直接重建现库 + 开工前备份**（不用影子库）。
-2026-11-28 已完成第一处：28 个旧家族库整体移到 `.Del\_by-function\db5t-build-20261128\retired-20261128\`（28/28 sha256 复核一致），
-`MM/zy_MM` 在 `.Del\_by-function\db5t-build-20261128\stage\` 重建：person 250 / clin 185 / `_modules_us` 370 / us_value 5,832，
-与退役库逐格比对键差 0、仅 TEXT→REAL 类型升级，gates `CHECK 全库汇总：全部通过`（D98 1,775 项与 D97 1 列为 report-only）。
+现行库根以 `{RAW}\Family` 为准；`DB5T_ROOT` 默认在 `{RAW}\Family` 存在时指向那里，不再把 `{DEL}`（含旧 `_by-function` 或已迁 keep 路径）写成默认活路径。
+史证：2026-11-28 已完成第一处——28 个旧家族库整体退役（28/28 sha256 复核一致；退役树现已不作为默认活路径），
+`MM/zy_MM` 当时重建为 person 250 / clin 185 / `_modules_us` 370 / us_value 5,832，
+与退役库逐格比对键差 0、仅 TEXT→REAL 类型升级，gates `CHECK 全库汇总：全部通过`（D98 1,775 项与 D97 1 列为 report-only）。现行验收以 `{RAW}\Family` 上的库为准。
 
 2026-11-28 另加一处「根数据从零建」：`MCI/sw_CI`（无退役库，根 `archived/MCI/sw_CI/FinalData_sw_CI.xlsx` 98 行×11 列）
 用 `newdb --period-unit 1` → `fill`（`mint:MCI-900000` 发 `MCI-900001…900098`、`const:` 写 `period_month=UNK` /
@@ -313,7 +314,7 @@ python -B tools/sync/gen_code_manifest.py
 | 模态列 | 旧库有 `_modules_nmr`、`_modules_qpcr`、`_modules_plate` 等非 7 模态表 | 用 `sqlite_master.sql` 克隆 `_modules_radiomics` 表与索引，只换表名与模态后缀；同一模态的两张表（如 `nmr`/`nmr2`）都映射到 `_modules_mri` |
 | 同源多表 | 一个源文件的多张表并进同一目标表 | `fill.py` 的「按 src_id 清表」只做一次（`cleaned` 集合），否则第二遍把第一遍删掉 |
 | 空表/空列 | map 里有、目标表没有该列，或源 sheet 只有表头 | `fill.py` 打印跳过提示并继续；不要让 `executemany([])` 抛 `near ")": syntax error` |
-| 旧值表 `feature IS NULL` | 新表 `feature` NOT NULL | 复制一份旧库到 `{DEL}\_work\replay\<fam>\<slug>\src\` 再删这些行（不就地改退役库），删掉的值行记 `qc(ROWS_DROPPED)` |
+| 旧值表 `feature IS NULL` | 新表 `feature` NOT NULL | 复制一份旧库到 `{RAW}\_lab\db-runtime\replay\<fam>\<slug>\src\` 再删这些行（不就地改退役库），删掉的值行记 `qc(ROWS_DROPPED)` |
 | 旧模块行挂在占位身份上 | 旧库把检查挂在 9 段占位 uid 上，`person` 里没有 | 在副本里补 `person` 行（`id_status='label_only'`、note `repaired: module owner missing from person`），保住检查与值 |
 | 家族级 `subject_types` | `mkid` 按 slug 写，后一个覆盖前一个 | 已改成并集合并；回放后再按每库 person 的 `id_status` 多数派复核一遍 |
 | 段位 | 0 段 = 有人身份键，8 段 = 动物，9 段 = 仅标签 | 旧库常见「0 段 label_only」「9 段却有号码」；用重编号脚本一次性对齐，再跑 gates |
@@ -322,7 +323,7 @@ python -B tools/sync/gen_code_manifest.py
 | 时间列语义 | `followup_month`/`relative_day` 旧库没有 `time_origin` | dict 补 `unit` 与 `time_origin:<基准>`，否则 D55 报 |
 | 收尾顺序 | `fill` → `mkid` → 写 qc → `fix_sha` → `gates` | 写 qc 会改库，sha 必须最后算 |
 
-回放脚本与修复脚本按批次放在 `{DEL}\_work\replay\`（`replay_all.py` / `renumber.py` / `fixmeta.py` / `repair.py` / `add_qc.py`），**不入三仓**；它们依赖 `RETIRED` 与 `STAGE` 两个常数，换批次时改常量。
+回放脚本与修复脚本按批次放在 `{RAW}\_lab\db-runtime\replay\`（`replay_all.py` / `renumber.py` / `fixmeta.py` / `repair.py` / `add_qc.py`），**不入三仓**；它们依赖 `RETIRED` 与 `STAGE` 两个常数，换批次时改常量。
 
 ## 13 清洗裁定手册（2026-11-28 实测，照此办）
 
