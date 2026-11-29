@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-11-29 t33u: retarget 06 rule short pointers to `My rule.md` §3 交付落点 / §W2 and `{RULES}\projects\project-ref-layout.md`; 稿件硬闸 → `{RULES}\projects\manuscript-docx.md`.
 - 2026-11-29 t2405u: retarget live §7 seat zones to repo and root owners: Victor owns `{doc_root}` / `{lib_root}` including search/inventory; Loopnow owns `{RAW}` including former Aitee previews; Lee also runs MY-SKILLS mechanical CI; Bai keeps `{DEL}`, submissions, ethics, and owner email.
 - 2026-11-29 t2397u: retarget live path SSOT: `{github_root}=D:\MyProjects\_GitHub`, `{doc_root}` / `{lib_root}=D:\MyProjects\_Library` (former `_library` flattened), `{mem_root}=D:\MyProjects\.Mem`. Disk cutover waits for merge.
 Newest first. One short line per recent change. Full history is in git.
