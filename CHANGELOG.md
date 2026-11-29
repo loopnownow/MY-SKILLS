@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-11-29 t20261129e: retarget three-layer acceptance matrix snapshot off `{DEL}` to `{RAW}\_lab\db-runtime\acceptance-20261114`.
 - 2026-11-29 t20261129d: retarget db-library load-pipeline live work/replay paths from `{DEL}` to `{RAW}\_lab\db-runtime`; current library root is `{RAW}\Family` (Bai-side t169u).
 - 2026-11-29 t2415u: retarget live leftovers: G-DOC no longer places `_library` under `{doc_root}`; harvest objects use `{DEL}` / `{lib_root}`; `{doc_root}` / `{lib_root}` stay the flattened `_Library` root.
 - 2026-11-29 t2411u: retarget live leftover, 20261129-intake, and harvest-sources-park pointers to `{DEL}\_keep-do-not-purge\` after unique do-not-purge copies were moved (relative paths kept).
