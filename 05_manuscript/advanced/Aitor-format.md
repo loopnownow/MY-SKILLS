@@ -265,12 +265,12 @@ Impossible or biologically implausible lab cells: shown, not interpreted; *P* = 
 
 ## Discussion (≤800 words)
 
-Inverted funnel (owner 2026-10-30 t1404u): key findings (no cites/numbers) → literature contrast per finding → hedged mechanism if any → one clinical use-case → Limitations own paragraph → Conclusion. Every Introduction aim/hypothesis must be answered here (finding, limitation, or explicit deferral); QC: `05_manuscript/qc/style-qc/scorecards.md` § Discussion scorecard / LOG-5.
+Inverted funnel (owner 2026-10-30 t1404u): key findings (no cites; do not restate this study's result values) → literature contrast per finding → hedged mechanism if any → one clinical use-case → Limitations own paragraph → Conclusion. Do not recopy values already given in a table or in Results (means ± SD, versus pairs, AUCs, counts). Write a comparative conclusion (who is higher/lower, or whether there was a statistically significant difference) and the interpretation. Direction and significance may stay; do not restate the specific result values. Literature numbers that are not this study's results may still appear when contrasting prior work. Every Introduction aim/hypothesis must be answered here (finding, limitation, or explicit deferral); QC: `05_manuscript/qc/style-qc/scorecards.md` § Discussion scorecard / LOG-5; Style QC `QCV-NUM-4`.
 
 Do **not** compress Discussion by page quota (no “cut to 1.5 pages”). Length follows the word band and content need.
 
-1. Key findings — **no citations, no result numbers**.
-2. One block per finding — new literature; still no copied AUCs.
+1. Key findings — **no citations**; do not restate this study's result values (means ± SD, versus pairs, AUCs). A comparative conclusion (who is higher/lower, or no statistically significant difference) is enough; direction and significance may stay.
+2. One block per finding — new literature; still no copied AUCs from this study.
 3. Clinical application — **one** short use-case sentence. No disclaimer stack (*It is not a replacement… A high score should not…*).
 4. **Limitations: its own paragraph**, First… Second… Put label circularity **First** when a predictor is part of the endpoint. Facts only. No closer *rather than a ready clinical tool*. Prefer **no citations** in Limitations; a needed literature contrast belongs in the earlier literature-contrast block, not here (owner t1671u). Check the ordinals: `First` / `Second` / `Third` … must be sequential, complete, and in the actual sentence order; the count of ordinals must match the number of limitation sentences.
 5. **Conclusion** — 2-3 sentences; echo the objective; **no AUC / CI / *n***. If no external cohort exists, *A validation set is required* / *No validation set was available* go in a **Word comment only** — never in Conclusion, Limitations, Highlights, or Figure 1.

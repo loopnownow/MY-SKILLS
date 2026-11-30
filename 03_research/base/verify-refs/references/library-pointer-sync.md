@@ -51,3 +51,4 @@
 - 不编 DOI；抓不到记 `unchecked`，不写推测值。
 - `retraction_scan.py` 每轮必跑，命中即降级，不沿用上一轮的 PASS。
 - 语料 PDF 正文不抽，只核元数据与落点。
+- 禁止无理由静默跳过。六态里的 `NOT_APPLICABLE`（稿件无引用，见 `05_manuscript/qc/citation-audit-gate.md`）必须写入台账，不等于没查。输入（稿件引用清单或 bib）哈希变了，上一轮 `PASS` 作废，必须重跑。

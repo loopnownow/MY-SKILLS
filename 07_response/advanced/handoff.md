@@ -14,5 +14,5 @@ Style (letter): standing opener + disclaimer/未做-class rule live in `response
 
 ## Filename stems (standing)
 
-Response letter: `Response_<project-slug>_R<round>.<minor>.docx` (e.g. `Response_lxf_PP_R1.1.docx`). Token matches that round’s manuscript (R after reviews). Same family as `Manuscript_` / `Comments_` / `Supplementary_`. Rules SSOT → `{RULES}/project-ref-layout.md`.
+Response letter: `Response_<project-slug>_R<round>.<minor>.docx` (e.g. `Response_lxf_PP_R1.1.docx`). Token matches that round’s manuscript (R after reviews). Same family as `Manuscript_` / `Comments_` / `Supplementary_`. Before any reviewer comments exist, keep `V`; after comments arrive, open `R` — do not invent `R0`. New names use `R<round>.<minor>` with a dot (e.g. `R1.1`), not a historical hyphen (`R1-1`). Keep the three files as three files; do not merge comments and the response into one document. Rules SSOT → `{RULES}/project-ref-layout.md`.
 

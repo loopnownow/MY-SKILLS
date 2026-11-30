@@ -3,8 +3,12 @@
 _Radiology_ expects a structured Discussion, not a re-listing of Results.
 
 ## Pattern
-1. **Paragraph 1 — key findings (concise summary).** Restate, in words + the headline
-   numbers, what the study showed. No new data. This paragraph is expected first.
+1. **Paragraph 1 — key findings (concise summary).** Restate, in words, what the study
+   showed: a comparative conclusion (who is higher/lower, or whether there was a
+   statistically significant difference) plus the interpretation that belongs in this
+   paragraph. Do not recopy headline numbers, means ± SD, versus pairs, AUCs, or other
+   values already given in a table or in Results. Direction and significance may stay.
+   No new data. This paragraph is expected first.
 2. **Context / relation to prior work.** How findings agree/disagree with the literature and
    why; what is genuinely added (bounded — avoid "first" unless verifiable).
 3. **Mechanism / interpretation.** What the result means clinically/biologically; for
@@ -22,7 +26,9 @@ _Radiology_ expects a structured Discussion, not a re-listing of Results.
 `may / could reflect` (speculative). Match the verb to the evidence.
 
 ## Rules
-- Don't repeat Results figure-by-figure.
+- Don't repeat Results figure-by-figure, and don't recopy values already given in a
+  table or in Results. Write comparative conclusions and interpretation, not a pile of
+  result numbers. Direction and significance may stay.
 - Don't introduce new results or methods.
 - First paragraph: do not state negative or non-significant findings.
 - Limitations are not a disclaimer dump — they are an honest scope statement; reviewers

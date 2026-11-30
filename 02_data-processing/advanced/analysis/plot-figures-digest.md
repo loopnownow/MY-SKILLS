@@ -14,3 +14,4 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` (figures l
 - Do not silently switch figure fonts to Times New Roman “to match body”.
 - Flowchart (Figure 1) is **PDF-first** — owned by `draw-flowchart`, not this digest.
 - Do not invent counts or panel claims absent from Methods/Results.
+- An estimated DPI from a harvested bitmap is not a journal requirement; do not promote a one-off value (for example a 1118 dpi outlier) into a house default. Color words in a figure legend are not the same as bitmap RGB. Narrow decorative strips are not the figure and must not enter size or DPI statistics. Do not copy published images.

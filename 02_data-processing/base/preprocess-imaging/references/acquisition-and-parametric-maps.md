@@ -14,6 +14,13 @@ fitting (DKI / IVIM), radiomics feature extraction settings, or a DPABI/DPARSF b
   Mixing them produces two folders for the same patient.
 - Record the export date and converter version with the converted data.
 
+## Conversion, decompression, and LST-LPA
+
+- DICOM → NIfTI: `dicom2nifti.convert_directory(src, dst, compression=True, reorient=True)`. Skip a destination that already exists; do not silently overwrite.
+- `decompress_nii.py` in this lab has **inverted** `dry_run` semantics: the default run writes, and `--dry_run` is the preview. Confirm the flag meaning in the script header before a batch; do not assume `dry_run=True` is the default.
+- LST-LPA (SPM) batch needs a real MATLAB + SPM + LST installation, a writable output folder, and a pre-set `BIDS_FILTER` (sequence label). Do not start a batch with an empty filter or a missing toolbox path.
+- Do not hard-code machine-specific drive letters or hospital folder roots as skill defaults; pass them as parameters or environment values.
+
 ## DICOM series: group, then split
 
 - Group key = `SeriesInstanceUID`; ordering key = `SeriesNumber`; folder label = `SeriesDescription`.

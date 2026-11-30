@@ -53,3 +53,11 @@ imputed_cell = round(value, ndigits)
 ```
 
 Original non-missing cells **keep their values**. Off: `--no-align-decimals`.
+
+## File-ops cautions (export and batch)
+
+- Excel-origin Chinese CSV: read and write with `utf-8-sig` so a leading BOM does not become a column name.
+- Batch rename or copy: dry-run first, write only on an explicit apply; an empty `ALLOWED_PREFIXES` matches every file, so do not treat emptiness as a safety filter.
+- `if_exists="replace"` wipes a same-named table; say so in the log, and do not point it at a raw file.
+- MATLAB folder-name tables: `table(folderNames', …)` transposes a row vector into a column; confirm orientation before writing.
+- A column-name cleaning map must be saved; a median (or other) fallback must be logged. Do not silently fill.

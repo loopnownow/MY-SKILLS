@@ -6,6 +6,7 @@
 - [Response strategy summary](#response-strategy-summary)
 - [Internal/editor comment-response tracker](#internaleditor-comment-response-tracker)
 - [Reviewer-specific point-by-point letter anatomy](#reviewer-specific-point-by-point-letter-anatomy)
+- [House letter habits](#house-letter-habits)
 - [Revision cover letter anatomy](#revision-cover-letter-anatomy)
 - [Marked manuscript changes](#marked-manuscript-changes)
 - [LaTeX deliverables](#latex-deliverables)
@@ -127,6 +128,17 @@ Each reviewer-specific file must contain only that reviewer's comments and respo
 mention another reviewer, quote another report, disclose another recommendation, use another
 reviewer's IDs, or refer the reader to another response file. If multiple reviewers raise the same
 concern, repeat the complete answer in each relevant file.
+
+## House letter habits
+
+These sit beside the template above; they do not replace it.
+
+- Aim for about 1.5–3 paragraphs per comment (a measured house baseline, not a quota copied from a specific paper).
+- Keep a four-part skeleton visible: thanks → what was changed, with a location → the evidence → if nothing was changed, the reason.
+- Tighten with three cuts: drop repeated thanks, drop restated reviewer text after the verbatim comment block, and drop a second copy of a limitation already written once.
+- End the reply to a comment with one short concluding sentence (about 25 words or fewer).
+- Do not merge two comments into one reply. Keep terminology consistent with the revised manuscript.
+- A comment-level changelog may record `implemented` or `not implemented` plus a reason; "not implemented" without a reason is incomplete.
 
 ## Revision cover letter anatomy
 

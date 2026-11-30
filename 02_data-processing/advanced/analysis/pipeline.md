@@ -106,7 +106,9 @@ Validation modes keep the clinical meanings: default `lock_threshold` locks coef
 
 ## Run
 
-From the project folder, after the console or `settings.ini` is set:
+From the project folder, after the console or `settings.ini` is set.
+
+Settings pitfalls: `TRAIN_RATIO=1.0` fits and evaluates on the same rows — that is apparent performance on all data, not internal train/test validation, and must not be written up as such. Variables that define the grouping outcome stay in `FORCE_REMOVE_FEATURES` (or an equivalent forced-out list); leaving them in the model produces a circular AUC. Do not use `float(x or 0.7)`-style fallbacks that swallow a legitimate `0`.
 
 ```text
 python -m modules.pipeline
