@@ -39,6 +39,8 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | Soft-coding / dry-run / complexity ladder | `advanced/coding.md` |
 | Deep code QC standards (00 / G-CODE) | `qc/coding-qc.md` |
 | Raw table digit / smoothness QC | `advanced/table-signals.md` |
+| Pre-stats table hygiene (00 S2; no new gate id) | `qc/pre-stats-table-hygiene.md` |
+| Lab analyte range review (domain-gated; Hook C) | `advanced/lab-ref-review.md` |
 | Summary table -> subject-level synthetic rows (pooled-analysis input) | `advanced/restore-from-summary.md` |
 | Analysis route | `advanced/analysis/route.md` |
 | Analysis handoff | `advanced/analysis/handoff.md` |

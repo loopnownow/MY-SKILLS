@@ -13,6 +13,8 @@
 
 02 owns numbers, figures, and analysis scripts; it does not write IMRAD prose.
 
+Do not start formal tests until the pre-stats hygiene ledger exists and 00 S2 has completed, or the packet is documented `NOT_APPLICABLE` (`../../qc/pre-stats-table-hygiene.md`; see `base/stats-analysis`). Lab analyte columns: `../lab-ref-review.md`.
+
 ## Note
 
 Capability bodies for 02 fine ids live in `02_data-processing/base/` (merged 2026-10-17). 02 advanced top layer stays route/handoff + true advanced lab files. Fine IDs unchanged.

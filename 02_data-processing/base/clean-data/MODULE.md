@@ -4,7 +4,7 @@ domain: "02_data-processing"
 trigger: ["Excel", "CSV", "临床数据", "表头", "缺失值", "ID", "队列"]
 inputs: ["clinical_table"]
 outputs: ["qc_notes", "analysis_ready_table"]
-quality_control: "headers; missingness inventory; unique patient ID; patient-level split"
+quality_control: "headers; missingness inventory; unique patient ID; patient-level split; pre-stats structural hygiene"
 owner: "02_data-processing/base/clean-data/MODULE.md"
 ---
 
@@ -45,13 +45,19 @@ Optional but usual: site, timepoint, visit date, exclusion flag. Group-stratifie
 3. **Missingness inventory before imputing**: columns with NA, total missing cells, block vs scattered; missing rate first, cause second (a fixable block layout is not missing data).
 4. **ID pass**: unique at the declared unit; duplicates stop and are resolved, never averaged; joins on ID (+timepoint), never row index; name alone is never a key.
 5. **Split / leakage pass**: split patients, not rows/lesions/slices; after the split, every data-dependent step fits on training only; validation means external.
-6. **Write the QC note** (shape, dtypes, missingness table, ID verdict, split verdict), then hand off: fill/outliers → `impute/`; modelling → `02_data-processing`.
+6. **Pre-stats structural hygiene review** (required before `stats-analysis`, on the analysis-ready clinical table): extend the missingness inventory already taken in step 3 — do not start a second missingness system; in the same pass, inventory implicit missing tokens such as 未查 / 空 / `.`. Check column format uniformity (one column, one dtype / unit / codebook: mixed number/text, mixed date formats, units written inside cells). Flag only structurally impossible values (negative age, a proportion >100%, impossible dates). Do not cite concrete laboratory reference intervals in base (no ALT / Hb cutoffs here; lab analyte range review is advanced + `{lib_root}\lab-ref-ranges\`). Write an evidence table into the workspace review ledger (column, issue type, n/examples, blocking or not). Do not silently impute, drop rows, or coerce types to tidy the table. Do not self-declare "QC passed".
+7. **Write the QC note** (shape, dtypes, missingness table, ID verdict, split verdict, hygiene evidence table + ledger pointer), then hand off the table + note to 00 S2. Fill/outliers → `impute/`; formal tests wait on 00 S2 (see `stats-analysis`).
+
+Workspace review ledger (t2438u; this is not the cleanup ledger below): keep it in the project workspace (default `ref/review/pre-stats-hygiene-ledger`, table or TSV; do not pre-create an empty file). Do not re-review data already reviewed in that ledger. If there has been manual correction, re-review only the corrected portion.
 
 ## Constraints (never)
 
 - **No LASSO / paper model fitting** here — preparation only.
 - **No HIS login** and no hospital-system passwords, tokens, or VPN secrets in this pack or in table files.
 - Never invent or "repair" a missing value, ID, or cohort membership to make the table tidy.
+- Never silently impute, drop rows, or coerce types during the pre-stats hygiene review to tidy the table.
+- Never self-declare that hygiene or QC has passed; 00 loads `02_data-processing/qc/pre-stats-table-hygiene.md` at Gate (S2). Specialists do not self-invoke `qc/`.
+- Do not re-review data already reviewed in the workspace hygiene ledger; after a manual correction, re-review only the corrected portion.
 - Never force a person onto every row; the person-ID column may legitimately be NULL in most sheets.
 - Never drop or fill columns on a modeller's NA threshold here; that decision belongs to the modelling pipeline.
 - Never treat imaging `data.md` as this fine id's body.
@@ -59,8 +65,8 @@ Optional but usual: site, timepoint, visit date, exclusion flag. Group-stratifie
 
 ## Output and handoff
 
-- Analysis-ready table + short QC note: sheet/shape/dtypes, header verdict, units, missingness table (block vs scattered), ID uniqueness, split semantics.
-- Handoff: missing/outlier implementation → `clean-data` `impute/`; radiomics/leakage audit on feature matrices → `stats-analysis`; imaging I/O + availability statements → `preprocess-imaging`; reporting checklists → `05_manuscript/qc/check-reporting/`.
+- Analysis-ready table + short QC note: sheet/shape/dtypes, header verdict, units, missingness table (block vs scattered), ID uniqueness, split semantics, pre-stats hygiene evidence table and workspace ledger pointer.
+- Handoff: table + hygiene note to 00 S2 (`02_data-processing/qc/pre-stats-table-hygiene.md`); missing/outlier implementation → `clean-data` `impute/`; formal tests → `stats-analysis` only after that S2 pass (or a documented `NOT_APPLICABLE`); radiomics/leakage audit on feature matrices → `stats-analysis`; imaging I/O + availability statements → `preprocess-imaging`; reporting checklists → `05_manuscript/qc/check-reporting/`. Lab analyte range review is not in base: see `02_data-processing/advanced/lab-ref-review.md` + `{lib_root}\lab-ref-ranges\`.
 
 ## Disk and ledger cleanup loop
 

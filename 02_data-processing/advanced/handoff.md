@@ -20,3 +20,5 @@ Loopnow owns **02 execution** (clean, extract, imaging QC, soft-coding scripts, 
 ## Note
 
 Capability bodies for 02 fine ids live in `02_data-processing/base/` (pilot 2026-10-17). 02 advanced top layer stays route/handoff + true advanced files above.
+
+After an analysis-ready clinical table, 00 S2 runs `qc/pre-stats-table-hygiene.md` before formal tests (specialists do not self-invoke `qc/`). When lab analyte columns exist, review them in `lab-ref-review.md` against `{lib_root}\lab-ref-ranges\` (detect only; never auto-rewrite).

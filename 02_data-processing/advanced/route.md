@@ -14,8 +14,11 @@
 2. Clinical / HIS / pathology **extraction** -> `extract.md`
 3. Soft-coding / dry-run / refactor / complexity ladder -> `coding.md`
 4. Deep code QC (Critical/Required/Optional) -> `../qc/coding-qc.md`
-5. Raw numeric table digit / smoothness signals -> `table-signals.md`
+5. Raw numeric table digit / smoothness signals -> `table-signals.md` (not structural hygiene; that stays `clean-data` + 00 S2)
 6. Cooperation / raw->analysis-ready boundary -> `handoff.md`
 7. Summary table -> subject-level **synthetic** rows (pooled-analysis input; two precisions) -> `restore-from-summary.md`
+8. Lab analyte range review, only when lab columns exist -> `lab-ref-review.md`
+
+00 S2, not this load order, runs `../qc/pre-stats-table-hygiene.md`. Do not self-invoke `qc/`.
 
 **Seat:** Loopnow owns 02 execution. Modeling / feature selection / NHST stay in 02 -- `analysis/route.md` + `analysis/pipeline.md`.

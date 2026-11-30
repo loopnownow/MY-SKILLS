@@ -14,6 +14,8 @@ Raw measurement table QC signals: leading-digit distribution, terminal-digit pre
 - Not the retired `skill-harvest/qc/` / MY-RULES `{RULES}\skills.md` (skill-evolution)
 - Not `preprocess-imaging`
 - Reported stats consistency → `02_data-processing/qc/report-checks.md`
+- Structural hygiene (missingness inventory, dtype/format uniformity, impossible values) → `base/clean-data` + `02_data-processing/qc/pre-stats-table-hygiene.md`
+- Lab reference-interval review → `02_data-processing/advanced/lab-ref-review.md` (Hook C / UU-4); not this file
 - No vendored checker scripts in this pack; Loopnow/Build may implement runners later
 
 ## Upstream (links only)

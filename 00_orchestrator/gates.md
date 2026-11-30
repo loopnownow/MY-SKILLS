@@ -187,3 +187,15 @@ Compose with existing Assurance contract soft section above; no new `G-*` ids.
 
 Pre-stats design lock: `ref/design-study.md` must exist, and `ref/design-lock.md` (`DESIGN_LOCK`) must be owner-accepted before formal statistics. If missing or unaccepted, stop and do not run **G-STATS**; responsible seat is 03 (`design-study`) until the owner accepts. No new gate id.
 
+### Pre-stats table hygiene (00 S2; no new gate id)
+
+Standard: `02_data-processing/qc/pre-stats-table-hygiene.md`. No new `G-*` id.
+
+| | |
+|---|---|
+| **When** | After `clean-data` and before `stats-analysis`, on clinical / tabular data that need structural hygiene. Imaging-only or score-only tables with no clinical lab/tabular hygiene need may be `NOT_APPLICABLE` (document the reason). |
+| **Pass** | The workspace review ledger and hygiene evidence table exist, or the packet is documented `NOT_APPLICABLE`. 00 S2 has recorded PASS / WARN / FAIL / UNVERIFIABLE / `NOT_APPLICABLE` (never a silent PASS). Missingness inventory, dtype/format uniformity, and structural plausibility flags have been reviewed; no silent repairs; ledger do-not-re-review / re-review-corrected-only rules respected. |
+| **Fail →** | 02 Loopnow / `clean-data` repairs. Do not start formal tests, and do not run **G-STATS**, until this pass completes or is documented `NOT_APPLICABLE`. |
+
+This gate does **not** compare values to laboratory reference intervals. Lab-RI review stays on the existing soft-check contract (`{lib_root}\lab-ref-ranges\qc\gate-hooks.md`, Hook C / UU-4) plus `02_data-processing/advanced/lab-ref-review.md`: detect only, never auto-rewrite numbers. After the 2026-11-29 path cutover, live roots are `{lab_root}` at `D:\MyProjects` and `{lib_root}` at `D:\MyProjects\_Library`. Official digest: `03_research/advanced/references/lab-ref-method-digest.md` already points to `{lib_root}\lab-ref-ranges\`.
+

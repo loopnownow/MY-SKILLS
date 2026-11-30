@@ -14,5 +14,6 @@ First-pass stats/figures stay in `base/` (contracts) and `advanced/analysis/` (p
 | `ml-experiment-checklist.md` | ML ablation / baseline / seed minima (AutoResearchClaw distill; domain-gated) |
 | `uncertainty-units-minima.md` | Units / ± meaning / plausibility soft-checks (K-Dense distill; no runtime) |
 | `method-validation-gate.md` | Analytical method-validation pass/fail (domain-gated; default `NOT_APPLICABLE` for imaging-ML) |
+| `pre-stats-table-hygiene.md` | **00 S2**, after `clean-data` / before `stats-analysis` — structural hygiene on clinical tables (no new gate id; lab RI is advanced + Hook C) |
 
 Capability packs that stay in `base/` (e.g. `base/preprocess-imaging`) are not QC standards and are not listed here.
