@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-01 t2487u / t2488u: harvest 1.9 — destination classes align with live _Library folders; absorb into skills or the library first, then 抽完即搬; glossary may dest to glossary. Results: do not restate tabled values; write who is higher/lower (P = …) or no statistically significant difference; parentheses keep only the p-value. Style QC adds QCV-NUM-3 (soft).
+
 - 2026-12-01 t2479u: harvest 1.8 — owner mark is A only (drop live Adm harvest wording; do not rewrite existing w:author); after extraction is complete, move the round folder (抽完即搬). Style QC deepened with medicalized Abstract / Introduction / Methods scope, number-density, modifier, and tense/voice checks (no CV thresholds). Study-type gains an optional argument-route field; Aitor-format gets writing-prep pointers only.
 
 - 2026-12-01 t2478u: family-db live path is only `{RAW}\Family\<family>\_PHI\<family>db`; the pre-Family layout is retired and is not an alternate live path.
