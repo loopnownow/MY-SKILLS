@@ -3,7 +3,7 @@ name: "harvest"
 routable: false
 status: internal-harvest-body
 domain: "00_orchestrator"
-description: "Harvest how-to extraction: authorization gate, H1-H4 triage, three buckets, evidence, intake QC, destination routing. After extraction is complete, move the round folder (抽完即搬)."
+description: "Harvest how-to extraction: authorization gate, H1-H4 triage, three buckets, evidence, intake QC, destination routing. Absorb into skills or the library first, then move the round folder (抽完即搬)."
 owner: "00_orchestrator/harvest/SKILL.md"
 ---
 
@@ -13,8 +13,8 @@ Turn an authorized source into **how-to drafts**, route each draft to its one au
 This body owns the harvest procedure only. Rules, the skill tree, `{doc_root}` and `_DataBase` each keep their own
 SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their steward.
 
-- `extract ≠ promote`: extraction writes drafts only. Only the owner saying 「进skills」 may change live skills.
-- `抽完即搬`: after extraction and intake QC are complete, move the round working folder from `{DEL}\harvest-park\rounds\<round>\` to `{DEL}\harvested\rounds\<round>\`, and record the left date and harvested path on the ledger row. This is part of harvest, not a later owner-named closeout. Harvest still does not empty `{DEL}`, and does not move, rename, delete, or ingest any other tree (project closeout stays in `{RULES}\zone-projects.md`).
+- `extract ≠ promote`: extraction writes drafts only. Only the owner saying 「进skills」 may change live skills, and only 「进库」 or 「放 _Library」 may write durable entries into `{doc_root}`.
+- `抽完即搬`: absorb into skills or `{doc_root}` first, then move the round working folder from `{DEL}\harvest-park\rounds\<round>\` to `{DEL}\harvested\rounds\<round>\`, and record the left date and harvested path on the ledger row. Extraction and intake QC alone are not enough to move the folder. 待定 stays in the live harvest-park until a destination is assigned and absorbed. Harvest still does not empty `{DEL}`, and does not move, rename, delete, or ingest any other tree (project closeout stays in `{RULES}\zone-projects.md`).
 - 00 keeps scheduling, routing, gates and the round review; this body holds the extraction how-to and the
   intake gates.
 
@@ -24,7 +24,7 @@ SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their st
 |---|---|
 | Same-turn authorization | the owner named this round, this source, and this track set in the current turn |
 | Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase\Family` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
-| Not other closeout | no byte move, rename, delete, or warehouse ingest except the post-extract 抽完即搬 of this round folder |
+| Not other closeout | no byte move, rename, delete, or warehouse ingest except the post-absorb 抽完即搬 of this round folder |
 | No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **A** comments and tracked changes may be harvested (marks only). Bot-named marks are not owner harvest. The owner confirmed previously processed **A** marks are the owner. Do not newly write **Adm**. Do not rewrite existing `w:author` values |
 
 `archived` is read-only by default: extracting from the cold store also needs the same-turn name. A lifecycle
@@ -44,9 +44,9 @@ Owner rule: `{RULES}\zone-docs.md` §1（H1–H4）. Classify the batch first; o
 
 Repeatedly used, functionally similar one-off scripts are harvest objects (H1): extract the reusable procedure, interface and traps, and propose them to MY-CODES. Do not class them as H2 just because they were written or filed as one-offs. A truly single-use patch remains H2.
 
-Reusable how-to with no live fine id is parked as 待定, not classed H2 and discarded. A 2026-11-13 follow-up
-round treated no-fine-id as H2 (wrong). A later round correctly parked a glossary with no live fine id as
-待定. Do not invent a fine id (including a `vocab` id) to force a home; that glossary stays 待定.
+Reusable how-to with no live fine id and no ready destination class is parked as 待定, not classed H2 and discarded. A 2026-11-13 follow-up
+round treated no-fine-id as H2 (wrong). Do not invent a fine id (including a `vocab` id) to force a home.
+Glossary entries that were previously parked as 待定 for lack of a `vocab` fine id now dest to the live `{doc_root}\glossary` folder. Writing still needs 「进库」 or 「放 _Library」.
 
 ## 3 Tracks
 
@@ -55,8 +55,26 @@ Harvest organization is not fine-id-only. A draft sits on a **track** that is on
 | Track | What it is |
 |---|---|
 | Live fine id | one of the current fine ids (today 22; `{SKILLS}\00_orchestrator\registry.yaml`). Never invent a fine id. |
-| Destination class | a rules / docs / codes class: library contracts, taxonomy or layout, or reusable scripts. These go to `{RULES}`, `{doc_root}`, or `{code_root}` by destination; they do not have to be forced into a fine id first. |
-| 待定 | reusable how-to that has no live fine id and no ready destination class. Park it as 待定. This is not H2 and must not be discarded for lack of a fine id. |
+| Destination class | a rules / library-folder / codes class. Live `{doc_root}` folders are listed below. These go to `{RULES}`, `{doc_root}`, or `{code_root}` by destination; they do not have to be forced into a fine id first. |
+| 待定 | reusable how-to that has no live fine id and no ready destination class. Park it as 待定 (it stays in the live harvest-park until a destination is assigned and absorbed). This is not H2 and must not be discarded for lack of a fine id. |
+
+Live `{doc_root}` destination folders (do not invent a fine id to match them):
+
+| Folder | Role as a harvest destination |
+|---|---|
+| `ethics` | durable ethics entries (for example approved filings) |
+| `glossary` | durable glossary / writing-corpus entries |
+| `graduate` | durable graduate-training entries |
+| `journals` | journal pool and submission priors |
+| `lab-ref-ranges` | laboratory reference ranges |
+| `lit-bank` | bibliographic bank |
+| `references` | full-text reference store |
+| `scanner-registry` | scanner registry |
+| `templates` | blank ethics / SCI skeletons, checklists, gold samples, brand |
+| `test` | QC rules and checks only; not a drop for general extracts |
+| `harvest` | ledger and standard only (`LEDGER.tsv`, `HARVEST-STANDARD.md`); not a drop for extracts |
+
+A draft may go to both a fine id (the method) and a library folder (the durable entry). Writing into `{doc_root}` or live skills still requires the owner to say 「进库」 / 「放 _Library」 or 「进skills」.
 
 One source may feed many tracks: split by track, never paste the whole text into every track. Cross-cutting
 house rules that belong to a fine-id seat go to that seat's `advanced/`; pure policy goes to `{RULES}`.
@@ -96,7 +114,7 @@ gets three buckets.
 Run these before handing the round to 00 for review:
 
 1. Authorization recorded in the round index (who, when, source, tracks).
-2. After extraction is complete, the only permitted byte move is this round folder to `{DEL}\harvested\rounds\<round>\` (抽完即搬). The run must not empty `{DEL}` or move any other tree.
+2. Do not move the round folder to `harvested` at intake QC. 抽完即搬 is permitted only after the authorized absorb into skills or `{doc_root}` (or an approved rules / codes destination) is done. 待定 stays in the live harvest-park until a destination is assigned and absorbed. The run must not empty `{DEL}` or move any other tree.
 3. PHI / PII free: drafts and round files carry no patient identifiers, ethics material, or unpublished bodies.
 4. Three buckets present for every claimed track (fine id, destination-class, or 待定).
 5. Evidence recomputable from `evidence/`.
@@ -111,8 +129,8 @@ route and the close. Nothing is absorbed before that review.
 | Draft is | Destination | Gate |
 |---|---|---|
 | a cross-skill rule, a gate, or a hard contract | `{RULES}`, by PR | owner approves the PR; this skill only proposes |
-| a reusable method for one fine id | `{SKILLS}`, as a thin digest or `bank-*.md` | owner says 「进skills」, then a PR |
-| a library-shape or database criterion | `{doc_root}\STRUCTURE.md`, `{doc_root}\test`, or `_DataBase` (root note, `_PHI` readme) | separate write authorization |
+| a reusable method for one fine id | `{SKILLS}`, as a thin digest or `bank-*.md` (the same draft may also dest to a library folder) | owner says 「进skills」, then a PR |
+| a durable library entry, or a library-shape / database criterion | the matching live `{doc_root}` folder in §3 (not `harvest\`); `{doc_root}\STRUCTURE.md` or `_DataBase` (root note, `_PHI` readme) when it is a shape or criterion | owner says 「进库」 or 「放 _Library」; `test\` takes QC rules and checks only |
 | a data body | its own SSOT | never into harvest, skills, or rules |
 | nothing reusable | discard; remaining bytes go to `harvested` | three checks, then `MOVED.tsv` |
 
@@ -153,13 +171,13 @@ An H3 batch that a live report, handoff, or rule still cites by literal path is 
 records `keep_due_to`. A batch already promoted is not harvested again: add a ledger row and an
 「已 promote」destination only.
 
-After extraction and intake QC are complete, move the working directory from `{DEL}\harvest-park\rounds\<round>\` to
-`{DEL}\harvested\rounds\<round>\` (抽完即搬). Record the left date and the harvested path on the ledger row at that time.
-Promoting a round still updates `{doc_root}\harvest\LEDGER.tsv` and the destinations only, and still waits for the
-owner to say 「进skills」 or to approve a rules / docs / codes destination. Promote does not itself move other trees,
-and must not empty `{DEL}`. The ledger row records round / date / source / tracks / promote PR / left date /
+After the authorized absorb is done (owner 「进skills」 or 「进库」 / 「放 _Library」, or an approved rules / codes destination), move the working directory from `{DEL}\harvest-park\rounds\<round>\` to
+`{DEL}\harvested\rounds\<round>\` (抽完即搬). Extraction and intake QC alone are not enough to move the folder. 待定 stays in the live harvest-park until a destination is assigned and absorbed. Record the left date and the harvested path on the ledger row at that time.
+Promoting a round still updates `{doc_root}\harvest\LEDGER.tsv` and the destinations, and still waits for the
+owner to say 「进skills」 or 「进库」 / 「放 _Library」, or to approve a rules / codes destination. After that absorb is done, then 抽完即搬. Promote does not itself move other trees,
+and must not empty `{DEL}`. Items already in `{DEL}\harvested` that were not absorbed into skills or `{doc_root}` should still be absorbed (H1 how-to only). Do not treat `_keep-do-not-purge` as a harvest drop, and do not auto-ingest H2, PHI, data tables, pictures, or database dumps. The ledger row records round / date / source / tracks / promote PR / left date /
 `{DEL}` path / owner wording / retro. Put the recomputable evidence summary in the PR description when promoting.
-After the content has entered rules or skills, the owner may delete these round directories.
+After the content has entered rules, skills, or `{doc_root}`, the owner may delete these round directories.
 
 PHI / PII, name lists, image binaries, HIS scrape scripts, and unpublished full texts are H2: leave a
 decision row in `MANIFEST.tsv`, do not extract them.
@@ -193,8 +211,8 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 5. Never present an LLM hypothesis as lab practice.
 6. No mirror snapshots, no second evolution log, no fifth knowledge base.
 7. A round with no `evidence/` is not a finished round.
-8. 待定 is not H2: reusable how-to with no live fine id is parked as 待定, not discarded. Do not invent a fine id to force a home.
-9. After extraction is complete, move the round folder to `{DEL}\harvested\rounds\` (抽完即搬). Promote updates the ledger and destinations only. Do not empty `{DEL}` or invent closeout of other trees.
+8. 待定 is not H2: reusable how-to with no live fine id and no ready destination class is parked as 待定, not discarded. Do not invent a fine id to force a home. Glossary now dests to `{doc_root}\glossary`.
+9. Absorb into skills or `{doc_root}` first, then move the round folder to `{DEL}\harvested\rounds\` (抽完即搬). Extraction and intake QC alone are not enough. 待定 stays in harvest-park until dest and absorb. Promote updates the ledger and destinations and still needs 「进skills」 or 「进库」. Do not empty `{DEL}` or invent closeout of other trees.
 
 ## 11 Pointers
 
@@ -220,3 +238,4 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 - 1.6 (2026-11-29, t2378u): tracks are a live fine id, a destination class, or 待定 (not fine-id-only). 待定 is not H2. Family extract scope includes contracts, QC/how-to, readmes, schema notes, and reusable scripts (still no identity DBs, dict rows, measured values, or PHI). Promote updates the ledger and destinations; moving the round folder is closeout and waits for the owner. Script deposit is `tools\<group>\`. Ledger path is `{doc_root}\harvest\LEDGER.tsv`.
 - 1.7 (2026-11-30, t2445u): corrects 1.3 / t155u. First-class owner harvest going forward is author **A**, plus historical **Adm**. Helper comments and Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`); local DeepSeek / Cline use `DSH` / `Cline`; do not harvest those as owner corrections, and do not write **Adm** on new edits. Files written under the old convention (before t2445u) may still store helper marks as **A**; do not rewrite existing `w:author` values, and do not blindly treat every historical **A** as the owner — review those cases.
 - 1.8 (2026-12-01, t2479u): owner harvest mark is **A** only. Drop live **Adm** harvest wording; do not newly write **Adm**; do not rewrite existing `w:author` values. The owner confirmed previously processed **A** marks are the owner, so the 1.7 helper-trace caveat is withdrawn. 抽完即搬: after extraction is complete, move the round folder to `{DEL}\harvested\rounds\`; this overrides 1.6 “promote ≠ closeout / do not auto-move the folder”. Promote still updates the ledger and destinations only, and still needs 「进skills」. Do not empty `{DEL}` or move other trees.
+- 1.9 (2026-12-01, t2487u): destination classes align with live `{doc_root}` folders (ethics, glossary, graduate, journals, lab-ref-ranges, lit-bank, references, scanner-registry, templates). `test` takes QC rules and checks only; `harvest` is ledger and standard only, not an extract drop. Do not invent a fine id. Glossary may dest to `glossary` (no `vocab` fine id). A draft may go to both a fine id and a library folder. Writing still needs 「进skills」 or 「进库」 / 「放 _Library」. 抽完即搬 is refined: absorb first, then move the round folder; this overrides 1.8 “move after extraction and intake QC”. 待定 stays in harvest-park until dest and absorb. Items already in `{DEL}\harvested` that were not absorbed should still be absorbed (no auto-ingest of H2 / PHI / data tables / pictures / database dumps; `_keep-do-not-purge` is not a harvest drop). Do not empty `{DEL}` or move other trees.

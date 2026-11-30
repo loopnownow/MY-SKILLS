@@ -23,19 +23,29 @@ Past tense, quantitative, claim-first. Build an evidence ladder, not a lab diary
 - **Figure legends read the Methods boxes:** collection period and screened n, inclusion
   beside exclusion, included patients with both group counts, training and test sets on one
   row, and a validation set only when Methods states an external cohort.
-- Numbers carry the message: estimate + CI + n; don't say "significantly higher" without the
-  value and test.
+- Do not restate results already shown in a table (for example do not repeat
+  `(43.35±14.05 versus 44.93±11.72)` in the prose). For a tabled comparison, write who is
+  higher or lower than whom, with the *P* value only, e.g. `X was higher than Y (P = 0.542)`,
+  or write that there was no statistically significant difference. Parentheses should keep
+  only the *P* value, e.g. `(P = 0.542)`.
+- If a result is not in a table, necessary numbers may still appear in the text (estimate +
+  CI + n as needed). Do not ban all numbers in Results — only avoid duplicating values the
+  table already reports.
+- Don't say "significantly higher" (or lower) without a test; when the comparison is already
+  in a table, the direction plus `(P = …)` is enough.
 - Don't interpret here (save meaning for Discussion); don't introduce methods here.
 - Match every Results number to a table/figure or the text — no orphan numbers; no number in
   text that contradicts a table.
-- Report exact p (`P = .03`); reserve `P < .001`.
+- Report exact p (`P = .03` or `P = 0.542`, following the confirmed venue and house
+  decimals); reserve `P < .001`.
 
 ## Reporting sentence patterns
 - *"Of 412 eligible patients, 98 were excluded ([reasons]), leaving 314 ([demographics])."*
 - *"The model achieved an AUC of 0.88 (95% CI: 0.84, 0.92) on the internal test set and 0.85
   (95% CI: 0.79, 0.90) on the external cohort."*
-- *"Sensitivity exceeded that of the radiologists (0.91 vs 0.82; difference 0.09; P = .01,
-  McNemar)."*
+- *"Sensitivity was higher than that of the radiologists (P = .01)."* (values already in a
+  table). If those values are not in a table, the estimate, difference, and test may still
+  appear in the text.
 
 ## Common failures
 Interpretation creep; missing CIs; unpaired test on paired data; per-lesion stats treated as

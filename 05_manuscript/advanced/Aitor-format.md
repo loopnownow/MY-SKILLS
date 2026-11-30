@@ -239,8 +239,8 @@ Subtitles: **12 pt bold, left, no indent.**
 - `Binary percentages in Table 1 follow the results and do not name the displayed level in every row.`
 Two separate sentences. Never glue them as `Figure 1 Binary percentages…`.
 
-Group comparisons: direction (positive vs negative) then `(P = x)` only.
-Do not write `(median 49.00 versus 55.00 years, P = 0.002)`.
+Group comparisons: write who is higher or lower than whom, then `(P = x)` only; or write that there was no statistically significant difference.
+Do not restate tabled values such as means ± SD or a versus pair in the prose (for example do not write `(43.35±14.05 versus 44.93±11.72)` or `(median 49.00 versus 55.00 years, P = 0.002)`). Parentheses should keep only the *P* value, e.g. `(P = 0.542)`. If a result is not in a table, necessary numbers may still appear in the text.
 
 **Table 1** = **training versus test** wide table (group columns under each split, with split-wise *P*). This is the main baseline table.
 Do **not** put the pipeline all-data dump (single-cohort only, no split) as Table 1. A positive-versus-negative all-data table, if kept, is supplementary — not Table 1.

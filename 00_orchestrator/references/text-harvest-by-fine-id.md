@@ -1,6 +1,6 @@
 # text-harvest-by-fine-id
 
-**Standing (2026-11-29, t2378u):** harvest tracks are not fine-id-only. A draft may sit on a live fine id, a rules / docs / codes destination class, or 待定 (procedure: `00_orchestrator/harvest/SKILL.md` §3). This file remains the thin card for **fine-id** tracks. Reusable how-to with no live fine id is 待定, not H2. Do not invent a fine id.
+**Standing (2026-12-01, t2487u; updates t2378u):** harvest tracks are not fine-id-only. A draft may sit on a live fine id, a destination class (rules / live `{doc_root}` folders / codes), or 待定 (procedure: `00_orchestrator/harvest/SKILL.md` §3). This file remains the thin card for **fine-id** tracks. Reusable how-to with no live fine id and no ready destination class is 待定, not H2. Do not invent a fine id. Glossary may dest to `{doc_root}\glossary`. A draft may also dest to a library folder.
 
 **Standing (2026-10-23, 城城):** when the owner gives free-form text to harvest onto a fine-id track, classify by **fine-ID** and extract only three buckets per track.
 
@@ -43,7 +43,7 @@ Optional add-on (does not replace the three buckets): `## candidates` — eviden
 
 1. For a fine-id track, resolve the fine-ID via `00_orchestrator` / skill tree (`NN_slug/base/<fine-id>/`). Never invent a fine id.
 2. One text → possibly many tracks; **split** — do not paste the whole text into every track.
-3. Draft under `{DEL}\harvest-park\` (prefer `<fine-id>-harvest.md` with the three bucket `##` headings for fine-id tracks). Do not treat `harvest\rounds` + `by-fine-id` as a live SSOT under `{doc_root}`. Absorb into skills only when the owner says 「进skills」 (promote into live skills) (**extract ≠ promote**). After extraction is complete, move the round folder to `{DEL}\harvested\rounds\` (抽完即搬). Promote still updates the ledger and destinations only.
+3. Draft under `{DEL}\harvest-park\` (prefer `<fine-id>-harvest.md` with the three bucket `##` headings for fine-id tracks). Do not treat `harvest\rounds` + `by-fine-id` as a live SSOT under `{doc_root}`. Absorb into skills only when the owner says 「进skills」, and into `{doc_root}` only when the owner says 「进库」 or 「放 _Library」 (**extract ≠ promote**). After that absorb is done, move the round folder to `{DEL}\harvested\rounds\` (抽完即搬). Extraction and intake QC alone are not enough. 待定 stays in the live harvest-park until dest and absorb. Promote still updates the ledger and destinations first.
 4. Drop sentences that fit no bucket for the claimed track (or park as owner triage notes). Reusable how-to with no live fine id is 待定, not dropped for lack of a fine id.
 5. Never harvest ethics/PHI, full grant/manuscript bodies, or `_code` `.py` trees into skills.
 6. Success cases default into bank; AI hypotheses never auto-change runtime. Dispatch and regression four questions → `00_orchestrator/harvest/SKILL.md`.

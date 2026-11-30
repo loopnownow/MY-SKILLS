@@ -33,7 +33,7 @@ do not restate the harvest steps here.
 
 ## Pointers
 
-- Harvest task flow: `00_orchestrator/harvest/SKILL.md` (extract ≠ promote; 抽完即搬 the round folder; harvest still ≠ project closeout)
+- Harvest task flow: `00_orchestrator/harvest/SKILL.md` (extract ≠ promote; absorb first, then 抽完即搬 the round folder; harvest still ≠ project closeout)
 - Collection standard: `{doc_skill_harvest}\HARVEST-STANDARD.md`
 - Rules gate: `{RULES}\skills.md` §3
 - Fine-id lane card: `00_orchestrator/references/text-harvest-by-fine-id.md`
