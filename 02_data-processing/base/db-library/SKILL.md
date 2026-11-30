@@ -4,7 +4,7 @@ domain: "02_data-processing"
 description: >
   _DataBase family library (SQLite) and loose-table merging: dedupe + align + merge
   same-project xlsx/xls/csv into <project>_merged_YYYYMMDD.xlsx, or load into
-  <family>\_PHI\<family>db; archives to <family>\__zip\<leaf>\ (in-archive tables
+  Family\<family>\_PHI\<family>db; archives to Family\<family>\__zip\<leaf>\ (in-archive tables
   unpacked into the db, non-table members stay with the archive; __zip hierarchy ≤2
   except the thesis branch __zip\thesis\<slug>\; no ethics/raw subfolders; do not
   create _thesis), live leaf keeps the five-file set (db, workbook, preview, map.csv, 目录说明.md), leaf raw packed per unit,
@@ -38,6 +38,6 @@ Hard pointers:
 
 ## 家族库两类
 
-- **有 PHI 的家族：** 照旧一 family 一 `<family>\_PHI\<family>db`，身份只落 `id` / `id_number`；PHI 永不下沉子库 `<slug>\<slug>db`。目标态路径在 `{RAW}\Family\<family>\`（现行盘面迁入前仍可能无 `Family\` 层；本批不搬）。家族库不留 `dict` 表，格式真源为 `{RAW}\Family\dict.db`。
+- **有 PHI 的家族：** 一 family 一 `Family\<family>\_PHI\<family>db`，身份只落 `id` / `id_number`；PHI 永不下沉子库 `Family\<family>\<slug>\<slug>db`。活路径只认 `{RAW}\Family\<family>\`；无 Family 层的旧根不是活布局。家族库不留 `dict` 表，格式真源为 `{RAW}\Family\dict.db`。
 - **无 PHI 的家族：** 不建 `id` / `id_number` 身份表，家族库只留 `meta` / `ref_project`（不留 `dict`）；家族级登记用**家族编码**（family code）+ `ref_project` 映射，子库在 `meta.family_code` 记录所属家族编码，跨库引用用家族编码而非 `family_uid`；`id` / `id_number` / `family_uid` 及依赖它们的 D24 / D27 / D54 / D63 / D75 只约束有 PHI 家族。
 - **`OTHERS` 按有 PHI 家族对待**（与 `{RULES}\zone-database.md` 一致）：`_PHI\OTHERSdb` 保留 `id` / `id_number`，PHI 不拆进子库；身份不合并到家族级。落点 / 库文件命名 / 门禁 → `{RULES}\zone-database.md`（「家族桶落点」「家族库 `_PHI`」）。

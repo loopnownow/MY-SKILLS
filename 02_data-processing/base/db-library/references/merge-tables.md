@@ -56,14 +56,14 @@ find "/d/MyProjects/_DataBase/<FAMILY>" -maxdepth 2 -type f \
 - `99_来源清单`：`文件 / 大小 / mtime / sha256_12 / 工作表 / 行数 / 列数 / 处理 / 目标sheet`。
 - 原样保留 sheet 只保单元格值——**不保公式 / 样式 / 列宽 / 合并单元格**（说明段必须写明；原貌靠 `.Del` 原件）。
 - 文件名 `<项目名>_merged_YYYYMMDD.xlsx`；项目名 = 叶 slug（无叶例外用家族名）。
-- 合并簿默认是**入库中间件**：入 `<family>\_PHI\<family>db`，入库后不留可读副本（Q5 默认）；只有用户点名交付才把现行工作簿留在叶内五件套中，并在 `目录说明.md` 写明交付口径。中间簿与源表同批落批次 staging，不落 `_DataBase`。
+- 合并簿默认是**入库中间件**：入 `Family\<family>\_PHI\<family>db`，入库后不留可读副本（Q5 默认）；只有用户点名交付才把现行工作簿留在叶内五件套中，并在 `目录说明.md` 写明交付口径。中间簿与源表同批落批次 staging，不落 `_DataBase`。
 
 ## 6 落盘 + 留痕
 
-1. 合并簿默认入 `<family>\_PHI\<family>db`；点名交付的现行工作簿留在叶内五件套中，其余散表不留。原件移 `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\`（保留相对路径）。
+1. 合并簿默认入 `Family\<family>\_PHI\<family>db`；点名交付的现行工作簿留在叶内五件套中，其余散表不留。原件移 `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\`（保留相对路径）。
 2. `*-MOVED-YYYYMMDD.tsv` 列：`from / to / bytes / sha256 / status`；移动后逐件复核 sha256（100% 通过才报完成）。
 3. 叶 / 家族 `目录说明.md` 末尾追加「## 散表归并（YYYY-MM-DD）」段：口径、重算文件数 / 大小、合并簿名 / 入库去向、台账指针；叶内收口为五件套，未入库例外写明原因。
-4. `_index.csv` note：`YYYY-MM-DD 散表归并 → <family>\_PHI\<family>db`（有点名交付副本时另注 `<叶>/<项目>_merged_YYYYMMDD.xlsx`）。
+4. `_index.csv` note：`YYYY-MM-DD 散表归并 → Family\<family>\_PHI\<family>db`（有点名交付副本时另注 `<叶>/<项目>_merged_YYYYMMDD.xlsx`）。
 5. `structure_check.py` 全门 PASS。
 
 **台账三种格式（都 TSV、无表头，勿混用列名）**：
@@ -89,4 +89,4 @@ find "/d/MyProjects/_DataBase/<FAMILY>" -maxdepth 2 -type f \
 | OC 根 | 13 表（10 酶标 + 2 金属 + 1 临床） | 6 sheets；818 孔 | 5 检测项 × 2 批次；`metal ion` 主表 ⊃ `Manganese, iron, calcium`；`Sheet2` 与主表数值有差（未并） |
 | PCOS/zar_PCOS3D | 5 表 | 8 sheets；主表 119 行 | 两表行序一致（Age 118/118 相等；BMI 差异仅四舍五入） |
 
-`MHE/ly_THESIS` 77 表已随 `MHE_AN` 家族库入库（`MHE_AN/_PHI/MHE_ANdb`：23 表入库 / 12 件跳过，压缩档原档现行盘面仍可能在 `MHE_AN/_thesis/ly_THESIS/`，目标落点 `__zip/thesis/<slug>/`，实体未搬）；整篇论文散件（色谱图 / 积分 / 行为学 / 免疫组化混放）后续按实验类型分桶再谈合并。
+`MHE/ly_THESIS` 77 表已随 `MHE_AN` 家族库入库（`Family/MHE_AN/_PHI/MHE_ANdb`：23 表入库 / 12 件跳过，压缩档原档现行盘面仍可能在 `MHE_AN/_thesis/ly_THESIS/`，目标落点 `__zip/thesis/<slug>/`，实体未搬）；整篇论文散件（色谱图 / 积分 / 行为学 / 免疫组化混放）后续按实验类型分桶再谈合并。

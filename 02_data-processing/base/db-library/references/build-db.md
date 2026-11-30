@@ -1,6 +1,6 @@
 # 家族库 SOP（build-db）
 
-适用：把一个 / 多个短码的表格数据收进家族 SQLite 库。**位置 `<family>\_PHI\<family>db`、一族一库、原件进 `{DEL}`** 是 RULES 契约（`{RULES}\zone-database.md`「家族库 `_PHI`」），本文件只讲 schema / 算法 / QA。
+适用：把一个 / 多个短码的表格数据收进家族 SQLite 库。**位置 `Family\<family>\_PHI\<family>db`、一族一库、原件进 `{DEL}`** 是 RULES 契约（`{RULES}\zone-database.md`「家族库 `_PHI`」），本文件只讲 schema / 算法 / QA。
 
 ## 1 硬约束
 
@@ -68,7 +68,7 @@ python tools/db-library/build_code_db.py --family MHE_AN --code ly --apply    # 
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --share-archives  # 档内表格解出入库（G13 待落地）
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --strict-leaf     # 叶内现行五件套门（G13 待落地）
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --from-originals  # 从 {DEL}/originals 重建
-python tools/db-library/verify_db.py --db "D:/MyProjects/_DataBase/MHE_AN/_PHI/MHE_ANdb"
+python tools/db-library/verify_db.py --db "D:/MyProjects/_DataBase/Family/MHE_AN/_PHI/MHE_ANdb"
 ```
 
 `--share-archives` / `--strict-leaf` 属 G13 待落地接口：当前 `tools/db-library/` 尚无这两个开关，落地前按 MODULE.md 的「解档 → 入库 → 档移 `__zip` → 解包树移 `{DEL}` → 记档 → 表映射」手工流程办。

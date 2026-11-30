@@ -25,9 +25,9 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 | 三类型判定：同构纵并 / 一簿多 sheet / 单件只改名 | 统计分析、建模、图 → `stats-analysis` / `model-evaluation` / `plot-figures` |
 | 去重三层（文件 sha → 整表重复/子集 → 行/实体） | 影像 DICOM / NIfTI 处理 → `preprocess-imaging` |
 | 合并成 `<项目名>_merged_YYYYMMDD.xlsx`（默认入库中间件 / 点名交付，不落叶根） | 压缩档原档入库（`_PHI` 放库 + 说明 + 可重建预览；档一律 `__zip`） |
-| 建 `<family>\_PHI\<family>db` + `目录说明.md`；叶内现行五件套（`<slug>db` / 现行工作簿 / 预览 / `map.csv` / `目录说明.md`） | 档内**非表格**件入库（随档留 `__zip`） |
+| 建 `Family\<family>\_PHI\<family>db` + `目录说明.md`；叶内现行五件套（`<slug>db` / 现行工作簿 / 预览 / `map.csv` / `目录说明.md`） | 档内**非表格**件入库（随档留 `__zip`） |
 | 单库化（多家族库 → 1 库，core-6t 结构）与库内修库（entity / 结果表 / PHI 整改）；单库切换门同批改 | 先切库后补门（绕过门禁）；库内语义级判断代替人工 QC |
-| 压缩档归档 `<family>\__zip\<leaf>\`；档内表格解出入库；解包树校验后移 `{DEL}` | 改 `_diseases.csv` / `_index.csv` 的**语义**（只按既有格式登记事实） |
+| 压缩档归档 `Family\<family>\__zip\<leaf>\`；档内表格解出入库；解包树校验后移 `{DEL}` | 改 `_diseases.csv` / `_index.csv` 的**语义**（只按既有格式登记事实） |
 | 叶内非表格 raw 按单元压档上收 `__zip\<leaf>\` | 删除原件（禁删；只移 `{DEL}`） |
 | 原件 → `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` + `*-MOVED-*.tsv` |  |
 
@@ -37,7 +37,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 2. **P1 判定** — 逐项目定处理类型；三层去重预判；列出「需开表核对」清单（版本簇、可疑重复）。
 3. **P2 构建（dry-run）** — 只写 `out/`，不动 `_DataBase`；先给用户看清单 / 抽样。
 4. **P3 校验** — 行数守恒、键唯一、缺失盘点、sha256 100%、`PRAGMA integrity_check`、抽样查询；档内表另核「档名 + 成员」映射可回溯。
-5. **P4 落盘** — 库落 `<family>\_PHI\<family>db`；压缩档移 `__zip\<leaf>\`（原档不进 `_PHI`、不留叶）；解包树校验后移 `{DEL}`；原件移 `{DEL}\...\originals\<code>\<family>\<leaf>\` + 台账；叶内收口为五件套并在 `目录说明.md` 记档→表映射；`_index.csv` note。
+5. **P4 落盘** — 库落 `Family\<family>\_PHI\<family>db`；压缩档移 `__zip\<leaf>\`（原档不进 `_PHI`、不留叶）；解包树校验后移 `{DEL}`；原件移 `{DEL}\...\originals\<code>\<family>\<leaf>\` + 台账；叶内收口为五件套并在 `目录说明.md` 记档→表映射；`_index.csv` note。
 6. **P5 收口** — `cd {doc_root} && python -B test/structure_check.py` 全门 PASS；批次报告 `<batch>-REPORT.md`。
 
 ## 契约驱动建库（与 P0–P5 并列）
@@ -72,7 +72,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 
 1. **解档** — 归档解到 `{DEL}\_by-function\<batch>\staging\_unpack\<leaf>\`（不就地解压、不解到 `_DataBase`）。
 2. **入库** — 档内表格按与散表相同的三层去重入库；`doc.rel_path` = 档在 `_DataBase` 下的相对路径 + `/<成员>`（例 `PHT/__zip/lmd_PHT.7z/PHT-data.xlsx`；论文档目标落点 `__zip/thesis/<slug>/...`（现行盘面在改挂前仍可能见 `_thesis`，实体未搬））；档内**非表格**件不入库。
-3. **档移 `__zip`** — 原档 → `<family>\__zip\<leaf>\`（自 `__zip` 起普通叶 ≤2 层）；学位论文 / 博士后 / 汇报稿原档目标落点 `<family>\__zip\thesis\<slug>\<文件>`（学位支为层级例外；勿再新建 `_thesis`；实体改挂待另点名）；伦理材料不进 `_DataBase`（见禁忌）。
+3. **档移 `__zip`** — 原档 → `Family\<family>\__zip\<leaf>\`（自 `__zip` 起普通叶 ≤2 层）；学位论文 / 博士后 / 汇报稿原档目标落点 `Family\<family>\__zip\thesis\<slug>\<文件>`（学位支为层级例外；勿再新建 `_thesis`；实体改挂待另点名）；伦理材料不进 `_DataBase`（见禁忌）。
 4. **解包树移 `{DEL}`** — 解包树逐件 sha256 与档内成员清单核对 100% 后，整树移 `{DEL}\_by-function\<batch>\unpack\`；不得在 `_DataBase` 任何层留解包副本。
 5. **记档** — 台账分行分记：`kind=archive`（档 → `__zip`）、`kind=table`（档内表 → `originals\<code>\<family>\__zip\<档相对路径>\`）；跳过件（库内同 sha / 两档互重）单列 skip 清单；readme 记「档 → 表」映射与跳过原因。
 6. **表映射** — 用 `doc.rel_path` 反查档名 + 成员；`__zip` 根 `目录说明.md` 记档清单（子层 / 件数 / MiB），叶 readme 记未入库例外。
@@ -95,7 +95,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 
 - 不得跳过去重直接拼；不得以 mtime 当新旧或去重依据（迁移刷新 mtime）。
 - 不得覆盖 / 删除源文件；原件只移 `{DEL}` 并留 sha256 台账。
-- 不得把压缩档原档入库；归档不进 `_PHI`、不留叶，一律 `<family>\__zip\<leaf>\`。
+- 不得把压缩档原档入库；归档不进 `_PHI`、不留叶，一律 `Family\<family>\__zip\<leaf>\`。
 - 不得就地解压：解包只到 `{DEL}` staging，校验后整树移 `{DEL}`，`_DataBase` 不留解包副本。
 - 叶内不得留散表 / 压缩档：入库后叶内现行五件套为 `<slug>db`、`<slug>.xlsx`、`<slug>-库预览.html`、`map.csv`、`目录说明.md`；未入库例外（PHI 花名册、模板、解析失败件）留叶并在 readme 写明原因，不另存副本。
 - `__zip` 普通叶层级 ≤2：`__zip\<leaf>\<文件>`；一级只 `<leaf>/` 与 `目录说明.md`（无叶家族可 `__zip\<family>/`，须登记例外）。学位支例外为 `__zip\thesis\<slug>\<文件>`；勿再新建 `_thesis`。伦理材料不落 `_DataBase`。
