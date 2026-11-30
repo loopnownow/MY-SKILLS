@@ -37,7 +37,7 @@ Report the comment count, anchor count, and paragraph/table counts in the delive
   neighbour (`…Hospital2025-02-262025K014`). Verify against the accepted full text, never
   per-run fragments.
 - Type an approval date or number only after reading it from the approval letter; if the
-  letter is missing, leave the slot and raise a comment (author **A**) with the question.
+  letter is missing, leave the slot and raise a comment (author = executing seat name) with the question.
 
 ## Insert / clean / repair lifecycle
 

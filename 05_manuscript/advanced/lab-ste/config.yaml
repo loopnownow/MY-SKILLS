@@ -141,7 +141,7 @@ comment_schema:
   multi_problem:
     max_sentences: 1
     conjunction_re: '(同时|以及|并且).{0,12}(未|缺|错|建议)'
-  word_author_field: "A"            # 实验室硬规则，本规范不改
+  word_author_field: "executing-seat-name"  # Aitor/Bai/Loopnow/Aitee/Victor/Lee; A is owner only. This spec does not set the field.
 
 # ---------------------------------------------------------------------
 # 7. 场景档案

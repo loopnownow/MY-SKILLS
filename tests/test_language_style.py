@@ -383,7 +383,7 @@ RETIRED_LAYER_FORMS = re.compile(
 BARE_AB = re.compile(r"\bA/B\b")
 KEEP_FORMS = re.compile(r"Voice A/B|A/B/C|Reviewer A/B/C")
 EXEMPT_LINES = re.compile(
-    r"retired|Workspace-A|author \*\*A\*\*|funding only|可资助|不予|优先|scoring", re.I
+    r"retired|Workspace-A|author \*\*A\*\*|executing seat name|funding only|可资助|不予|优先|scoring", re.I
 )
 AB_SUFFIXES = {".md", ".mmd", ".yaml", ".yml"}
 AB_SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "fixtures"}
@@ -391,7 +391,7 @@ AB_SKIP_FILES = {"VERSION.txt", "CHANGELOG.md"}
 
 
 class RetiredWorkspaceVocabulary(unittest.TestCase):
-    """Classes 1-3 of the A/B purge stay dead; Voice A/B and author A are keepers."""
+    """Classes 1-3 of the A/B purge stay dead; Voice A/B and owner author A are keepers."""
 
     def test_no_retired_ab_workspace_vocabulary(self) -> None:
         hits: list[str] = []

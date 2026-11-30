@@ -60,7 +60,7 @@ Distinguish what was observed, what was experimentally manipulated, and what is 
 
 ## Output (keep light)
 
-Record in a Word comment (author **A**) or the handoff note:
+Record in a Word comment (author = executing seat name) or the handoff note:
 
 ```text
 Study-type route

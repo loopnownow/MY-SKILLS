@@ -86,7 +86,7 @@ Numeric caps (words/sentence, passive ratio, etc.) live in parked `config.yaml` 
 
 #### Chinese manuscript-comment (稿面批注) five slots
 
-Moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author stays **A**.
+Moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author is the executing seat name (**A** is the owner only).
 
 #### Profiles (when to open the full SPEC)
 
@@ -101,4 +101,4 @@ Moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author stays **
 
 - de-AI load order: `route.md` → `05_manuscript/base/vocab/L1/ban-phrases.md` / `05_manuscript/base/vocab/L1/patterns.md` / `05_manuscript/base/vocab/L1/sci-overrides.md`
 - Voice / set / short sentence: `voice-portrait.md`
-- Comment delivery / author A: `06_review/advanced/word-edit.md`, `06_review/advanced/review.md` §0
+- Comment delivery / author = executing seat name: `06_review/advanced/word-edit.md`, `06_review/advanced/review.md` §0

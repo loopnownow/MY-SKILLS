@@ -26,9 +26,9 @@ One short row per main analysis or main aim. Leave a cell blank when it does not
 Aim / analysis | Methods locus | Results locus | Discussion locus | Prespecified or exploratory | Status
 ```
 
-Status is `aligned`, `mismatch`, or `awaiting data`. `awaiting data` means the real output is not in hand; it is a comment (author **A**), not a licence to invent numbers or analyses.
+Status is `aligned`, `mismatch`, or `awaiting data`. `awaiting data` means the real output is not in hand; it is a comment (author = executing seat name), not a licence to invent numbers or analyses.
 
-If the row is a mismatch: comment (author **A**), weaken the claim, or drop it. Never invent the missing method, step, or result to close the row.
+If the row is a mismatch: comment (author = executing seat name), weaken the claim, or drop it. Never invent the missing method, step, or result to close the row.
 
 ## Prediction, radiomics, and machine learning
 
@@ -46,7 +46,7 @@ Do not copy the production or gate checklists here. Split, leakage, and train-on
 
 1. Do not change a user-locked design or statistical plan so that the manuscript looks aligned.
 2. Do not invent an analysis or a result that was not performed.
-3. Do not write an unperformed step into Methods or Results for writing convenience. Missing steps stay comments (author **A**), or the claim is weakened or dropped.
+3. Do not write an unperformed step into Methods or Results for writing convenience. Missing steps stay comments (author = executing seat name), or the claim is weakened or dropped.
 4. Do not recast an exploratory analysis as confirmatory.
 
 ## Call graph

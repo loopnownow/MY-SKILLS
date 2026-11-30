@@ -48,6 +48,6 @@ finding → incremental or comparative value → later endpoint or clinical use.
 ## Ethics slots are read, not reconstructed
 
 Type an approval date or number only after reading it from the approval letter. When the
-letter is not available, leave the slot, raise a Word comment (author **A**) with the exact
+letter is not available, leave the slot, raise a Word comment (author = executing seat name) with the exact
 question, and fill it before submission. The same rule applies to consent wording: state
 the model the committee actually granted, not the one the template suggests.

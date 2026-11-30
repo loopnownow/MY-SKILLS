@@ -32,7 +32,7 @@ scanners", "adjusted for X"). landscape -> name the concrete thing. Never "fix" 
   There is deliberately no number+noun regex here: every manuscript sentence contains numbers.
 - **Offline only.** Manuscript text never leaves the machine; there is no rival-model cleanse step.
   A test fails the build if the linter imports anything network- or subprocess-capable.
-- **Report, do not rewrite.** Hits become Word comments (author A, source tag `style-lint`); the user decides.
+- **Report, do not rewrite.** Hits become Word comments (author = executing seat name, source tag `style-lint`); the user decides.
 
 ## Provenance
 Mechanism and part of the term catalogue adapted from ItsssssJack/SlopMonster (MIT), which is itself

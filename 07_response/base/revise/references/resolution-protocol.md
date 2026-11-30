@@ -36,7 +36,7 @@ Do **not** use this file to invent rescue experiments, missing AUCs, or unrun an
 
 ### Issue card (required)
 
-One card per atomic reviewer/pre-review point. Word comment author field stays **A**. Prefix the discoverer when a fine id raised it; dual-tag with `[advanced]` when 06 also judges.
+One card per atomic reviewer/pre-review point. Word comment author field is the executing seat name (**A** is the owner only). Prefix the discoverer when a fine id raised it; dual-tag with `[advanced]` when 06 also judges.
 
 ```text
 Review Issue

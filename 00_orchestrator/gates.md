@@ -80,7 +80,7 @@ Runs on the 05 polish output, before hand-off to 06. Export the manuscript to te
 | exit | meaning | action |
 |------|---------|--------|
 | 0 | pass (4/4) | continue |
-| 1 | tells found | hits -> Word comments, author A, source tag `style-lint`, with an edit plan; **user decides**; local rework at the 05 node only; counts toward the 3-try cap; no full-chain rerun |
+| 1 | tells found | hits -> Word comments, author = executing seat name, source tag `style-lint`, with an edit plan; **user decides**; local rework at the 05 node only; counts toward the 3-try cap; no full-chain rerun |
 | 2 | input error (empty / no scannable text / non-English) | **not a pass**; bounce to the user |
 
 Hard rules: offline only, manuscript text is never sent to any other model or service; the linter never

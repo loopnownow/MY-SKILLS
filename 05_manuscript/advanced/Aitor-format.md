@@ -5,7 +5,7 @@ Formerly `house-format.md`.
 **Owner:** `05_manuscript/advanced/`. Single source for **every English SCI full paper** in this lab.
 
 **Blank manuscript template (new SCI paper: copy, then fill):**
-`{doc_root}\templates\SCI-manuscript-scaffold.docx`（**空白 SCI 稿件骨架**，2026-11-04 建于 `{doc_root}\templates`；A4 + 2.54 cm、TNR 12 / 1.5、comments author **A**、无 Heading 1/2/3、无黄底。新稿起手只用这一份）
+`{doc_root}\templates\SCI-manuscript-scaffold.docx`（**空白 SCI 稿件骨架**，2026-11-04 建于 `{doc_root}\templates`；A4 + 2.54 cm、TNR 12 / 1.5、comments in the existing scaffold may still show author **A** and must not be rewritten; new comments use the executing seat name、无 Heading 1/2/3、无黄底。新稿起手只用这一份）
 
 Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy named `SCI-manuscript-blank.docx` may also sit in `{doc_root}\templates` after the local rewrite; it is the same file, not a second template. Point every fill at **scaffold** and do not edit the two apart.
 
@@ -17,7 +17,7 @@ Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy na
 （digest: `07_response/advanced/references/response-letter-template-digest.md`）
 
 **Voice and revision marks (same Aitor-format, do not fork):**
-`{doc_root}\templates\Aitor-format-gold-response.docx` (typography reference: A4, 2.54 cm margins, TNR 12, 1.5 spacing, comments author **A**) ·
+`{doc_root}\templates\Aitor-format-gold-response.docx` (typography reference: A4, 2.54 cm margins, TNR 12, 1.5 spacing, existing comments may still show author **A** and must not be rewritten; new comments use the executing seat name) ·
 (HISTORIC 2026-11-08: project sample of circular labels; the sample file is no longer on disk; delete extra tables).
 
 Later-polish live files follow `Manuscript_<project-slug>_V<major>.<minor>.docx` or `_R<round>.<minor>.docx` (Rules SSOT) in the outcome folder. Use them for de-pipeline + number realignment only; **do not copy** sentence fusion, em-dash, internal `development`/`validation`, or disclaimer stacks.
@@ -92,7 +92,7 @@ There is **no 16 pt title** and **no 14 pt section title**. Do not restyle table
   - **training set** — internal fitting (never `development set` / `Dev`)
   - **test set** — internal evaluation (never `hold-out`, `holdout`, or `hold out`)
   - **validation set** — the external confirmation cohort (never `external test set`)
-  Compound forms: `training-set`, `training-fitted`, `test-set`, `test AUC`, `validation-set`. Sentence start: `Training-set` / `Test-set` / `Validation-set`. Keep `10-fold cross-validation` (algorithm, not a cohort). If no external cohort exists, put `No validation set was available` or `A validation set is required` in a **Word comment only** (author **A**) — never in the body, Conclusion, Limitations, Highlights, or Figure 1. An external file with too few events for a stable AUC stays in a **Word comment** unless the user asks to write it. Still never `hold-out` or `external test set`.
+  Compound forms: `training-set`, `training-fitted`, `test-set`, `test AUC`, `validation-set`. Sentence start: `Training-set` / `Test-set` / `Validation-set`. Keep `10-fold cross-validation` (algorithm, not a cohort). If no external cohort exists, put `No validation set was available` or `A validation set is required` in a **Word comment only** (author = executing seat name) — never in the body, Conclusion, Limitations, Highlights, or Figure 1. An external file with too few events for a stable AUC stays in a **Word comment** unless the user asks to write it. Still never `hold-out` or `external test set`.
 
 ---
 
@@ -126,7 +126,7 @@ Same-paragraph labels, **bold through the colon only**:
 `Objective:` `Methods:` `Results:` `Conclusion:` `Keywords:`
 Flush left, no indent. Objective → Methods (*n*) → Results (AUC, CI) → hedged Conclusion.
 
-Lead Results with **test-set** AUC (training in parentheses if needed). If a nomogram, calibration, NRI, or RadScore was not exported, put that fact in a **Word comment** (author **A**); do not write it in Methods, Results, or Highlights. Do not invent those numbers.
+Lead Results with **test-set** AUC (training in parentheses if needed). If a nomogram, calibration, NRI, or RadScore was not exported, put that fact in a **Word comment** (author = executing seat name); do not write it in Methods, Results, or Highlights. Do not invent those numbers.
 
 Keep the abstract ≤300 words (中文摘要 ≤300 字), and negative or non-significant findings may be omitted from Abstract `Results:` (they remain in the body Results).
 
@@ -149,7 +149,7 @@ Methods still opens with Ethics even if ethics is on the title page.
 - Introduction ≤800 words (中文前言 ≤800 字), 10-15 refs. **Last paragraph (aim / hypothesis): no citations.**
 - Discussion ≤800 words (中文讨论 ≤800 字), 10-15 **new** refs (no overlap with Introduction). **First paragraph: no citations.**
 - Those 10-15 / 10-15-new quotas apply when **writing new** Introduction / Discussion. When **checking an already-written** manuscript, do **not** delete genuine references to hit the quota; note over-quota only.
-- When **revising an existing** manuscript, reorder in-text Vancouver numbers to appearance order against the reference list. If the reference list contains a duplicate entry, replace that duplicate with an already-verified substitute (author **A**). This duplicate-list exception only.
+- When **revising an existing** manuscript, reorder in-text Vancouver numbers to appearance order against the reference list. If the reference list contains a duplicate entry, replace that duplicate with an already-verified substitute (author = executing seat name). This duplicate-list exception only.
 - **Methods: no citations.**
 - References: flush left, **no hanging indent**.
 
@@ -290,7 +290,7 @@ Slots below are a **content checklist, not paragraph units**. Filling a slot nev
 - **Subsection titles** may be their own paragraph (**bold** Normal); never Heading 1/2/3.
 - **Body targets.** Methods 1-3 paragraphs per subsection; Results 1-2; Introduction = **4 real paragraphs**, with aim and hypothesis in the **same** paragraph. § Introduction's eight beats keep their order inside those four; a working draft already on its five-paragraph map is not re-cut for count. Abstract: each labeled block (`Objective:` `Methods:` `Results:` `Conclusion:`) stays one paragraph. Discussion: inverted funnel (§ Discussion), with Limitations as one paragraph using `First… Second…`, never bullet rows.
 - **Inclusion / exclusion:** inline `(1)(2)(3)` inside one paragraph each. Vertical `-` drafting bullets are deleted before submission.
-- **Teaching labels** (`Paragraph N`, `Move …`, `Context` meta lines) are deleted after fill; comments author **A** drafting notes may stay.
+- **Teaching labels** (`Paragraph N`, `Move …`, `Context` meta lines) are deleted after fill; comments (author = executing seat name) drafting notes may stay.
 - If the scaffold still shows one-sentence paragraphs, **this lock wins** and the filler merges them.
 
 ### Nesting rule (owner names ↔ existing Methods names)
@@ -395,7 +395,7 @@ When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized s
 
 ## No disclaimers, no repetition
 
-**Process negation / not-done class (owner 2026-10-23):** Process-negation sentences that flag work not done («未做 / 未进行 / 我们未…» or similar CYA) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **批注** (author **A**), and every comment must include **建议修改后内容**; bare flags forbidden. Empirical negative findings of the study itself (e.g. *no significant difference*、*was not associated with*）not banned by this rule。QC：`05_manuscript/qc/anti-leak-placeholders.md` AL-5；`07_response/qc/disclaimer-comment-only.md`。
+**Process negation / not-done class (owner 2026-10-23):** Process-negation sentences that flag work not done («未做 / 未进行 / 我们未…» or similar CYA) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **批注** (author = executing seat name), and every comment must include **建议修改后内容**; bare flags forbidden. Empirical negative findings of the study itself (e.g. *no significant difference*、*was not associated with*）not banned by this rule。QC：`05_manuscript/qc/anti-leak-placeholders.md` AL-5；`07_response/qc/disclaimer-comment-only.md`。
 
 SCI full papers have **no disclaimer**. Ban (owner 2026-10-21 / 2026-10-23: process-negation / disclaimer/CYA/未做-class → Word 批注 only, with 建议修改后内容 — never body; see `05_manuscript/qc/anti-leak-placeholders.md` AL-5):
 
@@ -444,7 +444,7 @@ De-pipeline replacements (second polish pass; do not reorder IMRAD):
 | `outlined with ITK-SNAP` | `segmented using ITK-SNAP` |
 | `built inside the tumor mask` | `constructed within the tumor mask` |
 | `cases were split` | `patients were analyzed and divided` |
-| empty `[]` authors or `(Date: , NO: )` | Word comment (author **A**); do **not** yellow-fill `[author name to be completed]` / `[Date to be completed]` / `[NO to be completed]` |
+| empty `[]` authors or `(Date: , NO: )` | Word comment (author = executing seat name); do **not** yellow-fill `[author name to be completed]` / `[Date to be completed]` / `[NO to be completed]` |
 
 Do **not** take later-polish files as license to fuse sentences, add em-dashes, call the internal split a validation set, or stack *It is not a replacement…*.
 
@@ -493,8 +493,8 @@ Do **not** take later-polish files as license to fuse sentences, add em-dashes, 
 - `95% CI: X-X`; one fact per sentence
 - Incremental *improved* only with same-sentence DeLong caveat
 - Implausible labs: *P* = NC, note once
-- No yellow empty slots; missing method/product facts in Word comments (author **A**)
-- Word comments / Track Changes author **A** (never `Grok`)
+- No yellow empty slots; missing method/product facts in Word comments (author = executing seat name)
+- Word comments / Track Changes author = executing seat name (never `Grok`, never `A` for helper edits). Author **A** is the owner only. Existing gold / scaffold docx may still have comment author **A**; do not rewrite those `w:author` values.
 - English punctuation
 - Ethics Date/NO empty: Word comment, not yellow; email(see mem:corresponding_email)
 - Numbers match the latest results file (nomogram row, not a Combined-figure leftover)

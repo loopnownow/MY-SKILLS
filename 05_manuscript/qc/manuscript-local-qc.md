@@ -82,7 +82,7 @@ Statistical definitions live in `02_data-processing/qc/report-checks.md` and the
 
 Citation rows below are writing actions only. call/require 03 citation-verify — do not self-certify lit (`03_research/advanced/verify-refs.md`).
 
-**Number conflict:** Word comment, author **A**. Do not choose a replacement *n*, *P*, *t*, cutoff, quartile, or overlap count. A back-calculated critical value, implied *n*, or adjusted *P* may appear in a comment only if it is labeled an estimate. It does not enter the manuscript.
+**Number conflict:** Word comment, author = executing seat name. Do not choose a replacement *n*, *P*, *t*, cutoff, quartile, or overlap count. A back-calculated critical value, implied *n*, or adjusted *P* may appear in a comment only if it is labeled an estimate. It does not enter the manuscript.
 
 Split names stay **training set / test set / validation set**.
 
@@ -138,7 +138,7 @@ Final prose does not say "as stated by the source", "according to the HTML", or 
 
 #### placeholder_and_internal_labels_banned
 
-Final prose does not contain 待补, 待补充, TBD, XX, bracketed parameter slots, or internal QC labels such as 标签未与方案核对. Missing facts become a Word comment (author **A**).
+Final prose does not contain 待补, 待补充, TBD, XX, bracketed parameter slots, or internal QC labels such as 标签未与方案核对. Missing facts become a Word comment (author = executing seat name).
 
 #### agent_disclaimer_and_incomplete_claims_banned
 
@@ -146,7 +146,7 @@ Agent-added disclaimers, placeholders, or internal notes never enter the manuscr
 
 **Process-negation / disclaimer / CYA / incompleteness (AL-5):** canonical rule and its PASS/FAIL text live in `05_manuscript/qc/anti-leak-placeholders.md` (AL-5). Apply the same rule to response-letter bodies and revised manuscript bodies; this file does not restate it.
 
-Agent must not add new negative gap lists either (`was not tested / measured / examined / included …`). A verifiable negative fact already present in the user's Methods or Limitations may stay. Unresolved items go to a Word comment (author **A**), with an English sentence starting `Suggested …` that supplies the preferred body wording.
+Agent must not add new negative gap lists either (`was not tested / measured / examined / included …`). A verifiable negative fact already present in the user's Methods or Limitations may stay. Unresolved items go to a Word comment (author = executing seat name), with an English sentence starting `Suggested …` that supplies the preferred body wording.
 
 #### layout_priority
 

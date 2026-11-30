@@ -170,7 +170,7 @@ fine_ids:
   path: 06_review/base/track-changes/
   a_domain: 06_review
   status: LIVE
-  note: 'Mechanical: unpack/validate/pack a .docx and prove every change is tracked by author A. Word-format mechanics, no patient data.'
+  note: 'Mechanical: unpack/validate/pack a .docx and prove every change is tracked by the executing seat name. Word-format mechanics, no patient data.'
 - id: self-review
   label: Numeric self-audit
   source: my-skills

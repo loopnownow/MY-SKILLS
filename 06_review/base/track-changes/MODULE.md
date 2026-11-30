@@ -5,7 +5,7 @@ trigger: ["Word 修订", "Track Changes", "w:ins", "w:del", "修订痕迹", "doc
 inputs: ["docx", "pre_edit_original"]
 outputs: ["validated_docx", "revision_audit"]
 tools: ["Python", "defusedxml", "lxml"]
-quality_control: "every text change wrapped in w:ins / w:del; author A; no silent overwrite"
+quality_control: "every text change wrapped in w:ins / w:del; author = executing seat name; no silent overwrite"
 owner: "06_review/base/track-changes/MODULE.md"
 ---
 
@@ -15,8 +15,8 @@ trigger is documentation only; not independently discoverable.
 
 Mechanical tooling for the rule in MY-RULES `My rule.md` §3 交付落点,
 `{RULES}\projects\manuscript-docx.md` (稿件硬闸), and
-`06_review/advanced/word-edit.md`: **every `.docx` edit lands under Track Changes with author
-`A`; word/sentence grain; never a silent overwrite.** This pack proves that rule was followed.
+`06_review/advanced/word-edit.md`: **every `.docx` edit lands under Track Changes with the executing seat's
+author name; word/sentence grain; never a silent overwrite.** This pack proves that rule was followed. Author `A` is the owner only.
 Contract only: the invariant plus the unpack / validate / pack commands; every text decision belongs to `05_manuscript/advanced/`, `06_review/advanced/`, or `07_response/advanced/`.
 
 Not a Word editor. Text decisions belong to `05_manuscript` (`Aitor-format.md`, advanced De-AI), to
@@ -47,10 +47,10 @@ contract plus a pointer (`scripts/README.md`) — no second copy in this repo.
 requested author's revisions. If anything still differs, the edit was not tracked:
 
 ```bash
-python {code_stats}\tools\office\validate.py edited.docx --original comments-org.docx --author A
+python {code_stats}\tools\office\validate.py edited.docx --original comments-org.docx --author <executing-seat-name>
 ```
 
-Exit `0` = every change is under Track Changes by `A`. Exit `1` = something was overwritten silently
+Exit `0` = every new change versus the original is under Track Changes by that seat; pre-existing revisions or comments by `A`, `Adm`, or other seat names already in the file are allowed. Exit `1` = something was overwritten silently
 and the caller must go back and redo it as a revision. This is a hard gate, not advice.
 
 Without `--original` only structural checks run (well-formed XML, namespace prefixes, unique IDs,

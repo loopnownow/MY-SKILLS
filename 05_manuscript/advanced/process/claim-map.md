@@ -24,7 +24,7 @@ Do not wait until pre-submit QC to discover that a conclusion has no source.
 - Verified literature rows, when a background or framing claim needs a citation (`evidence.md`)
 - The current draft, when this is a revision rather than a first draft
 
-Missing inputs stay missing: comment (author **A**) and leave the claim open, weaken it, or drop it. Never invent a number, a citation, or an unrun analysis.
+Missing inputs stay missing: comment (author = executing seat name) and leave the claim open, weaken it, or drop it. Never invent a number, a citation, or an unrun analysis.
 
 ## Outputs
 

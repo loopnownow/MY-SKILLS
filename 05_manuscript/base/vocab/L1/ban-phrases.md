@@ -61,7 +61,7 @@ Do **not** rewrite technical metric names (*relative CBF*, *relCBF*, and other "
 
 ## Process and placeholder language (final body and legends)
 
-Banned in the manuscript the authors call final, including figure legends. Missing facts become a Word comment (author **A**). Check ids: `05_manuscript/qc/manuscript-local-qc.md`.
+Banned in the manuscript the authors call final, including figure legends. Missing facts become a Word comment (author = executing seat name). Check ids: `05_manuscript/qc/manuscript-local-qc.md`.
 
 | Avoid | What to do |
 |-------|------------|
@@ -129,7 +129,7 @@ See also: `archive/blog/` (archived blog references), parent hard rules.
 
 ## Meta-narration / pipeline self-talk / QC-in-body (2026-10-24)
 
-Banned in manuscript **body** and figure legends (put in Word comment author **A** if needed). From Grok-session triage; not already covered by the pipeline-token row above.
+Banned in manuscript **body** and figure legends (put in Word comment, author = executing seat name, if needed). From Grok-session triage; not already covered by the pipeline-token row above.
 
 | Avoid | What to do |
 |-------|------------|

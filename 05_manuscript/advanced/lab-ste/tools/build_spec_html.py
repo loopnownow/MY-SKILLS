@@ -333,7 +333,7 @@ def main():
 {rule_cards(rules)}</section>
 <section id="conflict"><h2>4. 冲突优先级</h2><div class="diagram">{svg_conflict(cfg["conflict_order"])}</div></section>
 <section id="comment"><h2>5. 批注五槽（CM-01）</h2><div class="diagram">{svg_slots(cfg["comment_schema"]["slots"], example)}</div>
-<p class="sub">一条批注只写一个问题；建议必须可直接执行；Word 作者字段固定为 <code>{E(str(cfg["comment_schema"]["word_author_field"]))}</code>。</p></section>
+<p class="sub">一条批注只写一个问题；建议必须可直接执行；Word 作者字段为执行席展示名（<code>{E(str(cfg["comment_schema"]["word_author_field"]))}</code>）；A 仅表示所有者。本规范不改该字段。</p></section>
 <section id="dict"><h2>6. 词典与锁定表</h2>
 {"".join(table_html(h, r) for h, r in s10_tables)}
 <div class="diagram" style="margin-top:12px">{svg_dict_flow()}</div></section>

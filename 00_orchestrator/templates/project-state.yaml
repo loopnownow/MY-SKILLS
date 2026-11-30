@@ -49,7 +49,7 @@ study_design:
   design: ""         # retrospective | prospective | ...
   inclusion: []
   exclusion: []
-  ethics_id: ""      # blank = Word comment only (author A); never yellow highlight; do not invent
+  ethics_id: ""      # blank = Word comment only (author = executing seat name); never yellow highlight; do not invent
 
 analysis_plan:
   endpoints: []      # display names; run keys live in settings.ini OUTCOME_COLS

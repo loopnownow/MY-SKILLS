@@ -42,7 +42,7 @@ Optional cells (population or n, a named target venue, already confirmed limitat
 ## How to fill gaps
 
 - If a missing item is not needed to start the current section, continue and keep the `missing` mark.
-- If a missing item would change the scientific interpretation, raise one most important clarification as a Word comment (author **A**). Do not stack a questionnaire.
+- If a missing item would change the scientific interpretation, raise one most important clarification as a Word comment (author = executing seat name). Do not stack a questionnaire.
 - Do not fill a gap by guessing, by "usual practice," or by inventing a result, a sample size, or an unperformed analysis.
 
 ## Hard constraints

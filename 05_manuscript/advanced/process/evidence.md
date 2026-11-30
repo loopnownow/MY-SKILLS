@@ -31,7 +31,7 @@ Do **not** use this file for 选题 / 选刊 / systematic review / Embase+Cochra
 
 ### Card fields (required)
 
-Copy into a Word comment (author **A**) and/or handoff note. Prefix the discoverer when a fine id raised it (`[Nature:…]` / `[self-review:…]` / `[peer-review:…]` / `[…]`); dual-tag with `[advanced]` when 05 also judges.
+Copy into a Word comment (author = executing seat name) and/or handoff note. Prefix the discoverer when a fine id raised it (`[Nature:…]` / `[self-review:…]` / `[peer-review:…]` / `[…]`); dual-tag with `[advanced]` when 05 also judges.
 
 ```text
 Evidence Request

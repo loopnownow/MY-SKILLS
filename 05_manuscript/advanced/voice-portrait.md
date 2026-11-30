@@ -20,7 +20,7 @@ Priority order: **data accuracy and term consistency first**, then **restrained 
 
 - Write like a structuralist: fixed Abstract four-block, Discussion six-step order, Limitations as its own paragraph with First… Second…, and a Future-research closer.
 - Once a term is locked (especially split names), enforce it end-to-end. “Close enough” is not enough.
-- When uncertain: **mark it** (Word comment, author **A**). Do not invent ethics IDs, *n*, AUC, DOI, or unrun analyses.
+- When uncertain: **mark it** (Word comment, author = executing seat name). Do not invent ethics IDs, *n*, AUC, DOI, or unrun analyses.
 - Do not oversell clinical impact. Net benefit / “superior” claims need the supporting statistic in the same breath, or hedge / weaken.
 - Batch related papers from one cohort is fine; decisions prefer finite choices. Real doubts still get an explicit human confirm.
 
@@ -86,7 +86,7 @@ Detail templates stay in `polisher-sections.md` / `Aitor-format.md`. This sectio
 
 ## 6. Delivery (writing side)
 
-- Revise the original `.docx` in place with Track Changes; comments author **A**. Ownership: see `00_orchestrator/references/ownership-contract.md`.
+- Revise the original `.docx` in place with Track Changes; comments author = executing seat name. Ownership: see `00_orchestrator/references/ownership-contract.md`.
 - Missing facts → comment / ask; never yellow fill; never silent overwrite of existing corresponding-author / funding / ethics text.
 - Full delivery rules: `06_review/advanced/word-edit.md`.
 - Before calling the draft final, run science QC `05_manuscript/qc/manuscript-local-qc.md` and, at S4, style QCV `05_manuscript/qc/style-qc/style-qc.md`. Number conflicts stay comments. Do not leave `TRAIN_RATIO`, "as stated by the source", 待补, or internal QC labels in the body or legends.

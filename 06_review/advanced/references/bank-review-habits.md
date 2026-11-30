@@ -31,7 +31,7 @@ Buckets: grant-review 40 · journal-review 25 · projects 50 · thesis-review 1.
 
 ## Standing (do not weaken)
 
-- Process 否定句 / CYA → Word 批注 only (author **A**), with 建议修改后内容 — see `review.md` §0 and `05_manuscript/qc/anti-leak-placeholders.md` AL-5.
+- Process 否定句 / CYA → Word 批注 only (author = executing seat name), with 建议修改后内容 — see `review.md` §0 and `05_manuscript/qc/anti-leak-placeholders.md` AL-5.
 - Source tags on comments; no invented ethics IDs / n / AUC.
 
 ## Pointers

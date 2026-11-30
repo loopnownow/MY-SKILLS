@@ -35,7 +35,7 @@ ID | Serves claim | Data source | Analysis set / n | Statistical method | Displa
 | Manuscript role | Main text, supplement, or dropped |
 | Status | planned / awaiting data / generated / checked against source |
 
-Status `awaiting data` means the display is needed but the real output is not in hand. It is a comment (author **A**), not a licence to invent numbers.
+Status `awaiting data` means the display is needed but the real output is not in hand. It is a comment (author = executing seat name), not a licence to invent numbers.
 
 ## Hard constraints
 

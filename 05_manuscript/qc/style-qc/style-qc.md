@@ -1,6 +1,6 @@
 # Style QC (QCV, soft): voice, structure, de-AI
 
-**Class:** QCV (style/voice). **Not** a science score and never merged into one. Gate/routing owner: `00_orchestrator`; checklist body: `05_manuscript`. This report is **report-only**: hits become Word comments (author **A**), never silent body rewrites, and a FAIL-SOFT never blocks a science gate (G-05 / G-FACT).
+**Class:** QCV (style/voice). **Not** a science score and never merged into one. Gate/routing owner: `00_orchestrator`; checklist body: `05_manuscript`. This report is **report-only**: hits become Word comments (author = executing seat name), never silent body rewrites, and a FAIL-SOFT never blocks a science gate (G-05 / G-FACT).
 
 Style QC answers one question: does this draft read in the house voice and follow the house shape? It does not re-score evidence, numbers, or claims; those stay with QCS (`manuscript-local-qc.md`, `02_data-processing/qc/report-checks.md`) under G-FACT / G-STATS.
 
@@ -58,7 +58,7 @@ QCV-STR-1: WARN        # evidence: paragraph map, para 3 merges methods+related 
 QCV-SCORE-1: 54 WARN   # evidence: scorecards.md sheet, LOG-2 x2
 ```
 
-Then one summary line: `QCV: n PASS / n WARN / n FAIL-SOFT` — **never** merged with `QCS`. Word comments carry the tag `style-lint` (or the QCV ID) and author **A**; suggestions give the preferred wording, they do not overwrite the body.
+Then one summary line: `QCV: n PASS / n WARN / n FAIL-SOFT` — **never** merged with `QCS`. Word comments carry the tag `style-lint` (or the QCV ID) and author = executing seat name; suggestions give the preferred wording, they do not overwrite the body.
 
 Every locatable or section finding is recorded as its own row, not only as a scorecard total:
 

@@ -5,4 +5,4 @@
 - Authority: `{RULES}` `My rule.md` §3 交付与清理
 - Also: `05_manuscript/advanced/Aitor-format.md`; `05_manuscript/advanced/references/writing-rules-hard.md`; `06_review/advanced/word-edit.md`
 
-Revise still uses Track Changes + Chinese comments (author **A**); this pointer only elevates the owner-edit stop to Rules so other skills must honor it too.
+Revise still uses Track Changes + Chinese comments (author = executing seat name); this pointer only elevates the owner-edit stop to Rules so other skills must honor it too.

@@ -7,14 +7,14 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 - Manuscript body revisions are landed by **Aitee (05)**. Lee (06) defaults to comments only and does not revise the body. Decidable issues become TC-fix comments for Aitee. Undecidable / missing facts: Chinese reason, then one English line starting with `Suggested ...` (or equivalent Suggested wording), and/or suggested literature (Victor supplies literature). Lee does not land manuscript edits; after the user chooses, Aitee applies Track Changes to the body.
 - The revision modes below are how **Aitee lands edits**, not Lee's default for rewriting the paper.
 - Every change to a `.docx` uses **Track Changes**.
-- **Prove it before delivering.** `python {code_stats}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author A` must exit `0`. Exit `1` means a span was overwritten without a revision; redo it. Mechanics → `06_review/base/track-changes/` (fine id `track-changes`).
+- **Prove it before delivering.** `python {code_stats}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>` must exit `0`. Exit `1` means a span was overwritten without a revision; redo it. Mechanics → `06_review/base/track-changes/` (fine id `track-changes`).
 
 ## Revision grain (owner 2026-10-19)
 
 - Edit by **word** or **sentence**; **forbid** wholesale overwrite of whole paragraphs/sections.
 - Existing `.docx` always lands text under **Track Changes**; forbid silent plain-text overwrite of a `-copy` shell.
 - **User hand-edits win (Word only).** If the current sentence differs from what the agent last wrote, treat it as a user edit. To touch that span again, ask the user first; do not silently revert. This does **not** apply to HTML, PDF, or scripts.
-- Unclear spots: **comment (author A)** or ask the user first; no silent direct edits; no unilateral Accept/Reject of revisions.
+- Unclear spots: **comment (author = executing seat name)** or ask the user first; no silent direct edits; no unilateral Accept/Reject of revisions.
 - **Keep front-matter already in the file:** if corresponding author, funding, ethics (Date/NO), affiliations, etc. are already present, **forbid** overwriting with lab default/template sentences; change only when the user names them. Missing items -> ask via comment; do not fill defaults.
 
 ## Files

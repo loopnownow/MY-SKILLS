@@ -25,7 +25,7 @@ SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their st
 | Same-turn authorization | the owner named this round, this source, and this track set in the current turn |
 | Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase\Family` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
 | Not closeout | no byte move, rename, delete, or warehouse ingest in this run |
-| No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **Adm** comments and tracked changes may be harvested (marks only) |
+| No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **A** (owner, going forward) and historical **Adm** comments and tracked changes may be harvested (marks only). Bot-named marks are not owner harvest. Historical **A** from before t2445u may be helper traces and must not be auto-classified as the owner |
 
 `archived` is read-only by default: extracting from the cold store also needs the same-turn name. A lifecycle
 stage never triggers harvest by itself. Source and stage authority: `{RULES}\zone-projects.md`
@@ -84,7 +84,7 @@ gets three buckets.
   round's evidence (aggregate, delta, moves plan, gate log).
 - Evidence types: 用户纠正 / 失败返工 / 成功案例 / AI假设. Success cases default into the bank; corrections and
   rework become candidates; AI hypotheses are recorded and never auto-promote.
-- Word comments and Track Changes by author **Adm** are the owner's marks and first-class harvest sources (用户纠正 / 成功案例). Extract the marks only, never the full manuscript body. Helper author **A** is not the owner.
+- Word comments and Track Changes by author **A** (going forward) and historical **Adm** are the owner's marks and first-class harvest sources (用户纠正 / 成功案例). Extract the marks only, never the full manuscript body. Do not harvest bot-named comments or Track Changes (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`, `DSH`, `Cline`) as owner corrections. Files written before t2445u (2026-11-30) may still store helper marks as **A**; do not rewrite existing `w:author` values, and do not blindly treat every historical **A** as the owner — review those cases.
 - LLM-sourced lanes mark `evidence_type: AI假设` and `归属: Cap`, keep only what the rule is and when it breaks,
   and never invent numbers, cutoffs, citations or DOIs. Figure-derived lanes record layout parameters and criteria
   only, never the image, and cite the source DOI.
@@ -190,7 +190,7 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
    point into it. Never delete the folder; re-point the aliases before any move.
 2. Round directories are not a live SSOT under `{doc_root}\harvest`; see §8.
 3. Never invent a track or a fine id.
-4. Never harvest a data body, full manuscript or grant text, or PHI. Author **Adm** comments and tracked changes are marks, not the body.
+4. Never harvest a data body, full manuscript or grant text, or PHI. Author **A** and historical **Adm** comments and tracked changes are marks, not the body. Bot-named marks are not owner harvest.
 5. Never present an LLM hypothesis as lab practice.
 6. No mirror snapshots, no second evolution log, no fifth knowledge base.
 7. A round with no `evidence/` is not a finished round.
@@ -219,3 +219,4 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 - 1.4 (2026-11-19, t2154u): repeatedly used, functionally similar one-off scripts are harvest objects (H1); single-use patches remain H2.
 - 1.5: round working directories move to `{DEL}`; `harvest\rounds` + `by-fine-id` is not a live SSOT under `{doc_root}`; three-way deposit to skills / rules / code; after promote, the owner may delete the round folder.
 - 1.6 (2026-11-29, t2378u): tracks are a live fine id, a destination class, or 待定 (not fine-id-only). 待定 is not H2. Family extract scope includes contracts, QC/how-to, readmes, schema notes, and reusable scripts (still no identity DBs, dict rows, measured values, or PHI). Promote updates the ledger and destinations; moving the round folder is closeout and waits for the owner. Script deposit is `tools\<group>\`. Ledger path is `{doc_root}\harvest\LEDGER.tsv`.
+- 1.7 (2026-11-30, t2445u): corrects 1.3 / t155u. First-class owner harvest going forward is author **A**, plus historical **Adm**. Helper comments and Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`); local DeepSeek / Cline use `DSH` / `Cline`; do not harvest those as owner corrections, and do not write **Adm** on new edits. Files written under the old convention (before t2445u) may still store helper marks as **A**; do not rewrite existing `w:author` values, and do not blindly treat every historical **A** as the owner — review those cases.
