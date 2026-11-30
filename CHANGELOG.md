@@ -1,7 +1,7 @@
 # Changelog
 
 - 2026-11-30 t20261130a: retarget 06 rule short pointers to `My rule.md` §3 交付落点 / §W2 and `{RULES}\projects\project-ref-layout.md`; 稿件硬闸 → `{RULES}\projects\manuscript-docx.md`.
-- 2026-11-29 t2439u: add pre-stats table hygiene to clean-data / stats-analysis, a 00 S2 qc standard and gates.md row (no new gate id), and a domain-gated lab-ref review against `{lib_root}\lab-ref-ranges\`.
+- 2026-11-29 t2439u: add pre-stats table hygiene to clean-data / stats-analysis, a 00 S2 qc standard and gates.md row (no new gate id), and a domain-gated lab-ref review against `{lib_root}\lab-ref-ranges\`. Workspace ledger skip/re-review rules from t2438u.
 - 2026-11-29 t20261129e: retarget three-layer acceptance matrix snapshot off `{DEL}` to `{RAW}\_lab\db-runtime\acceptance-20261114`.
 - 2026-11-29 t20261129d: retarget db-library load-pipeline live work/replay paths from `{DEL}` to `{RAW}\_lab\db-runtime`; current library root is `{RAW}\Family` (Bai-side t169u).
 - 2026-11-29 t2415u: retarget live leftovers: G-DOC no longer places `_library` under `{doc_root}`; harvest objects use `{DEL}` / `{lib_root}`; `{doc_root}` / `{lib_root}` stay the flattened `_Library` root.
