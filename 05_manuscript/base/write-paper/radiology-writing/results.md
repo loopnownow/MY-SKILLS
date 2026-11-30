@@ -36,8 +36,12 @@ Past tense, quantitative, claim-first. Build an evidence ladder, not a lab diary
 - Don't interpret here (save meaning for Discussion); don't introduce methods here.
 - Match every Results number to a table/figure or the text — no orphan numbers; no number in
   text that contradicts a table.
-- Report exact p (`P = .03` or `P = 0.542`, following the confirmed venue and house
-  decimals); reserve `P < .001`.
+- When *P* is 0.001 or greater, report the exact *P* value (e.g. `P = 0.542` or
+  `P = .03`), following the confirmed venue and house decimals, including
+  leading-zero style. When *P* is less than 0.001, write only `P < 0.001` (house
+  form; use `P < .001` if the confirmed venue omits the leading zero). Do not
+  report the exact smaller value (do not write `P = 0.00003`, `P = 2.1e-5`, or
+  `P = .000`).
 
 ## Reporting sentence patterns
 - *"Of 412 eligible patients, 98 were excluded ([reasons]), leaving 314 ([demographics])."*

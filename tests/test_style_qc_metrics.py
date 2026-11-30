@@ -38,6 +38,8 @@ class StyleQcMetricsContract(unittest.TestCase):
             "qcv-conn-1",
             "qcv-abbr-1",
             "qcv-num-1",
+            "qcv-num-5",
+            "p < 0.001",
             "qcv-rep-1",
             "sentence-pattern repetition",
             "template phrases",

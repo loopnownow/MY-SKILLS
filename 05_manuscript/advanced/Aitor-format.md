@@ -240,14 +240,14 @@ Subtitles: **12 pt bold, left, no indent.**
 Two separate sentences. Never glue them as `Figure 1 Binary percentages…`.
 
 Group comparisons: write who is higher or lower than whom, then `(P = x)` only; or write that there was no statistically significant difference.
-Do not restate tabled values such as means ± SD or a versus pair in the prose (for example do not write `(43.35±14.05 versus 44.93±11.72)` or `(median 49.00 versus 55.00 years, P = 0.002)`). Parentheses should keep only the *P* value, e.g. `(P = 0.542)`. If a result is not in a table, necessary numbers may still appear in the text.
+Do not restate tabled values such as means ± SD or a versus pair in the prose (for example do not write `(43.35±14.05 versus 44.93±11.72)` or `(median 49.00 versus 55.00 years, P = 0.002)`). Parentheses should keep only the *P* value, e.g. `(P = 0.542)` when *P* is 0.001 or greater. When *P* is less than 0.001, write `(P < 0.001)` (house form; use `P < .001` if the confirmed venue omits the leading zero). Do not report the exact smaller value (do not write `P = 0.00003`, `P = 2.1e-5`, or `P = .000`). If a result is not in a table, necessary numbers may still appear in the text.
 
 **Table 1** = **training versus test** wide table (group columns under each split, with split-wise *P*). This is the main baseline table.
 Do **not** put the pipeline all-data dump (single-cohort only, no split) as Table 1. A positive-versus-negative all-data table, if kept, is supplementary — not Table 1.
 
 **Decimal places (house):**
 - **Table 1** continuous / percentage cells: **1 or 2** decimal places (pick one depth per variable family and keep it; do not spray 3+ decimals in baseline tables).
-- ***P* values**, **AUC** and AUC-related metrics (95% CI bounds for AUC, DeLong *P*, and the same family), **NRI / IDI**, and **correlation** coefficients (*r* / ρ and their *P*): **3** decimal places (e.g. `P = 0.002`, `AUC of 0.812 (95% CI: 0.745-0.879)`, `NRI = 0.123`).
+- ***P* values**, **AUC** and AUC-related metrics (95% CI bounds for AUC, DeLong *P*, and the same family), **NRI / IDI**, and **correlation** coefficients (*r* / ρ and their *P*): **3** decimal places (e.g. `P = 0.002`, `AUC of 0.812 (95% CI: 0.745-0.879)`, `NRI = 0.123`). When *P* is less than 0.001, write `P < 0.001` (or the confirmed venue's leading-zero form) instead of a more precise exact value.
 - Do not round these 3-decimal metrics down to 2 in prose or tables just for neatness.
 
 **Do not create these tables** (numbers go in Results prose and/or the matching figure):
@@ -265,7 +265,7 @@ Impossible or biologically implausible lab cells: shown, not interpreted; *P* = 
 
 ## Discussion (≤800 words)
 
-Inverted funnel (owner 2026-10-30 t1404u): key findings (no cites; do not restate this study's result values) → literature contrast per finding → hedged mechanism if any → one clinical use-case → Limitations own paragraph → Conclusion. Do not recopy values already given in a table or in Results (means ± SD, versus pairs, AUCs, counts). Write a comparative conclusion (who is higher/lower, or whether there was a statistically significant difference) and the interpretation. Direction and significance may stay; do not restate the specific result values. Literature numbers that are not this study's results may still appear when contrasting prior work. Every Introduction aim/hypothesis must be answered here (finding, limitation, or explicit deferral); QC: `05_manuscript/qc/style-qc/scorecards.md` § Discussion scorecard / LOG-5; Style QC `QCV-NUM-4`.
+Inverted funnel (owner 2026-10-30 t1404u): key findings (no cites; do not restate this study's result values) → literature contrast per finding → hedged mechanism if any → one clinical use-case → Limitations own paragraph → Conclusion. Do not recopy values already given in a table or in Results (means ± SD, versus pairs, AUCs, counts). Write a comparative conclusion (who is higher/lower, or whether there was a statistically significant difference) and the interpretation. Direction and significance may stay; do not restate the specific result values. If a *P* value is written, values below 0.001 are given as `P < 0.001` (or the venue's leading-zero form), not the exact figure. Literature numbers that are not this study's results may still appear when contrasting prior work. Every Introduction aim/hypothesis must be answered here (finding, limitation, or explicit deferral); QC: `05_manuscript/qc/style-qc/scorecards.md` § Discussion scorecard / LOG-5; Style QC `QCV-NUM-4`.
 
 Do **not** compress Discussion by page quota (no “cut to 1.5 pages”). Length follows the word band and content need.
 

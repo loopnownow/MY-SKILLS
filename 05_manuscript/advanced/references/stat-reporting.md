@@ -18,7 +18,7 @@ only formatting and completeness (flag if a required element, e.g. a CI, is abse
 
 ## P-values (_Radiology_ / AMA style — confirm before reusing for a non-AMA venue)
 - Report **exact** p to two decimals (`P = .03`), or three when near .05 (`P = .047`).
-- Use `P < .001` as the floor; don't write `P = .000` or `P = NS`.
+- Use `P < .001` as the floor (house form with leading zero: `P < 0.001`; follow the confirmed venue). Do not report the exact smaller value (`P = 0.00003`, `P = 2.1e-5`, or `P = .000`). Don't write `P = NS`.
 - Italic capital **P**; no leading zero (`P = .03`, not `0.03`) — _Radiology_ omits the
   leading zero for quantities that cannot exceed 1 (p-values, proportions).
 

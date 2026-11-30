@@ -28,7 +28,10 @@ _Radiology_ expects a structured Discussion, not a re-listing of Results.
 ## Rules
 - Don't repeat Results figure-by-figure, and don't recopy values already given in a
   table or in Results. Write comparative conclusions and interpretation, not a pile of
-  result numbers. Direction and significance may stay.
+  result numbers. Direction and significance may stay. If a *P* value is written,
+  values below 0.001 are given as `P < 0.001` (or `P < .001` if the confirmed venue
+  omits the leading zero), not the exact smaller figure. This does not license
+  restating this study's result numbers.
 - Don't introduce new results or methods.
 - First paragraph: do not state negative or non-significant findings.
 - Limitations are not a disclaimer dump — they are an honest scope statement; reviewers
