@@ -30,7 +30,7 @@ Early Chinese review forms can be blunt («并无新意» / «选择偏倚» / �
 
 Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
-- Word / 稿面批注 **作者字段** is the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`). Author **A** is the owner only. Historical **Adm** may appear on old files and remains an owner harvest mark, but must not be written on new edits. Local DeepSeek / Cline use `DSH` / `Cline`, never **A**. No yellow highlight. 作者栏 ≠ 来源标签. Source tags stay in the comment body; they are not the author field.
+- Word / 稿面批注 **作者字段** is the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`). Author **A** is the owner only. Do not newly write **Adm**. Local DeepSeek / Cline use `DSH` / `Cline`, never **A**. No yellow highlight. 作者栏 ≠ 来源标签. Source tags stay in the comment body; they are not the author field.
 - Source goes only in the comment **body prefix** (lead-in): which layer this judgment came from — not an envelope label.
   - **Format (live items):** `[源:包内skill-id]`. Forbid source-only tags (bare `[Nature:]` / `[Scientific:]`). B uses v4 fine IDs: `[peer-review]`.
   - Examples: `[advanced]` · `[peer-review]` · `[Nature:simulate-reviewers]` · `[self-review]` · `[peer-review]` · `[lit-search]` (advanced / fine-ID tasks)

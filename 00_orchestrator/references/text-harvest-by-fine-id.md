@@ -11,7 +11,7 @@
 
 **Decide first (t1952u):** classify H1–H4 before extracting; **H2 (data / PHI / third-party source / build output / profiles / single-use one-off patches / logs) is never harvested — it goes straight to `harvested`**. Objects: `{DEL}`, `{lib_root}`, `_DataBase` (scope: harvest skill §1); fine-id tracks use existing fine ids only; destination-class and 待定 tracks follow harvest skill §3; no mirror snapshots. Authority: `{RULES}\zone-docs.md` §1（H1–H4）+ §3（对象与布局）.
 
-**Standing (2026-11-30, t2445u, 城城; corrects t155u / t2073u):** Word comments (批注) and tracked changes (修订/订正) whose author is **A** (going forward) or historical **Adm** are the owner's own marks and first-class harvest content. Harvest the marks (decisions, wording, traps), never the full manuscript body. Helper/agent marks use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`) or `DSH` / `Cline`; those are not the owner and are not this lane's primary source. Do not write **Adm** on new edits. Files written before t2445u may still store helper marks as **A**; do not rewrite existing `w:author` values, and do not blindly treat every historical **A** as the owner — review those cases.
+**Standing (2026-12-01, t2479u, 城城; updates t2445u):** Word comments (批注) and tracked changes (修订/订正) whose author is **A** are the owner's own marks and first-class harvest content. Harvest the marks (decisions, wording, traps), never the full manuscript body. Helper/agent marks use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`) or `DSH` / `Cline`; those are not the owner and are not this lane's primary source. Do not newly write **Adm**. The owner confirmed previously processed **A** marks are the owner. Do not rewrite existing `w:author` values.
 
 **Standing (2026-11-19, t2154u, 城城):** one-off scripts that have been used more than once for similar work are harvest objects (H1). Extract the reusable procedure, interface and traps, and propose them to MY-CODES; do not treat them as H2 merely because they were written as one-offs. A truly single-use patch remains H2.
 
@@ -22,7 +22,7 @@
 | `calc-sample-size` | **LLM-derived** (formula / assumption set / worked example) | — | own archives |
 | `design-study` | **LLM-derived** | `{lib_root}\\references` method sections | our own published methods |
 | `draw-flowchart`, `plot-figures` | **our published Figure 1** (`{lib_root}\\references` full text) | — | — |
-| `track-changes` | **Owner 批注 and 订正/修改痕迹** in our manuscripts / replies (author **A** going forward, plus historical **Adm**; live or `archived`. Pre-t2445u **A** may be helper traces — review, do not auto-classify) | project `ref\\review` | — |
+| `track-changes` | **Owner 批注 and 订正/修改痕迹** in our manuscripts / replies (author **A**; live or `archived`) | project `ref\\review` | — |
 
 **LLM-sourced drafts are not evidence of our practice.** Header must carry `evidence_type: AI假设` and
 `归属: Cap`; keep only "what the rule is / when it breaks"; never invent numbers, cutoffs, citations or
@@ -43,7 +43,7 @@ Optional add-on (does not replace the three buckets): `## candidates` — eviden
 
 1. For a fine-id track, resolve the fine-ID via `00_orchestrator` / skill tree (`NN_slug/base/<fine-id>/`). Never invent a fine id.
 2. One text → possibly many tracks; **split** — do not paste the whole text into every track.
-3. Draft under `{DEL}\harvest-park\` (prefer `<fine-id>-harvest.md` with the three bucket `##` headings for fine-id tracks). Do not treat `harvest\rounds` + `by-fine-id` as a live SSOT under `{doc_root}`. Absorb into skills only when the owner says 「进skills」 (promote into live skills) (**extract ≠ promote**). Promoting updates the ledger and destinations; moving the round folder is closeout and waits for the owner.
+3. Draft under `{DEL}\harvest-park\` (prefer `<fine-id>-harvest.md` with the three bucket `##` headings for fine-id tracks). Do not treat `harvest\rounds` + `by-fine-id` as a live SSOT under `{doc_root}`. Absorb into skills only when the owner says 「进skills」 (promote into live skills) (**extract ≠ promote**). After extraction is complete, move the round folder to `{DEL}\harvested\rounds\` (抽完即搬). Promote still updates the ledger and destinations only.
 4. Drop sentences that fit no bucket for the claimed track (or park as owner triage notes). Reusable how-to with no live fine id is 待定, not dropped for lack of a fine id.
 5. Never harvest ethics/PHI, full grant/manuscript bodies, or `_code` `.py` trees into skills.
 6. Success cases default into bank; AI hypotheses never auto-change runtime. Dispatch and regression four questions → `00_orchestrator/harvest/SKILL.md`.

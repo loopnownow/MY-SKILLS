@@ -40,7 +40,7 @@ Decidable issues: Lee annotates for Aitee to TC-fix and does not apply the body 
 
 Undecidable / missing-fact issues: state the reason in a Chinese comment, then an English suggestion line that starts with `Suggested …` (or equivalent Suggested wording), and/or suggested literature. Invent or disclaimer language stays in the comment. Never put it in the manuscript body.
 
-Helper Word comments / Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`; never `Grok`, never yellow, never `A`). Author **A** is the owner only. Historical **Adm** remains an owner mark for harvest of old files, but must not be written on new edits. Local DeepSeek / Cline manuscript edits use `DSH` / `Cline`, never `A`. Source tags such as `[self-review]` stay in the comment body; they are not the author field. Do not rewrite existing `w:author` values in manuscript docx files. Do not harvest bot-named comments as owner corrections.
+Helper Word comments / Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`; never `Grok`, never yellow, never `A`). Author **A** is the owner only. Do not newly write **Adm**. Local DeepSeek / Cline manuscript edits use `DSH` / `Cline`, never `A`. Source tags such as `[self-review]` stay in the comment body; they are not the author field. Do not rewrite existing `w:author` values in manuscript docx files. Do not harvest bot-named comments as owner corrections.
 
 **Verify, do not assume.** Before a `.docx` is delivered, run the tracked-changes gate:
 `python {code_stats}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>`.

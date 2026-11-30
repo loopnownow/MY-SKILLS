@@ -28,6 +28,8 @@ If the locked design is clearly outside these four (for example a randomized tri
 
 If the type is unclear, list the uncertain points and ask. Do not guess the design from the title, the journal, or a convenient template.
 
+Optionally record the paper's **main argument route** as a writing constraint, not as a fifth live class and not as a new fine id. Examples: describe a population; compare groups; identify associates; develop or validate a diagnostic or prognostic model; assess an imaging marker; explain a mechanism; evaluate an intervention; evaluate a method or algorithm. A paper may carry both a design class and an argument route (for example observational + prognostic-model development). If the route is unclear, leave it blank and ask; do not infer it from the title.
+
 ## Hard constraints
 
 1. Do not change the study design, endpoints, eligibility, covariates, missing-data handling, or statistical plan in order to fit a manuscript template.
@@ -68,6 +70,7 @@ Study-type route
 Class: observational | diagnostic or prognostic model | radiomics | mechanism | mixed (name the pair) | unclear
 Locked design (user's words): ...
 Guideline family (only if it applies): ...
+Main argument route (optional; not a fifth class): ...
 Constraints in force: ...
 Uncertainties / confirmation asked: ...
 ```

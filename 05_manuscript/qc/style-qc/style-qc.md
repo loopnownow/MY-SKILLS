@@ -45,6 +45,12 @@ Every check names its evidence: `style_lint.py --json` output, a paragraph map, 
 | QCV-SEC-1 | Results scope | Results states a mechanism interpretation that the supplied data do not support, or states it as if it were a result | located excerpt | WARN | `05_manuscript/advanced/Aitor-format.md` § Results; if the sentence claims an untested result, hand to QCS, do not score the science here |
 | QCV-SEC-2 | Discussion distinctions | this study's observations, prior evidence, and mechanism inference are not kept distinct, or negative findings / limitations are dropped without a recorded reason | paragraph map + excerpts | WARN | `05_manuscript/advanced/Aitor-format.md` § Discussion; `scorecards.md` D-MECH / D-LIM. Keep negatives and the Limitations paragraph. |
 | QCV-SEC-3 | Conclusion scope | Conclusion does not answer the study aim, introduces a result that is not in Results, or writes a potential use as proven clinical benefit | located excerpt | WARN | `05_manuscript/advanced/Aitor-format.md` § Discussion (Conclusion); D-CRAFT-1. Overclaim of benefit also goes to QCS. |
+| QCV-SEC-4 | Abstract scope | A required purpose / methods / key-result / conclusion element is missing when the confirmed venue expects it; a key result lacks a needed quantity; or the conclusion goes beyond the results | located excerpt | WARN | Confirmed venue abstract rules, then house shape in `Aitor-format.md`. Do not import an external word or sentence cutoff. Do not ban limitations in the Abstract. Science overclaim also goes to QCS. |
+| QCV-SEC-5 | Introduction scope | The introduction does not converge from the clinical or scientific problem to a specific gap and then the aim; a vague “research is limited” stands in for an accurate prior-work claim; or the section is an unfiltered literature dump | paragraph map + excerpts | WARN | `Aitor-format.md` § Introduction and the existing QCV-STR-1 map. Do not invent a sixth body paragraph or a second funnel. Citation completeness stays with evidence / QCS. |
+| QCV-SEC-6 | Methods scope | The prose invents an unperformed step for style, or the section voice is inconsistent with reporting what was actually done | located excerpt | WARN | `Aitor-format.md` / `write-paper` Methods. Do not add a missing method to close a style finding. A missing or inconsistent method is handed to QCS, not scored as science here. |
+| QCV-NUM-2 | numerical density | A sentence or short span stacks many numbers, percentages, or *P* values so the prose is hard to read | located excerpt | WARN | Suggest splitting the sentence or moving detail to a table. Format stays with QCV-NUM-1; number-to-source consistency stays with QCS. |
+| QCV-MOD-1 | evaluative modifiers | A dense or unsupported use of evaluative modifiers (for example *novel*, *remarkable*, *unprecedented*, *excellent*, *robust* as praise) | located excerpt | WARN | Ask whether nearby data support the wording; do not auto-ban the word. House phrase bans stay in `ban-phrases.md` / `ban-terms.yaml`. |
+| QCV-TENSE-1 | tense and voice by section | Tense or voice is inconsistent with the section's function (Methods reporting what was done; Results reporting findings) | located excerpt + paragraph map | WARN | Follow section function and the confirmed venue. Do not enforce a fixed passive-voice ratio, and do not switch voice only to enter a word band. |
 
 Pass bands for the two 70-point scorecards: FAIL-SOFT < 45, WARN 45-59, PASS >= 60. A FAIL-SOFT means "revise with advanced", not "reject the science".
 
@@ -81,7 +87,7 @@ S1 base first pass (no advanced) → S2 science QC (`manuscript-local-qc.md`, `r
 
 ## 7 Locatable metrics (same report, not a second scoring system)
 
-The checks above in QCV-LEN-2, QCV-CONN-1, QCV-ABBR-1, QCV-NUM-1, and QCV-REP-1 are quantitative supplements to this same Style QC report. They are **not a second scoring system**: they do not add a third scorecard, a new pass band, or a second total. House sentence length stays with the existing QCV-LEN-1 / FLU-3 band. Do not import an external word, sentence, or paragraph cutoff, and do not mechanically ban a punctuation mark or a sentence type.
+The checks above in QCV-LEN-2, QCV-CONN-1, QCV-ABBR-1, QCV-NUM-1, QCV-NUM-2, QCV-REP-1, QCV-MOD-1, and QCV-TENSE-1 are quantitative or locatable supplements to this same Style QC report. They are **not a second scoring system**: they do not add a third scorecard, a new pass band, or a second total. House sentence length stays with the existing QCV-LEN-1 / FLU-3 band. Do not import an external word, sentence, or paragraph cutoff, and do not mechanically ban a punctuation mark or a sentence type.
 
 Each auto-detectable hit must be locatable in the manuscript (heading plus excerpt). Do not report only QCV-SCORE-1 / QCV-SCORE-2 totals.
 
@@ -93,6 +99,9 @@ Number and *P* / AUC format follow the confirmed target venue plus `05_manuscrip
 
 These are writing-scope checks on the existing IMRAD house shape (`05_manuscript/advanced/Aitor-format.md`), not a new section template.
 
+- **Abstract (QCV-SEC-4).** Check that purpose, methods, key results, and a conclusion are present when the confirmed venue expects them; that a main result includes a needed quantity; and that the conclusion stays inside the results. Word count and structure follow the confirmed venue, not an imported cutoff.
+- **Introduction (QCV-SEC-5).** Check that the section converges from the clinical or scientific problem to a specific gap and then the aim; that prior work is stated accurately rather than as a vague “research is limited”; and that it is not an unfiltered literature dump. The house five-paragraph / eight-beat map stays with QCV-STR-1; this check does not invent a second funnel.
+- **Methods (QCV-SEC-6).** Check that the prose can be read as a report of what was actually done, and that style revision does not invent an unperformed step. Missing or inconsistent methods are handed to QCS.
 - **Results (QCV-SEC-1).** Report what the supplied data show. Do not front-load a mechanism interpretation that the data do not support, and do not write that interpretation as if it were a result.
 - **Discussion (QCV-SEC-2).** Keep this study's observations, prior evidence, and mechanism inference distinct. Retain negative findings and the Limitations paragraph. Hedging of mechanism stays aligned with QCV-HED-1 and D-MECH-1.
 - **Conclusion (QCV-SEC-3).** Answer the study aim directly. Do not introduce a result that is not in Results. A potential clinical use is not proven clinical benefit.
@@ -113,4 +122,4 @@ The following questions require a human reading. A detector may surface a candid
 
 Tag such candidates for review. Do not pretend they were machine-decided.
 
-*Thin lab rewrite, 2026-11-27, on locatable style metrics and IMRAD section differences inside the existing Style QC (not a second scoring system). Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*
+*Lab rewrite, 2026-11-27, on locatable style metrics and IMRAD section differences; deepened 2026-12-01 (t2479u) with Abstract / Introduction / Methods scope, numerical density, evaluative modifiers, and tense/voice-by-section, still inside this same Style QC (not a second scoring system, no CV thresholds). Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*

@@ -4,6 +4,8 @@ Formerly `house-format.md`.
 
 **Owner:** `05_manuscript/advanced/`. Single source for **every English SCI full paper** in this lab.
 
+**Writing-prep pointers only (not a second format):** before drafting, load `process/intake-brief.md`, `process/study-type.md`, and `process/claim-map.md`, then `process/figure-table-plan.md` and `process/method-experiment-align.md`, as already routed in `route.md` and `write-paper`. Style metrics stay in `05_manuscript/qc/style-qc/`. This file remains the house-shape SSOT; do not copy those rule bodies here.
+
 **Blank manuscript template (new SCI paper: copy, then fill):**
 `{doc_root}\templates\SCI-manuscript-scaffold.docx`（**空白 SCI 稿件骨架**，2026-11-04 建于 `{doc_root}\templates`；A4 + 2.54 cm、TNR 12 / 1.5、comments in the existing scaffold may still show author **A** and must not be rewritten; new comments use the executing seat name、无 Heading 1/2/3、无黄底。新稿起手只用这一份）
 

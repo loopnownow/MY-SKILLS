@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-01 t2479u: harvest 1.8 — owner mark is A only (drop live Adm harvest wording; do not rewrite existing w:author); after extraction is complete, move the round folder (抽完即搬). Style QC deepened with medicalized Abstract / Introduction / Methods scope, number-density, modifier, and tense/voice checks (no CV thresholds). Study-type gains an optional argument-route field; Aitor-format gets writing-prep pointers only.
+
 - 2026-12-01 t2478u: family-db live path is only `{RAW}\Family\<family>\_PHI\<family>db`; the pre-Family layout is retired and is not an alternate live path.
 - 2026-11-30 t2445u: Word comment and Track Changes author field is the executing seat display name; author A is the owner only. Historical Adm remains harvestable on old files but is not written on new edits. Harvest 1.7 records the cutoff: do not auto-classify pre-change helper marks stored as A as owner marks, and do not rewrite existing w:author values.
 - 2026-11-30 t20261130a: retarget 06 rule short pointers to `My rule.md` §3 交付落点 / §W2 and `{RULES}\projects\project-ref-layout.md`; 稿件硬闸 → `{RULES}\projects\manuscript-docx.md`.
