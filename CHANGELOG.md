@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-01 t2581u: temporary CI pin so skills F15 checks out MY-RULES #212 branch `aitor/t2577u-body-figures-in-project` at `048a560`; revert after both mains align on `c01fd766`.
+
 - 2026-12-01 t2579u: format hard gate SSOT is `{RULES}\projects\manuscript-docx.md` §1 版式（不改原稿版式 + 新写稿正文默认）; add short pointers in Aitor-format, house-style-defaults, journal-format-compliance, and write-paper; update project-ref-layout `rules-mirror-of` header to `c01fd766`.
 
 - 2026-12-01 t2506u: after comment-based revisions are finished, mark addressed comments with Word's Resolve / 解决 mark; do not delete them. Pending / 待裁断 comments stay unresolved. This is about comments, not accepting Track Changes. No new fine IDs.
