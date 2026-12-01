@@ -18,13 +18,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: checkout sibling repos
         run: |
-          # TEMPORARY t2581u pin: MY-RULES #212 branch at 048a560 so F15 matches this PR header.
-          # Remove after #212 is on official main and both repos align on c01fd766.
-          git clone --depth 1 --branch aitor/t2577u-body-figures-in-project https://github.com/loopnownow/MY-RULES.git "$env:RUNNER_WORKSPACE\MY-RULES"
-          $rulesHead = git -C "$env:RUNNER_WORKSPACE\MY-RULES" rev-parse HEAD
-          if ($rulesHead -ne "048a5604dda0b77af830bc3f0e4ddf3ffe727893") {
-            throw "TEMPORARY t2581u pin: expected MY-RULES 048a5604dda0b77af830bc3f0e4ddf3ffe727893, got $rulesHead"
-          }
+          git clone --depth 1 https://github.com/loopnownow/MY-RULES.git "$env:RUNNER_WORKSPACE\MY-RULES"
           git clone --depth 1 https://github.com/loopnownow/MY-CODES.git "$env:RUNNER_WORKSPACE\MY-CODES"
       - name: expose lab-paths git roots
         run: |
