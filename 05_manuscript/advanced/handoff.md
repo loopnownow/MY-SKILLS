@@ -34,6 +34,7 @@ Use `00_orchestrator/templates/handoff.yaml` for formal handoffs.
 
 ## Track Changes
 - Aitee owns TC on manuscript body; Lee marks decidable fixes; 05 applies after user pick on undecidable issues (`00_orchestrator/references/ownership-contract.md`).
+- After those revisions are finished, mark addressed comments with Word's Resolve / 解决 mark; do not delete them. Pending / 待裁断 comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/advanced/word-edit.md`).
 
 ## Filename stems (standing)
 

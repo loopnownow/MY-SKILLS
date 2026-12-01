@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-01 t2506u: after comment-based revisions are finished, mark addressed comments with Word's Resolve / 解决 mark; do not delete them. Pending / 待裁断 comments stay unresolved. This is about comments, not accepting Track Changes. No new fine IDs.
+
 - 2026-12-01 t2494u: when *P* is less than 0.001, write `P < 0.001` (or the confirmed venue's leading-zero form); do not report the exact smaller value. *P* ≥ 0.001 still uses the exact *P* as already specified. Style QC adds QCV-NUM-5 (soft).
 
 - 2026-12-01 t2490u / t2491u: absorb remaining harvested skill-draft increments into live fine IDs (thin how-to only; unverified sample-size assumptions and one-off analysis parameters not promoted). Discussion: do not restate tabled or Results values; write comparative conclusions and interpretation; Style QC adds QCV-NUM-4 (soft).

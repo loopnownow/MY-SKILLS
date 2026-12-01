@@ -110,6 +110,7 @@ A revision round is not one file.
 4. Do not restyle. Fonts, spacing, margins and table geometry change only when the owner names them
    this turn.
 5. No new files to hold an intermediate — unpack into a `{DEL}` scratch directory and remove it.
+6. After revisions that address comments are finished, mark each addressed comment with Word's Resolve / 解决 mark. Do not delete the comment on the tracked file. Unaddressed or pending (`待裁断`) comments stay unresolved. This is a comment state, not Accept/Reject of `w:ins` / `w:del`. Workflow → `06_review/advanced/word-edit.md`.
 
 ## Handoffs
 

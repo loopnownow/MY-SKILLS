@@ -72,5 +72,6 @@ the file in Word; always handle the pair.
 
 - Never invent an approval date, number, funder ID, or software version to clear a slot.
 - Never delete an unresolved reviewer or editor comment.
+- On the living tracked manuscript, after comment-based revisions are finished, mark addressed comments with Word's Resolve / 解决 mark; do not delete them. Unaddressed or pending (`待裁断`) comments stay unresolved. The "clean resolved" deletion step above is only for producing the no-comment clean view or an explicit clean pass, not for closing comments on the tracked file.
 - Comment text and comment dumps may carry manuscript data or reviewer identities; they
   do not enter skill bodies, shared notes, or evidence files.

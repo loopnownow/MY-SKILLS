@@ -24,6 +24,12 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 - Do not make backup copies unless the user asks.
 - After Aitee applies Track Changes, or after Lee comments-only review of Word, append a record to that project's **`ref/manuscript-revision.md`** (date, file, revised / review-only / untouched / open). Later rounds must not re-polish or re-review already recorded spans unless upstream numbers changed, the user named them, or open comments remain.
 
+## Comments after revision
+
+- After revisions that address comments are finished, mark each addressed comment with Word's **Resolve / 解决** mark. Do not delete the comment.
+- Unaddressed or still-pending comments (`待裁断`) stay unresolved.
+- This is about comments (批注). It is not Accept/Reject of Track Changes.
+
 ## Language and layout
 
 - Journal envelope: **English**. Owner-facing summary / internal notes / QC: **Chinese**.
