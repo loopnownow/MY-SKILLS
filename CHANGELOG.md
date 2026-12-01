@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-01 t2579u: format hard gate SSOT is `{RULES}\projects\manuscript-docx.md` §1 版式（不改原稿版式 + 新写稿正文默认）; add short pointers in Aitor-format, house-style-defaults, journal-format-compliance, and write-paper; update project-ref-layout `rules-mirror-of` header to `c01fd766`.
+
 - 2026-12-01 t2506u: after comment-based revisions are finished, mark addressed comments with Word's Resolve / 解决 mark; do not delete them. Pending / 待裁断 comments stay unresolved. This is about comments, not accepting Track Changes. No new fine IDs.
 
 - 2026-12-01 t2494u: when *P* is less than 0.001, write `P < 0.001` (or the confirmed venue's leading-zero form); do not report the exact smaller value. *P* ≥ 0.001 still uses the exact *P* as already specified. Style QC adds QCV-NUM-5 (soft).

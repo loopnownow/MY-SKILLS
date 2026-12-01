@@ -40,6 +40,7 @@ Voice and de-AI lists stay in `05_manuscript/advanced/route.md` + `05_manuscript
 ## How to use
 
 - Write or revise an SCI paper → follow this file.
+- **Hard gate (Rules SSOT):** 不改原稿版式 + 新写稿正文默认 → `{RULES}\projects\manuscript-docx.md` §1 版式. Detailed typography practice stays in this file and `05_manuscript/base/journal-format-compliance/references/house-style-defaults.md`.
 - **New blank paper** → copy `{doc_root}\templates\SCI-manuscript-scaffold.docx` into the outcome folder as `Manuscript_<slug>_V1.1.docx`, then fill it. Do not invent numbers or ethics Date/NO to fill the skeleton. Fill slots and their order: § Blank SCI manuscript skeleton (below).
 - Numbers only from the latest `*-results.html` / fixed tables. **Never invent** *n*, AUC, CI, *P*, ethics Date/NO, DOI, or unmade experiments. Never change an AUC/CI/*P* without re-reading that file. For ROC rows, take the **nomogram** (Combined) line, not a leftover pipeline `Combined` figure label that disagrees with Results.
 - Canonical filename (standing, Rules SSOT): `Manuscript_<project-slug>_V<major>.<minor>.docx` (e.g. `Manuscript_lxf_PP_V1.1.docx` pre-submit) or `Manuscript_<project-slug>_R<round>.<minor>.docx` (e.g. `Manuscript_lxf_PP_R1.1.docx` after comments), plus same-token `Comments_` / `Response_` / `Supplementary_` for that R (or P) round. Prefer `.docx`; md/pdf companions share the stem. **Root holds exactly two manuscript files:** `Manuscript_<slug>_clean.docx` (latest, all revisions accepted, no marks, no version number) and the latest versioned `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` = marks kept); edit the versioned file in place and regenerate the clean view after accepting. Older versioned copies, older tracked copies and root PDFs → `ref/tmp/` (kept, not deleted, not `{DEL}`). Authoritative → `{RULES}/project-ref-layout.md` (SCI 稿件文件名). Legacy house-copy or polished stems are retired for new files.
@@ -47,7 +48,7 @@ Voice and de-AI lists stay in `05_manuscript/advanced/route.md` + `05_manuscript
 - **No yellow fills.** Do not yellow-highlight empty slots (ethics Date/NO, author `[]`, missing *n*/AUC/DOI, unfinished phrases, placeholder cells). Missing method or product facts go in **Word comments only**, never in the body, never as yellow placeholders. Do not fabricate those facts. Same rule for **new writing and revision**.
 - Word **Track Changes** and **comments** author: **A**. Never `Grok`.
 - Ownership: see `00_orchestrator/references/ownership-contract.md`.
-- **Do not change Word format** on an existing `.docx`. If a sentence differs from text 城城 already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/advanced/word-edit.md`; `references/writing-rules-hard.md`.
+- **Do not change Word format** on an existing `.docx`: any writing, including Track Changes increments, must keep the original typography and page layout. Journal-format or layout changes require a same-turn named request and a separately saved 目标刊格式版; never apply them in-place on the 母本. If a sentence differs from text 城城 already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/advanced/word-edit.md`; `references/writing-rules-hard.md`.
 - **Do not overwrite existing front-matter:** if the manuscript already states corresponding author, funding, ethics (Date/NO), or affiliations, keep that text. Never replace it with lab defaults/templates unless the user explicitly asks. Missing items → Word comment / ask; do not fill placeholders with defaults.
 
 ---
@@ -67,7 +68,7 @@ Voice and de-AI lists stay in `05_manuscript/advanced/route.md` + `05_manuscript
 
 **Dual track (2026-10-24):** body / legends shell = Times New Roman; **in-figure text (axes, panel labels, flowchart boxes) = Arial**. Do not mix the two inside one surface.
 
-When **revising an existing `.docx`**: do **not** change Word format unless the owner asks this turn. Wording only via **Track Changes**, at **word- or sentence-level** (no large-block overwrite). See `06_review/advanced/word-edit.md`.
+When **revising an existing `.docx`**: writing must not change the original format. Wording only via **Track Changes**, at **word- or sentence-level** (no large-block overwrite). Layout or journal-format changes, if named this turn, go to a separately saved 目标刊格式版, never in-place on the 母本 (see the hard gate above). See `06_review/advanced/word-edit.md`.
 
 Bold is a content mark, not a restyle pass:
 

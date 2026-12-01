@@ -9,6 +9,8 @@ owner: "05_manuscript/base/write-paper/MODULE.md"
 
 **Hard rule (writing):** process 否定句 / 未做类 → Word 批注 only + 建议修改后内容; never body. See MODULE Hard rules §8 / AL-5.
 
+**Hard rule (format):** do not change the source manuscript's layout when writing; new-draft body defaults live in Rules. SSOT → `{RULES}\projects\manuscript-docx.md` §1 版式（不改原稿版式 + 新写稿正文默认）. Practice stays in `05_manuscript/advanced/Aitor-format.md` and `journal-format-compliance/references/house-style-defaults.md`.
+
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
 Venue shape is in this pack (MODULE mode `venue-shape`): `05_manuscript/advanced/venue/journal-family-writing-style.md`, `05_manuscript/advanced/venue/nature-family-shape.md`, `radiology-polishing/`, `references/journal-patterns-2023-2026.md`. Not a handoff. Not 选刊.
