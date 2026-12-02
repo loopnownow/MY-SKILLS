@@ -66,6 +66,8 @@ Literature search/evidence retrieval for Introduction/Discussion is executed thr
 
 Write from evidence and supplied results. Missing info → Word comment (author = executing seat name); never yellow fill; never invent.
 
+When writing or polishing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark each hit as a Word 批注 that includes 建议修改后内容, and give the suggestion to 城城; do not silently delete or rewrite.
+
 ## Lab voice (Aitor) — summary
 
 - Highly standardized · clinically oriented · quantitatively precise · objectively cautious

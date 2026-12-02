@@ -78,6 +78,8 @@ Do not tell the reader how **not** to read the paper. Ban in the body:
 - they should not be summarized as
 - is not reported as
 - should not be read as
+- should not be interpreted as / cannot be taken as / 不能解释为 / 不应视为
+- is not a replacement for
 - given this extent
 - should not be described as
 - rhetorical *rather than* / *but not by* that steer interpretation

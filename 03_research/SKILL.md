@@ -77,6 +77,7 @@ Full rules: `00_orchestrator/workflows/question-to-reference.md`. 00 chooses mid
 ## Boundaries
 
 - Manuscript prose -> `05_manuscript`
+- Do not write process-negation / disclaimer / CYA / 不能解释为-class language into a protocol, research brief, evidence pack, journal note, or any manuscript-adjacent prose (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). 03 does not draft these sentences and does not plant them for 05 to copy. Scanning and commenting is 05/06/07.
 - Review -> `06_review`; Response -> `07_response`
 - Statistics / figures -> `02_data-processing`
 - Data prep -> `02_data-processing`

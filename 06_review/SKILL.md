@@ -16,6 +16,7 @@ description: >
 Find defects, write journal-system peer reviews, and run **post-QC re-review**.
 Never invent rescue experiments, missing AUCs, ethics IDs, or unrun analyses.
 Do not rewrite the manuscript here -- changed sentences go to `05_manuscript`.
+When reviewing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark Word 批注 with 建议修改后内容 and give the suggestion to 城城; do not silently delete or rewrite.
 Ownership: see `00_orchestrator/references/ownership-contract.md`.
 05 and 06 call/require 03 citation-verify — do not self-certify lit.
 

@@ -398,7 +398,7 @@ When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized s
 
 ## No disclaimers, no repetition
 
-**Process negation / not-done class (owner 2026-10-23):** Process-negation sentences that flag work not done («未做 / 未进行 / 我们未…» or similar CYA) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **批注** (author = executing seat name), and every comment must include **建议修改后内容**; bare flags forbidden. Empirical negative findings of the study itself (e.g. *no significant difference*、*was not associated with*）not banned by this rule。QC：`05_manuscript/qc/anti-leak-placeholders.md` AL-5；`07_response/qc/disclaimer-comment-only.md`。
+**Process negation / not-done class (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as* / *is not a replacement for*) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **批注** (author = executing seat name), and every comment must include **建议修改后内容**; bare flags forbidden. This is a pattern, not a closed list (AL-5). Empirical negative findings of the study itself (e.g. *no significant difference*、*was not associated with*）not banned by this rule。QC：`05_manuscript/qc/anti-leak-placeholders.md` AL-5；`07_response/qc/disclaimer-comment-only.md`。
 
 SCI full papers have **no disclaimer**. Ban (owner 2026-10-21 / 2026-10-23: process-negation / disclaimer/CYA/未做-class → Word 批注 only, with 建议修改后内容 — never body; see `05_manuscript/qc/anti-leak-placeholders.md` AL-5):
 
