@@ -6,6 +6,8 @@
 **Repair owner:** Loopnow / `clean-data`.
 **This file is a gate standard, not a fix recipe.** First-pass execution stays in `02_data-processing/base/clean-data/MODULE.md`.
 
+Workbook location, sheet names, and ini `INPUT` / ID alignment are prepared in `clean-data` per `02_data-processing/base/clean-data/references/main-workbook-format.md`; they are not this gate.
+
 Lab reference-interval comparison is **not** in this gate. That review is advanced + existing Hook C / UU-4: `02_data-processing/advanced/lab-ref-review.md` and `{lib_root}\lab-ref-ranges\qc\gate-hooks.md`.
 
 ## Must-check (PTH)

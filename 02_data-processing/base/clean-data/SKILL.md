@@ -12,4 +12,6 @@ owner: "02_data-processing/base/clean-data/MODULE.md"
 
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
+Project-root 主数据 and `settings.ini` I/O layout: [references/main-workbook-format.md](references/main-workbook-format.md).
+
 Nested: [impute/](impute/) (fill/outlier contract; code in `{code_model_validation}`).

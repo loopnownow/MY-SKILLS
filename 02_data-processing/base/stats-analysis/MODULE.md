@@ -37,6 +37,7 @@ Do not start formal tests until the pre-stats structural hygiene note / workspac
 |---|---|
 | [references/test_selection_guide.md](references/test_selection_guide.md) | Choosing the test |
 | [references/clin-column-roles.md](references/clin-column-roles.md) | Which clinical / ID / name / date / reader columns hook to skip, remove, or reader keys |
+| [`../clean-data/references/main-workbook-format.md`](../clean-data/references/main-workbook-format.md) | Confirm the project-root workbook and `settings.ini` I/O keys match before formal tests |
 | `{code_stats}\tools\stats-analysis\assumption_checks.py` | Programmatic normality / variance / outlier checks |
 
 Power / effect-size planning - `../calc-sample-size/references/effect_sizes_and_power.md`.

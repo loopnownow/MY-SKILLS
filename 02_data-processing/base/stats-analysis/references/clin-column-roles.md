@@ -2,6 +2,8 @@
 
 Standing hook list for lab clinical + radiomics statistics. Policy SSOT for short rules remains `02_data-processing/advanced/analysis/pipeline.md` (IDs and columns). This file names which columns hook to which keys.
 
+Workbook path, default sheet names (`cln` / `rad` / `qc` / `icc`), and `INPUT` alignment: `02_data-processing/base/clean-data/references/main-workbook-format.md`.
+
 Do not treat disease-specific `CLIN_FORCE_*` lists, radiomics prefix-exclude lists, or one project's unused-lab skip list as library defaults. Those stay project configuration.
 
 ## Role rank

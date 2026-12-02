@@ -95,6 +95,8 @@ Do not invent numbers the HTML does not contain.
 
 raw files -> integrity/IDs -> preprocessing -> QC -> derived features -> analysis-ready table.
 
+Before stats, the project-root 主数据 must match that project's `settings.ini` I/O keys (`base/clean-data/references/main-workbook-format.md`).
+
 **Analysis**
 
 1. Confirm analysis-ready inputs from the data-processing flow. Do not silently repair upstream data.

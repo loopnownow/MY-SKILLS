@@ -9,4 +9,6 @@ owner: "02_data-processing/base/stats-analysis/MODULE.md"
 
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
+Confirm the project-root workbook matches that project's `settings.ini` before formal tests: [`../clean-data/references/main-workbook-format.md`](../clean-data/references/main-workbook-format.md).
+
 Retired ids `meta-analysis`, `scout-meta-analysis`, `radiomics-ml`, and `02-radiomics-habitat` are not runtime ids; do not recreate those trees.

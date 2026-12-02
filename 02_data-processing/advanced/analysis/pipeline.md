@@ -68,6 +68,8 @@ Pairwise is the same pagination case as multiple outcomes:
 
 Standing hook rules and the default-skip name list: `02_data-processing/base/stats-analysis/references/clin-column-roles.md` (t2588u / t2589u).
 
+Project-root 主数据 path, default sheet names (`cln` / `rad` / `qc` / `icc`), and `INPUT` alignment: `02_data-processing/base/clean-data/references/main-workbook-format.md`.
+
 - New projects: `LABEL_COL` defaults to that project's ID column (`CLIN_ID_COL` / `RAD_ID_COL`, which may be `Patient_ID` or `PatientId`). Do not default `LABEL_COL` to `Name`.
 - `CLIN_ID_COL` may be the same as `LABEL_COL` (this is the new-project default).
 - Both `Patient_ID` and `PatientId` are allowed ID names. DICOM-derived sheets may keep `PatientId`. The typo `Pateint_ID` is an ID alias; when found, correct the spelling on that project (do not batch-rename other projects in a skills-only change).
