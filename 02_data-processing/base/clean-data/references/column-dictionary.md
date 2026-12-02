@@ -28,6 +28,12 @@ Rules:
 | 部位 | `部位` (20) / `position` (10) / `lesion_id` (3) |
 | 编号类 | `序号` / `ID` / `id` / `编号` / `样本编号` / `patient_id` / `Patient_ID` / `受试者ID` — independent types |
 
+Known analysis-sheet aliases, not from the measured counts above (t2588u / t2589u). At ingest they stay independent types or date/name columns — do not merge `Patient_ID` with `PatientId`. Statistical skip and hook rules live in `02_data-processing/base/stats-analysis/references/clin-column-roles.md` and `02_data-processing/advanced/analysis/pipeline.md`; this dictionary is not the skip list.
+
+- Identity: also `PatientId`, `subject_id`, `File_ID`, `record_id`. `Pateint_ID` is a typo of `Patient_ID`; when found, correct the spelling on that project. Until renamed it is still an identity column, not a covariate.
+- 姓名: also `PatientName` (no measured count here).
+- 检查日期: also `StudyDate` (no measured count here).
+
 ## 3 Header normalisation (three actions, in order)
 
 1. Strip `\xa0`, leading/trailing spaces, full-width spaces; record the raw name alongside the normalised one.

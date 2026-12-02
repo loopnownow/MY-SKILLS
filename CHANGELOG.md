@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-02 t2589u: record t2588u clinical column-role decisions in pipeline IDs and columns, add `clin-column-roles.md`, and cross-link digest / methods / stats-analysis MODULE / column-dictionary. System-skip IDs, names, `StudyDate`, group/endpoints; new-project `LABEL_COL` follows the ID column; readers and unused labs enter only when the owner names them. MY-CODES alignment is noted, not changed.
+
 - 2026-12-01 t2581u: remove the temporary CI pin; skills F15 again checks out official MY-RULES main, now aligned on `c01fd766`.
 
 - 2026-12-01 t2581u: temporary CI pin so skills F15 checks out MY-RULES #212 branch `aitor/t2577u-body-figures-in-project` at `048a560`; revert after both mains align on `c01fd766`.

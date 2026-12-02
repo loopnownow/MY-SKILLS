@@ -7,6 +7,7 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archiv
 - **Multivariable tables:** show all entered features, not only significant rows.
 - **DeLong:** paired model-comparison **p** columns live in `ROC summary — train & test`; drop meaningless `Thr source` (2026-08-28). AUC **CI** stays 1000-bootstrap — DeLong is not the CI.
 - **Type inference (all lab sub-projects):** all-numeric column → continuous by default; English/roman/ordinal tokens stay categorical; override via `CLIN_FORCE_CATEGORICAL` / `CLIN_FORCE_CONTINUOUS` (2026-08-19).
+- **Clinical column roles (t2588u / t2589u):** identity, name, `StudyDate`, `Group`, current and sibling `OUTCOME_COLS`, and outcome-defining columns are system-skipped (not predictors). New-project `LABEL_COL` defaults to the ID column, not `Name`. Reader columns stay out of Table 1 and the model unless the owner names them in. Unused manuscript labs are not routinely skipped. List: `pipeline.md` (IDs and columns) and `02_data-processing/base/stats-analysis/references/clin-column-roles.md`.
 - **Redundancy filter (optional, state it):** radiomics counterpart filter by `|r|` at a pre-specified cutoff (e.g. 0.75), greedily dropping the lower-variance member of each surviving pair; it is a **second** filter after ICC ≥ 0.75, not a substitute. If the cutoff differs from the lab default, write the number in Methods.
 
 ## process

@@ -66,11 +66,17 @@ Pairwise is the same pagination case as multiple outcomes:
 
 ## IDs and columns
 
-- `CLIN_ID_COL` may be the same as `LABEL_COL`.
+Standing hook rules and the default-skip name list: `02_data-processing/base/stats-analysis/references/clin-column-roles.md` (t2588u / t2589u).
+
+- New projects: `LABEL_COL` defaults to that project's ID column (`CLIN_ID_COL` / `RAD_ID_COL`, which may be `Patient_ID` or `PatientId`). Do not default `LABEL_COL` to `Name`.
+- `CLIN_ID_COL` may be the same as `LABEL_COL` (this is the new-project default).
+- Both `Patient_ID` and `PatientId` are allowed ID names. DICOM-derived sheets may keep `PatientId`. The typo `Pateint_ID` is an ID alias; when found, correct the spelling on that project (do not batch-rename other projects in a skills-only change).
 - Radiomics ID columns stay as aligned; do not rename the feature matrix.
-- `record_id` and every column to its left stay out of models.
-- Outcomes listed in `OUTCOME_COLS` are never used as predictors of each other.
-- Clinical column roles, skip first: `SKIP_CLIN_FEATURES` (ID / outcome / marker — no Table 1, no nomogram) outranks `FORCE_REMOVE_FEATURES` (Table 1 yes, nomogram no). Overlap stays in skip. Implicit locked skip is `CLIN_ID_COL`, `LABEL_COL`, `Patient_ID`, `Group`, `OUTCOME_COLS`. Do not hardcode `Name`.
+- Identity columns are not predictors: `CLIN_ID_COL`, `Patient_ID`, `PatientId`, `patient_id`, typo `Pateint_ID`, `File_ID`, `record_id`, and every column to the left of `record_id`.
+- Outcomes listed in `OUTCOME_COLS` are never used as predictors of each other. `Group` / `group`, sibling endpoints, and columns that define the grouping outcome are not predictors.
+- Clinical column roles, skip first: `SKIP_CLIN_FEATURES` (no Table 1, no nomogram) outranks `FORCE_REMOVE_FEATURES` (Table 1 yes, nomogram no). Overlap stays in skip. Implicit locked skip (system default; these names do not have to be copied into `SKIP_CLIN_FEATURES`) is: `CLIN_ID_COL`, `LABEL_COL`, the identity names above, `Group` / `group`, `OUTCOME_COLS`, name columns `PatientName` / `Name` / `name` (when they are name columns), and `StudyDate`. `Name` is skipped because it is a name column, not because `LABEL_COL` defaults to `Name`.
+- Reader columns stay out of Table 1 and out of the model unless the owner names them in. When named in as comparators, use `READER_COLS`. Do not default to `FORCE_REMOVE_FEATURES` + `READER_COLS` (that would put them in Table 1). Putting a reader column into Table 1 is a separate owner request.
+- Labs that are merely unused in the manuscript are not routinely added to `SKIP_CLIN_FEATURES`; skip them only when the owner names them.
 - Clinical Table 1 types apply to every lab project / subproject: a raw column that is all numbers (including integer 0-6 such as `Reproductive_History`) is **continuous** by default. English labels and roman/ordinal tokens stay categorical. `CLIN_FORCE_CATEGORICAL` / `CLIN_FORCE_CONTINUOUS` override. `ORDINAL_MAX_LEVELS` no longer reclassifies raw integer columns as counts.
 - User-facing endpoints are `OUTCOME_COLS` only (single endpoint = one-item list). `GROUP_SOURCE_COL` is a runtime slot written by `set_outcome`, not a console key. Output dirs are `{outcome}` or `{outcome}/{pos_display}_vs_{neg_display}` when pairwise; `SUBPROJECT_BY_OUTCOME` still remaps the parent. `OUT_DIR_BASE` is retired.
 - Sub-outcome grouping comes from that outcome column: running `response_6m` uses `response_6m` levels (then collapsed to 0/1 via `OUTCOME_BINARIZE`). Even if the sheet already has `Group`, do not use it or another outcome column as this sub-outcome's grouping. Fall back to `Group` / `GROUP_COL_KEYWORD` only when the current outcome column is missing.
@@ -108,7 +114,7 @@ Validation modes keep the clinical meanings: default `lock_threshold` locks coef
 
 From the project folder, after the console or `settings.ini` is set.
 
-Settings pitfalls: `TRAIN_RATIO=1.0` fits and evaluates on the same rows — that is apparent performance on all data, not internal train/test validation, and must not be written up as such. Variables that define the grouping outcome stay in `FORCE_REMOVE_FEATURES` (or an equivalent forced-out list); leaving them in the model produces a circular AUC. Do not use `float(x or 0.7)`-style fallbacks that swallow a legitimate `0`.
+Settings pitfalls: `TRAIN_RATIO=1.0` fits and evaluates on the same rows — that is apparent performance on all data, not internal train/test validation, and must not be written up as such. Variables that define the grouping outcome are not predictors: if they should not appear in Table 1 they belong in the implicit skip / `SKIP_CLIN_FEATURES`; if they should be described in Table 1, use `FORCE_REMOVE_FEATURES`. Leaving them in the model produces a circular AUC. Do not use `float(x or 0.7)`-style fallbacks that swallow a legitimate `0`.
 
 ```text
 python -m modules.pipeline
