@@ -57,6 +57,7 @@ Workspace review ledger (t2438u; this is not the cleanup ledger below): keep it 
 - **No LASSO / paper model fitting** here — preparation only.
 - **No HIS login** and no hospital-system passwords, tokens, or VPN secrets in this pack or in table files.
 - Never invent or "repair" a missing value, ID, or cohort membership to make the table tidy.
+- Never overwrite a source export or collection sheet in place; write cleaning and derived fields to the analysis-ready workbook (or another owner-named file). Record exclusion reasons and counts, plus recodes, unit conversions, and missingness handling (`../stats-analysis/references/analysis-workflow.md` §2).
 - Never silently impute, drop rows, or coerce types during the pre-stats hygiene review to tidy the table.
 - Never self-declare that hygiene or QC has passed; 00 loads `02_data-processing/qc/pre-stats-table-hygiene.md` at Gate (S2). Specialists do not self-invoke `qc/`.
 - Do not re-review data already reviewed in the workspace hygiene ledger; after a manual correction, re-review only the corrected portion.

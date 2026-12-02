@@ -87,7 +87,7 @@ Three axes. Do not mix them into one ranked list.
 
 **Fact authority:** executed results HTML / project `settings.ini` > any skill text
 
-Do not invent numbers the HTML does not contain.
+Do not invent numbers the HTML does not contain. 05 consumes that HTML and its tables as the number SSOT (`base/stats-analysis/references/analysis-workflow.md`).
 
 ## Workflows
 
@@ -95,7 +95,7 @@ Do not invent numbers the HTML does not contain.
 
 raw files -> integrity/IDs -> preprocessing -> QC -> derived features -> analysis-ready table.
 
-Before stats, the project-root 主数据 must match that project's `settings.ini` I/O keys (`base/clean-data/references/main-workbook-format.md`).
+Before stats, the project-root 主数据 must match that project's `settings.ini` I/O keys (`base/clean-data/references/main-workbook-format.md`). Analysis mode, sample-flow records, result contract, and feasibility statuses: `base/stats-analysis/references/analysis-workflow.md`.
 
 **Analysis**
 

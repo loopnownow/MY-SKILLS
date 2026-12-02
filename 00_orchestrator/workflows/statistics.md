@@ -9,7 +9,7 @@ If `ref/project-state.yaml` is missing, copy `../../00_orchestrator/templates/pr
 ## Sequence
 
 0. **Session fine-id pick (`00`)** — every independent run needs a fine-id pick. If `session_picked_fine_ids` already covers the fine ids this task needs, reuse the session lock. Otherwise enter `00` session-pick and ask which catalog ids to attach. Load only the picked ids. Do not auto-load all catalog ids. Advanced layers are not a fine-id pick. Gate **G0**.
-0b. **Design lock** — `ref/design-study.md` must exist, and `ref/design-lock.md` must exist and be owner-accepted (`03_research/base/design-study/` and `03_research/qc/research-stage-artifacts.md`). If either file is missing or the lock is unaccepted, stop. Do not run methods, pipeline, or gate **G-STATS**.
+0b. **Design lock** — `ref/design-study.md` must exist, and `ref/design-lock.md` must exist and be owner-accepted (`03_research/base/design-study/` and `03_research/qc/research-stage-artifacts.md`). If either file is missing or the lock is unaccepted, stop. Do not run methods, pipeline, or gate **G-STATS**. Do not change a locked endpoint, population, covariates, or primary model because of results. Mark each analysis confirmatory / extended / exploratory (`02_data-processing/base/stats-analysis/references/analysis-workflow.md`). If feasibility is `REVISE_REQUIRED` or `BLOCKED`, pause and ask 城城; this is not a new Gate id.
 1. **PHI (`N2`)** — before tables or clinical extraction. Unknown PHI → stop. Gate **G-PHI**.
 2. **Workspace** — folder names, `exc` first, ID align: `{RULES}/workspace-layout.md`. Table batch stays `02_data-processing` (`clean-data` when picked this run). File check: analysis-ready table exists. Handoff `02`.
 3. **Methods / prep (`02_data-processing`)** — live `preprocess-imaging` for ROI/QC (if picked), then live `stats-analysis` / `preprocess-imaging` for IBSI/radiomics/habitat **preparation** (if picked; former radiomics-ml / radiomics-habitat absorb). Advanced MATLAB: `{code_data_processing}\preprocess-imaging\fmri\parallel_preprocess.m`.
@@ -25,6 +25,7 @@ If `ref/project-state.yaml` is missing, copy `../../00_orchestrator/templates/pr
 - Route literature through 00 to 03 (never through 05/06).
 - Auto-load every registry live id.
 - Invent n or AUC when HTML is missing.
+- Let 05 recompute numbers or fill missing HTML fields. 05 consumes the executed HTML and its tables only.
 
 ## Next
 

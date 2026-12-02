@@ -127,3 +127,11 @@ Any of the above tests can be performed using Bayesian methods:
 - Observational studies: Consider confounding and use regression/matching
 - Clustered/nested data: Use mixed-effects models or GEE
 - Time series: Use time series methods (ARIMA, etc.)
+
+### Do not route mechanically
+- Do not choose ordinary logistic regression solely because the outcome is binary.
+- Do not enter a multivariable model solely because a univariable P value is < 0.05.
+- Do not treat model convergence as sufficient evidence that the model is appropriate.
+- Do not require a sensitivity analysis for every project by default; add one when the question or a plausible bias needs it.
+- Do not equate feature importance with a causal effect or a biological mechanism.
+Give a recommended method with its rationale, assumptions, diagnostics, and alternatives; keep owner confirmation when the choice would change the locked plan.

@@ -1,0 +1,59 @@
+# Statistical workflow and data-processing traceability
+
+Canonical for 02 analysis workflow, light data traceability, result handover to 05, and 00 routing checks. Not a new fine ID. Statistics stay in `02_data-processing` (no `04` seat). Software-agnostic: do not make SPSS or any one engine a core dependency.
+
+Merge into existing design-lock, `settings.ini`, results HTML, pre-stats hygiene, and G-STATS. Do not create a parallel Research Design Lock, a new Gate id, a `raw/processed` project scaffold, or a YAML manifest platform.
+
+## 1. Design lock and analysis mode
+
+Pre-stats lock stays in `03_research/base/design-study/references/design-lock.md` (`ref/design-lock.md`, owner-accepted). 00 already stops the statistics SOP when the lock is missing.
+
+02 must not change a locked primary outcome, inclusion/exclusion, analysis population, pre-specified covariates, missing-data strategy, or primary model because a model failed, a P value was large, or the sample was thin. Propose an alternative only with the reason, the statistical consequence, and whether the research question would change; wait for 城城 to confirm. Record deviations (what changed, why, impact, approval).
+
+Mark every analysis as one of:
+
+- **Confirmatory:** pre-specified main analysis; report the locked endpoints, model, sample definition, and any deviation.
+- **Extended:** pre-specified or confirmed sensitivity, subgroup, interaction, or supplementary analysis; say so, and mind multiplicity.
+- **Exploratory:** data-driven or post hoc; label it exploratory in the results HTML, tables, and later prose. Do not write it as confirmatory evidence.
+
+Radiomics feature selection, hyperparameter search, and subgroup mining on the same data are exploratory unless the lock already specified them. Do not upgrade an exploratory finding by restating it as a pre-specified result.
+
+## 2. Dataset and sample-flow records (02 `clean-data`)
+
+Use the existing project-root workbook and that project's `ref/settings.ini`. See `02_data-processing/base/clean-data/references/main-workbook-format.md`.
+
+- A source export or collection sheet is read-only. Do not overwrite it with cleaning. The root `{短码}.xlsx` is the analysis-ready workbook the console reads; keep a raw copy under `ref/` or `ref/data/` when one exists.
+- Record exclusions with reasons and counts so the sample flow can be checked against the results HTML.
+- Record derived variables, recodes, unit conversions, and missingness handling (where, how, n affected).
+- If the analysis data version changes, mark affected analyses as needing a rerun; do not leave 05 consuming stale HTML.
+- Do not invent a second directory tree or a standalone dataset-manifest database.
+
+## 3. Statistical result contract
+
+The project's executed `*-results.html` (and the tables it emits), plus `settings.ini` for `VAL_MODE` and column keys, are the single source of numbers for 05, figure captions, and QC. 05 does not recompute or transcribe a second set of numbers from raw software output. 00 G-STATS already forbids inventing n or AUC when the HTML is missing.
+
+Each formal analysis should state, in or next to that HTML: analysis mode; analysis population and n (included / excluded with reasons when exclusions occurred); method and model specification; software and version when known; effect measure with estimate, 95% CI, and P when that model reports them. Leave inapplicable fields empty or `not_applicable`; never fill a missing field by guessing.
+
+Model-specific fields must not be flattened to a generic estimate and P only. When the analysis includes that model, the HTML or its tables must carry, or explicitly mark as `not_applicable`:
+
+- Logistic / linear / Cox: OR, coefficient, or HR with 95% CI and P; for Cox, the proportional-hazards check; for logistic, calibration when a prediction model is claimed.
+- ROC / AUC: AUC and 95% CI, sensitivity, specificity, the threshold and how it was chosen.
+- Calibration: intercept, slope, and curve (Brier when used).
+- DCA: threshold range, net benefit, and the comparison strategies.
+- Validation: internal vs external, resampling or split rule, training / test n. `validation` remains an external set only.
+- Radiomics / ML: feature-selection steps, split, leakage check, and (when reported) stability or tuning range.
+
+Lab pipeline hard rules and `VAL_MODE` stay in `02_data-processing/advanced/analysis/pipeline.md`. Reporting checklist: `02_data-processing/qc/report-checks.md`. 00 HTML gate: `02_data-processing/qc/html-results.md`.
+
+## 4. Feasibility statuses (not a new gate)
+
+Before or during formal tests, 02 judges whether the data, design, assumptions, and interpretation boundary support the planned analysis. This is not a new G- id; it sits in pre-stats hygiene, the design lock, and the pipeline.
+
+- **PASS:** proceed as locked.
+- **PASS_WITH_LIMITATION:** proceed, and record the limitation in the HTML / QC note.
+- **REVISE_REQUIRED:** stop and ask 城城; the plan must change.
+- **BLOCKED:** do not run this analysis under the current data or design.
+
+Do not treat “the model converged” as sufficient evidence it is appropriate. Do not auto-drop a variable only because it has many missings. Distinguish association, prediction, and causal claims. A prediction model that claims clinical use needs more than AUC (calibration and, when relevant, DCA).
+
+Test choice: `02_data-processing/base/stats-analysis/references/test_selection_guide.md`.

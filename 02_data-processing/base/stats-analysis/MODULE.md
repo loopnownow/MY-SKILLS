@@ -35,6 +35,7 @@ Do not start formal tests until the pre-stats structural hygiene note / workspac
 
 | File | Open when |
 |---|---|
+| [references/analysis-workflow.md](references/analysis-workflow.md) | Analysis mode, HTML result contract for 05, sample-flow records, feasibility statuses |
 | [references/test_selection_guide.md](references/test_selection_guide.md) | Choosing the test |
 | [references/clin-column-roles.md](references/clin-column-roles.md) | Which clinical / ID / name / date / reader columns hook to skip, remove, or reader keys |
 | [`../clean-data/references/main-workbook-format.md`](../clean-data/references/main-workbook-format.md) | Confirm the project-root workbook and `settings.ini` I/O keys match before formal tests |

@@ -64,7 +64,7 @@ Literature search/evidence retrieval for Introduction/Discussion is executed thr
 
 ## Core rule
 
-Write from evidence and supplied results. Missing info → Word comment (author = executing seat name); never yellow fill; never invent.
+Write from evidence and supplied results. Missing info → Word comment (author = executing seat name); never yellow fill; never invent. Consume the project's executed `*-results.html` and its tables as the only number source; do not recompute or fill missing fields (`02_data-processing/base/stats-analysis/references/analysis-workflow.md`). Keep exploratory results labeled exploratory, not confirmatory.
 
 When writing or polishing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark each hit as a Word 批注 that includes 建议修改后内容, and give the suggestion to 城城; do not silently delete or rewrite.
 

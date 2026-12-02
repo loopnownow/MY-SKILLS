@@ -11,4 +11,6 @@ After each `*-results.html`, 00 checks:
 - [ ] `VAL_MODE` and columns only from `settings.ini`
 - [ ] DeLong is a paired comparison, not a CI
 
+The executed HTML and its tables are the number SSOT for 05; 05 must not recompute or invent missing fields. Formal HTML should carry analysis mode (confirmatory / extended / exploratory) and the model-specific required fields in `02_data-processing/base/stats-analysis/references/analysis-workflow.md` §3.
+
 On fail: 02 Loopnow (local rework; max 3 recoveries). Stats definitions / reported-consistency detail: `report-checks.md` in this folder.

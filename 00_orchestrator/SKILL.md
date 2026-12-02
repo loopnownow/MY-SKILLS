@@ -94,7 +94,7 @@ SOPs in `workflows/` (ask which on "full-pipeline" / N1 unless directory detecti
 | Node | Writes (must exist before next) | Next reads |
 |---|---|---|
 | 02 (data) | analysis-ready table / aligned IDs | 02 (stats) |
-| 02 (stats) | one `*-results.html` per endpoint | 05 (numbers **only** from HTML) |
+| 02 (stats) | one `*-results.html` per endpoint (analysis mode + required fields: `02_data-processing/base/stats-analysis/references/analysis-workflow.md`) | 05 (numbers **only** from HTML; do not invent missing fields) |
 | 05 | 当前稿（按 `{RULES}/project-ref-layout`） | 06 |
 | 06 | pre-review / re-review; inventable items = questions | user, then 05 for sentences |
 | 07 | response letter / resolution status | user, then 05 for sentences |
