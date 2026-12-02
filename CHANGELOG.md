@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-03 t2624u: add project-root main workbook format (`02_data-processing/base/clean-data/references/main-workbook-format.md`) and pointers from clean-data, stats-analysis, pipeline, and pre-stats hygiene. New-project default is `{project}.xlsx` with `cln`/`rad`/`qc`/`icc` and ID alignment to that project's `settings.ini`; live exceptions stay as configured. No new fine ID.
+
 - 2026-12-02 t2589u: record t2588u clinical column-role decisions in pipeline IDs and columns, add `clin-column-roles.md`, and cross-link digest / methods / stats-analysis MODULE / column-dictionary. System-skip IDs, names, `StudyDate`, group/endpoints; new-project `LABEL_COL` follows the ID column; readers and unused labs enter only when the owner names them. MY-CODES alignment is noted, not changed.
 
 - 2026-12-01 t2581u: remove the temporary CI pin; skills F15 again checks out official MY-RULES main, now aligned on `c01fd766`.

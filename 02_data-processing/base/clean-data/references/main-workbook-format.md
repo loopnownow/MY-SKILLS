@@ -1,6 +1,6 @@
 # 子工程根目录主数据填写标准（统计前）
 
-与 `02_data-processing/base/clean-data/MODULE.md` 配套：本文件只约定**统计前**主数据落点、表名、身份列，以及它们如何与该题 `ref\settings.ini` 对齐。表头清洗、22 列字典 → `column-dictionary.md`；列角色（跳过 / 强制纳入）→ `../stats-analysis/references/clin-column-roles.md`；分析门闸与 ID 政策 SSOT → `../../advanced/analysis/pipeline.md` 与 `../../qc/pre-stats-table-hygiene.md`。家族库「主表」合并口径不在这里。
+与 `02_data-processing/base/clean-data/MODULE.md` 配套：本文件只约定**统计前**主数据落点、表名、身份列，以及它们如何与该题 `ref\settings.ini` 对齐。表头清洗、22 列字典 → `column-dictionary.md`；列角色（跳过 / 强制纳入）→ `02_data-processing/base/stats-analysis/references/clin-column-roles.md`；分析门闸与 ID 政策 SSOT → `02_data-processing/advanced/analysis/pipeline.md` 与 `02_data-processing/qc/pre-stats-table-hygiene.md`。家族库「主表」合并口径不在这里。
 
 事实权威：该题已执行的 results HTML，以及该题 `ref\settings.ini` 的 I/O 键（`INPUT`、表名、ID 列、`LABEL_COL`、结局 / 分组键）。本文件是新题默认与整理目标，不是把已能跑通的历史例外强行抹平。
 
@@ -36,7 +36,7 @@
 - **第一列是身份键**，列名与该题 `CLIN_ID_COL` / `RAD_ID_COL` 完全相同。`cln` 与 `rad` 用同一套 ID、同一写法（含大小写与下划线）；不要一边 `Patient_ID`、一边 `patient_id`。
 - 新题推荐 `Patient_ID`。已从 DICOM 导出、全表已是 `PatientId` 的可以保持。两套都合法，同一题内不要混用。
 - 发现 `Pateint_ID` 只改正该题拼写（改成该表已有的 `Patient_ID` 或 `PatientId`）。技能改文案时不要批量改其他题。
-- ID 按文本读写，保留前导零。姓名不能代替 ID。`LABEL_COL` 默认等于该题 ID 列，不要默认成 `Name`。姓名列用 `Name` / `PatientName`，不是预测变量（细则：`clin-column-roles.md`）。
+- ID 按文本读写，保留前导零。姓名不能代替 ID。`LABEL_COL` 默认等于该题 ID 列，不要默认成 `Name`。姓名列用 `Name` / `PatientName`，不是预测变量（细则：`02_data-processing/base/stats-analysis/references/clin-column-roles.md`）。
 - 分组列、终点列的名字必须能对上 ini 的 `GROUP_COL_KEYWORD` / `OUTCOME_COLS` 以及阳性标签。内部划分用 `split`（或该题已有列），取值 `training` / `test`；`validation` 只表示外中心、外时点或外设备，不要把同一池随机切出一份叫验证集。
 - 表头可以带单位；数值单元格只留数字，不要把单位写进单元格（清洗细则：`column-dictionary.md`）。
 - 不要把密钥、HIS 口令或可直接识别的多余身份页当作统计入口表。收集底表若含姓名，统计入口仍以 ID 列为键。
