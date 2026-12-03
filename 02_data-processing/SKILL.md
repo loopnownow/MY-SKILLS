@@ -51,7 +51,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | Stats checklist / reported consistency (00 gate standards) | `qc/report-checks.md` |
 | Pre-submit check ids (writing actions; 05 owns prose) | `05_manuscript/qc/manuscript-local-qc.md` |
 | Visualization IR + rebuild scripts | `advanced/visualization/` |
-| Lab MATLAB preprocess | `{code_data_processing}\preprocess-imaging\fmri\parallel_preprocess.m`, `{code_data_processing}\preprocess-imaging\fmri\run_preprocess.m` |
+| Imaging preprocess (live) | Python/ANTsPy entry under `{code_preprocess_imaging}` (see `base/preprocess-imaging/references/rs-fmri-pipeline.md`). Legacy MATLAB `.m` scripts are parked and are no longer in the checkout. |
 | Leakage / split / radiology audit | `{code_model_validation}\split_leakage_check.py`, `{code_model_validation}\radiology_audit.py` |
 | Clinical / HIS extraction scripts | `{code_clean_data}\clinical-data-extraction\` |
 | Soft-coding / dry-run / CONFIG on top | `{code_data_processing}\templates\soft_code_template.py` (see `advanced/coding.md`) |
