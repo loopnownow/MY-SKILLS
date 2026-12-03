@@ -1,6 +1,6 @@
 # Lab path aliases (SSOT). Live skill text cites {alias} or {alias}/relative.
 # Agents expand from this file at read time. Do not vendor MY-CODES or `{doc_root}` into this git tree.
-version: 16
+version: 17
 citation_form: "`{alias}` or `{alias}/relative/path` — expand via this YAML"
 aliases:
   lab_root: D:\MyProjects  # lab workspace root
@@ -33,7 +33,7 @@ aliases:
   code_clean_data: D:\MyProjects\_GitHub\MY-CODES\tools\clean-data  # clean-data tools
   code_preprocess_imaging: D:\MyProjects\_GitHub\MY-CODES\tools\preprocess-imaging  # imaging preprocessing tools root
   code_preprocess_fmri: D:\MyProjects\_GitHub\MY-CODES\tools\preprocess-imaging\fmri  # rs-fMRI entry scripts
-  code_preprocess_t1vbm: D:\MyProjects\_GitHub\MY-CODES\tools\preprocess-imaging\t1vbm  # CAT12 / VBM MATLAB scripts
+  code_preprocess_t1vbm: D:\MyProjects\_GitHub\MY-CODES\tools\preprocess-imaging\t1vbm  # remaining CAT12 XML helpers; MATLAB .m scripts parked in {DEL}
   code_fill_protocol: D:\MyProjects\_GitHub\MY-CODES\tools\fill-protocol  # form-fill tools
   code_figures: D:\MyProjects\_GitHub\MY-CODES\tools\draw-flowchart  # flowchart tools
   code_write_paper: D:\MyProjects\_GitHub\MY-CODES\tools\write-paper  # write-paper tools

@@ -120,8 +120,7 @@ maximum FD and the fraction above 0.25 mm with the reference line.
 Coregister the BOLD series to that subject's T1 with ANTs Rigid. Segment T1 with
 ANTs Atropos into CSF/GM/WM probability maps, and register T1 to the MNI template
 with ANTs SyN. Apply the T1-to-MNI transform to the BOLD series to about 3 mm.
-This is the two-step route; an EPI-template route is not this chain. The legacy
-CAT12/MATLAB scripts remain as reference but are not called by the Python entry.
+This is the two-step route; an EPI-template route is not this chain. The legacy CAT12/MATLAB `.m` scripts have been parked in `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u` and are not in the repository; the Python entry does not call them.
 
 ### 7. Denoising regression (T x 36)
 
@@ -210,23 +209,13 @@ wrong band-pass, data-driven seeds, missing TIV, a voxel threshold other than
 0.001, cluster FWE other than 0.05, a pooled FDR family, or an EPI-template
 normalization.
 
-ANTsPy (`antspyx`) is an optional runtime dependency for segmentation and
-normalization; it is not pinned in `pyproject.toml`. Install it in the imaging
-environment and record the version actually used. Entry points live in
-`{code_preprocess_imaging}` (the fmri subfolder is `{code_preprocess_fmri}`; the
-legacy MATLAB/CAT12 reference is `{code_preprocess_t1vbm}`).
+ANTsPy (`antspyx`) is declared in the `imaging` optional-dependencies extra of `pyproject.toml`. Install that extra in the imaging environment and record the version actually used. Entry points live in `{code_preprocess_imaging}` (the fmri subfolder is `{code_preprocess_fmri}`). `{code_preprocess_t1vbm}` still holds remaining CAT12 XML helpers; the MATLAB `.m` scripts are parked under `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u`.
 Reusable algorithms live in `{code_modules_imaging}`, never in a second
 `modules` root. Import convention: `PYTHONPATH=<repo root>`.
 
 ## Legacy MATLAB/CAT12 map
 
-The existing `t1vbm` tree has more files than the external shortlists: 18 `.m`
-files across `fmri/` and `t1vbm/` are mapped function by function, with Python
-targets in `{code_modules_imaging}`. The old scripts are not deleted or
-overwritten, but they are **no longer the execution engine**. The Python entry
-implements the chain and records ANTsPy as the segmentation/normalization
-backend. `run_preprocess` and `parallel_preprocess` still carry hard-coded paths
-and study values; do not copy those values into the Python config.
+Eighteen legacy `.m` files (two under `fmri/`, sixteen under `t1vbm/`) are mapped function by function in `modules.imaging.matlab_map`, with Python targets in `{code_modules_imaging}`. Those scripts have been parked in `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u` and are no longer in the checkout. They are **not the execution engine**. The Python entry implements the chain and records ANTsPy as the segmentation/normalization backend. The parked `run_preprocess` and `parallel_preprocess` scripts still carry hard-coded paths and study values; do not copy those values into the Python config.
 
 ## QC checklist
 
