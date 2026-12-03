@@ -37,19 +37,29 @@ Include only true facts:
 
 「伦理期」 means the **validity period of the ethics approval**（伦理批件/审批的**有效期**）: the
 start and end dates printed on the approval. It is not a loose label for "the ethics stage"
-（不是笼统的「伦理阶段」）. Ask for both dates and never infer them from the study period.
+（不是笼统的「伦理阶段」）. Ask for the printed dates and never infer them from the study period.
+
+**稿面或方案采集窗口核对的主条**在 `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对。
+本节与主条口径相同，供设计 / 填表引用。本条与伦理批件归位的日期门槛（≥2023-11-10）不是同一件事。
+
+先对出三件事，缺则报缺、不编造：批准日；批件载明的采集起止（批件另写了采集窗口用该窗口；若只印了有效期 / 伦理期、没有另写采集窗口，则以该有效期作为批件窗口；不得把有效期起算日回填成批准日，也不得把稿面采集期回填成批件日期）；稿面或方案中的采集起止（含流程图）。
+
+区间按闭区间：批准日当日计入，除非批件写明次日生效；结束日当日也计入。
 
 | Design | Rule |
 |---|---|
-| Prospective（前瞻性） | The data-collection window must sit inside the approval validity period. Collection window ⊆ validity period, both ends. |
-| Retrospective（回顾性） | Data-collection activities only need to finish **on or before the validity end date**. Historical cases may be retrieved and the database built while the approval is valid; the case dates themselves are not required to fall inside the validity period, but no collection action may run past the end date. |
+| Prospective（前瞻性） | 稿面或方案起点不早于批准日；若批件另有起始日，则取较晚者。终点不晚于批件载明的结束日。 |
+| Retrospective（回顾性） | 终点不晚于批件载明的结束日。若批件写了回顾起点，稿面或方案起点也不早于该日。起点可以早于批准日，不要求批准之后才开始采集。 |
 
-- If the planned window would run past the end date, either narrow the window to fit or have the
-  author confirm a renewal/extension — do not silently present the longer window as covered.
+- 前瞻加回顾的研究按段分别套。有修正或延期批件时，以当前有效窗口为准。
+- If the planned or manuscript window does not fit, report the manuscript window, the approval
+  date, the letter window, and which end is off; do not silently narrow, extend, or rewrite dates.
+  After the owner decides in the current turn, write what was decided.
 - State the validity range in Methods or the ethics form only when the journal or form asks for it,
   and only from the approval letter.
-- If the validity start or end is missing, ask the author for the批件起止日期. Do not back-fill them
+- If the approval date or the letter window is missing, ask the author. Do not back-fill dates
   from the study period, the submission date, or another project's approval.
+- Do not write the approval number in chat, the memo, or memory.
 
 ## Retrospective study skeleton
 

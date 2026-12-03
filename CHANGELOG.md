@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-03 t2654u: add ethics collection-window check as the write-paper main rule (prospective vs retrospective vs mixed; closed interval; report mismatches, do not silently rewrite dates or write approval numbers in chat/memo/memory). Pointers in 00, design-study, fill-protocol, ethics.md, methods, and approval-consent. Not the 2023-11-10 filing-date floor. No new fine ID.
+
 - 2026-12-03 t2631u: absorb statistical workflow and data-processing traceability into 02/00/05 (`02_data-processing/base/stats-analysis/references/analysis-workflow.md`): analysis mode, results HTML as the 05 number SSOT with model-specific required fields, light sample-flow records on the existing workbook and `settings.ini`, and feasibility statuses without a new gate id. Pointers in clean-data, html-results, test_selection_guide, the statistics SOP, and write-paper. No new fine ID; no 04 seat; no SPSS.
 
 - 2026-12-03 t2627u / t2623u: broaden AL-5 to interpretation hedges (不能解释为 / *should not be interpreted as*), keep it a pattern with examples rather than a closed list, require 05/06/07 to scan the body and mark Word 批注 with 建议修改后内容 for 城城, and forbid 03 from writing this class of language. Pointers in write-paper, polish, review, revise, and the 03/05/06 seat skills. No new fine ID.

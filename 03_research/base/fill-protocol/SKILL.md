@@ -15,4 +15,4 @@ Hospital / Bai seat routing and Jinshan PHI packs live in A (`03_research/base/f
 
 In-repo body under `03_research/base/fill-protocol/`.
 
-Library how-to: [references/ethics-library.md](references/ethics-library.md) — 批件路径与索引、原件与压缩件、分节取用与重建顺序。申请包口径见 [references/application-packets.md](references/application-packets.md)。
+Library how-to: [references/ethics-library.md](references/ethics-library.md) — 批件路径与索引、原件与压缩件、分节取用与重建顺序。申请包口径见 [references/application-packets.md](references/application-packets.md)。采集窗口核对见 `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对。
