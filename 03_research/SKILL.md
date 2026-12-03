@@ -37,6 +37,7 @@ See `advanced/route.md` for the full pointer table.
 
 - Introduction evidence pack: on 05 cards -> `advanced/intro-evidence-pack.md`. Candidates only; 05 decides.
 - **Literature research -> 03 only.** Do not route literature through 05 or 06.
+- Brainstorming / topic exploration must include `lit-search`. Obtain full text when available; otherwise keep the abstract. Important missing full texts are reported to the owner, then landed in `{lib_root}`. Appraisal: `base/lit-search/references/literature.md` § Appraisal during brainstorm / exploration.
 - **Citation verify (required on writing and review).** G-LIT before G-05; G-LIT inside 06. See `advanced/verify-refs.md`. 05 and 06 call/require 03 citation-verify — do not self-certify lit.
 - **Post-QC (03-triggered, bodies in `base/`):** when refs changed / G-LIT fail / 00 check (c) says needed -> run live `verify-refs` (integrity stage) and `lit-fulltext` when on the project-start chain.
 

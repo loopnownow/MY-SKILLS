@@ -5,7 +5,7 @@ description: >
   Detect completed / uncertain / missing work; dispatch existing 03/02 (and 05/06 when needed);
   forbid pointless re-runs of reusable completed work. Structural QC only in 00;
   content judgment stays with specialists / fine ids.
-triggers: ["what else can this study do", "how to interpret this result", "what literature is still missing", "research gap", "Topic exploration"]
+triggers: ["what else can this study do", "how to interpret this result", "what literature is still missing", "research gap", "Topic exploration", "头脑风暴", "brainstorm"]
 owner: 00_orchestrator
 type: 00-sub-component
 ---
@@ -105,6 +105,8 @@ Unlock re-call of upstream skills only on:
 ## 4. Dispatch existing skills (no new pipeline nodes)
 
 When the missing work is **research content** (question / evidence / design / data need / planning brief), dispatch **03** on [`question-to-reference.md`](question-to-reference.md) at the right **R1-R5** stage. 00 still chooses entry and STOP; 03 fills the cards.
+
+Brainstorming or topic exploration always includes literature search: after R1 keywords, dispatch `lit-search` under R2 (then `lit-fulltext` for obtainable full text) unless a completed reusable evidence map already exists. Do not lock design on an un-searched brainstorm. Appraisal and the owner handoff for important missing full text: `03_research/base/lit-search/references/literature.md` § Appraisal during brainstorm / exploration.
 
 
 | Gap type | Layer | Live fine ids / paths (examples) | Question answered |

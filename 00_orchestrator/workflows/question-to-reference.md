@@ -12,6 +12,8 @@ triggers:
   - Is the data enough
   - Research exploration
   - question-to-reference
+  - 头脑风暴
+  - brainstorm
 owner: 03_research
 type: 03-workflow
 ---
@@ -179,6 +181,7 @@ Reuse rule: completed card with intact sources → do not re-run that stage with
 - Do not choose a model or algorithm first and then back-fill the question.
 - Optional strengthening (not required in the R1 contract until the owner so decides): name observations that would falsify the primary hypothesis, and distinguish confirmatory from exploratory analyses.
 - **STOP** if the question cannot be made testable after one clarify round.
+- Brainstorming (头脑风暴) is not complete at R1 alone. Once a keyword / PICO set exists, continue into R2 literature search in the same exploration. Do not lock R3 design on an un-searched brainstorm.
 
 ### R2 — Evidence & Mechanism Map (`lit-search` is a tool here only)
 
@@ -203,7 +206,9 @@ Mechanism claim
 
 03 **may** propose a mechanism hypothesis. 03 **must not** write a guess as literature fact.
 
-Retrieval uses fine id `lit-search` only (plus session-picked helpers such as `verify-refs`). Follow complementary search directions and the medical comparison matrix in `03_research/base/lit-search/references/literature.md`. Do not claim "first" or "fills a gap" solely because a search returned no exact match. Keep contrary or negative studies on the record. This is not a new fine id and not a 05 writing task.
+Retrieval uses fine id `lit-search` only (plus session-picked helpers such as `verify-refs`). Follow complementary search directions, the medical comparison matrix, and the brainstorm / exploration appraisal rule in `03_research/base/lit-search/references/literature.md` (evidence level, relevance to keywords or related content, diagnostic criteria, guidelines, and year). Do not claim "first" or "fills a gap" solely because a search returned no exact match. Keep contrary or negative studies on the record. This is not a new fine id and not a 05 writing task.
+
+Obtain full text when it is available (`lit-fulltext`) and land it in the library. If full text cannot be obtained, keep the abstract and bibliographic record. Important items without full text (current diagnostic criteria or guideline; or `direct` relevance at systematic review / RCT / key prospective level) must be reported to the owner so the owner can provide the file; then land it in `{lib_root}`. Do not drop those records, and do not hand the owner the entire paywalled list.
 
 **STOP / RETURN R1** if core hypothesis has no usable support and cannot be reframed.
 

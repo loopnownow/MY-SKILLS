@@ -40,6 +40,31 @@ For final manuscript citation lists, run a fresh search and update the search da
 | `background` | Helps frame trend or clinical need |
 | `weak` | Related keywords but not useful for the project |
 
+## Appraisal during brainstorm / exploration
+
+When the owner is brainstorming (头脑风暴), exploring a topic, or running question-to-reference R1-R2, literature search is mandatory. Do not lock a study design on an un-searched brainstorm.
+
+After retrieval, appraise each item on these axes (qualitative; do not invent a single numeric score):
+
+1. **Relevance** to the keyword / PICO set and related content — use the screening tiers above (`direct` / `method-transfer` / `background` / `weak`).
+2. **Evidence level** (highest first): current diagnostic criteria and guidelines; systematic review or meta-analysis; RCT; prospective cohort; retrospective or other observational; narrative review or case report / series.
+3. **Diagnostic criteria and guidelines** — the current version of a relevant diagnostic standard or guideline is a must-keep, even if older than five years. Name the issuing body and year.
+4. **Year** — the project-start target (about 30 related papers from the last 5 years) still applies to the related-paper set. Year is a tiebreaker among comparable primary studies, not a reason to drop a still-current guideline or diagnostic standard. Non-guideline primary studies are not invalidated by age alone (see `00_orchestrator/workflows/research-exploration-loop.md` freshness).
+
+### Full text vs abstract
+
+- If full text can be obtained (open access, or later provided by the owner), retrieve it and land it in the library via `lit-fulltext`.
+- If it cannot, **keep the abstract and bibliographic record**. Do not drop the item from the worklist, `lit-bank`, or `ref/refer/` pointers solely because full text is missing. Overlap grade stays `Uncertain` when the abstract is insufficient (see the matrix below).
+- **Important literature without full text must be reported to the owner** (title, DOI or PMID, and why it is important), so the owner can provide the file. After the owner provides it, land it in `{lib_root}` through the existing intake gate (`references/library-intake.md` and `lit-fulltext`). Do not silently skip these items or bury them only in `manual_needed.txt`.
+
+**Important** (report and ask the owner to provide) means any of:
+
+- the current relevant diagnostic criteria;
+- the current relevant guideline;
+- screening tier `direct` and evidence level at systematic review / meta-analysis, RCT, or a key prospective study.
+
+Other paywalled or otherwise unavailable items stay as abstracts on the record. Do not hand the owner the entire `manual_needed.txt` list.
+
 ## High-impact journal seed map
 
 When a user asks for frontiers or a publishable topic, start with a current search, then

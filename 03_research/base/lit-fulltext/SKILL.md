@@ -11,5 +11,7 @@ Capability body: [MODULE.md](MODULE.md).
 - Output root: always `ref/refer/`.
 - Contact email: Vault only. No Zotero / lit-sync. No PDF→md in this pack.
 - OA fail: list in `manual_needed.txt` → owner library portal / OpenURL (Vault login); never Sci-Hub; never put library credentials in this pack.
+- If full text cannot be obtained, keep the abstract and bibliographic record. Do not drop the item.
+- Important items without full text (current diagnostic criteria or guideline; or `direct` relevance at systematic review / RCT / key prospective level) must be reported to the owner (title, DOI or PMID, and why important) so the owner can provide the file; then land it in the library. Do not hand the owner the entire `manual_needed.txt` list. Appraisal rule: `03_research/base/lit-search/references/literature.md` § Appraisal during brainstorm / exploration.
 
 Full-text cataloguing addendum: [references/fulltext-catalog.md](references/fulltext-catalog.md).

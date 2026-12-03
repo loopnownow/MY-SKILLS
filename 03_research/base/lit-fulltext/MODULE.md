@@ -104,6 +104,8 @@ When `fetch.py` cannot land OA:
    - SSO login (browser): `https://user.tsgyun.com/user/login?insid=1235` — use Vault login; slider captcha is human-only.
 4. Optional ILL / document delivery through the same library channels if OpenURL fails.
 5. Bots may open the portal for the owner and remind Vault, but must not automate Sci-Hub or embed library secrets in skills.
+6. Keep the abstract and bibliographic record for every item that remains without full text. Do not drop it from the worklist, `lit-bank`, or `ref/refer/` pointers.
+7. **Important** missing full texts (current diagnostic criteria or guideline; or screening tier `direct` at systematic review / meta-analysis, RCT, or a key prospective study) must be reported to the owner with title, DOI or PMID, and why they are important, so the owner can provide the file. After the owner provides it, land it in `{lib_root}` through the existing intake gate. Do not silently skip these items, and do not hand the owner the entire `manual_needed.txt` list. Appraisal rule: `03_research/base/lit-search/references/literature.md` § Appraisal during brainstorm / exploration.
 
 ## Handoffs
 

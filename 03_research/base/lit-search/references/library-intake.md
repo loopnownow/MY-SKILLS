@@ -43,7 +43,7 @@
 2. 结果先落候选清单，再逐条核 DOI 真实性；核不到的不写进正式结果。
 3. 定 layer（advanced / base / 其他）与 L1/L2；新 L2 前停下点名。
 4. 去重后一行一条：citation_nlm、result_conclusion（一句）、themes，留 verified_at。
-5. 需要全文转 `lit-fulltext`；需要核对引用转 `verify-refs`。
+5. 需要全文转 `lit-fulltext`；需要核对引用转 `verify-refs`。取不到全文时，题录和摘要仍留在工作清单 / `lit-bank` 书目池，不因缺全文删条。重要但无全文的（现行诊断标准或指南，或相关性为 `direct` 且证据等级在系统综述 / RCT / 关键前瞻）须告知城城、由他提供后再按三件套入库，不要只写在 `manual_needed.txt` 里不说。
 6. 入库前查三件套，缺项退回，不带着缺口登记。
 
 ## 注意事项

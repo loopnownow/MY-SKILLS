@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-03 t2672u: require literature search during brainstorm / topic exploration; appraise by evidence level, keyword relevance, diagnostic criteria, guidelines, and year; obtain full text when available, otherwise keep the abstract; report important missing full texts to the owner for the owner to provide, then land them in `{lib_root}`. Pointers in literature.md, lit-search, lit-fulltext, design-study, question-to-reference, and the research-exploration loop. No new fine ID.
+
 - 2026-12-03 t2654u: add ethics collection-window check as the write-paper main rule (prospective vs retrospective vs mixed; closed interval; report mismatches, do not silently rewrite dates or write approval numbers in chat/memo/memory). Pointers in 00, design-study, fill-protocol, ethics.md, methods, and approval-consent. Not the 2023-11-10 filing-date floor. No new fine ID.
 
 - 2026-12-03 t2631u: absorb statistical workflow and data-processing traceability into 02/00/05 (`02_data-processing/base/stats-analysis/references/analysis-workflow.md`): analysis mode, results HTML as the 05 number SSOT with model-specific required fields, light sample-flow records on the existing workbook and `settings.ini`, and feasibility statuses without a new gate id. Pointers in clean-data, html-results, test_selection_guide, the statistics SOP, and write-paper. No new fine ID; no 04 seat; no SPSS.
