@@ -3,6 +3,14 @@
 Start every figure script with this preamble so output is editable vector with text-as-text,
 journal typography, and a color-blind-safe palette.
 
+For headless or batch bitmap export, set the Agg backend **before** importing `pyplot`:
+
+```python
+import matplotlib
+matplotlib.use("Agg")
+```
+
+
 ## Preamble (always first)
 ```python
 import matplotlib as mpl

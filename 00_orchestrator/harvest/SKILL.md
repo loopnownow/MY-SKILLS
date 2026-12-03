@@ -224,6 +224,27 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
   (`harvest-rounds`) is aligned with the `{DEL}` working-directory policy in §8.
 - Task flow scheduling and the round review: 00 (`00_orchestrator/SKILL.md` §3). This body does not schedule.
 
+## 12 Zone cleanup how-to (desktop leftovers and archived `ref\tmp`)
+
+These are cleanup methods, not a reason to empty `{DEL}`, and not a substitute for 「进库」 / 「放 _Library」.
+
+### Desktop and Downloads leftovers
+
+1. First confirm a copy already exists on the library or project side (`ref\tmp` or a live draft) and that the sha256 matches.
+2. Then copy the Desktop or Downloads leftover into `{DEL}\_by-function\<batch>\` and write a batch README ledger (date in CST, source, dest, bytes, sha256, keep copy, reason).
+3. Only after that confirmation, remove the leftover from Desktop or Downloads (this is not a deletion of `{DEL}`).
+4. Leave `desktop.ini`, a Downloads `备忘录` folder, and unmatched or unverified files in place.
+5. An ethics scan whose compact file is already in `{lib_root}\ethics\approvals\` is a leftover only: do not ingest it again as a new approval. If a distinct scan file must be kept in the library, use a distinguishing `-scan` suffix and do not overwrite the existing compact file. A grant-application leftover already filed under `{RAW}\_grants\<year>\` is likewise a leftover only.
+6. Do not empty `{DEL}`.
+
+### Archived project `ref\tmp`
+
+1. Confirm the project is already under `archived\`, not a live stage (`drafting` / `pre-submit` / `reviewing` / `accepted`).
+2. Move only that project's `ref\tmp` leftovers. Do not touch live-stage `ref\tmp`.
+3. Keep relative paths, verify sha256, and record the batch in `MOVED.tsv` (and the summary table if one is being appended).
+4. Leave an empty `ref\tmp` container in the archived tree; do not delete the project structure.
+5. Move, do not delete. Do not treat `_keep-do-not-purge` as a harvest drop, and do not empty `{DEL}`.
+
 ## Version
 
 - 1.0 (2026-11-14, t20261114a): first body, split out of the «Harvest task flow» section of
@@ -239,3 +260,4 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 - 1.7 (2026-11-30, t2445u): corrects 1.3 / t155u. First-class owner harvest going forward is author **A**, plus historical **Adm**. Helper comments and Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`); local DeepSeek / Cline use `DSH` / `Cline`; do not harvest those as owner corrections, and do not write **Adm** on new edits. Files written under the old convention (before t2445u) may still store helper marks as **A**; do not rewrite existing `w:author` values, and do not blindly treat every historical **A** as the owner — review those cases.
 - 1.8 (2026-12-01, t2479u): owner harvest mark is **A** only. Drop live **Adm** harvest wording; do not newly write **Adm**; do not rewrite existing `w:author` values. The owner confirmed previously processed **A** marks are the owner, so the 1.7 helper-trace caveat is withdrawn. 抽完即搬: after extraction is complete, move the round folder to `{DEL}\harvested\rounds\`; this overrides 1.6 “promote ≠ closeout / do not auto-move the folder”. Promote still updates the ledger and destinations only, and still needs 「进skills」. Do not empty `{DEL}` or move other trees.
 - 1.9 (2026-12-01, t2487u): destination classes align with live `{doc_root}` folders (ethics, glossary, graduate, journals, lab-ref-ranges, lit-bank, references, scanner-registry, templates). `test` takes QC rules and checks only; `harvest` is ledger and standard only, not an extract drop. Do not invent a fine id. Glossary may dest to `glossary` (no `vocab` fine id). A draft may go to both a fine id and a library folder. Writing still needs 「进skills」 or 「进库」 / 「放 _Library」. 抽完即搬 is refined: absorb first, then move the round folder; this overrides 1.8 “move after extraction and intake QC”. 待定 stays in harvest-park until dest and absorb. Items already in `{DEL}\harvested` that were not absorbed should still be absorbed (no auto-ingest of H2 / PHI / data tables / pictures / database dumps; `_keep-do-not-purge` is not a harvest drop). Do not empty `{DEL}` or move other trees.
+- 1.10 (2026-12-03, t2681u): add zone cleanup how-to for Desktop/Downloads leftovers (confirm sha256, copy-then-remove, ethics/grant leftovers are not new library intake) and for archived-project `ref\tmp` only (do not touch live-stage tmp; do not empty `{DEL}`).

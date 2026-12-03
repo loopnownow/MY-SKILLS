@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-03 t2681u: absorb t2679u-del harvest how-to into harvest (Desktop/Downloads leftover cleanup and archived `ref\tmp`), DSH skill-junction repoint (`session-pick` pointer plus `dsh-skills-junction.md`; no new fine id), preprocess-imaging (MATLAB/CAT12 park is H3; do not vendor `.m`), and plot-figures (Agg, letter band, cover old panel letters). No `_Library` content write. Do not empty `{DEL}`.
+
 - 2026-12-03 t2672u: require literature search during brainstorm / topic exploration; appraise by evidence level, keyword relevance, diagnostic criteria, guidelines, and year; obtain full text when available, otherwise keep the abstract; report important missing full texts to the owner for the owner to provide, then land them in `{lib_root}`. Pointers in literature.md, lit-search, lit-fulltext, design-study, question-to-reference, and the research-exploration loop. No new fine ID.
 
 - 2026-12-03 t2654u: add ethics collection-window check as the write-paper main rule (prospective vs retrospective vs mixed; closed interval; report mismatches, do not silently rewrite dates or write approval numbers in chat/memo/memory). Pointers in 00, design-study, fill-protocol, ethics.md, methods, and approval-consent. Not the 2023-11-10 filing-date floor. No new fine ID.

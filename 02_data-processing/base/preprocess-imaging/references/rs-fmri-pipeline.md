@@ -217,6 +217,8 @@ Reusable algorithms live in `{code_modules_imaging}`, never in a second
 
 Eighteen legacy `.m` files (two under `fmri/`, sixteen under `t1vbm/`) are mapped function by function in `modules.imaging.matlab_map`, with Python targets in `{code_modules_imaging}`. Those scripts have been parked in `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u` and are no longer in the checkout. They are **not the execution engine**. The Python entry implements the chain and records ANTsPy as the segmentation/normalization backend. The parked `run_preprocess` and `parallel_preprocess` scripts still carry hard-coded paths and study values; do not copy those values into the Python config.
 
+This park folder is H3 while those live pointers remain (`{RULES}\core\workspace-layout.md` §5, this file, and `{code_root}\modules\imaging\matlab_map.py`). Do not move or auto-empty it until the pointers are rewritten. Do not vendor the `.m` tree back into skills or MY-CODES. MATLAB outside this park (including or-codes) and the remaining t1vbm Python helpers were not moved with the `.m` scripts.
+
 ## QC checklist
 
 - [ ] TR came from DICOM or the series ledger; no script contains a default TR.
