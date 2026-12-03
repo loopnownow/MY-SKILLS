@@ -5,7 +5,7 @@
 ## Live root and stale prefix
 
 - Live root: `{SKILLS}` (`{github_root}\MY-SKILLS`).
-- The retired layout under the old `{doc_root}\GitHub\MY-SKILLS\` path is not a live path. Snapshot `.bak` files may still mention `{RULES}` / `{SKILLS}` / `{doc_root}` under that old layout; do not treat those aliases as current. Live trees are `{github_root}` and `{lib_root}`.
+- The retired layout that used to place MY-SKILLS under the GitHub folder of `{doc_root}` is not a live path. Snapshot `.bak` files may still mention `{RULES}` / `{SKILLS}` / `{doc_root}` under that old layout; do not treat those aliases as current. Live trees are `{github_root}` and `{lib_root}`.
 
 ## Special-case path
 
@@ -14,7 +14,7 @@
 ## Repoint procedure
 
 1. Touch only children whose link type is Junction.
-2. Prefer an explicit override (including the special case above). Otherwise, if the current Target starts with the retired `{doc_root}\GitHub\MY-SKILLS\` prefix, take the path after that prefix.
+2. Prefer an explicit override (including the special case above). Otherwise, if the current Target starts with that retired GitHub-folder prefix under `{doc_root}`, take the path after that prefix.
 3. New target = live root + relative path. If that directory does not exist, record MISSING and leave the item unchanged.
 4. Remove the old junction, then `New-Item -ItemType Junction` to the new target.
 5. Report counts: repointed / skipped / missing.

@@ -103,9 +103,9 @@ Patient-flow / STROBE / study-workflow / methods-pipeline cartoons → `../draw-
 The helpers in the previous section remain the default for analysis-chain stitching (`stitch_row` / `stitch_grid` / `stitch_train_ext`). When assembling already-exported PNG panels into a composite:
 
 - Render bitmaps headless with the matplotlib `Agg` backend. Save with a white background and `bbox_inches="tight"`; composites are commonly 300 dpi (the vector-first export bar in Core stance still applies to newly drawn figures).
-- Draw single-panel curves (ROC, nomogram, calibration, DCA) in the analysis chain first, then assemble in a figure script. Do not layout the final multi-panel figure inside the analysis script. A standalone ROC may be saved as the final figure; an A/B (or longer) composite goes through the assembly step.
-- Scale each panel to the target width first, then leave a letter band above the panels for A/B (or the venue's case), resampling with LANCZOS. Prefer Arial Bold for those letters, then DejaVu Sans Bold, then the default font.
-- If a source panel already has A/B letters in a corner, cover them with a white rectangle first, then write the letters on the new canvas letter band, so the composite does not show two sets of labels.
+- Draw single-panel curves (ROC, nomogram, calibration, DCA) in the analysis chain first, then assemble in a figure script. Do not layout the final multi-panel figure inside the analysis script. A standalone ROC may be saved as the final figure; a composite labelled with panel letters (A, B, and so on) goes through the assembly step.
+- Scale each panel to the target width first, then leave a letter band above the panels for the panel letters (A, B, or the venue's case), resampling with LANCZOS. Prefer Arial Bold for those letters, then DejaVu Sans Bold, then the default font.
+- If a source panel already has panel letters in a corner, cover them with a white rectangle first, then write the letters on the new canvas letter band, so the composite does not show two sets of labels.
 - After saving, print pixel size and aspect ratio to check the print measure.
 
 Do not vendor a one-off assembly script, and do not copy unpublished manuscript text, cohort counts, or result figures into this skill.
