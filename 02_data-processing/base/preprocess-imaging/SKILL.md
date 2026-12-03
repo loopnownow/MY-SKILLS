@@ -15,6 +15,7 @@ Recipes:
 - [references/scanner-registry.md](references/scanner-registry.md) — `{lib_root}\scanner-registry` 工作簿与 DICOM 头汇总的取用
 - [references/acquisition-and-parametric-maps.md](references/acquisition-and-parametric-maps.md) — 采集与参数图
 - [references/data.md](references/data.md) — 影像格式、标签与可及性措辞
+- [references/rs-fmri-pipeline.md](references/rs-fmri-pipeline.md) — 全 Python（ANTsPy）静息态主链：已定口径、与博文默认的差异、检查清单
 - [references/delta-habitat-radiomics.md](references/delta-habitat-radiomics.md) — 纵向 delta-habitat
 - [references/lesion-selection.md](references/lesion-selection.md) — 病灶选择
 - [references/mask-geometry.md](references/mask-geometry.md) — 掩膜几何

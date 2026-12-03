@@ -37,6 +37,7 @@ Covers volumetric **I/O** (DICOM/NIfTI read, convert, organise, geometry preserv
 | [references/reproducibility-qc.md](references/reproducibility-qc.md) | ICC / Dice / HD95; feature-stability filter before selection |
 | [references/lesion-selection.md](references/lesion-selection.md) | 2D vs 3D, index lesion, multi-lesion rule, peritumoral ring |
 | [references/delta-habitat-radiomics.md](references/delta-habitat-radiomics.md) | Longitudinal pair: registration gates, baseline-defined habitats, mask/label propagation, Δ features |
+| [references/rs-fmri-pipeline.md](references/rs-fmri-pipeline.md) | Resting-state all-Python (ANTsPy) chain: locked defaults, blog deviations, QC checklist |
 
 ## Workflow
 
