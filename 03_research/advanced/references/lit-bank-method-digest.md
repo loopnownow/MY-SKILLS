@@ -1,6 +1,6 @@
 # lit-bank-method-digest
 
-**Absorbed:** 2026-10-23 from `{lib_root}/lit-bank-method/README.md`.
+**Absorbed:** 2026-10-23 from `lit-bank-method\README.md` — retired; now in park `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\library-methods-20261023\lit-bank-method\README.md`.
 **Role:** how to rebuild / verify the lit bank. **No literature rows, no author names.**
 **Procedure SSOT (skills):** `03_research/advanced/lit-bank.md`
 

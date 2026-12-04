@@ -36,4 +36,12 @@ jobs:
         env:
           MY_RULES: ${{ runner.workspace }}/MY-RULES
           MY_CODES: ${{ runner.workspace }}/MY-CODES
+          # The four facility trees (_Library, _DataBase, .Del, .Mem) live only on
+          # the lab machine. Without this, test_paths_resolve.py hits its
+          # `if not root.exists(): continue` guard for every facility alias and the
+          # whole alias gate passes without checking a single citation. Setting it
+          # makes tests/support.py build a mock facility root from
+          # tests/fixtures/lab-root-skeleton.txt and repoint those aliases at it, so
+          # the gate really runs and really fails on a broken cite.
+          MY_SKILLS_MOCK_ROOT: ${{ runner.temp }}/myskills-mock-root
         run: python -B -m unittest discover -s tests -q

@@ -1,0 +1,74 @@
+# Lab facility-root skeleton (mock roots for the CI alias gate).
+#
+# The four facility aliases (lib_root/doc_root, raw_root, del_root, mem_root)
+# point at drive-letter trees a GitHub runner does not have. The alias gate in
+# test_paths_resolve.py skips a cite whenever its alias root is absent, so on CI
+# that gate used to pass without checking anything. CI sets MY_SKILLS_MOCK_ROOT
+# and tests/support.py repoints those aliases at a mock tree built from this file.
+#
+# Format: `[root]` section headers, then one repo-relative path per line; a
+# trailing `/` marks a directory, anything else a file. Parents are created.
+#
+# Regenerate on the lab machine after adding a citation under a facility root:
+#   python -c "from tests.support import write_skeleton_from_lab_tree as w; w()"
+# Only cites whose target really exists are recorded, and
+# test_paths_resolve.py::AliasGateIsLive::test_skeleton_entries_exist_on_lab_tree
+# re-asserts every entry against the live tree, so the skeleton cannot be padded
+# to fake CI green. A facility cite missing from this file reddens CI on purpose:
+# either the cite is wrong, or the path is real and belongs here.
+
+[_Library]
+ethics/
+ethics/approvals/
+ethics/sections/
+glossary/
+glossary/banks/
+harvest/
+journals/
+lab-ref-ranges/
+lit-bank/
+references/
+scanner-registry/
+templates/
+templates/ethics-blank/
+test/
+INDEX.md
+MOVED-FROM.md
+README.md
+STRUCTURE.md
+ethics/approvals-index.xlsx
+glossary/banks/flattened.jsonl
+glossary/banks/paras.jsonl
+glossary/banks/review-text.jsonl
+harvest/HARVEST-STANDARD.md
+harvest/LEDGER.tsv
+harvest/methods-subtitle-variants/methods-subtitle-packs.md
+journals/index.csv
+journals/submission-prior.jsonl
+journals/whitelist-submitted.csv
+journals/医学投稿推荐_JCR2026.xlsx
+lab-ref-ranges/lab-reference-ranges.xlsx
+lab-ref-ranges/qc/gate-hooks.md
+lit-bank/index.csv
+lit-bank/needs-owner-check.md
+lit-bank/orcid-works-20261027/personal-works.csv
+references/index.csv
+scanner-registry/README.md
+scanner-registry/scanner-parameter-registry.xlsx
+templates/Aitor-format-gold-response.docx
+templates/SCI-manuscript-scaffold.docx
+test/DB-QC-STANDARD.md
+test/QC-REQUIREMENTS.md
+test/structure_check.py
+
+[_DataBase]
+_grants/
+_lab/
+_lab/doc-word/
+_lab/doc-word/03-research/grants/
+_reviews/
+
+[.Del]
+
+[.Mem]
+README.md
