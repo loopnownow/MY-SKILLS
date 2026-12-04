@@ -1,6 +1,6 @@
 # lab-ref-method-digest
 
-**Absorbed:** 2026-10-23 from `{lib_root}/lab-ref-method/ADVICE.md` (methodology only; no RI values).
+**Absorbed:** 2026-10-23 from `lab-ref-method\ADVICE.md` — retired; now in park `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\library-methods-20261023\lab-ref-method\ADVICE.md` (methodology only; no RI values).
 **Role:** 稿件 / 同行评审数字合理性核对 — **不是**临床决策，**不替代**医院 LIS RI。
 
 ## Live pointers (after move)

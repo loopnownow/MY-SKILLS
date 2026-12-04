@@ -58,7 +58,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 | live `verify-refs` | **Post-QC 03-triggered** verify |
 | live `lit-fulltext` | OA full-text gate after verify-refs (project-start) |
 | `lit-bank.md` | Lab citation bank (NLM store / Vancouver cite; advanced=group SCI; base=DOI-verified 5y or current guideline) |
-| `references/grant-fulltext-skeleton.md` | Grant full-text section outlines by scheme (absorbed from `{lib_root}/fulltext/`; pairs with `intake.md` § Grant Voice B chapter skeleton) |
+| `references/grant-fulltext-skeleton.md` | Grant full-text section outlines by scheme (absorbed from retired `_library\fulltext\`; park only; pairs with `intake.md` § Grant Voice B chapter skeleton) |
 | `references/lab-ref-method-digest.md` | Lab reference-range methodology digest; number-plausibility checks in manuscripts and reviews (not clinical decisions, not an LIS RI replacement) |
 
 ## Design & exploration
@@ -79,7 +79,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 | Location | What |
 |---|---|
 | `03_research/base/find-journal/` | Victor seats engine (no A stub) |
-| Runtime pools | `{find_journal_submission}` (`{lib_root}\find-journal\data\2026`) |
+| Runtime pools | `{find_journal_submission}` (`{lib_root}\journals`) — former `_library\find-journal\data\2026` retired; pools flat under `journals\` |
 | `<project>/ref/` | Per-project submitted lists -- never in MY-SKILLS |
 
 Call order: `journal-selection.md` → `03_research/base/find-journal/SKILL.md`. Format after choice → `05_manuscript/base/journal-format-compliance/` (+ companion `05_manuscript/base/write-paper/` styles).

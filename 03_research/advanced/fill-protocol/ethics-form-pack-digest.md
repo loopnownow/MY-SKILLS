@@ -1,6 +1,6 @@
 # ethics-form-pack-digest
 
-**Absorbed:** 2026-10-23 from `{lib_root}/study-design/fill-protocol/ethics-form-pack.md`.
+**Absorbed:** 2026-10-23 from `study-design\fill-protocol\ethics-form-pack.md` — retired; now in park `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\library-methods-20261023\study-design\fill-protocol\` (do not resolve a live `_Library\study-design`).
 **Dedupe:** default-pack self-check → `checklist.md`; registration fixed columns + 10 blanks + pair table → `form-boilerplate.md`. This digest keeps **per-form field tips**, **official submit extras (0-14)**, and **common-error traps** only.
 
 ## Live pointers (after move)

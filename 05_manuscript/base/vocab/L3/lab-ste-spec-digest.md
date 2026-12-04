@@ -1,6 +1,6 @@
 # lab-ste-spec-digest
 
-**Absorbed:** 2026-10-23 thin index from `{lib_root}/lab-ste/` (SPEC + config + CHANGELOG).
+**Absorbed:** 2026-10-23 thin index from former `_library\lab-ste\` (SPEC + config + CHANGELOG) — the `lab-ste` park copy is **未找到** under `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\`; the full tree was restored to `{doc_lab_ste}` on 2026-11-14.
 **Full narrative/examples:** durable/park only — do not re-vendor `Lab-STE-SPEC.md` / `spec.html` / `tools/`.
 **Version on absorb:** 0.2.1
 **Everyday rules:** `lab-ste.md` (same folder). **Lexicons:** `lexicons/*.tsv` + `term-lock-default.tsv` (vendored — small). **Approved EN:** `../L2/approved-en.tsv` (hash-matched to former disk SSOT).

@@ -1,6 +1,6 @@
 # grant-index-digest
 
-**Absorbed:** 2026-10-23 from `{lib_root}/grants/_index` + `{lib_root}/INDEX.md` + papers/fulltext seats.
+**Absorbed:** 2026-10-23 from `_index` — retired; now in park `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\library-ftp-20261023\grants\_index\` (do not resolve a live `_Library\grants`) — plus `{lib_root}/INDEX.md` + papers/fulltext seats.
 **Bodies:** NOT absorbed (hospital/person-specific narrative stays in the Word originals under `{doc_grants}`; `_bank` retired 2026-11-01).
 
 ## Live pointers (after move)

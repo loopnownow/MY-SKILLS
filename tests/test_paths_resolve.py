@@ -5,17 +5,23 @@ Merged from: `test_inline_paths_exist.py`, `test_owner_fields.py`, `test_no_exte
 """
 from __future__ import annotations
 
+import os
 import posixpath
 import re
 import unittest
 from pathlib import Path
 
-import yaml
-
 from tests.support import (
-    GATES,
+    ALLOW_MISSING_SIBLINGS_ENV,
+    MOCK_ROOT_ENV,
     ONE,
     ROOT,
+    allow_missing_siblings,
+    facility_aliases,
+    facility_split,
+    lab_aliases,
+    mock_root,
+    skeleton_sections,
 )
 
 BT = re.compile(r"`([^`\n]+)`")
@@ -54,11 +60,13 @@ ALLOW_MISSING.add(r"{doc_root}\templates\EXTRACT-LOG.md")  # optional write targ
 # ban itself (a negative example), not a pointer; they cannot resolve by design.
 ALLOW_MISSING.add("{doc_root}\\harvest\\rounds\\")
 
-ALIASES = (
-    (yaml.safe_load((ONE / "references" / "lab-paths.yaml").read_text(encoding="utf-8")) or {}).get("aliases")
-    or {}
-)
+ALIASES = facility_aliases()
 ALIAS_TOKEN = re.compile(r"\{([a-z0-9_]+)\}([^\s`]*)")
+
+
+def _raw_aliases() -> dict:
+    """`lab-paths.yaml` verbatim — the live-disk targets, never the CI mock."""
+    return lab_aliases()
 
 
 def _slash(value: str) -> str:
@@ -365,3 +373,121 @@ class BareRelativeResolves(unittest.TestCase):
             "prefix, or be marked as history:\n" + "\n".join(problems[:40]),
         )
 
+
+
+class AliasGateIsLive(unittest.TestCase):
+    """The facility alias gate must actually check something.
+
+    `_alias_problems` returns early whenever an alias root is absent, so on a
+    runner that has no `D:\\MyProjects\\_Library` (and no `_DataBase`, `.Del`,
+    `.Mem`) every alias pointing under those trees went unchecked: the gate was
+    green because it did nothing. CI sets MY_SKILLS_MOCK_ROOT and repoints those
+    aliases at a materialized mock tree; these tests pin both halves of the fix
+    so the gate cannot quietly go blind again.
+    """
+
+    def test_facility_alias_roots_exist(self) -> None:
+        """Every facility-rooted alias must resolve, or the gate silently skips it."""
+        raw = _raw_aliases()
+        missing = [
+            f"{key}={ALIASES.get(key, value)}"
+            for key, value in raw.items()
+            if facility_split(value, raw) is not None
+            and not Path(_slash(str(ALIASES.get(key, value)))).exists()
+        ]
+        if missing and allow_missing_siblings():
+            self.skipTest(
+                "facility alias roots absent (allowed by "
+                f"{ALLOW_MISSING_SIBLINGS_ENV} on a partial checkout)"
+            )
+        self.assertEqual(
+            missing,
+            [],
+            "facility alias roots do not exist, so the alias gate would silently "
+            "skip every citation under them (set MY_SKILLS_MOCK_ROOT on CI):\n"
+            + "\n".join(missing),
+        )
+
+    def test_skeleton_covers_every_facility_cite(self) -> None:
+        """No facility cite may be left unchecked for want of a skeleton entry."""
+        unchecked = _facility_cites_not_covered()
+        if unchecked and mock_root() is None:
+            self.skipTest(f"{MOCK_ROOT_ENV} unset; the live lab tree is checked instead")
+        self.assertEqual(
+            unchecked,
+            [],
+            "citations under a facility root have no skeleton entry, so CI would "
+            "materialize nothing and the gate would still silently skip them; add "
+            "them to tests/fixtures/lab-root-skeleton.txt (or fix the cite):\n"
+            + "\n".join(unchecked[:40]),
+        )
+
+    def test_skeleton_entries_exist_on_lab_tree(self) -> None:
+        """Skeleton entries must be real lab paths, never padding to force CI green."""
+        if mock_root() is not None:
+            self.skipTest(f"{MOCK_ROOT_ENV} set; nothing to verify against")
+        real = _raw_aliases()
+        lab_root = Path(_slash(str(real.get("lab_root", ""))))
+        if not (lab_root / "_Library").is_dir():
+            self.skipTest(f"lab facility roots absent ({lab_root}); skip off non-lab host")
+        missing: list[str] = []
+        for name, entries in skeleton_sections().items():
+            for entry in entries:
+                target = lab_root / name / entry.rstrip("/").replace("/", os.sep)
+                if not target.exists():
+                    missing.append(f"{name}/{entry}")
+        self.assertEqual(
+            missing,
+            [],
+            "tests/fixtures/lab-root-skeleton.txt lists paths that do not exist "
+            "on the lab tree, so the CI mock would fake them into existence:\n"
+            + "\n".join(missing[:40]),
+        )
+
+
+def _facility_cites_not_covered() -> list[str]:
+    """Facility cites whose target the skeleton does not provide.
+
+    A cite can only be checked in CI when the mock has the file it points at, so
+    every facility cite that is not a placeholder must have a skeleton entry.
+    """
+    covered = {
+        posixpath.normpath(posixpath.join(name, entry.rstrip("/")))
+        for name, entries in skeleton_sections().items()
+        for entry in entries
+    }
+    real = _raw_aliases()
+    problems: list[str] = []
+    for path in ROOT.rglob("*.md"):
+        if SKIP_DIRS & set(path.parts) or path.parts[0] == "tests":
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith(SKIP_FILE_PREFIXES):
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for match in BT.finditer(FENCE.sub("", text)):
+            token = match.group(1).strip()
+            for alias in ALIAS_TOKEN.finditer(token):
+                key, rest = alias.group(1), alias.group(2)
+                if key not in real:
+                    continue
+                # ALLOW_MISSING cites are skipped by the gate itself, with cause
+                # recorded above; they are not pointers and cannot be materialized.
+                if "{" + key + "}" + rest in ALLOW_MISSING:
+                    continue
+                split = facility_split(real[key], real)
+                if split is None:
+                    continue
+                name, sub = split
+                raw = rest.replace("\\", "/").lstrip("/")
+                if (
+                    not raw
+                    or re.search(r"[<>*?\[\]{}]", raw)
+                    or "…" in raw
+                    or re.search(r"X{2,}", raw)
+                ):
+                    continue
+                full = posixpath.normpath(posixpath.join(name, sub, raw))
+                if full not in covered:
+                    problems.append(f"{rel}: `{{{key}}}{rest}` -> {full}")
+    return problems
