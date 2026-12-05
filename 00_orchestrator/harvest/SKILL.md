@@ -64,7 +64,7 @@ Live `{doc_root}` destination folders (do not invent a fine id to match them):
 |---|---|
 | `ethics` | durable ethics entries (for example approved filings) |
 | `glossary` | durable glossary / writing-corpus entries |
-| `graduate` | durable graduate-training entries |
+| `authors` | author roster at `{lib_root}\authors\authors.xlsx` (title-page English name, affiliation, address; includes the former graduate roster) |
 | `journals` | journal pool and submission priors |
 | `lab-ref-ranges` | laboratory reference ranges |
 | `lit-bank` | bibliographic bank |
@@ -75,6 +75,8 @@ Live `{doc_root}` destination folders (do not invent a fine id to match them):
 | `harvest` | ledger and standard only (`LEDGER.tsv`, `HARVEST-STANDARD.md`); not a drop for extracts |
 
 A draft may go to both a fine id (the method) and a library folder (the durable entry). Writing into `{doc_root}` or live skills still requires the owner to say 「进库」 / 「放 _Library」 or 「进skills」.
+
+When an authorized harvest round includes a manuscript title page, upsert author fields （中文名、英文名、单位、地址（省/市/国家/邮编）、以及首页上的邮箱和 ORCID）into `{lib_root}\authors\authors.xlsx` sheet `authors`. Match on 姓名, or 英文名 if there is no Chinese name. Do not overwrite a non-empty cell with a blank; if two non-empty values conflict, keep the existing cell and report it to the owner. Do not write 账号、密码 or 证件号. Do not put roster rows into skills or rules. Do not backfill historical manuscripts unless the owner names those sources. This upsert is the standing absorb for destination class `authors` once the harvest round and source are named; it does not write manuscript body into the library or into skills.
 
 One source may feed many tracks: split by track, never paste the whole text into every track. Cross-cutting
 house rules that belong to a fine-id seat go to that seat's `advanced/`; pure policy goes to `{RULES}`.
@@ -261,3 +263,4 @@ These are cleanup methods, not a reason to empty `{DEL}`, and not a substitute f
 - 1.8 (2026-12-01, t2479u): owner harvest mark is **A** only. Drop live **Adm** harvest wording; do not newly write **Adm**; do not rewrite existing `w:author` values. The owner confirmed previously processed **A** marks are the owner, so the 1.7 helper-trace caveat is withdrawn. 抽完即搬: after extraction is complete, move the round folder to `{DEL}\harvested\rounds\`; this overrides 1.6 “promote ≠ closeout / do not auto-move the folder”. Promote still updates the ledger and destinations only, and still needs 「进skills」. Do not empty `{DEL}` or move other trees.
 - 1.9 (2026-12-01, t2487u): destination classes align with live `{doc_root}` folders (ethics, glossary, graduate, journals, lab-ref-ranges, lit-bank, references, scanner-registry, templates). `test` takes QC rules and checks only; `harvest` is ledger and standard only, not an extract drop. Do not invent a fine id. Glossary may dest to `glossary` (no `vocab` fine id). A draft may go to both a fine id and a library folder. Writing still needs 「进skills」 or 「进库」 / 「放 _Library」. 抽完即搬 is refined: absorb first, then move the round folder; this overrides 1.8 “move after extraction and intake QC”. 待定 stays in harvest-park until dest and absorb. Items already in `{DEL}\harvested` that were not absorbed should still be absorbed (no auto-ingest of H2 / PHI / data tables / pictures / database dumps; `_keep-do-not-purge` is not a harvest drop). Do not empty `{DEL}` or move other trees.
 - 1.10 (2026-12-03, t2681u): add zone cleanup how-to for Desktop/Downloads leftovers (confirm sha256, copy-then-remove, ethics/grant leftovers are not new library intake) and for archived-project `ref\tmp` only (do not touch live-stage tmp; do not empty `{DEL}`).
+- 1.11 (2026-12-05, t2724u): destination class `graduate` is retired. Live folder is `authors` (`{lib_root}\authors\authors.xlsx`, sheet `authors`). Harvest of a named manuscript title page upserts English name, affiliation, and address (plus email/ORCID when present on the title page). Match on 姓名, or 英文名 if there is no Chinese name; do not overwrite non-empty cells with blanks; conflicts keep the existing value and are reported to the owner. Do not backfill unnamed historical manuscripts. Do not write 账号/密码/证件号 or roster rows into skills or rules.
