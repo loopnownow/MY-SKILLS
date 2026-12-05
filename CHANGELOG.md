@@ -1,5 +1,8 @@
 # Changelog
 
+- 2026-12-05 t2745u: document standard main-workbook structure (source / entry / analysis-unit / label / config layers) in `02_data-processing/base/clean-data/references/main-workbook-format.md`; keeps the English cell-value rule from t2739u. No new fine ID.
+
+
 - 2026-12-05 t2739u: require project-root main workbook cell values to be English (headers may keep existing names; source tables under `ref\data` or `ref\` may keep the original language; do not overwrite existing English values). Recorded in `02_data-processing/base/clean-data/references/main-workbook-format.md`. No new fine ID.
 
 - 2026-12-04 t2682u: repair 14 retired-facility alias links (figures / fulltext / papers / grants `_index` / lab-ref-method / lit-bank-method / study-design / lab-ste / find-journal 2026 /`{doc_root}` harvest floors) that still read as live `{lib_root}` paths; each now names the retired seat and its harvest-park copy (or records 「lab-ste park 未找到」). Close the CI alias-gate blind spot: the gate skipped every facility alias when its root was absent, and a GitHub runner has none of `_Library` / `_DataBase` / `.Del` / `.Mem` — `MY_SKILLS_MOCK_ROOT` now makes `tests/support.py` build a mock facility root from the new `tests/fixtures/lab-root-skeleton.txt` and repoint those aliases at it, so the gate really runs and really reddens on a broken cite. Adds `AliasGateIsLive` (facility aliases resolve, the skeleton covers every facility cite, and every skeleton entry exists on the lab tree). No new fine id; no `_Library` content write.
