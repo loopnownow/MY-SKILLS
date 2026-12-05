@@ -15,6 +15,7 @@ description: >
 
 Find defects, write journal-system peer reviews, and run **post-QC re-review**.
 Never invent rescue experiments, missing AUCs, ethics IDs, or unrun analyses.
+When checking numbers against official results, LLM / agents may hand-calculate according to this seat's base skills, only for review. Compare against the official `*-results.html`. Do not change official numbers or write hand-calculated figures into the manuscript as new results. Hard rule: `{RULES}/zones/zone-projects.md`.
 Do not rewrite the manuscript here -- changed sentences go to `05_manuscript`.
 When reviewing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark Word 批注 with 建议修改后内容 and give the suggestion to 城城; do not silently delete or rewrite.
 Ownership: see `00_orchestrator/references/ownership-contract.md`.
