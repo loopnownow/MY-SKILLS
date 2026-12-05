@@ -41,14 +41,17 @@ Minimum: clinical question, modality, cohort sketch (n patients, centers, label 
 5. **Design validation** — patient-level split, internal scheme, external/temporal/geographic/multi-center plan; define honestly what "external" means. Detail: [references/validation-strategy.md](references/validation-strategy.md).
 6. **Name the binding constraint** and hand n/EPV to `calc-sample-size`.
 7. **Write results** to `ref/design-study.md` (template: [references/design-study-result.md](references/design-study-result.md)) — never leave the blueprint only in chat.
-8. **Write the pre-stats lock** to `ref/design-lock.md` (template: [references/design-lock.md](references/design-lock.md)): keywords, gap pointing at `ref/refer`, testable hypothesis, three citation classes (gold standard / last-5-year work / latest guideline with body+year), inclusion-exclusion, statistical path. Mark unknowns; never invent n, ethics IDs, citations or results. **Formal statistics start only after the owner accepts this file (`done` is not `accepted`).** The template also has optional sections 7–8 (falsification; contribution comparison). Fill them when useful. They are **not** part of lock acceptance until the owner so decides.
-9. **Program-level plans** (12–24-month AI/radiogenomics route) follow the house roadmap in `03_research/advanced/design/ai-radiogenomics-12-24-roadmap.md`; do not copy a generic roadmap into base.
+8. **Write the pre-stats lock** to `ref/design-lock.md` (template: [references/design-lock.md](references/design-lock.md)): keywords, gap pointing at `ref/refer`, testable hypothesis, three citation classes (gold standard / last-5-year work / latest guideline with body+year), **subject** inclusion-exclusion, statistical path. Mark unknowns; never invent n, ethics IDs, citations or results. **Formal statistics start only after the owner accepts this file (`done` is not `accepted`).** The template also has optional sections 7–8 (falsification; contribution comparison). Fill them when useful. They are **not** part of lock acceptance until the owner so decides.
+9. **Before `lit-search`**, fill the Pre-search literature plan in the same lock file (search question, literature inclusion/exclusion, evidence grade plan). That block is required before search and is **not** part of the six-section stats-lock acceptance. Literature I/E ≠ subject I/E.
+10. **After `lit-fulltext`**, you may return here to refresh the blueprint or lock. If the question or literature scope must change, stop and ask the owner; update only after a nod. Do not silently reframe during search.
+11. **Program-level plans** (12–24-month AI/radiogenomics route) follow the house roadmap in `03_research/advanced/design/ai-radiogenomics-12-24-roadmap.md`; do not copy a generic roadmap into base.
 
 ## Constraints (never)
 
 - Never invent cohort numbers, event counts, center counts, ethics IDs, citations or results.
 - Never call an internal cross-validation "external"; never claim a capability the data cannot support.
 - Never start formal statistics before an owner-accepted `ref/design-lock.md`.
+- Never run `lit-search` without a Pre-search literature plan in that lock file; never silently widen or shrink the locked search question or literature I/E.
 - Never retro-fit the question to a result; pre-specify endpoint, primary analysis and split.
 - Never claim "first" or "fills a gap" solely because a search returned no exact match.
 - Never treat a modality difference or a classifier swap as sufficient evidence of scientific novelty.

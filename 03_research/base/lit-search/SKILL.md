@@ -18,6 +18,9 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 - Project-start deliverables land under `ref/refer/` (not the `ref/citation/` audit ledger).
 - Brainstorming / topic exploration / question-to-reference R1-R2 must run this search. Do not lock a design on an un-searched brainstorm.
 - Appraise retrieved items by evidence level, relevance to keywords or related content, diagnostic criteria, guidelines, and year. Recipe: [references/literature.md](references/literature.md) § Appraisal during brainstorm / exploration.
+- Before searching, require the Pre-search literature plan in `ref/design-lock.md` (search question, literature inclusion/exclusion, evidence grade plan). Do not invent or quietly change that plan during the run. If full-text reading shows a scope change is needed, stop and ask the owner; only then return to `design-study`.
+- Every search lands rows in the project `ref/refer/search_log.csv` (template: [references/search_log.template.csv](references/search_log.template.csv)). Columns and fill rules: [references/literature.md](references/literature.md) § Search log. This is a strategy ledger, not a PDF or snapshot store (see [references/library-intake.md](references/library-intake.md)).
+- Record mutually contradictory findings in `ref/refer/contradictions.md` (template: [references/contradictions.md](references/contradictions.md)) and/or the Evidence Pack `conflicts_with` field. Do not collapse disputes into consensus prose.
 - Obtain full text when it is available (`lit-fulltext`). If it is not, keep the abstract and bibliographic record. Important items without full text must be reported to the owner for the owner to provide, then landed in the library. Do not drop those records.
 
 Bibliographic intake in `{lib_root}\lit-bank`: [references/lit-bank-index.md](references/lit-bank-index.md).

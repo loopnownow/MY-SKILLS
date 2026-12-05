@@ -58,7 +58,7 @@ Do not force every cell on every row. Introduction background usually needs a ve
 ## Hard constraints
 
 1. Do not search for evidence in order to justify a pre-chosen strong conclusion. Fix wording to the evidence you already have.
-2. If evidence is insufficient or conflicting: **weaken**, **qualify**, or **delete** the claim. Do not hide the gap with rhetoric.
+2. If evidence is insufficient or conflicting: **weaken**, **qualify**, or **delete** the claim. Do not hide the gap with rhetoric. For `conflicting`, also point at `ref/refer/contradictions.md` (and Evidence Pack `conflicts_with`) so Introduction/Discussion keep the dispute visible instead of consensus wording.
 3. Mechanism interpretation and clinical implication must not be written as results this study has directly verified, unless the locked design and the supplied data actually tested them.
 4. Do not change a user-locked study design or statistical plan so that a stronger claim becomes writable.
 5. Do not invent statistical results, sample sizes, procedures, ethics IDs, or citations.

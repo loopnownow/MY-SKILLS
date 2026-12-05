@@ -12,6 +12,19 @@ Sources used (list files under `ref/refer/`, and any table in the project root o
 
 Mark a section unknown rather than inventing n, ethics IDs, citations, or results.
 
+**Stats-lock acceptance** still means sections **1-6** below are complete or explicitly unknown, and the owner has accepted. Optional sections 7-8 do not change acceptance until the owner so decides.
+
+**Pre-search literature plan** (block below, before section 1) must exist before `lit-search`. It is **not** one of the six stats-lock acceptance sections: an already-accepted lock stays valid without this block. Fill or refresh it before the next literature search. Literature inclusion/exclusion here is **not** the subject inclusion/exclusion in section 5.
+
+## Pre-search literature plan (required before `lit-search`; not a stats-lock acceptance field)
+
+- Research question for this search (align with section 3; do not silently widen or shrink):
+- Literature inclusion:
+- Literature exclusion:
+- Evidence grade plan (preferred / required levels; e.g. guideline -> systematic review -> RCT -> prospective -> other):
+- Locked before search on:
+- Owner nod if scope later changes (date / note):
+
 ## 1. Keywords
 
 - zh:
@@ -44,7 +57,9 @@ Never invent PMID, DOI, or year. Verify before listing.
 - Issuing body + year:
 - Definition used for grouping, inclusion, or endpoint:
 
-## 5. Inclusion / exclusion
+## 5. Inclusion / exclusion (subjects / cohort — not literature)
+
+Subject and cohort criteria only. Literature inclusion/exclusion lives in **Pre-search literature plan** above; do not merge the two.
 
 Paraphrase the named guideline. Map each criterion to a data field when a table exists in the project root or `ref/data`.
 
