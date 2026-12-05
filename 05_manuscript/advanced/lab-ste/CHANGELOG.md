@@ -1,5 +1,9 @@
 # Changelog — Lab-STE
 
+## 2026-12-06
+
+- 批准词典删除 `only`（adj/adv）；`just` 的释义不再指向该禁词。现 948 词元、1089 条目（AI-ism，owner t2780u）。
+
 ## 0.2.1 — 2026-10-03
 
 - 脚本移入 `tools/`（`parent.parent` 指向 Lab-STE 根）。例句检查改为整词短语匹配锁定项。

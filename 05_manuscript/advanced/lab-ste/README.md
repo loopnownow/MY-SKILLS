@@ -7,7 +7,7 @@
 | [Lab-STE-SPEC.md](Lab-STE-SPEC.md) | 规则正文 v0.2.1 |
 | [spec.html](spec.html) | 规范的单文件网页版：流程图、规则表、阈值表（由规范与配置生成） |
 | [config.yaml](config.yaml) | 阈值、场景档案、批注体例（全部带注释） |
-| [approved-en.tsv](approved-en.tsv) | 英文批准词典，949 词元 / 1091 条目（通用词，无专业英语） |
+| [approved-en.tsv](approved-en.tsv) | 英文批准词典，948 词元 / 1089 条目（通用词，无专业英语） |
 | [approved-en.lemmas.txt](approved-en.lemmas.txt) | 词元清单 |
 | [term-lock-default.tsv](term-lock-default.tsv) | 领域通用词默认锁定模板 |
 | [lexicons/](lexicons/) | 去 AI / 名词化 / 模糊词 / 四字格 |

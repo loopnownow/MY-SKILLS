@@ -504,7 +504,6 @@ on
 once
 one
 oneself
-only
 onto
 open
 operate

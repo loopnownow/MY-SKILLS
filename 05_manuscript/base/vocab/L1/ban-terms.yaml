@@ -103,6 +103,8 @@ always:
     pattern: critical
   - probe: disentangled
     pattern: disentangl(?:e|es|ed|ing)
+  - probe: only
+    pattern: only
 
 limited:
   - probe: foster

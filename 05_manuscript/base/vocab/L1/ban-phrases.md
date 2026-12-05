@@ -36,6 +36,7 @@
 | elucidat* (elucidate / elucidating / elucidated) | purpose/aim: exploring; mechanism-unknown: remain unclear (not explain / clarify) |
 | attenuated | reduced / lower / decreased |
 | disentangled / disentangle* | separated / distinguished / isolated / teased apart (plain wording) |
+| only | drop the adverb, or name the restriction (limited to / restricted to / n patients); not only X but also Y → X and Y |
 
 | novel | (drop, or name what changed) |
 | notably | delete; state the fact |
@@ -43,6 +44,8 @@
 | importantly | delete, or restructure so the load-bearing sentence carries its own weight |
 
 **Policy reversal, 2026-08-29:** *novel*, *notably*, *interestingly*, *importantly* are **banned**. Bank counts do not lift the ban.
+
+**Only (2026-12-06):** AI-ism, owner t2780u. Ban *only*. Prefer dropping the adverb, or naming the restriction (*limited to* / *restricted to* / *n patients*). Rewrite *not only X but also Y* as *X and Y*. Formal *if and only if* still contains the word; rewrite as *precisely when* / *exactly when*. The quoted-source exception above still applies.
 
 **Disentangled (2026-10-14):** AI-ism. Ban *disentangle / disentangled / disentangling*. Prefer *separated*, *distinguished*, *isolated*, or plain *teased apart*.
 

@@ -28,6 +28,7 @@ paradigm	lex	model / approach	named theory title	1
 realm	lex	area	quotation	0
 embark	lex	start	quotation	0
 meticulous	lex	careful	quotation	0
+only	lex	drop the adverb, or name the restriction (limited to / restricted to / n patients)	quotation	0
 not X, but Y	syntax	state Y	factual contrast with numbers	1
 It's not X — it's Y	syntax	state Y	quotation	0
 rule of three filler	syntax	use two or four items	inclusion criteria lists	1
