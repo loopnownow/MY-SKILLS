@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-05 t2724u: rename the harvest destination class graduate to authors; live roster is `{lib_root}\authors\authors.xlsx` (sheet authors). When a named harvest round includes a manuscript title page, upsert English name, affiliation, and address (plus email/ORCID when present on the title page). Match on 姓名, or 英文名 if there is no Chinese name; do not overwrite non-empty cells with blanks; conflicts keep the existing value and are reported to the owner. Do not backfill unnamed historical manuscripts. No new fine ID.
+
 - 2026-12-05 t2759u: formal project statistics come only from MY-CODES (`settings.ini` + project-root workbook + `{code_modules}` results HTML). LLM / agent hand calculation is allowed only when checking landed results, or during 06 review / 07 response, against that HTML : never as a replacement, and never as new manuscript or letter numbers. `{code_modules}` additions, changes, or moves need 城城's personal approval and a detailed item list first. Pointers in analysis-workflow, html-results, and the 06 / 07 seat skills. Hard rule stays in `{RULES}/zones/zone-projects.md`. No new fine ID.
 
 - 2026-12-05 t2745u: document standard main-workbook structure (source / entry / analysis-unit / label / config layers) in `02_data-processing/base/clean-data/references/main-workbook-format.md`; keeps the English cell-value rule from t2739u. No new fine ID.
