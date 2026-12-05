@@ -18,6 +18,8 @@
 # either the cite is wrong, or the path is real and belongs here.
 
 [_Library]
+authors/
+authors/authors.xlsx
 ethics/
 ethics/approvals/
 ethics/sections/
