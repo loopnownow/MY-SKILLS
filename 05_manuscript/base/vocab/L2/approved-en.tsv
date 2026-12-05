@@ -404,8 +404,8 @@ joint	adj	shared
 journal	n	a periodical that publishes papers
 july	num	month
 june	num	month
-just	adj	fair	avoid; prefer 'only'
-just	adv	only
+just	adj	fair	avoid; drop or name the restriction (limited to / restricted to)
+just	adv	no more than	avoid
 justify	v	give the reason for
 keep	v	continue to have
 key	adj	central	use sparingly
@@ -577,8 +577,6 @@ once	num	one time
 one	num	1
 one	pron	a single item already classed
 oneself	pron	reflexive of a general person
-only	adj	and no other
-only	adv	and no more
 onto	prep	to a position on
 open	adj	not closed
 open	v	make not closed
