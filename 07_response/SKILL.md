@@ -16,6 +16,7 @@ description: >
 
 Draft and adjudicate point-by-point response letters and resolution status.
 Never invent rescue experiments, missing AUCs, ethics IDs, or unrun analyses.
+When checking numbers against official results, or drafting a response, LLM / agents may hand-calculate according to this seat's base skills, only for checking and critique. Compare against the official `*-results.html`. Do not change official numbers or write hand-calculated figures into the manuscript or letter as new results. Hard rule: `{RULES}/zones/zone-projects.md`.
 Do not rewrite the manuscript here -- changed sentences go to `05_manuscript`.
 Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
