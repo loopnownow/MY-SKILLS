@@ -29,6 +29,9 @@ Related: consume verified I/D rows via `05_manuscript/advanced/process/evidence.
 
 Do **not** use this file for 选题 / 选刊 / systematic review / Embase+Cochrane default sweeps.
 
+The manuscript SSOT remains the Word `.docx` 通稿. Do not switch the draft to a Markdown manuscript file as SSOT. An optional inline `[EVIDENCE NEEDED]` marker is allowed only as a short equivalent of an Evidence Request card; it is not required in the body. Prefer the Word comment card above.
+
+
 ### Card fields (required)
 
 Copy into a Word comment (author = executing seat name) and/or handoff note. Prefix the discoverer when a fine id raised it (`[Nature:…]` / `[self-review:…]` / `[peer-review:…]` / `[…]`); dual-tag with `[advanced]` when 05 also judges.
@@ -122,18 +125,27 @@ Quotas and IMRAD locks live only in `Aitor-format.md` (do not copy): Intro ≤80
 
 1. **Endpoint frame (05).** Write the endpoint name once, exactly as Methods (Outcomes) will name it. Note whether it equals a guideline construct or is an operational surrogate of one.
 2. **Raise cards (05 → 03)** per `05_manuscript/advanced/process/evidence.md` (Part A): `guideline_definition`, `missing_prior_result`, `related_work_appraisal`, `scarcity_check`. One card set per endpoint.
-3. **Evidence Pack (03 → 05).** 03 returns the table below plus a search log. 03 does not touch manuscript wording.
-4. **Decide (A 05).** Accept / Weaken / Delete each row. Draft elements 2-5 only after every card has an exit.
+3. **Evidence Pack (03 → 05).** 03 returns the table below plus `ref/refer/search_log.csv` rows. 03 does not touch manuscript wording.
+4. **Decide (A 05).** Accept / Weaken / Delete each row. Draft elements 2-5 only after every card has an exit. `owner_verified` is recorded when the owner nods; it is **not** a hard gate for Accept or for drafting.
 5. **Budget references before drafting.** Select at most 15 rows. Rank: guideline > systematic review or meta-analysis > multicenter study > single-center study. Assign each row to Intro or Discussion, not both. If more than 15 remain, drop by rank and record why.
 6. **Draft** with `Aitor-format.md` + `polisher-sections.md` §2.
 7. **Verify (03).** Ledger at the level required below; retraction and correction check on every reference.
 8. **Score.** `05_manuscript/qc/style-qc/scorecards.md`, by a scorer independent of the drafter.
 
 ```text
-Claim | Source (PMID/DOI) | Class | Design · n · effect | Strength | Weakness relevant to this study | Level (L1-L3) | Intro or Discussion | Keep?
+Claim | Source (PMID/DOI) | Class | Design · n · effect | Strength | Weakness relevant to this study | Level (L1-L3) | locus (page/section/paragraph) | statement_type | owner_verified | conflicts_with | Intro or Discussion | Keep?
 ```
 
 Class: `guideline`, `mri_accuracy` (or the modality's accuracy class), `radiomics_endpoint`, `habitat_or_nearest`, `background`.
+
+| New column | Who fills | Values / rule |
+|---|---|---|
+| `locus` | 03 | Page, section, figure/table, or paragraph that carries the number or definition |
+| `statement_type` | 03 | `primary_finding` (that paper's own result) / `cited_by_authors` (that paper quoting someone else) / `our_inference` (lab inference, not a source claim) |
+| `owner_verified` | owner (nod) | `yes` / `no` / `pending`. Not a hard gate for Accept or drafting |
+| `conflicts_with` | 03 | Evidence Pack row id, DOI/PMID, or `ref/refer/contradictions.md` id; empty if none |
+
+05 must not write `our_inference` as that paper's original finding, and must not treat `cited_by_authors` as direct evidence of the underlying claim. Prefer a primary source or weaken / delete.
 
 ### Guideline rule
 

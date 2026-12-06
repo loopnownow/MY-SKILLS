@@ -19,6 +19,24 @@ B: simulate-reviewers (isolation)
 3. 06 merges only **after** 00 confirms isolated artifacts exist.
 4. 06 does **not** re-run first-pass base engines; it re-reviews and adjudicates.
 
+## Post-draft independent audit (prefer fresh session)
+
+After a first full draft (or a major claim/number rewrite), open a **new** review session. Do **not** paste the writing chat. Inputs are only:
+
+- the current manuscript (docx / accepted track-changes view)
+- library full-text PDFs or project `ref/refer/` pointers to those PDFs
+- the verified Evidence Pack (and `ref/refer/contradictions.md` when present)
+- this study's primary results tables / `*-results.html` for number checks
+
+Walk the draft paragraph by paragraph and check all four:
+
+1. Does each citation actually support the sentence?
+2. Are the numbers accurate against primary outputs / Evidence Pack loci?
+3. Is association written as causation without design support?
+4. Are important counterexamples or contradictions missing (compare the contradictions ledger and negative / contrary studies)?
+
+Keep the existing zero-context number audit (`06_review/base/self-review/references/paper-claim-audit.md`) and citation-audit context axis. No new fine id.
+
 ## Pointers
 
 - A route: `route.md` (re-review only)

@@ -35,6 +35,10 @@ Before `draft-section` / `full-imrad`, load coarse study-type constraints: `05_m
 
 Before `draft-section` / `full-imrad`, build or refresh the claim-evidence plan: `05_manuscript/advanced/process/claim-map.md`. It does not replace `evidence.md` or the claim QC files.
 
+## Evidence and manuscript SSOT
+
+Write from the verified Evidence Pack and this study's results HTML. Missing support → Evidence Request comment and Accept / Weaken / Delete (`05_manuscript/advanced/process/evidence.md`); never invent citations or numbers. The manuscript SSOT is the Word `.docx` 通稿 — do not migrate the draft to a Markdown manuscript file as SSOT. `[EVIDENCE NEEDED]` is an optional shorthand for an Evidence Request, not a required body marker. `owner_verified` on a pack row records the owner's nod; it does not by itself block Accept or drafting.
+
 ## Figure and table plan
 
 After the Claim Map, plan which main-text displays are needed and why: `05_manuscript/advanced/process/figure-table-plan.md`. 02 still generates the graphics.

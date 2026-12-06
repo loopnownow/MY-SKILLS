@@ -125,6 +125,29 @@ manuscript because this list is a curated starting point, not an exhaustive revi
 | Low-data generative AI segmentation | Nature Communications, PMID 40659619 |
 | Distributed medical imaging heterogeneity | Nature Communications, PMID 41136442 |
 
+## Pre-search lock (before any query)
+
+Do not start a search until `ref/design-lock.md` has a **Pre-search literature plan**: the search question, literature inclusion/exclusion, and evidence grade plan. That plan is required before `lit-search` and is **not** one of the six stats-lock acceptance fields. Literature I/E ≠ subject I/E in design-lock §5.
+
+During the run, do not silently widen, shrink, or reframe that plan. If full-text reading shows a real need to change scope, stop, ask the owner, and only after a nod return to `design-study` to update the lock. Closest similar studies, and contrary or negative studies, stay on the record (see § Contradictions).
+
+## Search log
+
+Every `lit-search` run appends rows to the project file `ref/refer/search_log.csv` (copy the header from [search_log.template.csv](search_log.template.csv) on first use). This extends the scarcity_check search-log habit to **every** retrieval, not only scarcity cards.
+
+| Column | Fill |
+|---|---|
+| `date` | Search date (Asia/Shanghai, `YYYY-MM-DD`) |
+| `database` | PubMed, Europe PMC, Scopus, Web of Science, guideline site, etc. |
+| `query` | Exact query string or concept combination as run |
+| `hits` | Number returned before screening |
+| `screened` | Number screened (title/abstract) |
+| `kept` | Number kept for the worklist / Evidence Pack |
+| `screen_reason` | Short inclusion/exclusion rationale for this run (or pointer to design-lock literature I/E) |
+| `notes` | Optional (filters, date limits, why a database was added) |
+
+Reuse the same rows when topping up literature later; do not invent a second undocumented strategy. The log is a **strategy ledger**. It is not a store of PDFs or retrieval snapshots — project side still keeps pointers only (`library-intake.md`).
+
 ## Complementary search directions
 
 When judging relatedness or novelty of a study question, organize at least three complementary searches:
@@ -133,7 +156,7 @@ When judging relatedness or novelty of a study question, organize at least three
 2. **Method search**: core method, model, modality, feature, or mechanism.
 3. **Adjacent-field search**: a related disease, a related endpoint, or a similar technical path.
 
-Record the database, search date, query, and screening scope. Do not claim exhaustive coverage unless the pre-specified strategy was actually run. Citations recalled from model memory stay unverified until a real search confirms them; confirmation uses `verify-refs`, not a second literature skill.
+Record each leg in `ref/refer/search_log.csv`. Do not claim exhaustive coverage unless the pre-specified strategy was actually run. Citations recalled from model memory stay unverified until a real search confirms them; confirmation uses `verify-refs`, not a second literature skill.
 
 ## Medical comparison matrix (prior-art)
 
@@ -161,6 +184,10 @@ Overlap grade (must name the overlapping axes and cite evidence):
 
 Do not treat a model-generated similarity score as objective evidence of novelty. Do not claim "first" or "fills a gap" solely because a search returned no exact match. Closest similar studies, and contrary or negative studies, stay on the record.
 
+## Contradictions
+
+When two or more retained sources disagree on a material point (effect direction, strength, population, or endpoint), write them into the project `ref/refer/contradictions.md` (template: [contradictions.md](contradictions.md)) and set `conflicts_with` on the Evidence Pack rows. 05 must present the conflict side by side in Introduction or Discussion. Do not rewrite disagreement as "studies have shown" or as settled consensus. Claim Map rows marked `conflicting` keep weaken / qualify / delete and should point here.
+
 Honest definitions of "external" remain in `03_research/base/design-study/references/validation-strategy.md`. Do not restate that ladder here.
 
 ## Output
@@ -171,9 +198,13 @@ Search strategy
 - Query concepts:
 - Inclusion logic:
 - Evidence seed boundary:
+- search_log.csv rows appended: yes / no (path: ref/refer/search_log.csv)
 
 Evidence map
 | Theme | Representative papers | Why relevant | Transfer risk |
+
+Contradictions
+- ref/refer/contradictions.md updated: yes / no / none found
 
 Actionable gap
 - What remains under-addressed:

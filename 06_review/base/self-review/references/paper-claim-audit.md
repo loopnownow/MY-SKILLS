@@ -30,14 +30,15 @@ MULTIPLE_TEST   = # e.g. FDR q<0.05 / Bonferroni / none — must be consistent
 
 - Manuscript text (from Word via `pandoc --track-changes=<MANUSCRIPT_VIEW>`)
 - Primary evidence files matching `EVIDENCE_GLOBS`
+- When the pass covers literature claims: the verified Evidence Pack and library full-text PDFs (or `ref/refer/` pointers), plus `ref/refer/contradictions.md` if present
 
 Auditor must **not** receive:
 
-- Prior chat, executor summaries, improvement logs, narrative reports
+- Prior chat, writing-thread history, executor summaries, improvement logs, narrative reports
 - Prior audit verdicts as “expected” answers
 - wandb / metrics.json ML pipeline artifacts as medical evidence
 
-Prefer a **fresh session**. Same-family / same-thread review is **interim only** (label the report). FAIL/WARN always need human check against primary tables.
+Prefer a **fresh session** (required after first full draft or a major claim/number rewrite; see `06_review/advanced/review-isolation.md` § Post-draft independent audit). Same-family / same-thread review is **interim only** (label the report). FAIL/WARN always need human check against primary tables.
 
 ## Workflow
 
@@ -72,6 +73,9 @@ Per claim:
 5. **Arithmetic error** — AUC delta, OR/HR, % with wrong denominator
 6. **Caption vs content** — caption disagrees with table/figure
 7. **Scope overclaim** — e.g. 证明 (prove) / 独立预测因子 (independent predictor) / “validates” in single-center retrospective without support
+8. **Citation support** — the cited work does not actually underwrite the sentence (wrong population, second-hand only, or `cited_by_authors` / `our_inference` treated as primary)
+9. **Association written as causation** — causal verbs without design support
+10. **Missing counterexample** — a known contradictory or negative finding from `ref/refer/contradictions.md` or the Evidence Pack was omitted where the claim needs balance
 
 Also check:
 

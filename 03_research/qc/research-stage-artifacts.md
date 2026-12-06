@@ -46,6 +46,7 @@ Persist ordered phases with status. Resume walks to the first **non-terminal** p
 - Exploration loop topology: `00_orchestrator/workflows/research-exploration-loop.md` (if live).
 - Review loop state machine: `06_review/qc/review-loop-state.md`.
 - Resubmit text-only constraints: `resubmit-edit-whitelist.md`.
+- Project AI/work audit ledger (copy-on-need): `00_orchestrator/references/audit-log.md` → `ref/audit_log.md` (00 appends; supports venue AI-use statements beyond grammar polish).
 
 **PASS:** stage artifacts named; seats match ownership-contract; no self-ACCEPT on Type-B.
 **FAIL:** missing contract artifact or executor self-acquittal → rollback responsible seat / 00 recovery.

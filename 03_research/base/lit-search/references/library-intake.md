@@ -24,6 +24,8 @@
 
 子工程只放 `ref\refer\DOI_<doi>.md` 指针，不存 PDF 副本、不存检索快照。index 只存书目字段，库里实体才是文件本体。
 
+`ref\refer\search_log.csv` 是检索策略台账（库名、检索式、日期、命中与筛选理由），不是检索结果快照，也不替代指针或实体件。`ref\refer\contradictions.md` 同属项目侧台账，不含 PDF。
+
 ## 两本账不混填
 
 | 账本 | 存什么 |
