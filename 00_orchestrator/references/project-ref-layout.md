@@ -1,4 +1,4 @@
-<!-- rules-mirror-of: project-ref-layout.md src-sha256-8: c01fd766 -->
+<!-- rules-mirror-of: project-ref-layout.md src-sha256-8: eba4a199 -->
 # Project `ref/` layout — runtime index
 
 **Owner:** `00_orchestrator`.
@@ -20,6 +20,7 @@ Read the SSOT before writing into a project `ref/`.
 | Data ledger table (D-1) | `{RULES}\project-ref-layout.md` 「数据底表（D-1）」 |
 | What must survive an accepted project | `{RULES}\project-ref-layout.md` 「accepted 收工硬留」 |
 | Cleanup tiers | `{RULES}\project-ref-layout.md` 「Cleanup」 |
+| Reviewer comment ledger (`comment-ledger.xlsx`) | `{RULES}\project-ref-layout.md` 「审稿意见台账（comment-ledger）」 |
 | Skip / idempotent rules (read the ledger before re-running) | `{RULES}\project-ref-layout.md` 「跳过 / 幂等规则」 |
 | What this contract deliberately does not cover | `{RULES}\project-ref-layout.md` 「本契约不做的事」 |
 

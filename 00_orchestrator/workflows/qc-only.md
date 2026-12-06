@@ -15,6 +15,10 @@ Not a fine id and not a session-pick capability. Still the `qc/` layer under 00 
 - Optional one Chinese summary comment at the top (counts by prefix). It does not replace per-hit comments.
 - Numbers go through QCS checklists, not the 06 review engine. `03_research/advanced/verify-refs.md` may load as a verify engine — comments only; do not edit the reference list.
 
+## Comment ledger preflight
+
+If `{project}\ref\review\comment-ledger.xlsx` exists, **read it first** and follow `{RULES}\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: idempotent rows, no duplicate same-meaning comments, contradictions stay for 城城 (do not pick a side into the body or close the other side), already-`不改` items stay untouched unless re-named or data changed, already-`已改` items are checked only for regression. Do not restate the whole contract here.
+
 ## Comment policy (fail-only)
 
 - Write unresolved Word comments **only** for unreasonable / non-compliant hits.

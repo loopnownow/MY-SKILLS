@@ -5,6 +5,10 @@
 Letter skeleton + unique bans: `references/response-structure-digest.md`. Type stubs: `references/response-letter-template-digest.md`. **Do not fork** opener nouns / thanks bank — this file remains SSOT.
 
 
+## Comment ledger preflight
+
+If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or tightening a response letter. Follow `{RULES}\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: one semantic item stays one ledger row; do not re-open `不改` unless re-named or data changed; contradictions stay pending 城城; map reply points to ledger status rather than inventing a parallel tracker.
+
 ## Hard rules (owner 2026-10-19)
 
 - **Do not invent** response-letter format. Follow the existing comment shell / venue template / gold layout only.

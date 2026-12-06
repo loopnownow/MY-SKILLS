@@ -2,6 +2,10 @@
 
 Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
+## Comment ledger preflight
+
+If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting or landing Track Changes. Follow `{RULES}\project-ref-layout.md` 「审稿意见台账（comment-ledger）」 (idempotent; no second same-meaning comment; contradictions not decided by the agent; `不改` / `已改` handling as in that contract). Update the ledger when library edits land; do not treat Word Resolve/clear as ledger close.
+
 ## Revisions
 
 - Manuscript body revisions are landed by **Aitee (05)**. Lee (06) defaults to comments only and does not revise the body. Decidable issues become TC-fix comments for Aitee. Undecidable / missing facts: Chinese reason, then one English line starting with `Suggested ...` (or equivalent Suggested wording), and/or suggested literature (Victor supplies literature). Lee does not land manuscript edits; after the user chooses, Aitee applies Track Changes to the body.

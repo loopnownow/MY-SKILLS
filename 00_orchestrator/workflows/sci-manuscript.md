@@ -41,4 +41,4 @@ After a 05/06 Word pass, append `ref/manuscript-revision.md` (`06_review/advance
 
 ## Project `ref/` layout
 
-Use `00_orchestrator/references/project-ref-layout.md`. Keep `ref/manuscript-revision.md` and `ref/settings.ini` at **ref root**. Put new review/citation/gate/code/results/exec artifacts in the matching subfolders; read manuscript-revision + citation ledger before re-running the same gate/layer.
+Use `00_orchestrator/references/project-ref-layout.md`. Keep `ref/manuscript-revision.md` and `ref/settings.ini` at **ref root**. Put new review/citation/gate/code/results/exec artifacts in the matching subfolders; read manuscript-revision + citation ledger before re-running the same gate/layer. If `ref\review\comment-ledger.xlsx` exists, read it before QC / Word edit / response steps (see `{RULES}\project-ref-layout.md` section 审稿意见台账（comment-ledger）).
