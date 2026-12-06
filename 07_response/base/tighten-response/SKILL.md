@@ -9,4 +9,6 @@ owner: "07_response/base/tighten-response/MODULE.md"
 
 Capability body: [MODULE.md](MODULE.md).
 
+If `{project}\ref\review\comment-ledger.xlsx` exists, read it before tightening a letter (same contract as `07_response/advanced/response.md` preflight / `{RULES}\project-ref-layout.md` 审稿意见台账).
+
 Tone-only pass: task mode `tone-polish` (`references/tone_patterns.md`, `references/polite_expressions.json`, `{code_stats}\tools\response-qc\tone_polish_main.py`). Stance conflicts defer to `references/tone-and-stance.md`. Point-by-point structure stays `revise`. A former tone-only pack was absorbed here.

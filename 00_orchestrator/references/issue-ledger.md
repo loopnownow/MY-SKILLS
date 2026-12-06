@@ -1,6 +1,6 @@
 # Cross-stage issue ledger (00)
 
-Standing problem register for one project (跨阶段问题台账). 00 owns the schema; seats `02` / `03` / `05` / `06` / `07` write and update rows. Do not open a second ledger in another skill. This is not a new gate id, and it does not replace `defects[]`, `CITATION_AUDIT`, `ref/manuscript-revision.md`, or `templates/rr-traceability.md`.
+Standing problem register for one project (跨阶段问题台账). 00 owns the schema; seats `02` / `03` / `05` / `06` / `07` write and update rows. Do not open a second ledger in another skill. This is not a new gate id, and it does not replace `defects[]`, `CITATION_AUDIT`, `ref/manuscript-revision.md`, or `templates/rr-traceability.md`. It is also **not** the per-comment review tracker: that SSOT is `{project}\ref\review\comment-ledger.xlsx` (see `{RULES}\project-ref-layout.md` 审稿意见台账).
 
 ## Disk path
 
