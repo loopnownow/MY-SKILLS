@@ -42,6 +42,7 @@ Model-specific fields must not be flattened to a generic estimate and P only. Wh
 - DCA: threshold range, net benefit, and the comparison strategies.
 - Validation: internal vs external, resampling or split rule, training / test n. `validation` remains an external set only.
 - Radiomics / ML: feature-selection steps, split, leakage check, and (when reported) stability or tuning range.
+- Seed: write `SEED` in that project's `ref/settings.ini` `[repro]` and record it in the run receipt; official numbers must come from a run that used that ini seed (hard rule: `{RULES}/zones/zone-projects.md` 控制台与 `ref\settings.ini`).
 
 Lab pipeline hard rules and `VAL_MODE` stay in `02_data-processing/advanced/analysis/pipeline.md`. Reporting checklist: `02_data-processing/qc/report-checks.md`. 00 HTML gate: `02_data-processing/qc/html-results.md`.
 

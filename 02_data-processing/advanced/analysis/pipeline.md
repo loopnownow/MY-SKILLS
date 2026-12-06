@@ -118,7 +118,7 @@ Validation modes keep the clinical meanings: default `lock_threshold` locks coef
 
 From the project folder, after the console or `settings.ini` is set.
 
-Settings pitfalls: `TRAIN_RATIO=1.0` fits and evaluates on the same rows — that is apparent performance on all data, not internal train/test validation, and must not be written up as such. Variables that define the grouping outcome are not predictors: if they should not appear in Table 1 they belong in the implicit skip / `SKIP_CLIN_FEATURES`; if they should be described in Table 1, use `FORCE_REMOVE_FEATURES`. Leaving them in the model produces a circular AUC. Do not use `float(x or 0.7)`-style fallbacks that swallow a legitimate `0`.
+Settings pitfalls: `TRAIN_RATIO=1.0` fits and evaluates on the same rows — that is apparent performance on all data, not internal train/test validation, and must not be written up as such. Variables that define the grouping outcome are not predictors: if they should not appear in Table 1 they belong in the implicit skip / `SKIP_CLIN_FEATURES`; if they should be described in Table 1, use `FORCE_REMOVE_FEATURES`. Leaving them in the model produces a circular AUC. Do not use `float(x or 0.7)`-style fallbacks that swallow a legitimate `0`. Every run must have `SEED` written under `[repro]` in that project's `ref/settings.ini` (lab default `66666`). Do not change `SEED` on a project that already has official landed results; keep a pre-existing different value as-is. Hard rule: `{RULES}/zones/zone-projects.md` (控制台与 `ref\settings.ini`).
 
 ```text
 python -m modules.pipeline
