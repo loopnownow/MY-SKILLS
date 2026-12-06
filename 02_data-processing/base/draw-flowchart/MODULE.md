@@ -31,6 +31,12 @@ Both generators live in `{code_stats}\tools\draw-flowchart\`; this pack keeps th
 
 CONSORT randomisation arms are **not** the default. Draw CONSORT only for an actual RCT.
 
+Edges are **straight segments** — no arcs, curves, or elbow routing. Applies to every
+type in this pack. Hand-written matplotlib must not pass a non-zero `connectionstyle`
+(`arc3,rad=…`); the shipped generators draw straight edges already. Gate: the
+`StraightConnectors` class in `tests/test_draw_flowchart_scripts.py` measures each
+control point's perpendicular distance from its chord. Details: [references/style.md](references/style.md).
+
 `draw_strobe_flow` exits nonzero if `screened − Σ exclusion n ≠ analyzed` or `Σ split n ≠ analyzed`.
 Historical printed figures that fail arithmetic may use `--no-audit` only when that mismatch is documented.
 

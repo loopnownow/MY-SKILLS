@@ -19,5 +19,6 @@ Do **not** force this into `draw_strobe_flow.py`. That script is type A only (in
 4. Analysis steps (feature selection, Radscore, clinical model, nomogram) sit **after** the enrolled n, as a separate block — they are not a substitute for the patient-selection spine.
 5. Do not paste specimen photos, CT slices, heatmaps, or LASSO path plots into the workflow.
 6. Caption names it a study workflow, not a CONSORT diagram. CONSORT randomisation arms are not the default in this lab.
+7. Connect the blocks with **straight segments** only — no arcs or curved connectors. Same edge rule as type A ([style.md](style.md)).
 
 Drawing code for type B is out of scope for this revision. Until a dedicated drawer exists, sketch type B by hand or in PowerPoint from these rules; do not extend `draw_strobe_flow` with a pipeline row to fake it.

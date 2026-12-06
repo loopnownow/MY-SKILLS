@@ -1,8 +1,8 @@
 # Type A′ — expanded STROBE (pre-split cohorts + downsample)
 
 Same visual contract as type A ([style.md](style.md)): white ground, 1 pt black square
-boxes, Arial, arrows on a spine, PDF preferred, 16 cm page width, same caption.
-Only the cohort arithmetic is one level deeper.
+boxes, Arial, **straight** arrows on a spine, PDF preferred, 16 cm page width, same
+caption. Only the cohort arithmetic is one level deeper.
 
 ```
 screened ─▶ pre-split arm 1 ─▶ (downsample) ─▶ final cohort 1 ┐

@@ -16,6 +16,9 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archiv
 
 ## cautions
 - Do not bold the enrolled-n box; do not restack inclusion criteria as a second figure.
+- Connectors are **straight lines**. No arc/curve/elbow routing, and no non-zero
+  `connectionstyle="arc3,rad=…"` in a hand-written matplotlib script. A curved edge
+  means the boxes are misplaced — move the box, do not bend the line (t2785u).
 - Development/Validation (or Training/Test) must connect with edges to children.
 - Re-run script after data change; do not hand-edit the PDF/PNG as SSOT.
 - Published figures used only as layout references: record parameters and cite the source DOI; do not copy or re-render the image.
