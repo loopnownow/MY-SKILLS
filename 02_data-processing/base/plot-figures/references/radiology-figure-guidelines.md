@@ -47,8 +47,7 @@
 - Kaplan-Meier: include a **numbers-at-risk** table beneath the x-axis; mark censoring.
 
 ## Legends/captions
-- Self-contained: define abbreviations, arrows, error bars, n, statistical test, and
-  windowing. (Prose → `write-paper`.)
+- Define arrows, error bars, n, statistical test, and windowing on the display that uses them. Lab house rule: expand an abbreviation, or give the same explanatory note, once in the manuscript; later legends need not repeat an expansion already given. Unique, not-yet-listed terms still belong on that display. This does not rewrite a named journal's caption rule. (Prose → `write-paper`; house rule → `../../../../05_manuscript/base/write-paper/radiology-polishing/radiology-house-style.md` § Abbreviations.)
 
 ## Final QA
 `vector + 300dpi raster? · text-as-text? · column width? · fonts legible at size? ·

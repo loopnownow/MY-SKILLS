@@ -23,6 +23,8 @@
 | II-3 | Global adjustments preferred; selective local edits that hide background/bands → FAIL | 05 |
 | II-4 | Raw ↔ processed link available or Word-commented as author input needed | 05 / user |
 
+**House rule (abbreviations / notes, once per manuscript):** Do not FAIL or comment a later figure or table solely because its legend or note omits an abbreviation expansion or the same explanatory note already given once in this manuscript. A unique abbreviation or note that has not yet appeared still belongs on that display. This is a lab house rule; it does not waive unique symbols, *n*, or tests, and it does not override a named journal's caption rule.
+
 **PASS:** FQ-* + applicable II-* clean or commented.
 **FAIL:** missing integrity disclosure on image panels, or claim panels without legend minima → rollback **05**.
 
