@@ -14,6 +14,7 @@
 - "radiologist," "reader"; specify experience ("with 8 years' experience").
 - Use SI/clinical units consistently; space between number and unit (5 mm, 3 T, 1.5 T;
   exception: 90° and %). Use "T" for tesla.
+- **No underscore character `_` in body text.** Replace `_` with a space (e.g. `T1_weighted` → `T1 weighted`). This concerns the `_` character, not Word underline formatting. Do not paste pipeline key names (`SEED`, `TRAIN_RATIO`, `settings.ini` keys) into the body; write the procedure in words. Related QC: `../../../qc/manuscript-local-qc.md` (`pipeline_tokens_banned`).
 
 ## Abbreviations
 - Define at **first use** in abstract and again in main text; avoid in the Title and in **Key
