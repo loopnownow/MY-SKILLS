@@ -63,6 +63,7 @@ Do not copy the laboratory auto-drawer:
 | Exclusion often without per-reason n | Each reason `(n=k)` |
 | Development / Validation | Training Cohort / Validation Cohort |
 | Bottom pipeline bar (imaging → processing → model) | No pipeline row |
+| **Curved / arced connector lines** | **Straight segments only** |
 | Caption mentions "analysis flowchart" / "lower row summarizes imaging" | `Figure 1. Flowchart of patient selection and study design.` |
 | One figure reused across endpoints | One figure per endpoint |
 

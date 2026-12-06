@@ -7,6 +7,8 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import math
+import re
 import sys
 import tempfile
 import unittest
@@ -149,6 +151,123 @@ class ExpandedStrobeSpec(unittest.TestCase):
         # MY-CODES cli.main 返回退出码（test_flowfigure_render 锁住该契约）；__main__ 负责 sys.exit。
         self.assertEqual(self.mod.main(["--json", str(bad), "--out", str(self.out)]), 1)
         self.assertEqual(self.out.stat().st_mtime_ns, kept, "审计失败不得覆盖已落盘图")
+
+
+# --- straight-connector gate (t2785u) -----------------------------------------
+# Flowchart edges must be straight lines between boxes; arcs are banned.
+# `connectionstyle="arc3,rad=0.16"` bends an edge, but matplotlib emits a
+# quadratic `Q` segment even when rad == 0 — the control point then lies *on*
+# the chord. So "no Q commands" reports a false positive on a straight figure;
+# measure instead how far each control point strays from its chord.
+
+_STROKED_PATH = re.compile(
+    r'<path\s+d="([^"]+)"[^>]*style="[^"]*stroke:\s*#000000[^"]*"', re.S
+)
+_PATH_CMD = re.compile(r"([MLCQA])([^MLCQA]*)")
+_NUMBER = re.compile(r"(-?\d*\.?\d+(?:e-?\d+)?)")
+
+# Measured float noise on a straight edge is ~4.4e-7 px; an arc of rad=0.01 over
+# a 100 px edge already deviates ~1 px. 1e-3 px keeps 1000x headroom over the
+# noise while still failing any visible bend.
+STRAIGHT_TOL_PX = 1e-3
+
+
+def _stroked_connectors(svg: str) -> list[str]:
+    """SVG stroked, id-less paths are the connectors (glyph outlines carry an id)."""
+    return _STROKED_PATH.findall(svg)
+
+
+def _max_chord_deviation(path_d: str) -> float:
+    """Furthest a curve control point strays from the chord joining its endpoints.
+
+    Bezier control points are projected perpendicular to the chord; an `A`
+    (elliptical arc) command is a curve by construction and returns inf.
+    """
+    worst = 0.0
+    current = (0.0, 0.0)
+    for cmd, args in _PATH_CMD.findall(path_d):
+        nums = [float(x) for x in _NUMBER.findall(args)]
+        if cmd == "M":
+            current = (nums[0], nums[1])
+        elif cmd == "L":
+            current = (nums[-2], nums[-1])
+        elif cmd == "Q":
+            (x0, y0) = current
+            cx, cy, x1, y1 = nums[:4]
+            dx, dy = x1 - x0, y1 - y0
+            length = math.hypot(dx, dy)
+            if length:
+                worst = max(worst, abs(dy * (cx - x0) - dx * (cy - y0)) / length)
+            current = (x1, y1)
+        elif cmd == "C":
+            (x0, y0) = current
+            for k in (0, 2):
+                cx, cy, x1, y1 = nums[k], nums[k + 1], nums[-2], nums[-1]
+                dx, dy = x1 - x0, y1 - y0
+                length = math.hypot(dx, dy)
+                if length:
+                    worst = max(worst, abs(dy * (cx - x0) - dx * (cy - y0)) / length)
+            current = (nums[-2], nums[-1])
+        elif cmd == "A":
+            return float("inf")
+    return worst
+
+
+class StraightConnectors(unittest.TestCase):
+    """t2785u: Figure 1 edges are straight; `arc3,rad` bends are banned."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name) / "flow.svg"
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def _connectors(self, drawer, spec) -> list[str]:
+        drawer(spec, self.out)
+        self.assertTrue(self.out.is_file(), "renderer wrote no SVG")
+        paths = _stroked_connectors(self.out.read_text(encoding="utf-8"))
+        # A regex drift must redden the suite, not silently pass over zero edges.
+        self.assertGreaterEqual(len(paths), 1, "no stroked connector paths found")
+        return paths
+
+    def test_type_a_edges_are_straight(self) -> None:
+        mod = _load(BASE_NAME)
+        spec = {
+            "screened": "Screened patients (n = 200)",
+            "inclusion": ["Criterion one", "Criterion two"],
+            "exclusion": [
+                {"reason": "No imaging", "n": 30},
+                {"reason": "Missing lab", "n": 10},
+            ],
+            "analyzed": "160 patients analyzed (70 vs 90)",
+            "splits": [
+                {"label": "Training Cohort", "n": 110},
+                {"label": "Validation Cohort", "n": 50},
+            ],
+        }
+        paths = self._connectors(mod.draw_strobe_flow, spec)
+        for d in paths:
+            self.assertLess(
+                _max_chord_deviation(d), STRAIGHT_TOL_PX,
+                "type A connector is curved; draw edges with a plain line",
+            )
+
+    def test_type_a_prime_edges_are_straight(self) -> None:
+        mod = _load(EXPANDED_NAME)
+        paths = self._connectors(mod.draw_expanded_strobe, SPEC)
+        for d in paths:
+            self.assertLess(
+                _max_chord_deviation(d), STRAIGHT_TOL_PX,
+                "type A' connector is curved; draw edges with a plain line",
+            )
+
+    def test_gate_flags_a_real_arc(self) -> None:
+        """The gate must fail on a bent edge, or it proves nothing."""
+        bent = "M 0 0 Q 50 20 100 0"
+        self.assertGreater(_max_chord_deviation(bent), STRAIGHT_TOL_PX)
+        straight = "M 0 0 Q 50 0 100 0"
+        self.assertLess(_max_chord_deviation(straight), STRAIGHT_TOL_PX)
 
 
 if __name__ == "__main__":
