@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-06 t2790u: forbid underscore characters `_` in manuscript body text (use spaces, e.g. T1 weighted); do not paste pipeline key names into the body. Recorded in `05_manuscript/base/write-paper/radiology-polishing/radiology-house-style.md`. No new fine ID.
+
 - 2026-12-06 t2789u: fix lab default statistical seed at 66666 — hard rule in `{RULES}/zones/zone-projects.md` (控制台与 `ref\settings.ini`); skills record how: write `SEED` under `[repro]`, keep landed-project seeds, report the numeric seed in Methods prose when a stochastic step ran. Pointers in pipeline, analysis-workflow, methods, statistics, and impute. MY-CODES defaults unchanged; no project ini backfill. No new fine ID.
 
 - 2026-12-06 t2785u: flowchart connectors must be **straight lines** — no arcs, curves, or elbow routing, and no non-zero `connectionstyle` (`arc3,rad=…`) in hand-written matplotlib. Applies to all `draw-flowchart` types (A / A′ / B / C). The shipped generators (`{code_stats}\tools\draw-flowchart\*` → `modules.flowfigure`) already draw straight edges; the arcs came from per-project scripts. New gate `tests/test_draw_flowchart_scripts.py::StraightConnectors` measures each bezier control point's perpendicular distance from its chord (tol 1e-3 px; matplotlib emits `Q` even at `rad=0`, so syntax alone gives a false positive — geometry is what is asserted). No new fine ID.
