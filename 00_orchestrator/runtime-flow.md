@@ -31,6 +31,7 @@ The current manuscript file is 当前稿（按 `{RULES}/project-ref-layout`）, 
 | `research-exploration-loop` | research gaps / topic exploration |
 | `question-to-reference` | question → evidence → design → data → brief (**R1–R5**) |
 | `review-isolation` | review isolation / simulate→self/peer |
+| `qc-only` | 质控 / QC — detect-only comments; no 05 rewrite, no 06 review |
 
 `question-to-reference` stages: **R1** question, **R2** evidence, **R3** design, **R4** data requirement, **R5** research brief. Details stay in the SOP files.
 

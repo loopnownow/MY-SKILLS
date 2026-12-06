@@ -8,6 +8,7 @@ Style QC answers one question: does this draft read in the house voice and follo
 
 - **S4 only**, after the advanced revision (S3) and after science QC (S2), when the run actually applied advanced style revision.
 - On an explicit request: 去AI / de-AI, 润色, "check my voice", current-manuscript pass.
+- **QC-only entry** (`00_orchestrator/workflows/qc-only.md`): may run de-AI and house hard-constraint checks outside S4 and without a prior S3 advanced revision. In that mode FAIL-SOFT yields Word comments only and does **not** return the manuscript to 05 advanced for rewrite. Do not run Introduction five-paragraph / Discussion inverted-funnel / scorecard scoring on this entry.
 - **Never** in S1 (base first pass, no advanced loaded) and never in S2 (science QC). A base-only run skips this report.
 - No new gate id: this is the S4 incremental checkpoint plus the existing G-05 `style-lint` sub-check. `00_orchestrator/gates.md` still owns WHEN / PASS-FAIL.
 
@@ -17,7 +18,7 @@ Style QC answers one question: does this draft read in the house voice and follo
 |---|---|---|
 | PASS | check ran, no finding | none |
 | WARN | house-style drift, acceptable if intentional | comment, no block |
-| FAIL-SOFT | clear house-voice/format breach | comment, returns to 05 advanced revision |
+| FAIL-SOFT | clear house-voice/format breach | comment, returns to 05 advanced revision; **QC-only entry:** comment only — do not return to 05 advanced rewrite |
 | UNVERIFIABLE | the check could not run (e.g. `style_lint.py` not run) | must be named as such; never reported as PASS |
 
 Every check names its evidence: `style_lint.py --json` output, a paragraph map, a filled scorecard sheet, or the manuscript text. No evidence, no PASS.

@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-06 t2800u / t2799u / t2798u / t2797u: add independent **质控/QC** entry `00_orchestrator/workflows/qc-only.md` (00 door + existing `qc/` bodies; not a 23rd LIVE fine id). Triggers 质控 / QC / 只做质控 / 跑QC lock detect-only comments on the live manuscript (prefixes QC-AI/DATA/LIT/DISC/RULE/LEAK/FIG/CAUSE/DOCX/REP/JRN/ETHICS/SIS/AUTH/PHI/FLOW); no review scoring, polish, body edit, revision bump, Accept All, or auto handoff to 05/06. Route + counterexamples in `fast-routing.md` / `route-contract.yaml`; style-qc may run de-AI and house hard constraints outside S4 as comment-only FAIL-SOFT. No new fine ID.
+
 - 2026-12-06 t2790u: forbid underscore characters `_` in manuscript body text (use spaces, e.g. T1 weighted); do not paste pipeline key names into the body. Recorded in `05_manuscript/base/write-paper/radiology-polishing/radiology-house-style.md`. No new fine ID.
 
 - 2026-12-06 t2789u: fix lab default statistical seed at 66666 — hard rule in `{RULES}/zones/zone-projects.md` (控制台与 `ref\settings.ini`); skills record how: write `SEED` under `[repro]`, keep landed-project seeds, report the numeric seed in Methods prose when a stochastic step ran. Pointers in pipeline, analysis-workflow, methods, statistics, and impute. MY-CODES defaults unchanged; no project ini backfill. No new fine ID.
