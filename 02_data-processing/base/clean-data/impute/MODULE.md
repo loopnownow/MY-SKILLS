@@ -50,7 +50,7 @@ When statistical analysis (the modelling pipeline, Table 1, models, or any repor
 
    The former silent default of dropping columns with more than 50% missing is withdrawn. Those columns are large-area; ask.
 
-3. **Otherwise, impute and record.** Use this pack's default method (`iterative`, unless the paper or the owner named another). Backup the original table; do not overwrite the only original. After a train/test split, fit the imputer on training only and leave complete test-set values unchanged. Write `impute_qc` or an equivalent receipt: variables, n_miss before/after, method, seed, whether the fit was train-only, and a Methods sentence that matches what actually ran (do not call a single fill "MICE" or "multiple imputation"). Carry that record into the analysis run and, when a manuscript is updated, into Methods.
+3. **Otherwise, impute and record.** Use this pack's default method (`iterative`, unless the paper or the owner named another). Backup the original table; do not overwrite the only original. After a train/test split, fit the imputer on training only and leave complete test-set values unchanged. Write `impute_qc` or an equivalent receipt: variables, n_miss before/after, method, seed, whether the fit was train-only, and a Methods sentence that matches what actually ran (do not call a single fill "MICE" or "multiple imputation"); record the seed (default follows the project ini / 66666). Carry that record into the analysis run and, when a manuscript is updated, into Methods.
 
 ## Workflow (decision nodes)
 

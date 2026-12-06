@@ -33,7 +33,11 @@ Write M&M so a reader can reproduce and a reviewer can tick the checklist. Order
   version), feature reproducibility filtering, harmonisation (ComBat, train-only). (→
   `05_manuscript/qc/check-reporting/`)
 - Model: architecture/algorithm, hyperparameter tuning (on validation), training details,
-  seed, hardware; code/model availability.
+  seed, hardware; code/model availability. When a random split or other stochastic method
+  was used, report the numeric seed in words (e.g. a fixed random seed of 66666). Do not put
+  pipeline tokens such as SEED or settings.ini in the manuscript body. If TRAIN_RATIO=1 and a
+  stochastic method such as LASSO still used the seed, report it; if no stochastic step ran,
+  do not invent a seed sentence.
 - Radiogenomics: omics source/processing, batch correction, integration/association method.
 
 ## 6. Statistical analysis
