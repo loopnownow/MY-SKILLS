@@ -18,3 +18,4 @@ Chinese trigger aliases are kept so owner utterances still match; English is the
 - 预审 / 审稿 → `06_review` (pre-review / review)
 - **回复审稿人** → `07_response` (reply to reviewers)
 - Skill evolution / 技能迭代 / chat tidy / benefit review → `00_orchestrator/references/skill-evolution.md` (propose-only; one-line policy in Rules `{RULES}\skills.md`)
+- 质控 / QC / 只做质控 / 跑QC → `00_orchestrator/workflows/qc-only.md` (qc-only detect pack; comments only; not 05 write/polish; not 06 pre-review/review)

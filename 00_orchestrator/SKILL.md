@@ -39,7 +39,7 @@ It does not duplicate research, statistical, imaging, writing, or discovery rule
 | [`references/session-pick.md`](references/session-pick.md) | ask-each-run fine-id pick, resolution order, empty-path protocol; post-merge `git pull` on the clone |
 | [`references/hard-rules.md`](references/hard-rules.md) | forbidden combinations, fine-id expansion |
 | [`references/capability-contract.example.yaml`](references/capability-contract.example.yaml) | example contract for a new pack (proposal side) |
-| [`workflows/`](workflows/README.md) | 5 composite SOPs + README |
+| [`workflows/`](workflows/README.md) | 6 composite SOPs + README |
 | [`harvest/SKILL.md`](harvest/SKILL.md) | harvest extraction body (non-routable; intake QC and destinations) |
 
 Registry edits are propose-only: a proposal here, the user confirms. Never auto-add. Never change `registry.yaml` because one run wanted a path that is not indexed.
@@ -71,6 +71,8 @@ If detection is unclear, ask **one** question or render **one** decision node. N
 
 SSOT: [`references/fast-routing.md`](references/fast-routing.md) (must match `route-contract.yaml`).
 
+质控 / QC / 只做质控 / 跑QC locks [`workflows/qc-only.md`](workflows/qc-only.md) (comments-only detect pack; not 05 write/polish, not 06 pre-review/review).
+
 ## 2. Skill chain
 
 ### Routing
@@ -87,7 +89,7 @@ Every independent run needs a fine-id pick. If `fine_ids.session_picked_fine_ids
 
 ### Composite workflows
 
-SOPs in `workflows/` (ask which on "full-pipeline" / N1 unless directory detection locked it). `statistics` stops at HTML and **offers** `sci-manuscript` (N3). `sci-manuscript` requires HTML. New capability → registry proposal in this seat (§0); never auto-add. Writing/review SOP legs always require 03 verify-refs (G-LIT).
+SOPs in `workflows/` (ask which on "full-pipeline" / N1 unless directory detection locked it). `qc-only` is a direct lock from 质控/QC triggers (no ask whether to review or rewrite). `statistics` stops at HTML and **offers** `sci-manuscript` (N3). `sci-manuscript` requires HTML. New capability → registry proposal in this seat (§0); never auto-add. Writing/review SOP legs always require 03 verify-refs (G-LIT).
 
 ### Data-flow contract
 

@@ -2,7 +2,7 @@
 # against 00_orchestrator/references/fast-routing.md. Not an LLM router.
 # Chinese contains / must_not_contain values are literal owner-utterance match keys.
 version: 2
-min_routes: 20
+min_routes: 21
 routes:
   - intent: literature-search
     contains: ["文献", "03_research"]
@@ -46,6 +46,9 @@ routes:
   - intent: DCA
     contains: ["DCA", "02_data-processing"]
 
+  - intent: qc-only
+    contains: ["质控", "qc-only"]
+
 # Counter-examples: these must NOT appear as positive routes in the Fast routing section.
 counterexamples:
   - intent: journal-selection-misroute-to-05
@@ -62,3 +65,7 @@ counterexamples:
     must_not_contain: ["回复审稿人 → `05_manuscript`", "Reply to reviewers → `05_manuscript`"]
   - intent: reply-into-06
     must_not_contain: ["回复审稿人 → `06_review`", "Reply to reviewers → `06_review`"]
+  - intent: qc-misroute-to-06
+    must_not_contain: ["质控 → `06_review`", "QC → `06_review`", "只做质控 → `06_review`", "跑QC → `06_review`"]
+  - intent: qc-misroute-to-05-write
+    must_not_contain: ["质控 → `05_manuscript`", "QC → `05_manuscript`", "只做质控 → `05_manuscript`", "跑QC → `05_manuscript`"]
