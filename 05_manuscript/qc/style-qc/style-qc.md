@@ -8,7 +8,7 @@ Style QC answers one question: does this draft read in the house voice and follo
 
 - **S4 only**, after the advanced revision (S3) and after science QC (S2), when the run actually applied advanced style revision.
 - On an explicit request: 去AI / de-AI, 润色, "check my voice", current-manuscript pass.
-- **QC-only entry** (`00_orchestrator/workflows/qc-only.md`): may run de-AI and house hard-constraint checks outside S4 and without a prior S3 advanced revision. In that mode FAIL-SOFT yields Word comments only and does **not** return the manuscript to 05 advanced for rewrite. Do not run Introduction five-paragraph / Discussion inverted-funnel / scorecard scoring on this entry.
+- **QC-only entry** (`00_orchestrator/workflows/qc-only.md`): may run de-AI and house hard-constraint checks outside S4 and without a prior S3 advanced revision. In that mode FAIL-SOFT yields Word comments only and does **not** return the manuscript to 05 advanced for rewrite. Do not run Introduction five-paragraph / Discussion inverted-funnel / scorecard scoring on this entry. QC-only comments are **fail-only** (no pass-record comments). Ban-term SSOT remains `05_manuscript/base/vocab/L1/ban-terms.yaml`: scan the full `always` + `limited` tables; hard bans (`always`) must be **full-body** (including Methods / Results / legends / table notes) and must not stop at `only`. `style_lint` still defaults to skipping Methods/Results for AI-style groups — QC-only must add an explicit full-body hard-ban pass (or equivalent) rather than trusting that default skip. QC-RULE also flags interpretive / limitation lead-ins inside Results or Methods (move those judgments to Discussion; comment + 建议修改后内容; do not rewrite the body).
 - **Never** in S1 (base first pass, no advanced loaded) and never in S2 (science QC). A base-only run skips this report.
 - No new gate id: this is the S4 incremental checkpoint plus the existing G-05 `style-lint` sub-check. `00_orchestrator/gates.md` still owns WHEN / PASS-FAIL.
 
@@ -18,7 +18,7 @@ Style QC answers one question: does this draft read in the house voice and follo
 |---|---|---|
 | PASS | check ran, no finding | none |
 | WARN | house-style drift, acceptable if intentional | comment, no block |
-| FAIL-SOFT | clear house-voice/format breach | comment, returns to 05 advanced revision; **QC-only entry:** comment only — do not return to 05 advanced rewrite |
+| FAIL-SOFT | clear house-voice/format breach | comment, returns to 05 advanced revision; **QC-only entry:** fail-only comment — do not return to 05 advanced rewrite; do not write pass-record comments |
 | UNVERIFIABLE | the check could not run (e.g. `style_lint.py` not run) | must be named as such; never reported as PASS |
 
 Every check names its evidence: `style_lint.py --json` output, a paragraph map, a filled scorecard sheet, or the manuscript text. No evidence, no PASS.
@@ -86,7 +86,7 @@ S1 base first pass (no advanced) → S2 science QC (`manuscript-local-qc.md`, `r
 
 - Personal bans and house shape are **not** scientific errors. Never subtract a QCV finding from a QCS score, and never fail G-05 for a FAIL-SOFT alone.
 - Style QC does not check numbers, citations, leakage, or statistics; if it spots one, hand it to QCS / G-FACT, do not score it here.
-- `style_lint.py` stays report-only; the machine list stays in `05_manuscript/base/vocab/L1/ban-terms.yaml`.
+- `style_lint.py` stays report-only; the machine list stays in `05_manuscript/base/vocab/L1/ban-terms.yaml`. QC-only / de-AI must scan that full table (`always` + `limited_policy`); hard bans are full-body even though `style_lint` skips Methods/Results by default for AI-style groups. The `underscores` always probe is the AI verb, not the house ban on the `_` character.
 - Locatable metrics and IMRAD section differences in this file are part of the same QCV report. They are not a second scoring system and do not block a science gate.
 
 ## 7 Locatable metrics (same report, not a second scoring system)

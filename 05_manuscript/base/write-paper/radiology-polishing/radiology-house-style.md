@@ -20,6 +20,7 @@
 - Define at **first use** in abstract and again in main text; avoid in the Title and in **Key
   Results**; don't over-abbreviate (a rarely-repeated term stays spelled out).
 - Standard ones (MRI, CT, AUC, ROC) still defined per journal rule.
+- **Figure legends and table notes (lab house rule):** expand an abbreviation, or give the same explanatory note, **once** in the manuscript; later figures and tables need not repeat an expansion or note already given. A unique abbreviation or note that has not yet appeared still belongs on that display. This is not a licence to leave a display without its unique symbols, *n*, or tests, and it does not override a named journal's caption rule.
 
 ## Numbers
 - Generally spell out numbers beginning a sentence (or recast); use numerals with units and

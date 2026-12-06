@@ -11,9 +11,23 @@ Not a fine id and not a session-pick capability. Still the `qc/` layer under 00 
 - Detect only. No peer/self review narrative, no polish, no body edits, no revision bump, no Accept All, no deleting existing comments.
 - After findings, **stop**. Do not hand off to 05 rewrite or 06 review.
 - New comments stay unresolved on the live manuscript. Author = executing seat display name (Lee default for comments-only landing).
-- Where a rewrite can be suggested, the comment **must** include **建议修改后内容** (required for disclaimer / AL-5 hits).
+- Where a rewrite can be suggested, the comment **must** include **建议修改后内容** (required for disclaimer / AL-5 hits; also for QC-RULE interpretive lead-ins when a rewrite can be named).
 - Optional one Chinese summary comment at the top (counts by prefix). It does not replace per-hit comments.
 - Numbers go through QCS checklists, not the 06 review engine. `03_research/advanced/verify-refs.md` may load as a verify engine — comments only; do not edit the reference list.
+
+## Comment policy (fail-only)
+
+- Write unresolved Word comments **only** for unreasonable / non-compliant hits.
+- **Do not** write pass records, "for the record" notes, or comments that only say a pack was clean (e.g. no disclaimer found; causal wording restrained; Track Changes on but ins/del = 0; all DOIs resolve and the list closes with no other lit issues; figure/table numbers close with no asset issues).
+- If a locus has both a pass note and a problem, keep **only** the problem; drop the pass wording.
+- Existing comments stay: do not delete them, do not Accept them, do not bump revision, do not edit the body (same hard stop).
+- A pack with no hit leaves **no** comment for that pack.
+
+## Owner delivery (00 report)
+
+- Default owner-facing summary: report **only** the unreasonable items that landed as comments, plus the live manuscript folder as a bare Windows path.
+- Do **not** deliver a full pass-item recap unless the owner asks that round.
+- Executors still report **full** verification facts back to 00 (including packs scanned with zero hits) so 00 can audit; never misreport a zero-hit pack as "not run".
 
 ## Comment prefixes
 
@@ -25,11 +39,18 @@ Run the full pack below. Bodies stay in the linked standards — do not restack 
 
 1. **QC-DATA — data plausibility.** Against that question's live `settings.ini`, project data, and MY-CODES results HTML / tables / figures. Flag text–table mismatch and implausible values. Include existing checks such as `iqr_scale_sanity`, `cutoff_vs_included_distribution`, `stat_vs_threshold`, `correlation_implied_n` (`05_manuscript/qc/manuscript-local-qc.md`, `02_data-processing/qc/report-checks.md`). Do not hand-compute new results into the body.
 2. **QC-LIT — literature.** `03_research/advanced/verify-refs.md` for authenticity and sentence support; list closure (cited-not-listed / listed-not-cited); do not copy unverified entries from another manuscript. Comments only — do not edit the reference table.
-3. **QC-AI — de-AI (priority).** Lab offline rules only (`style_lint`, `05_manuscript/base/vocab/L1/ban-terms.yaml`, patterns). Manuscript stays on-machine; no external AI detectors; no whole-paper AI-probability percent. Machine hard hits → comment + plain rewrite suggestion. Pattern / template-like hits → candidates only. AI-style scans focus on Abstract, Introduction, Discussion, Conclusion; hard bans such as `only` and underscore characters are full-body. See `05_manuscript/qc/style-qc/style-qc.md` QC-only mode.
+3. **QC-AI — de-AI (priority).** Lab offline rules only (`style_lint`, `05_manuscript/base/vocab/L1/ban-terms.yaml`, patterns). Manuscript stays on-machine; no external AI detectors; no whole-paper AI-probability percent. Machine hard hits → comment + plain rewrite suggestion (**建议修改后内容** when a rewrite can be named). Pattern / template-like hits → candidates only.
+   - **Full-table ban scan (required).** SSOT is `05_manuscript/base/vocab/L1/ban-terms.yaml`. Scan the **entire** `always` list (hard bans, including `only` and every other always entry) and apply `limited` under that file's `limited_policy` (per_term / total). Do **not** scan only `only`.
+   - **Hard bans are full-body.** `always` hits must be scanned across the whole manuscript, including Methods, Results, figure legends, and table notes. Do not inherit `style_lint`'s default skip of Methods/Results/legends for hard bans. When calling `style_lint` or an equivalent check from this entry, cover full-body hard bans explicitly (extra pass or config); AI-style / pattern scans may still focus on Abstract, Introduction, Discussion, Conclusion.
+   - Keep imaging exceptions already written in `ban-terms.yaml` (do not edit the term list here): robustness allowed; attenuation as noun allowed; hyphenated sequence names such as fluid-attenuated inversion recovery are not caught as the verb attenuate; elevate / enhance stay off always; noun label stays off always (only `labell?ed`).
+   - The `underscores` always entry bans the AI **verb** underscore / underscores / underscored / underscoring. It is **not** the house rule against the `_` character in body text; that character rule stays under QC-RULE / house hard constraints.
+   - See `05_manuscript/qc/style-qc/style-qc.md` QC-only mode.
 4. **QC-DISC — disclaimer / CYA.** AL-5 in `05_manuscript/qc/anti-leak-placeholders.md` (+ `06_review/qc/disclaimer-comment-only.md`). Hits must include 建议修改后内容.
-5. **QC-RULE — house hard constraints.** Body bans `only`; no underscore characters in body; Results do not repeat in-table numbers; Discussion does not restate result values; write `P < 0.001` as the lower bound only; pipeline keys (`settings.ini`, `SEED`, `TRAIN_RATIO`, …) stay out of body. **Out of this entry:** Introduction five-paragraph map, Discussion inverted funnel, QCV scorecards.
+5. **QC-RULE — house hard constraints.** Body bans the full `always` set from `ban-terms.yaml` (not `only` alone); no underscore **characters** `_` in body (spaces instead); Results do not repeat in-table numbers; Discussion does not restate result values; write `P < 0.001` as the lower bound only; pipeline keys (`settings.ini`, `SEED`, `TRAIN_RATIO`, …) stay out of body.
+   - **No interpretive lead-in in Results or Methods.** Results report findings only; Methods report what was done. Do not open or interleave Results/Methods with interpretive, limitation, or discussion hedging (e.g. *Because…*, *Given that…*, *These estimates should be regarded as…*, *should be interpreted as…*, exploratory caveats framed as judgment). Move interpretation, limitations, and “regard as exploratory” judgments to Discussion. Typical anti-example: *Because the internal test set contained only 19 events and the combined model included six parameters, these estimates are wide and should be regarded as exploratory.* Flag under QC-RULE even after `only` is removed — this is a sentence-role rule, not the ban-term rule. Comment with **建议修改后内容** when a rewrite can be named (e.g. keep the factual clause in Results; move the limitation sentence to Discussion). Do not leave an interpretive rewrite sitting in Results/Methods.
+   - **Out of this entry:** Introduction five-paragraph map, Discussion inverted funnel, QCV scorecards.
 6. **QC-LEAK — placeholders / leakage.** TODO, TBD, prompt residue, and peers in `05_manuscript/qc/anti-leak-placeholders.md`.
-7. **QC-FIG — figure/table closure.** In-text Figure/Table numbers match real objects and do not skip; captions do not fight content; revised figures have a final asset under `ref\figures` when expected (`05_manuscript/qc/figure-qa-minima.md` and peers).
+7. **QC-FIG — figure/table closure.** In-text Figure/Table numbers match real objects and do not skip; captions do not fight content; revised figures have a final asset under `ref\figures` when expected (`05_manuscript/qc/figure-qa-minima.md` and peers). Do **not** comment a figure or table solely because it omits an abbreviation expansion or the same explanatory note already listed once in this manuscript; a unique, not-yet-listed abbreviation or note still belongs on that display (lab house rule — not a claim that displays need not be independently readable, and not a rewrite of a named journal's caption rule).
 8. **QC-CAUSE — causal overclaim.** Observational designs: CN-5 in `05_manuscript/qc/claim-number-align.md`.
 9. **QC-DOCX — mechanical Word state.** Unaccepted Track Changes: report only; do not Accept All; do not delete existing comments (`06_review/advanced/word-edit.md`).
 10. **QC-REP — reporting guidelines.** `05_manuscript/qc/check-reporting/` + `05_manuscript/qc/reporting-guideline-route.md` (TRIPOD, CLAIM, …). Wrong study type → `NOT_APPLICABLE`; comments only.
@@ -42,4 +63,4 @@ Run the full pack below. Bodies stay in the linked standards — do not restack 
 
 ## Done
 
-Write findings as unresolved Word comments with the prefixes above. Summarize counts to the owner. Leave the manuscript body untouched.
+Write findings as unresolved Word comments with the prefixes above — **fail-only** (see Comment policy). Summarize fail counts to the owner; default owner delivery skips pass-item recap. Leave the manuscript body untouched.
