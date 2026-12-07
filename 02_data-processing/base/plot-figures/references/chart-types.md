@@ -21,7 +21,7 @@ Map the **message** to the chart; reviewers expect specific ones for specific cl
 | Whole-study summary (graphical/visual abstract) | **Graphical abstract** | one schematic panel: data/cohort → method/pipeline → key finding (icon + one headline number); no new data, must match numbers already in the main figures; commonly required/expected by Nature Communications, npj-family, Cell Reports Medicine — see `nature-figure-spec.md`; keep to the venue's aspect-ratio/size spec (verify live) |
 
 ## Defaults to enforce
-- **ROC**: don't smooth; plot empirical steps or a faithful curve; annotate operating point
+- **ROC**: don't smooth; plot empirical steps or a faithful curve; annotate operating point. Lab formal pack: **RadScore** (+ Combined / designed clinical), not per-LASSO-feature curves unless named that turn — `02_data-processing/advanced/analysis/pipeline.md` Formal ROC curves.
   if one is chosen (and say where the threshold came from).
 - **Calibration**: quantile bins (e.g. deciles) or loess; always show the prediction
   distribution (rug/hist) — a curve over empty probability ranges is misleading.
