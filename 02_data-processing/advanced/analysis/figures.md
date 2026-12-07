@@ -57,6 +57,7 @@ Before choosing a chart, ask: **which Discussion sentence must this figure prove
 | Claim type | Use this | Do not use this |
 |---|---|---|
 | “Combined outperforms Clinical” | paired ROC overlay + DeLong p in the legend | two separate AUC bar charts (drops pairing) |
+| Formal discrimination ROC (lab default) | Combined + **RadScore** (+ designed clinical / named comparators); not individual radiomics feature curves unless named that turn — see `pipeline.md` Formal ROC curves | per-LASSO-feature ROC overlays as the default formal pack |
 | “Predicted probabilities are well calibrated” | calibration curve (predicted vs observed) | a lone Brier score with no figure |
 | “High vs low risk differ in survival” | KM + log-rank, risk table under the plot | Cox forest (lab does not run multivariate Cox; see `02_data-processing/advanced/analysis/pipeline.md`) |
 | “Feature selection is stable” | LASSO path (TRAIN-only StratifiedKFold AUC path) | feature-importance bars (hides selection instability) |

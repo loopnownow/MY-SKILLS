@@ -45,6 +45,8 @@ Report **both sets**:
 
 Clinical model and RadScore alone are comparators, not substitutes for primary combined reporting.
 
+Formal result ROC figures show **RadScore** (with Combined and designed clinical / named comparators), not single radiomics / LASSO feature curves, unless the owner names those feature curves that turn. Production keys live in `02_data-processing/advanced/analysis/pipeline.md` (Formal ROC curves); do not invent a second ROC packing rule here.
+
 ## QC (Supplementary)
 
 From the pipeline summary sheet (the QC writer is `{code_modules}\utils\u_qc.py`):
