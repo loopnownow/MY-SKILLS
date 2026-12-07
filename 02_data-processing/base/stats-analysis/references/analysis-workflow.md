@@ -26,6 +26,9 @@ Use the existing project-root workbook and that project's `ref/settings.ini`. Se
 - Record exclusions with reasons and counts so the sample flow can be checked against the results HTML.
 - Record derived variables, recodes, unit conversions, and missingness handling (where, how, n affected).
 - If the analysis data version changes, mark affected analyses as needing a rerun; do not leave 05 consuming stale HTML.
+
+Official data version is the release date of the root `{短码}.xlsx` (see `02_data-processing/base/clean-data/references/main-workbook-format.md`, 发布与快照). Keep the official filename stable; store dated snapshots under `ref/data/`; record the release and component as-of dates on a non-stat `changelog` sheet. Do not give clinical, multimodal, and QC separate version numbers, and do not put the date in the official root filename.
+
 - Do not invent a second directory tree or a standalone dataset-manifest database.
 
 ## 3. Statistical result contract
