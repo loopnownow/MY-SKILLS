@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-12-07 t2995u / t2998: normalize `03_research/base/find-journal/data/2026/submission-urls.csv` to no BOM and LF-only line endings, keeping the Skeletal Radiology last row (t2831u); record t2995u and t2831u in this changelog and align `methods.md` lab pipeline version text to MY-CODES 4.3.4 (v4.3.3 → v4.3.4, three places; CI prose). AIT-211. No new fine ID.
+
+- 2026-12-07 t2831u: add the Skeletal Radiology submission URL row (Springer Editorial Manager, https://www.editorialmanager.com/skra/) as the last row of `03_research/base/find-journal/data/2026/submission-urls.csv`. No new fine ID.
+
 - 2026-12-07 t2931u: align `methods.md` lab pipeline version text to MY-CODES 4.3.3 (v4.3.1 → v4.3.3, three places; CI prose). No new fine ID.
 
 - 2026-12-07 t2905u: statistics policy for agents and result delivery form. Agents / LLM doing subproject / project statistics, when main data exists, and for 02 QC / advance, must use MY-CODES; hand calculation, hand stitching, and project-local temporary scripts do not replace the formal landing. Review, checking, QC articles, and 02 base may hand-calculate only for checking and review, against the formal results, without changing official numbers or writing them into the manuscript as new results. Results produced by agents / MY-CODES default to PDF; when a human runs statistics from the HTML UI, results still default to HTML. Formal numbers still come from the MY-CODES result artifacts landed in this run; HTML remains the UI / human-run product and a check draft. Recorded in `02_data-processing/qc/html-results.md` (filename kept so existing references and G-STATS stay intact; PDF section added) and `02_data-processing/base/stats-analysis/references/analysis-workflow.md` §3. Automatic PDF export from MY-CODES is not implemented here. No new fine ID.
