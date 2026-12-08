@@ -6,7 +6,7 @@
 **政策口径（2026-11-13）：** DB 中不再收纳伦理——伦理申请/批件/知情同意/审批表不得入家族库。
 
 ## elements
-- 目标库：_DataBase/OTHERS/_db/OTHERSdb（实例路径以当轮为准）
+- 目标库：{RAW}\Family\OTHERS\_PHI\OTHERSdb（实例路径以当轮为准）
 - 识别键：project.slug='ethics'
 - 连带表：doc / sheet / fact（按 project_id / doc_ids 级联）
 - 批次落点：{DEL}/_by-function/<batch>/ 含 backup/（整库备份）、dump/（被删行导出）、脚本自身
@@ -23,4 +23,4 @@
 - 本过程动的是家族库内错误收录的伦理材料索引，不是 {DEL} 清空，也不是批件实体删除授权。
 - 备份文件属唯一/史证，落 keep 后 H2 留 keep，不得当收获剩余件丢进 harvested。
 - 不在聊天/报告中展开批件 PDF/知情同意正文。
-- 活路径不得再把伦理材料写回家族 db；批件 SSOT 在 _Library/ethics/。
+- 活路径不得再把伦理材料写回家族 db；批件 SSOT 在 {lib_root}\ethics\。
