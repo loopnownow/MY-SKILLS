@@ -56,6 +56,20 @@ Hosts when `--net`: `eutils.ncbi.nlm.nih.gov:443`, `api.crossref.org:443` only. 
 - Identity-filter person/org specifics (keep in `lit-bank.md` / advanced data only)
 - Any PDF / full text
 
+
+## Script catalog detail (t2922u keep harvest)
+
+Fuller name list from the retired park method page (bodies stay in keep leftover; skills keep names + order only). Naming note: park leftover still uses `*_personal` / lit-corpus labels in places; live bank / digest prefer `*_advanced` / lit-bank — treat as aliases for the same step.
+
+| Group | Full names (path pointers only) | Net? |
+|---|---|---|
+| A candidates (local read-only) | `prepare_base`, `survey_base`, `survey_base_verified`, `survey_todo`, `peek_xlsx`, `build_candidates_base`, `gen_selection`, `gen_todo`, `gen_base_batches`, `analyze_personal` / `analyze_advanced`, `list_probable_homonym`, `list_reject_sets` | no |
+| B metadata verify | `fetch_personal` / `fetch_advanced`, `fetch_base_abstracts`, `verify_crossref`, `verify_base` | **`--net` required** (hosts: `eutils.ncbi.nlm.nih.gov:443`, `api.crossref.org:443`) |
+| C annotate / fix | `merge_ann`, `merge_base_ann`, `fix_base_rc`, `fix_base_tags`, `gen_needs_check` | no |
+| D ingest / QC | `build_index`, `build_base`, `validate_index`, `check_index`, `make_report` | no (report → `{DEL}`) |
+
+**NET gate:** scripts default `NET_ENABLED=False`; pass `--net` explicitly. Never invent DOI / pages / authors — leave empty + `notes=待补` on failure. Do not mirror the 26 script bodies, ann shards, JSONL, or refs xlsx into `{lib_root}` or GitHub.
+
 ## Related
 
 - Skill procedure: `../lit-bank.md`
