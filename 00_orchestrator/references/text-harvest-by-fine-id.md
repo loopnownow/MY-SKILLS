@@ -53,3 +53,4 @@ Optional add-on (does not replace the three buckets): `## candidates` — eviden
 - Cut methods: `HARVEST-STANDARD.md` §2
 - Link verify: `HARVEST-STANDARD.md` §3
 - Task flow and intake gates: `00_orchestrator/harvest/SKILL.md`
+- Park copyable skeleton (三桶+candidates): [text-by-fineid-park-template.md](text-by-fineid-park-template.md) (t2922u)

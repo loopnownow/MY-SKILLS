@@ -29,6 +29,8 @@ Recipes:
 - [references/load-pipeline.md](references/load-pipeline.md) — 新建库（契约驱动）：先冻结 `map.csv` / `qc_codes.tsv` / `schema.sql`，再建空库、登记源、建身份、清洗、回填、收口。硬约束见 `{RULES}\db-build-contract.md`，判据见 `{RULES}\db-gates.md` D93–D99（尚未机器化 / report-only）
 - [references/precheck.md](references/precheck.md) — 建库前 15 条自查（列名与队列、合并守恒、PHI 双判据、生成说明）
 - [references/leaf-and-align.md](references/leaf-and-align.md) — 叶内现行五件套、官方模态空桩与自定义对、只读化验对齐脚本
+- [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md) — DB 伦理材料移出（不再收纳；只动索引行，不删批件实体；t2922u）
+- [references/leaf-dir-readme-skeleton.md](references/leaf-dir-readme-skeleton.md) — 叶 `目录说明.md` 开工契约骨架（YAML 头 + 来源/例外/待定）
 
 Hard pointers:
 

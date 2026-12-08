@@ -29,3 +29,7 @@
 - 按名字对齐必须先看值形态：名字命中但值是文本、分期或截尾为主时，不得写入化验 canonical。
 - 命名缺口至少分清：`kb_gap`、`alias_only`、`non_lab_numeric`（走影像类字段，不参与化验对齐）、`needs_definition`（未定语义的比值类，禁止误映射成已有检验项）、`non_lab_text`。
 - 参考区间知识库若同一指标仍有两套边界，先裁决再开软门，不要两套一起用。向 `{lib_root}\lab-ref-ranges` 补缺口须另写授权。
+
+## Related
+
+- Early-stage leaf readme YAML skeleton (before `gen_readme.py`): [leaf-dir-readme-skeleton.md](leaf-dir-readme-skeleton.md) (t2922u)
