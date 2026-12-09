@@ -1,6 +1,6 @@
 # stats-analysis — thin standing digest (2026-10-24)
 
-Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archived under `{DEL}\harvest-park\by-fine-id\`. **Not** a new registry fine-id. Cap stays `base/stats-analysis`. Lab detail SSOT: `methods.md` + `pipeline.md`.
+Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archived under `{DEL}\harvest-park\by-fine-id\`. **Not** a new registry fine-id. Cap stays `base/stats-analysis`. Lab detail SSOT: `pipeline.md` (+ writer deltas in `methods.md`); generic knowledge in the base references.
 
 ## elements
 - **Table 1:** three-row header (group / variable / n); Significance column immediately after P; categorical → positive % only.
@@ -21,4 +21,4 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archiv
 - Do not change outcome / inclusion / cutoff / covariates / missingness “to make it run”.
 - When analysis finds missing values: impute and record, or stop and ask if missingness is large-area; do not silently complete-case or drop columns (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy).
 - After an exclusion list fires, re-check denominators (n must drop in lockstep).
-- Algorithm library path is `{code_stats}` (`GitHub\MY-CODES`) — **not** under `base/stats-analysis/`. Detail: `methods.md`, `pipeline.md`, `../../qc/report-checks.md`.
+- Algorithm library path is `{code_stats}` (`GitHub\MY-CODES`) — **not** under `base/stats-analysis/`. Detail: `pipeline.md`, `../../qc/report-checks.md`.

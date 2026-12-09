@@ -53,7 +53,7 @@ Compact contract (details in that file):
 ## Handoffs
 
 - Frontier framing / is this direction novel & publishable → `radiology-frontier`.
-- Sample size, EPV, power, Riley minimum sample size → `02_data-processing` / Loopnow (`calc-sample-size`; lab notes `02_data-processing/advanced/analysis/methods.md`).
+- Sample size, EPV, power, Riley minimum sample size → `02_data-processing` / Loopnow (`calc-sample-size`; methods `02_data-processing/base/calc-sample-size/references/sample-size-methods.md`).
 - Hand-crafted radiomics pipeline design → `02_data-processing` (live `stats-analysis`; lab rules `02_data-processing/advanced/analysis/pipeline.md`).
 - Deep-learning architecture & training design → live `design-study` (`03_research`).
 - ROI/mask annotation SOP → `02_data-processing` (live `preprocess-imaging`).

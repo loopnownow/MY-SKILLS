@@ -13,6 +13,9 @@ Contract only for model-evaluation: scope, bans, phase names, and pointers. The 
 Umbrella fine id: **`model-evaluation`** (covers former `model-validation`).
 
 Not test selection or Bayesian notes (`stats-analysis`). Model fitting recipes stay in `02_data-processing/advanced/analysis/`.
+
+Generic evaluation knowledge: [references/discrimination-calibration-utility.md](references/discrimination-calibration-utility.md)
+(AUC/CI semantics, paired DeLong as a p, calibration, DCA, threshold provenance).
 Lab pipeline / DeLong / Cox policy stays in `02_data-processing/advanced/analysis/`.
 
 ## Workflow

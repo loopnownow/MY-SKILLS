@@ -20,7 +20,7 @@ Features stay locked. Three options, no new screening:
 
 Calibration plots for `lock_threshold` / `refit` use the layer's predicted probabilities directly (`plot_calibration(..., recalibrate=False)`). Do not refit a display-only logistic on those layers; `apply_formula` may still recalibrate for display. HL uses the same quantile bins as the curve.
 
-General threshold doctrine (never tune the cut on the test set to maximise accuracy) is in `02_data-processing/advanced/analysis/methods.md`. These three modes are how the lab implements it.
+General threshold doctrine (never tune the cut on the test set to maximise accuracy) is in `02_data-processing/base/model-evaluation/references/discrimination-calibration-utility.md`. These three modes are how the lab implements it; the writer-facing deltas are in `02_data-processing/advanced/analysis/methods.md`.
 
 ## Live lab modules
 
@@ -39,6 +39,7 @@ Paper numbers come from `python -m modules.pipeline` → `Results{subproject}.ht
 | Calibration `recalibrate` | `plot_calibration(..., recalibrate=True)` default refits a display logistic on that layer then bins (legacy). For `lock_threshold` / `refit` validation layers set **`recalibrate=False`** (use the layer probabilities as-is). | Always recalibrating the locked / refit layer for the figure |
 | Primary model | **Combined** (named primary; nomogram in manuscript prose) | Habitat-tree `LassoCV` as the headline model |
 | ICC | Radiomics keep if **ICC(A,1) ≥ 0.75** | Unspecified ICC model |
+| DCA | Net-benefit curves from `modules.pipeline`; numbers land in the results artifact | `dcurves` / R `rmda` as the lab runner |
 | Clinical selection | Non-empty `FORCE_MODEL_FEATURES` → Selected / Clinical score / Combined clinical cols / single-clinical ROC. Empty → candidate-pool multivariate p < `ROC_MV_P_THRESHOLD`. Candidate pool: univariate Logistic p < `TABLE1_P_THRESHOLD`, drop complete separation, drop univariate VIF ≥ `VIF_THRESHOLD_HIGH`. Table 1 between-group p does not decide pool entry. AIC stepwise is informational only and does not enter the model. Univariate Logistic includes **VIF**. | Nested CV; stepwise as the fitted model |
 | Youden | **Per split** on `refit` / `apply_formula`; training Youden only under `lock_threshold` | Cut tuned to maximise test accuracy |
 
@@ -146,4 +147,3 @@ One `Results{subproject}.html` per subproject. Numbers in the manuscript come on
 - `DO_QC_REPORT` — left pane Data preview / QC.
 
 UI density, choice persistence, no-Chinese results HTML, external-validation same schema, and switch-gated optional figures: see `02_data-processing/advanced/analysis/console-ui.md`.
-

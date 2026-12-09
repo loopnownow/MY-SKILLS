@@ -1,15 +1,17 @@
 ---
 name: "radiology-stats"
-description: "Lab imaging biostatistics index for 02_data-processing. Detail lives in methods.md / report-checks.md."
+description: "Lab imaging biostatistics index for 02_data-processing. General statistics live in the base fine-id references; lab deltas live in methods.md / report-checks.md."
 ---
 
 # radiology-stats — index
 
 | Need | File |
 |---|---|
-| Load order | `route.md` |
-| Other seats | `handoff.md` |
-| Methods handbook | `methods.md` |
+| Top-layer route | `../../route.md` |
+| Top-layer handoff | `../../handoff.md` |
+| Analysis load order | `route.md` |
+| Analysis handoff | `handoff.md` |
+| Lab statistics deltas (generic knowledge is in base references) | `methods.md` |
 | Report checklist / consistency | `../../qc/report-checks.md` |
 | lab pipeline | `pipeline.md` |
 | Console UI / results report | `console-ui.md` |

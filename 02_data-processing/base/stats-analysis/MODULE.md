@@ -37,6 +37,11 @@ Do not start formal tests until the pre-stats structural hygiene note / workspac
 |---|---|
 | [references/analysis-workflow.md](references/analysis-workflow.md) | Analysis mode, HTML result contract for 05, sample-flow records, feasibility statuses |
 | [references/test_selection_guide.md](references/test_selection_guide.md) | Choosing the test |
+| [references/analysis-plan.md](references/analysis-plan.md) | Planning an analysis: first questions, task→route table, leakage order, feature selection, metric minima |
+| [references/diagnostic-accuracy.md](references/diagnostic-accuracy.md) | Sensitivity/specificity/PPV/NPV, proportion CIs, paired McNemar, clustered lesions |
+| [references/survival-analysis.md](references/survival-analysis.md) | Time-to-event endpoint, Cox/PH, C-index, competing risks, cut-point policy |
+| [references/agreement-mrmc.md](references/agreement-mrmc.md) | Kappa/ICC/Bland-Altman and reader-study MRMC |
+| [references/high-dimensional.md](references/high-dimensional.md) | Features ≫ samples: multiplicity, optimism, leakage, batch effects |
 | [references/clin-column-roles.md](references/clin-column-roles.md) | Which clinical / ID / name / date / reader columns hook to skip, remove, or reader keys |
 | [`../clean-data/references/main-workbook-format.md`](../clean-data/references/main-workbook-format.md) | Confirm the project-root workbook and `settings.ini` I/O keys match before formal tests |
 | `{code_stats}\tools\stats-analysis\assumption_checks.py` | Programmatic normality / variance / outlier checks |

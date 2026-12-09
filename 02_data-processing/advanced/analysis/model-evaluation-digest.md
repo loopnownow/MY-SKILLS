@@ -1,6 +1,6 @@
 # model-evaluation — thin standing digest (2026-10-24)
 
-Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}\harvest-park\by-fine-id\`. Cap stays `base/model-evaluation` (covers former `model-validation`). Lab detail SSOT: `methods.md` (Model evaluation) + `pipeline.md`.
+Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}\harvest-park\by-fine-id\`. Cap stays `base/model-evaluation` (covers former `model-validation`). Lab detail SSOT: `pipeline.md` (+ writer deltas in `methods.md`); generic evaluation knowledge in `02_data-processing/base/model-evaluation/references/`.
 
 ## elements
 - **Metric family:** AUC (+ paired DeLong **p**), calibration (curve / slope), NRI/IDI, DCA when decision-support is claimed.
@@ -20,4 +20,4 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}
 - **DCA grid:** sweep the full `0.01–0.99` range and mark the clinically relevant threshold band on the figure; a DCA clipped to 0.1–0.9 hides the crossing the reviewer wants to see.
 - Do not emit Edge list; DAG keeps mediation-relevant edges highlighted; group nodes use real class names.
 - Merge duplicate correlation panels; delete threshold-source columns that carry no meaning.
-- Do not invent CIs; lab AUC 95% CI = 1000 bootstrap (`_boot_auc_ci`), never DeLong analytic CI. Detail: `methods.md`, `pipeline.md`, `02_data-processing/base/model-evaluation/MODULE.md`.
+- Do not invent CIs; lab AUC 95% CI = 1000 bootstrap (`_boot_auc_ci`), never DeLong analytic CI. Detail: `pipeline.md`, `02_data-processing/base/model-evaluation/MODULE.md`.

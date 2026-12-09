@@ -26,8 +26,10 @@ Figure digests (already wired from `figures.md`): `draw-flowchart-digest.md`, `p
 
 ## Advanced load order
 
-1. Methods / which test -> `methods.md` (index: `module-notes.md`)
-2. Already-reported numbers / polish checks -> `../../qc/report-checks.md`
+1. General statistics knowledge -> `02_data-processing/base/stats-analysis/references/` and
+   `02_data-processing/base/model-evaluation/references/`; lab deltas -> `methods.md`
+   (index: `module-notes.md`)
+2. Already-reported numbers / polish checks -> `02_data-processing/qc/report-checks.md`
 3. Pipeline implementation rules -> `pipeline.md`
 4. Console UI / results HTML -> `console-ui.md`
 5. Figures (palette + claim plan) -> `figures.md`

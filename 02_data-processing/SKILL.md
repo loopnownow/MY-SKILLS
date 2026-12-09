@@ -11,7 +11,7 @@ description: >
 
 # Data Processing & Analysis -- advanced top layer
 
-**Route:** `advanced/route.md`. **Handoff:** `advanced/handoff.md`.
+**Route:** `route.md`. **Handoff:** `handoff.md`.
 **Analysis route:** `advanced/analysis/route.md`. **Analysis handoff:** `advanced/analysis/handoff.md`.
 
 ## Purpose
@@ -32,8 +32,8 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 
 | Task | Path |
 |---|---|
-| Route / which advanced file | `advanced/route.md` |
-| Handoff (raw->analysis-ready; then results) | `advanced/handoff.md` |
+| Route / which advanced file | `route.md` |
+| Handoff (raw->analysis-ready; then results) | `handoff.md` |
 | Lab workspace (folder names, `exc`, false-classification) | `{RULES}/workspace-layout.md` |
 | Clinical / HIS / pathology extraction | `advanced/extract.md` |
 | Soft-coding / dry-run / complexity ladder | `advanced/coding.md` |
@@ -46,7 +46,8 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | Analysis handoff | `advanced/analysis/handoff.md` |
 | Lab pipeline (hard rules, `VAL_MODE`, live modules) | `advanced/analysis/pipeline.md` |
 | Console UI / results HTML / figure switches | `advanced/analysis/console-ui.md` |
-| Radiology-grade stats index | `advanced/analysis/module-notes.md` + `advanced/analysis/methods.md` |
+| Lab statistics deltas (general knowledge lives in `base/*/references/`) | `advanced/analysis/methods.md` |
+| Radiology-grade stats index | `advanced/analysis/module-notes.md` |
 | Lab figure palettes / claim planning | `advanced/analysis/figures.md` |
 | Stats checklist / reported consistency (00 gate standards) | `qc/report-checks.md` |
 | Pre-submit check ids (writing actions; 05 owns prose) | `05_manuscript/qc/manuscript-local-qc.md` |
