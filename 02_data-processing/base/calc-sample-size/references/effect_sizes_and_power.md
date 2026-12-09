@@ -2,6 +2,9 @@
 
 This document provides guidance on calculating, interpreting, and reporting effect sizes, as well as conducting power analyses for study planning.
 
+Fixed-N approaches (pre-study power / EPV-Riley / MDES / precision), diagnostic-accuracy and MRMC
+sizing: [sample-size-methods.md](sample-size-methods.md). Do not compute post-hoc/observed power.
+
 ## Why Effect Sizes Matter
 
 1. **Statistical significance ≠ practical significance**: p-values only tell if an effect exists, not how large it is
