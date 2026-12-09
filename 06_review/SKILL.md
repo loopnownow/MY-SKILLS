@@ -2,6 +2,7 @@
 name: medical-manuscript-review
 description: >
   Advanced review upper layer (post-QC re-review). Entry for review / pre-review / peer-review / re-review.
+  Triggers: 审稿, 评阅, peer review, 预审 / pre-review, 复审 / re-review, 审稿意见, reviewer comments.
   Response letter goes to 07_response (not here).
   Statement consistency before data consistency. Cross-manuscript overlap is commented, not invented.
   May internally call 02/03/05/07. Does not write manuscript body.

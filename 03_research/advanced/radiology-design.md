@@ -1,18 +1,6 @@
----
-name: "radiology-design"
-description: "Imaging study design and feasibility blueprint (研究设计 / 可行性 / 立项 / 开题): patient-level split, blocking risks. Sample-size numbers → 02_data-processing."
-domain: "03_research"
-trigger: ["研究设计", "可行性", "imaging feasibility", "样本量", "立项", "开题", "自拟标书"]
-inputs: ["clinical_question", "modality", "cohort_sketch"]
-outputs: ["design_blueprint", "blocking_risks"]
-tools: ["checklist"]
-quality_control: "patient-level split; no slice-level external validation"
-owner: "03_research/advanced/radiology-design.md"
----
-
-The 样本量 trigger only frames the question here. Numbers go to `02_data-processing` / Loopnow (`calc-sample-size`).
-
 # Imaging Study Design & Feasibility
+
+Sample-size questions only frame the design here; numbers go to `02_data-processing` / Loopnow (`calc-sample-size`).
 
 Generic stance, intake questions, workflow steps, and the output contract live in
 `03_research/base/design-study/MODULE.md` (single source). This page keeps only the
