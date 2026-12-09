@@ -1,68 +1,58 @@
-# Study blueprints — design templates with minimum-viable vs stronger versions
+# Study blueprints — house tiering (minimum-viable vs stronger)
 
-> **分工 / Role split (D2, keep both):** This file = **English blueprint templates** (MVP vs stronger per study type). Design contract / feasibility / archetypes → same-folder `study-design.md`. Keep both; **do not merge**. End each blueprint with a plan from `validation-strategy.md`.
+> **Role split (D2, keep both):** the seven generic design skeletons (question / required
+> elements / reporting guideline) live in
+> `03_research/base/design-study/references/study-blueprints.md`. This page keeps only the house
+> judgement: what is publishable now, what raises the tier, and what it costs. Design contract /
+> feasibility / archetypes → sibling `study-design.md`.
 
-Pick the template that matches the clinical question. For each, the **minimum-viable (MVP)**
-version is what is publishable now; the **stronger** version is what reaches a higher tier.
-Every blueprint must end with a validation plan (validation-strategy.md) and a reporting
+For each design type, the **minimum-viable (MVP)** version is what is publishable now; the
+**stronger** version is what reaches a higher tier. Every blueprint must end with a validation
+plan (`03_research/base/design-study/references/validation-strategy.md`) and a reporting
 guideline (→ `05_manuscript/qc/check-reporting/`).
 
-## 1. Diagnostic accuracy (test vs reference standard)
-- **Question:** does the imaging/AI test correctly classify disease vs a reference standard?
-- **MVP:** prospective or consecutive retrospective cohort, credible reference standard,
-  sensitivity/specificity/AUC with CIs, real prevalence reported.
+## 1. Diagnostic accuracy
+
+- **MVP:** prospective or consecutive retrospective cohort, credible reference standard, CIs, real prevalence.
 - **Stronger:** multi-reader comparison (radiologist vs AI vs radiologist+AI), external cohort,
-  reader study (→ `03_research/advanced/clinical-translation/`).
-- **Guideline:** STARD 2015 (+ CLAIM if AI); QUADAS-2 if part of a review.
+  reader study (→ `03_research/base/clinical-translation/`).
 
 ## 2. Prediction / prognosis model
-- **Question:** does an imaging-derived score predict an outcome (recurrence, survival, response)?
-- **MVP:** patient-level split, model with discrimination **and calibration**, decision-curve
-  analysis, internal validation (bootstrap/CV), EPV respected.
+
+- **MVP:** discrimination + calibration + DCA, internal validation (bootstrap/CV), EPV respected.
 - **Stronger:** external/temporal validation, comparison vs established clinical model, net
   benefit across thresholds, subgroup stability.
-- **Guideline:** TRIPOD+AI (2024) + PROBAST(-AI).
 
 ## 3. Treatment-response / longitudinal
-- **Question:** does imaging (baseline or delta) predict response or progression?
-- **MVP:** defined response criteria (e.g. RECIST / disease-specific), baseline+follow-up
-  imaging registered, outcome ascertained uniformly.
+
+- **MVP:** defined response criteria, registered baseline+follow-up imaging, uniform ascertainment.
 - **Stronger:** delta-radiomics with reproducibility shown, multi-center, time-to-event modelling.
-- **Guideline:** TRIPOD+AI / STARD as applicable; report longitudinal acquisition consistency.
 
 ## 4. Segmentation / detection
-- **Question:** can the model delineate/detect the target reproducibly?
-- **MVP:** high-quality reference masks, Dice/HD/sensitivity with CIs, held-out test, failure
-  cases shown.
+
+- **MVP:** high-quality masks, Dice/HD/sensitivity with CIs, held-out test, failure cases shown.
 - **Stronger:** multi-center/scanner test, inter-observer reference, downstream-task impact
   (does better segmentation improve the clinical endpoint?).
-- **Guideline:** CLAIM; report annotation protocol (→ `preprocess-imaging`).
 
 ## 5. Radiomics signature
-- **Question:** do hand-crafted features predict the endpoint?
-- **MVP:** IBSI-compliant features, segmentation reproducibility (ICC), feature selection
-  **inside** training only, model + calibration, internal validation.
-- **Stronger:** external validation, biological correlate (→ `stats-analysis` / `design-study`),
-  comparison vs deep features or clinical model.
-- **Guideline:** CLEAR (reporting) + METRICS/RQS (quality) + IBSI. (→ `stats-analysis`)
+
+- **MVP:** IBSI features, ICC reproducibility, selection inside training only, calibration, internal validation.
+- **Stronger:** external validation, biological correlate, comparison vs deep features or clinical model.
 
 ## 6. Radiogenomics / imaging-multi-omics
-- **Question:** what biology underlies an imaging phenotype?
-- **MVP:** matched imaging∩omics cohort (state the intersection n), FDR-controlled association,
-  bounded interpretation.
+
+- **MVP:** matched imaging∩omics cohort, FDR-controlled association, bounded interpretation.
 - **Stronger:** independent validation cohort, multi-omics integration, single-cell/spatial
-  linkage via habitats. (→ `stats-analysis`)
-- **Guideline:** CLEAR/IBSI for imaging side; document omics accessions.
+  linkage via habitats.
 
 ## 7. Reader / clinical-utility study
-- **Question:** does AI change radiologist performance or workflow?
+
 - **MVP:** MRMC design, washout, with/without AI, reader experience reported.
 - **Stronger:** prospective, real-workflow, time and confidence outcomes, harm analysis.
-- **Guideline:** CLAIM + reader-study stats (MRMC → `stats-analysis`). (→ `03_research/advanced/clinical-translation/`)
 
 ## Blueprint output skeleton
 
-```
+```text
 Clinical question:
 Target population / setting:
 Primary endpoint (estimand):

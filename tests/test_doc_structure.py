@@ -45,7 +45,7 @@ class ModuleHeaderTests(unittest.TestCase):
         # A stub removed 2026-10-17; body lives in B
         self.assertFalse((ROOT / "03_research" / "fill-protocol" / "SKILL.md").is_file())
         self.assertTrue((ROOT / "03_research" / "advanced" / "fill-protocol" / "README.md").is_file())
-        self.assertTrue((ROOT / "03_research" / "advanced" / "clinical-translation").is_dir())
+        self.assertTrue((ROOT / "03_research" / "base" / "clinical-translation").is_dir())
         self.assertTrue((ROOT / "00_orchestrator" / "SKILL.md").is_file())
         self.assertTrue((ROOT / "00_orchestrator" / "registry.yaml").is_file())
         for banned in ("markitdown", "tool-environment-setup", "imaging-omics-ml"):
@@ -262,7 +262,7 @@ QC_DIRS = (
     "06_review/qc",
     "07_response/qc",
 )
-ROUTE = ROOT / "03_research" / "advanced" / "route.md"
+ROUTE = ROOT / "03_research" / "route.md"
 ADVANCED = ROOT / "03_research" / "advanced"
 FENCE_LINE = re.compile(r"^\s*(```|~~~)")
 H1_LINE = re.compile(r"^# [^#]")

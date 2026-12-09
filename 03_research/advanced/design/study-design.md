@@ -1,51 +1,19 @@
-# Study design
+# Study design — house archetypes and venue logic
 
-> **Role split (D2, keep both):** this file = design contract / feasibility / high-impact archetypes (EN body lists). English MVP↔stronger templates → sibling refs. Keep both; **do not merge**. Archive note: `frontier-patterns-2023-2026.md` stubs — do not recreate.
-
-Use this file to turn the user's data and clinical interest into a feasible radiology
-AI study.
-
-## Study design contract
-
-```text
-Clinical question:
-Target population:
-Imaging modality:
-Prediction/segmentation target:
-Label source:
-Analysis unit:
-Training data:
-Internal validation:
-External validation:
-Primary metric:
-Secondary metrics:
-Clinical use scenario:
-Main risk:
-```
-
-## Feasibility ranking
-
-Rank project ideas by:
-
-1. label reliability
-2. sample size and event count
-3. external or temporal validation availability
-4. segmentation burden
-5. clinical usefulness
-6. method novelty
-7. reporting and reproducibility burden
-
-Method novelty cannot rescue weak labels or invalid validation.
+> **Role split (D2, keep both):** the design contract and feasibility order live in
+> `03_research/base/design-study/references/study-design.md`. This page keeps the house
+> judgement: literature-driven archetypes, the project-option template, and where to aim.
+> English MVP↔stronger templates → sibling `study-blueprints.md`. Archive note:
+> `frontier-patterns-2023-2026.md` stubs — do not recreate.
 
 ## Literature-driven design
 
-When the user asks for near-three-year frontiers or high-impact publication logic,
-use live evidence search (`lit-search`) plus the dated snapshot `ai-radiogenomics-12-24-roadmap.md`
-in this folder.
+When the user asks for near-three-year frontiers or high-impact publication logic, use live
+evidence search (`lit-search`) plus the dated snapshot `ai-radiogenomics-12-24-roadmap.md` in
+this folder.
 
-Use evidence patterns to choose an archetype, but never force a trendy direction
-onto unsupported data. State the gap between the user's data and the recent high-impact
-pattern.
+Use evidence patterns to choose an archetype, but never force a trendy direction onto
+unsupported data. State the gap between the user's data and the recent high-impact pattern.
 
 ## High-impact study archetypes
 

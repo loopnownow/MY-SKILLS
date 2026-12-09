@@ -23,9 +23,9 @@ lab-specific pieces: extra-file map, own-proposal skeleton, and handoffs.
 | File | Open when |
 |---|---|
 | live `design-study` → `03_research/base/design-study/references/feasibility-triage.md` | Deciding if the data can support a study at all; what's the realistic task ceiling; what's missing |
-| house blueprint → `03_research/advanced/design/study-blueprints.md` | Picking a design template (diagnostic accuracy, prediction/prognosis, treatment-response, segmentation, radiogenomics, reader study) and its minimum-viable vs stronger version |
+| blueprint skeleton → `03_research/base/design-study/references/study-blueprints.md`; house tiering → `03_research/advanced/design/study-blueprints.md` | Picking a design template (diagnostic accuracy, prediction/prognosis, treatment-response, segmentation, radiogenomics, reader study) and its minimum-viable vs stronger version |
 | live `design-study` → `03_research/base/design-study/references/validation-strategy.md` | Designing internal/temporal/geographic/external/multi-center/federated validation; center & scanner effects; what counts as "external" |
-| house estimands → `03_research/advanced/design/endpoints-and-estimands.md` | Choosing the clinical question, target population, endpoint, comparator, and clinical-use scenario |
+| live `design-study` → `03_research/base/design-study/references/endpoints-and-estimands.md` | Choosing the clinical question, target population, endpoint, comparator, and clinical-use scenario |
 | program roadmap → `03_research/advanced/design/ai-radiogenomics-12-24-roadmap.md` | The user wants a 12-24 month plan for radiology AI/deep radiomics/radiogenomics, or asks how to turn data into a staged publication and translation program |
 | [intake.md](intake.md) · Grant Voice B chapter skeleton | **Voice B writing your own proposal**: justification five steps, two innovation columns, three feasibility blocks, verbs 「确定/阐明/探讨」. Do not open this file when reviewing someone else's NSFC |
 
@@ -58,8 +58,8 @@ Compact contract (details in that file):
 - Deep-learning architecture & training design → live `design-study` (`03_research`).
 - ROI/mask annotation SOP → `02_data-processing` (live `preprocess-imaging`).
 - Which checklist the design must satisfy → `05_manuscript` (live `05_manuscript/qc/check-reporting/`).
-- Ethics/consent/data-sharing feasibility → `03_research/advanced/ethics.md`.
-- Clinical-use scenario, reader study, prospective plan → `03_research/advanced/clinical-translation/README.md`.
+- Ethics/consent/data-sharing feasibility → `03_research/base/design-study/references/ethics.md`; 伦理期 window → `03_research/advanced/ethics.md`.
+- Clinical-use scenario, reader study, prospective plan → `03_research/base/clinical-translation/MODULE.md`.
 - Turning this design into **own** funding proposal (Voice B) → `intake.md` § Grant Voice B chapter skeleton + § Grant Voice B (sentence bank). Method upgrades into 立项 → `radiology-frontier`; `intake.md` § Grant Voice B method upgrade.
 - Reviewing **other people's** NSFC/general (Voice A) → `intake.md` § Grant Voice A. Never mix those tics into own text.
 - English journal peer review → `06_review`. Not this module.

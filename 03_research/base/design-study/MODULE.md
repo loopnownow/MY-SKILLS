@@ -30,14 +30,14 @@ Out: sample size / power (`calc-sample-size`), formal statistics (`stats-analysi
 
 ## Input
 
-Minimum: clinical question, modality, cohort sketch (n patients, centers, label source, event count, follow-up). Read `ref/refer/` first, then project tables. Missing ethics approval dates, n, events, or center counts: ask; never infer. Before fixing the collection window, run the check in `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对 (`03_research/advanced/ethics.md` § Ethics validity period).
+Minimum: clinical question, modality, cohort sketch (n patients, centers, label source, event count, follow-up). Read `ref/refer/` first, then project tables. Missing ethics approval dates, n, events, or center counts: ask; never infer. Before fixing the collection window, run the check in `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对.
 
 ## Workflow (decision nodes)
 
 1. **Inventory the data** — disease, modality, n (patients/lesions), centers/scanners, label source, masks, follow-up/events, time span; mark unknowns.
 2. **Feasibility triage** → verdict: `Feasible as designed` / `Feasible with changes` / `Feasibility study only` / `Not yet — collect X first`. Detail: [references/feasibility-triage.md](references/feasibility-triage.md).
-3. **Define question and estimand** — question → population → primary endpoint → comparator → clinical-use scenario. House method: `03_research/advanced/design/endpoints-and-estimands.md`.
-4. **Pick the blueprint** — minimum-viable vs stronger, with cost; then fidelity check (one design name in four places, case-control's three parts, reporting guideline, sampling window, selection bias, ethics coverage). House templates: `03_research/advanced/design/study-blueprints.md`; fidelity detail: [references/design-fidelity.md](references/design-fidelity.md).
+3. **Define question and estimand** — question → population → primary endpoint → comparator → clinical-use scenario. Detail: [references/endpoints-and-estimands.md](references/endpoints-and-estimands.md); design contract / feasibility order: [references/study-design.md](references/study-design.md).
+4. **Pick the blueprint** — minimum-viable vs stronger, with cost; then fidelity check (one design name in four places, case-control's three parts, reporting guideline, sampling window, selection bias, ethics coverage). Skeletons: [references/study-blueprints.md](references/study-blueprints.md); house tiering: `03_research/advanced/design/study-blueprints.md`; fidelity detail: [references/design-fidelity.md](references/design-fidelity.md).
 5. **Design validation** — patient-level split, internal scheme, external/temporal/geographic/multi-center plan; define honestly what "external" means. Detail: [references/validation-strategy.md](references/validation-strategy.md).
 6. **Name the binding constraint** and hand n/EPV to `calc-sample-size`.
 7. **Write results** to `ref/design-study.md` (template: [references/design-study-result.md](references/design-study-result.md)) — never leave the blueprint only in chat.
@@ -65,6 +65,6 @@ Minimum: clinical question, modality, cohort sketch (n patients, centers, label 
 
 - Pre-stats lock → `stats-analysis` starts only after owner acceptance.
 - Sample size / EPV / Riley → `calc-sample-size`.
-- Deep-learning architecture → `03_research/advanced/`; clinical translation / reader study → `03_research/advanced/clinical-translation/`.
+- Deep-learning architecture → `03_research/advanced/`; clinical translation / reader study → `03_research/base/clinical-translation/`.
 - Ethics feasibility → `write-paper` radiology-ethics (placeholders only); reporting checklist → `05_manuscript/qc/check-reporting/`.
 - English peer review → `peer-review`. This skill plans research; it gives no clinical or diagnostic recommendations.

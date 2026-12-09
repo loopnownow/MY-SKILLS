@@ -25,12 +25,12 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 
 ## Three pillars
 
-See `advanced/route.md` for the full pointer table.
+See `route.md` for the full pointer table.
 
 | Pillar | Owns |
 |---|---|
 | Evidence & literature | citation-verify, intro-evidence-pack, journal-selection SOP, lit-search (`base/`) |
-| Design & exploration | radiology-design/frontier, ethics, intake, multicenter, grants, clinical-translation; ethics forms -> `03_research/base/fill-protocol/` (Bai) |
+| Design & exploration | radiology-design/frontier, ethics, intake, grants, study blueprints/design; clinical-translation (`base/` fine id); ethics forms -> `03_research/base/fill-protocol/` (Bai) |
 | Journal selection | 选刊走 03 `find-journal` — Victor seats `03_research/base/find-journal/` (list gates in base/; runtime pools in `{doc_root}`) |
 
 ## Literature rule
@@ -45,12 +45,12 @@ See `advanced/route.md` for the full pointer table.
 
 | Task | Path |
 |---|---|
-| Routing / handoff | `advanced/route.md`, `advanced/handoff.md` |
+| Routing / handoff | `route.md`, `handoff.md` |
 | Verify refs (advanced protocol) | `advanced/verify-refs.md` |
 | Intro evidence pack | `advanced/intro-evidence-pack.md` |
 | Journal-selection SOP | `advanced/journal-selection.md` |
 | Grants / ethics / intake / multicenter / radiology | under `advanced/` |
-| Clinical translation | `advanced/clinical-translation/` |
+| Clinical translation | `base/clinical-translation/` (fine id `clinical-translation`) |
 | Ethics forms | Bai seats `03_research/base/fill-protocol/`; Jinshan PHI in `advanced/fill-protocol/` |
 | Find-journal pack | engine `03_research/base/find-journal/` |
 | Question-to-reference spine | `00_orchestrator/workflows/question-to-reference.md` |

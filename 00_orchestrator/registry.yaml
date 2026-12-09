@@ -12,7 +12,7 @@
 
 meta:
   version: '5.7'
-  fine_id_count_canonical: 22
+  fine_id_count_canonical: 23
   coarse_id_count: 5
 
 empty_fine_ids: notify-then-research-confirm
@@ -79,6 +79,13 @@ fine_ids:
   path: 03_research/base/design-study/
   a_domain: 03_research
   status: LIVE
+- id: clinical-translation
+  label: Clinical translation and reader-study design
+  source: my-skills
+  path: 03_research/base/clinical-translation/
+  a_domain: 03_research
+  status: LIVE
+  note: 'Promoted 2026-12-09 from the advanced design supplement (generic translation design). Plan only; MRMC/net-benefit stats stay in 02_data-processing.'
 - id: fill-protocol
   label: IRB form fill
   source: my-skills
