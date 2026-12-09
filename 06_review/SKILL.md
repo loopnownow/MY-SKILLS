@@ -9,7 +9,7 @@ description: >
 
 # Manuscript Review -- advanced upper layer (re-review)
 
-**Route:** `advanced/route.md`. **Handoff:** `advanced/handoff.md`.
+**Route:** `route.md`. **Handoff:** `handoff.md`.
 
 ## Purpose
 
@@ -34,9 +34,9 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | English peer-review voice | `advanced/review.md` |
 | Review comment habits | `advanced/review.md` |
 | Cross-manuscript QC | `qc/cross-manuscript-qc.md` (invoked only by 00) |
-| Word comment delivery | `advanced/word-edit.md` |
+| Word comment delivery | `base/word-edit.md` |
 | Track Changes verify (unpack / validate / pack) | `base/track-changes/` (fine id `track-changes`) |
-| Dual-review isolation workflow | `advanced/review-isolation.md` |
+| Dual-review isolation workflow | `base/review-isolation.md` |
 | Thesis review | `advanced/review.md` § Thesis review digest |
 | Chinese journal score sheet | `advanced/review.md` § Chinese journal score digest |
 | Response letter / resolution | **`07_response/advanced/response.md`** (moved 2026-10-17) |

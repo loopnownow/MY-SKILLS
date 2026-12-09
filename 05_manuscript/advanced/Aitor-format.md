@@ -48,7 +48,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 - **No yellow fills.** Do not yellow-highlight empty slots (ethics Date/NO, author `[]`, missing *n*/AUC/DOI, unfinished phrases, placeholder cells). Missing method or product facts go in **Word comments only**, never in the body, never as yellow placeholders. Do not fabricate those facts. Same rule for **new writing and revision**.
 - Word **Track Changes** and **comments** author: **A**. Never `Grok`.
 - Ownership: see `00_orchestrator/references/ownership-contract.md`.
-- **Do not change Word format** on an existing `.docx`: any writing, including Track Changes increments, must keep the original typography and page layout. Journal-format or layout changes require a same-turn named request and a separately saved 目标刊格式版; never apply them in-place on the 母本. If a sentence differs from text 城城 already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/advanced/word-edit.md`; `05_manuscript/base/write-paper/references/writing-rules-hard.md`.
+- **Do not change Word format** on an existing `.docx`: any writing, including Track Changes increments, must keep the original typography and page layout. Journal-format or layout changes require a same-turn named request and a separately saved 目标刊格式版; never apply them in-place on the 母本. If a sentence differs from text 城城 already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/base/word-edit.md`; `05_manuscript/base/write-paper/references/writing-rules-hard.md`.
 - **Do not overwrite existing front-matter:** if the manuscript already states corresponding author, funding, ethics (Date/NO), or affiliations, keep that text. Never replace it with lab defaults/templates unless the user explicitly asks. Missing items → Word comment / ask; do not fill placeholders with defaults.
 
 ---
@@ -68,7 +68,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 
 **Dual track (2026-10-24):** body / legends shell = Times New Roman; **in-figure text (axes, panel labels, flowchart boxes) = Arial**. Do not mix the two inside one surface.
 
-When **revising an existing `.docx`**: writing must not change the original format. Wording only via **Track Changes**, at **word- or sentence-level** (no large-block overwrite). Layout or journal-format changes, if named this turn, go to a separately saved 目标刊格式版, never in-place on the 母本 (see the hard gate above). See `06_review/advanced/word-edit.md`.
+When **revising an existing `.docx`**: writing must not change the original format. Wording only via **Track Changes**, at **word- or sentence-level** (no large-block overwrite). Layout or journal-format changes, if named this turn, go to a separately saved 目标刊格式版, never in-place on the 母本 (see the hard gate above). See `06_review/base/word-edit.md`.
 
 Bold is a content mark, not a restyle pass:
 

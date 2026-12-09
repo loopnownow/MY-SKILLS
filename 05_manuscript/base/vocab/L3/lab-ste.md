@@ -101,4 +101,4 @@ Moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author is the e
 
 - de-AI load order: `route.md` → `05_manuscript/base/vocab/L1/ban-phrases.md` / `05_manuscript/base/vocab/L1/patterns.md` / `05_manuscript/base/vocab/L1/sci-overrides.md`
 - Voice / set / short sentence: `voice-portrait.md`
-- Comment delivery / author = executing seat name: `06_review/advanced/word-edit.md`, `06_review/advanced/review.md` §0
+- Comment delivery / author = executing seat name: `06_review/base/word-edit.md`, `06_review/advanced/review.md` §0

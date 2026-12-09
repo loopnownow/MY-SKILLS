@@ -38,7 +38,7 @@ Auditor must **not** receive:
 - Prior audit verdicts as “expected” answers
 - wandb / metrics.json ML pipeline artifacts as medical evidence
 
-Prefer a **fresh session** (required after first full draft or a major claim/number rewrite; see `06_review/advanced/review-isolation.md` § Post-draft independent audit). Same-family / same-thread review is **interim only** (label the report). FAIL/WARN always need human check against primary tables.
+Prefer a **fresh session** (required after first full draft or a major claim/number rewrite; see `06_review/base/review-isolation.md` § Post-draft independent audit). Same-family / same-thread review is **interim only** (label the report). FAIL/WARN always need human check against primary tables.
 
 ## Workflow
 
