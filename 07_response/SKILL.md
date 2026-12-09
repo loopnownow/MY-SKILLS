@@ -2,6 +2,7 @@
 name: medical-manuscript-response
 description: >
   Advanced response-letter upper layer. Entry for response letter is 07.
+  Triggers: 回复审稿人, response letter, point-by-point / 逐点回复, rebuttal, 审稿回复, cover letter, 校样 / proof.
   Final authority for point-by-point response and resolution status.
   Live revise / tighten-response use source my-skills under `07_response/base/`.
   Tone-only polish is an on-demand mode of tighten-response. Point-by-point structure stays revise.

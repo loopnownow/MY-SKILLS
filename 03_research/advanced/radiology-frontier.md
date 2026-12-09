@@ -1,17 +1,3 @@
----
-name: "radiology-frontier"
-description: "Turn imaging-AI frontier topics (选题 / 前沿 / frontier) into a publishable question with evidence gaps and journal-fit notes. Never invent PMID/DOI."
-domain: "03_research"
-trigger: ["frontier", "选题", "前沿", "立项方法", "超极化"]
-inputs: ["topic", "year_window"]
-outputs: ["evidence_gaps", "journal_fit_notes"]
-tools: ["pubmed_pages"]
-quality_control: "do not invent PMID/DOI"
-owner: "03_research/advanced/radiology-frontier.md"
----
-
-trigger is documentation only; not independently discoverable.
-
 # Frontier Directions & Evidence Layer
 
 Use this skill to turn "what's hot in imaging AI" into **a publishable question matched to the

@@ -173,7 +173,7 @@ class ModuleHeaderTests(unittest.TestCase):
     def test_advanced_radiology_stats_stays_in_a(self):
         rs = ROOT / "02_data-processing" / "advanced" / "analysis"
         self.assertTrue((rs / "module-notes.md").is_file())  # MODULE.md → module-notes.md
-        self.assertTrue((rs / "methods.md").is_file())  # diagnostic-accuracy merged into methods.md
+        self.assertTrue((rs / "methods.md").is_file())  # lab stats deltas; generic knowledge in base/*/references/
         self.assertTrue((rs / "pipeline.md").is_file())
         self.assertGreaterEqual(len(list(rs.glob("*.md"))), 8)
 

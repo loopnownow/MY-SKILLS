@@ -2,6 +2,11 @@
 
 `D:\DS\.dsh\skills` holds per-fine-id **directory junctions** into `{SKILLS}`. It is not a second skill tree. Skill edits still go only through a MY-SKILLS PR; a junction update is a local pointer change only.
 
+The junction set follows `00_orchestrator/registry.yaml`: every LIVE fine id has one junction whose
+name is the fine id and whose target is that row's `path`. A newly promoted fine id (for example
+`clinical-translation`, 2026-12-09) needs its own junction; a LIVE row with no junction is reported
+MISSING, not silently skipped.
+
 ## Live root and stale prefix
 
 - Live root: `{SKILLS}` (`{github_root}\MY-SKILLS`).
