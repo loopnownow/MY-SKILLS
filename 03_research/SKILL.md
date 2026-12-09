@@ -6,7 +6,8 @@ description: >
  Base contracts for 03 fine ids live in 03_research/base/ (incl. clinical-translation);
  house method in 03_research/advanced/.
  Triggers: 文献/literature, 选刊/journal select, 基金/grants, 伦理/ethics, 研究设计/study design,
- 临床转化/clinical translation, reader study/读者研究, 前瞻性验证, lit-search, find-journal, fill-protocol.
+ 临床转化/clinical translation, reader study/读者研究, 前瞻性验证, lit-search, find-journal, fill-protocol,
+ 立项, 立项方法, 开题, 自拟标书, 超极化.
  Literature enters here only -- never via another seat.
  Manuscript prose -> 05. Review -> 06. Response -> 07. Stats -> 02.
 ---
