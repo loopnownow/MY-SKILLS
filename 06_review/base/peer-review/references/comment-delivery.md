@@ -31,7 +31,7 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 - **If line numbers are given, do not restate or quote the manuscript sentence.**
 - **Source tags** (e.g. `[self-review][advanced]`) go only at the Word **comment** lead-in; author field is the executing seat name. Write the Chinese reason in the same comment after the source tag. `cannot_invent` / G-LIT dual-track also go in comments only (not the envelope body).
 - **Forbid** burying line numbers mid-sentence or at the end; forbid unlocalized vague attacks (Opening summary excepted — Opening may omit line numbers).
-- **When the locus is uncertain:** do not invent precise line numbers. In the Word **comment**, state why it is uncertain + suggested locator + suggested revision; comment **author field = A**. After the user confirms, change only that item in the review **envelope**. Do not Track-Change the manuscript body here (see ownership-contract).
+- **When the locus is uncertain:** do not invent precise line numbers. In the Word **comment**, state why it is uncertain + suggested locator + suggested revision; comment **author field** = the executing seat's display name (never **A**). After the user confirms, change only that item in the review **envelope**. Do not Track-Change the manuscript body here (see ownership-contract).
 - If the user pastes a source sentence: align line numbers on Proof/plain first, then write into the matching chapter; do not spawn a new review docx.
 
 ## 0.2 Standing — condensed findings → Word comments on 原文 (2026-10-27 owner)

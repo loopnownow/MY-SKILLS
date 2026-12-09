@@ -1,6 +1,6 @@
 # English peer review (style + habits)
 
-> **Post-QC re-review (2026-10-17):** 06 runs after base isolation + 00 QC. See `review-isolation.md`. Response letters -> `07_response`.
+> **Post-QC re-review (2026-10-17):** 06 runs after base isolation + 00 QC. See `06_review/base/review-isolation.md`. Response letters -> `07_response`.
 
 
 ## Part A — English peer-review envelope
@@ -244,7 +244,7 @@ Undecidable issues: Chinese 批注 plus English suggested wording and/or suggest
 ### 5.2 Chinese manuscript-comment five slots (稿面批注; Lab-STE CM-01)
 
 Journal English envelope stays in `review.md` (`Lines n-m:` + defect + Please…).
-**Chinese Word face comments** (author field still **A**; source tag at text start) use five fixed slots, one problem per comment:
+**Chinese Word face comments** (author field = the executing seat's display name, never **A**; source tag at text start) use five fixed slots, one problem per comment:
 
 1. **位置** — line range, or `节 第n段第m句`, or Figure/Table id. Prefer precise patterns; coarse location-only wording (e.g. methods section alone) is should_fix.
 2. **问题** — what is wrong, one sentence. One problem only (no stacking multiple unrelated defects in one comment).
