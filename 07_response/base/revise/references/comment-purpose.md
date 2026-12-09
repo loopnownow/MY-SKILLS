@@ -70,12 +70,22 @@ Reconciles the two divergent lists in `action-mapping.md` and
 | DISCUSS (novelty/positioning) | DISAGREE_WITH_REASON or SOFTEN_CLAIM | may route to resubmission gate, not ordinary revision |
 | SUPPLEMENT (3a existing-data) | ADD_RESULT / ACCEPT_ANALYSIS | report/rerun from existing data; route 02 |
 | SUPPLEMENT (3b new-experiment, doable) | NEW_EXPERIMENT → AUTHOR_INPUT_NEEDED | plan (P0–P3) only; not in final letter until user_confirmed_result |
+| SUPPLEMENT (3b new-experiment, performed) | ACCEPT_EXPERIMENT | report the actually-performed experiment (user_confirmed_result) + location |
 | SUPPLEMENT (3b new-experiment, decline) | DECLINE_EXPERIMENT | four-beat + soften claim + limitation verbatim → `no-new-experiment.md` |
 | PROVIDE | PROVIDE / AUTHOR_INPUT_NEEDED | register/deposit/state; blocking if not supplied |
 | any (ethics/compliance/integrity) | BLOCKING | request exact facts; do not draft around missing compliance |
 
+## Legacy aliases (reconcile old divergent names)
+
+| Legacy name | Canonical |
+|---|---|
+| CLARIFY_EXISTING | CLARIFY |
+| DISAGREE | DISAGREE_WITH_REASON |
+| PARTIAL | SOFTEN_CLAIM (or DECLINE_EXPERIMENT) + explicit limitation |
+| OUT_OF_SCOPE | DECLINE_EXPERIMENT |
+
 ## Pointers
 
-- Action-code table detail: `action-mapping.md` (kept as the code reference; classification stays here).
-- Decline path: `no-new-experiment.md`; decline wording: `07_response/advanced/references/decline-templates.md`.
+- Traceability + cross-reviewer rules: `action-mapping.md`.
+- Decline path: `no-new-experiment.md`; decline wording: `07_response/advanced/references/decline-templates.md`; generic English patterns: `07_response/advanced/references/reply-patterns.md`.
 - Voice / opener / micro-habits: `07_response/advanced/response.md` (SSOT).

@@ -2,6 +2,10 @@
 
 Use this file to classify reviewer comments before drafting responses.
 
+Purpose-first classification and the canonical action codes are SSOT in
+`07_response/base/revise/references/comment-purpose.md`. This file keeps the severity + 8-category
+domain axis for routing; action codes named in the category strategies below are legacy aliases.
+
 ## Severity
 
 | Severity | Meaning | Default handling |

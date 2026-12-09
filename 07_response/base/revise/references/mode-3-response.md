@@ -21,16 +21,8 @@ Full protocol (atomize, three gates, journal default, checklist): [rebuttal-prot
 
 ## Letter skeleton
 
-```text
-Dear Editors and Reviewers:
-
-Thank you for the review of our manuscript and for the suggestions. We have considered
-the comments and have made the corresponding corrections point-by-point.
-
-Modifications for Reviewer #X:
-[Comment]
-Response: Thank you for the suggestion. [What we changed]. [Location: p.X / Methods / Table Y].
-```
+Voice + opener + skeleton SSOT: `07_response/advanced/response.md` §1–§3 (do not fork a second
+skeleton here).
 
 One comment, one reply. When disagreeing: acknowledge the concern, then give data/literature,
 and still improve the wording if possible.
