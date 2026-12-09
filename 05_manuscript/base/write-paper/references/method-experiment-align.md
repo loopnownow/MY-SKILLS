@@ -1,6 +1,6 @@
 # Method-experiment alignment (trace check, not a gate)
 
-**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/advanced/route.md`).
+**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/route.md`).
 **Not a QC gate**, and not a new skill, experiment matrix, fine id, or second router.
 
 ## Purpose
@@ -9,7 +9,7 @@ Run a short two-way check along this chain: study aim or hypothesis → design a
 
 ## When to load
 
-Load after `05_manuscript/advanced/process/study-type.md` and `05_manuscript/advanced/process/claim-map.md`, when drafting or revising Methods, Results, or Discussion. Revisit a row only if a locked aim, a described method, or a supplied result file changes.
+Load after `05_manuscript/base/write-paper/references/study-type.md` and `05_manuscript/base/write-paper/references/claim-map.md`, when drafting or revising Methods, Results, or Discussion. Revisit a row only if a locked aim, a described method, or a supplied result file changes.
 
 ## Two-way check (keep light)
 
@@ -40,7 +40,7 @@ When the study type is a diagnostic or prognostic model, radiomics, or another t
 - whether model comparisons used the same dataset and the same evaluation metrics
 - whether internal validation and external validation are kept distinct
 
-Do not copy the production or gate checklists here. Split, leakage, and train-only fitting remain with `02_data-processing/qc/ml-experiment-checklist.md` and `02_data-processing/qc/report-checks.md` (G-STATS / G-FACT as already routed). Reporting-guideline completeness stays in `05_manuscript/qc/reporting-guideline-route.md`. Claim support after drafting stays in `05_manuscript/qc/result-to-claim.md`. Study-type wording stays in `05_manuscript/advanced/process/study-type.md`. Methods and Results recipes stay in `05_manuscript/base/write-paper/radiology-writing/methods.md` and `results.md`.
+Do not copy the production or gate checklists here. Split, leakage, and train-only fitting remain with `02_data-processing/qc/ml-experiment-checklist.md` and `02_data-processing/qc/report-checks.md` (G-STATS / G-FACT as already routed). Reporting-guideline completeness stays in `05_manuscript/qc/reporting-guideline-route.md`. Claim support after drafting stays in `05_manuscript/qc/result-to-claim.md`. Study-type wording stays in `05_manuscript/base/write-paper/references/study-type.md`. Methods and Results recipes stay in `05_manuscript/base/write-paper/radiology-writing/methods.md` and `results.md`.
 
 ## Hard constraints
 
@@ -53,8 +53,8 @@ Do not copy the production or gate checklists here. Split, leakage, and train-on
 
 | Direction | File | Role |
 |---|---|---|
-| Upstream | `05_manuscript/advanced/process/study-type.md` | Coarse design class; do not copy those wording rules here |
-| Upstream | `05_manuscript/advanced/process/claim-map.md` | Which claims must be traceable; do not copy that map here |
+| Upstream | `05_manuscript/base/write-paper/references/study-type.md` | Coarse design class; do not copy those wording rules here |
+| Upstream | `05_manuscript/base/write-paper/references/claim-map.md` | Which claims must be traceable; do not copy that map here |
 | Entry | `05_manuscript/base/write-paper/MODULE.md` | Load this trace when drafting Methods, Results, or Discussion |
 | Writing hosts | `05_manuscript/base/write-paper/radiology-writing/methods.md` and `results.md` | Section recipes; this file is the cross-section trace |
 | Later science QC | `05_manuscript/qc/result-to-claim.md` (G-FACT) | Whether a reported result supports the claim; not this trace |

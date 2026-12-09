@@ -130,7 +130,7 @@ If a named score is a linear or other transform of a single metric, the same sen
 
 #### pipeline_tokens_banned
 
-Final body and figure legends do not contain pipeline tokens (`TRAIN_RATIO`, `VAL_MODE`, `settings.ini` keys, internal column codes). Write the procedure in words, or comment if the value is unknown.
+Final body and figure legends do not contain pipeline tokens (`TRAIN_RATIO`, `VAL_MODE`, `settings.ini` keys, internal column codes) or underscore characters `_` in body text (use spaces, e.g. `T1 weighted`). Write the procedure in words, or comment if the value is unknown.
 
 #### source_attribution_banned
 
@@ -174,7 +174,7 @@ Do not cite the same paper in consecutive sentences unless the second sentence a
 
 #### claim_matches_source
 
-The sentence's claim (population, modality, direction of effect) is a claim the cited work makes. A mismatch is weaken or replace via `05_manuscript/advanced/process/evidence.md`, not a decorative citation.
+The sentence's claim (population, modality, direction of effect) is a claim the cited work makes. A mismatch is weaken or replace via `05_manuscript/base/write-paper/references/evidence.md`, not a decorative citation.
 
 #### no_unverified_cross_copy
 

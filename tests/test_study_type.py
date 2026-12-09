@@ -7,17 +7,17 @@ import yaml
 
 from tests.support import ONE, ROOT
 
-STUDY_TYPE = ROOT / "05_manuscript" / "advanced" / "process" / "study-type.md"
+STUDY_TYPE = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "study-type.md"
 WRITE_PAPER_MODULE = ROOT / "05_manuscript" / "base" / "write-paper" / "MODULE.md"
 WRITE_PAPER_SKILL = ROOT / "05_manuscript" / "base" / "write-paper" / "SKILL.md"
-ROUTE = ROOT / "05_manuscript" / "advanced" / "route.md"
+ROUTE = ROOT / "05_manuscript" / "route.md"
 
 
 class StudyTypeRouteContract(unittest.TestCase):
     def test_study_type_file_exists(self) -> None:
         self.assertTrue(
             STUDY_TYPE.is_file(),
-            "missing 05_manuscript/advanced/process/study-type.md",
+            "missing 05_manuscript/base/write-paper/references/study-type.md",
         )
 
     def test_coarse_classes_and_hard_constraints_are_stated(self) -> None:

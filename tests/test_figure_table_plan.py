@@ -7,18 +7,18 @@ import yaml
 
 from tests.support import ONE, ROOT
 
-PLAN = ROOT / "05_manuscript" / "advanced" / "process" / "figure-table-plan.md"
+PLAN = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "figure-table-plan.md"
 WRITE_PAPER_MODULE = ROOT / "05_manuscript" / "base" / "write-paper" / "MODULE.md"
 WRITE_PAPER_SKILL = ROOT / "05_manuscript" / "base" / "write-paper" / "SKILL.md"
-ROUTE = ROOT / "05_manuscript" / "advanced" / "route.md"
-CLAIM_MAP = ROOT / "05_manuscript" / "advanced" / "process" / "claim-map.md"
+ROUTE = ROOT / "05_manuscript" / "route.md"
+CLAIM_MAP = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "claim-map.md"
 
 
 class FigureTablePlanContract(unittest.TestCase):
     def test_plan_file_exists(self) -> None:
         self.assertTrue(
             PLAN.is_file(),
-            "missing 05_manuscript/advanced/process/figure-table-plan.md",
+            "missing 05_manuscript/base/write-paper/references/figure-table-plan.md",
         )
 
     def test_hard_constraints_and_seat_split_are_stated(self) -> None:

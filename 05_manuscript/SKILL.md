@@ -31,11 +31,12 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 |---|---|
 | Aitor-format | `advanced/Aitor-format.md` |
 | Voice portrait | `advanced/voice-portrait.md` |
-| Route | `advanced/route.md` |
-| Handoff (other skills) | `advanced/handoff.md` |
+| Route | `route.md` |
+| Handoff (other skills) | `handoff.md` |
 | L1 / L2 / L3 vocabulary | `05_manuscript/base/vocab/` (`advanced/vocab/` = advanced L1 overrides + L2 advanced table) |
 | Lab-STE (CM-01 ZH comments) | `05_manuscript/base/vocab/L3/lab-ste.md` (`05_manuscript/advanced/vocab/` = overrides only) |
-| Process (intake brief / study-type / claim map / figure-table plan / method-experiment alignment / evidence / citation / polish) | `advanced/process/` (`intake-brief.md` is the writing-entry summary; `study-type.md` is coarse writing constraints on the existing 05 route; `claim-map.md` is the pre-draft plan; `figure-table-plan.md` is the display-need plan; `method-experiment-align.md` is the two-way aim-methods-results trace; none of these is a QC gate) |
+| Process — writing workflow (framework) | `base/write-paper/references/` (`intake-brief.md` writing-entry summary; `study-type.md` coarse constraints; `claim-map.md` pre-draft plan; `figure-table-plan.md` display-need plan; `method-experiment-align.md` two-way trace; `evidence.md` request card + judge; `citation-and-language.md` citation mechanics; `heading-source-comment.md`) |
+| Process — Aitor polish / I-D consumption | `advanced/process/` (`polisher-sections.md` de-AI; `evidence.md` Intro/Discussion quotas; `citation-and-language.md` language table) |
 | Manuscript QC checklists | `qc/manuscript-local-qc.md` (invoked only by 00) |
 | Diff harvest | `{code_write_paper}\diff_harvest.py` |
 
@@ -47,17 +48,17 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 - `write-paper` — manuscript/report draft and journal templates / house style while writing (`05_manuscript/base/write-paper/`). Not journal selection / 选刊. Not Aitor-format. `clinical-reports` is not this id.
 - `journal-format-compliance` — format the manuscript against one journal's author guidelines (`05_manuscript/base/journal-format-compliance/`). 选刊 stays 03 `find-journal`. 05 applies the guideline Track Changes.
 - Reporting checks (retired fine id `check-reporting`; non-routable body): `05_manuscript/qc/check-reporting/` (TRIPOD / CLAIM / CLEAR). Not session-picked; Gate G-05 loads via `qc/`.
-- De-AI / language lint: `05_manuscript/advanced/process/polisher-sections.md` section De-AI pass. Report-only Intro/Discussion lint, then the de-AI pass. Not venue house style (that is `write-paper`); does **not** replace `advanced/route.md` + `05_manuscript/base/vocab/L1/ban-phrases.md`. Not a registry fine id.
+- De-AI / language lint: `05_manuscript/advanced/process/polisher-sections.md` section De-AI pass. Report-only Intro/Discussion lint, then the de-AI pass. Not venue house style (that is `write-paper`); does **not** replace `route.md` + `05_manuscript/base/vocab/L1/ban-phrases.md`. Not a registry fine id.
 
 选刊 → 03 `find-journal`; format after the journal is chosen → `journal-format-compliance`; house style → `05_manuscript/base/write-paper/`. Advanced de-AI stays in A (`advanced/`).
 
 ## Figures
 
-**Figures → `02_data-processing`** (live `plot-figures` / `draw-flowchart`, + `02_data-processing/advanced/analysis/figures.md`). 05 plans why a display is needed (`advanced/process/figure-table-plan.md`) and writes captions and body callouts; it does not own the figure pack.
+**Figures → `02_data-processing`** (live `plot-figures` / `draw-flowchart`, + `02_data-processing/advanced/analysis/figures.md`). 05 plans why a display is needed (`base/write-paper/references/figure-table-plan.md`) and writes captions and body callouts; it does not own the figure pack.
 
 ## Literature
 
-Literature search/evidence retrieval for Introduction/Discussion is executed through `03_research`. 05 consumes verified evidence (`advanced/process/evidence.md`) and applies Aitor quotas. Live packs may only raise an Evidence Request card (`advanced/process/evidence.md`); they do not choose the final citation. A 05 advanced owns Accept / Weaken / Delete after 03 returns candidates. Before the deliverable is done, call/require 03 citation-verify — do not self-certify lit (`03_research/advanced/verify-refs.md`). 选题 stays in 03 (`find-journal` / `design-study` for question framing). 选刊 / where to submit → `03_research` (`03_research/advanced/journal-selection.md`); not this skill.
+Literature search/evidence retrieval for Introduction/Discussion is executed through `03_research`. 05 consumes verified evidence (`advanced/process/evidence.md`) and applies Aitor quotas. Live packs may only raise an Evidence Request card (`base/write-paper/references/evidence.md`); they do not choose the final citation. A 05 advanced owns Accept / Weaken / Delete after 03 returns candidates. Before the deliverable is done, call/require 03 citation-verify — do not self-certify lit (`03_research/advanced/verify-refs.md`). 选题 stays in 03 (`find-journal` / `design-study` for question framing). 选刊 / where to submit → `03_research` (`03_research/advanced/journal-selection.md`); not this skill.
 
 **Introduction handoff.** For each endpoint 05 raises the four Introduction cards (`guideline_definition`, `missing_prior_result`, `related_work_appraisal`, `scarcity_check`). 03 answers with an Evidence Pack (`03_research/advanced/intro-evidence-pack.md`). 05 drafts elements 2-5 only after every card has an exit. Reporting guidelines (TRIPOD and others) are writing standards and stay out of the Introduction. Independent scoring uses `05_manuscript/qc/manuscript-local-qc.md`.
 
@@ -87,7 +88,7 @@ Word counts, citation placement, typography, and Table 1 layout live only in **`
 | **Evidence / instances** (four layers + index) | `GLOSSARY_ROOT` = `{lib_root}\glossary` | Layers per glossary README **四层**: `words/` `sentences/` `paragraphs/` + `sections/*.md` pointer pages; machine index `index.csv` (13 cols). `banks\` is evidence-only (jsonl / `glossary.db`; gitignored). Env: **`GLOSSARY_ROOT`** (not a second banks alias). |
 | **Criteria / rules** (lint / execute) | `05_manuscript/base/vocab/` (+ named advanced) | SSOT for bans and preferred forms: `base/vocab/L1/ban-terms.yaml` (+ human `ban-phrases.md`), `05_manuscript/base/vocab/L2/preferred.md` (thin pointer), `05_manuscript/base/vocab/L3/lab-ste.md` + lexicons; advanced: `advanced/vocab/L2/preferred-bank.md`, `advanced/vocab/L2/preferred-advanced.md`, `advanced/references/ai_patterns.md`, de-AI lexicons under `base/vocab/L3/lexicons/`. Glossary rows only **`rule_ptr`** back here — never copy rule bodies into `GLOSSARY_ROOT`. |
 
-Route / load order: `advanced/route.md`. Do not harvest or move rule bodies into the glossary seat from this skill.
+Route / load order: `route.md`. Do not harvest or move rule bodies into the glossary seat from this skill.
 
 ## Not this skill
 
@@ -117,9 +118,9 @@ Route / load order: `advanced/route.md`. Do not harvest or move rule bodies into
 - Project `ref/` subfolders: follow `00_orchestrator/references/project-ref-layout.md` (keep manuscript-revision + settings.ini at root).
 - Word comments: author = executing seat name, never yellow. Tag source (`[advanced]`, `[advanced:de-AI]`, …). Author **A** is the owner only.
 - Fine id advice vs lab rules: put conflict + before/after sentence in the comment; **user decides** before applying.
-- Literature verify fail: follow `advanced/process/evidence.md` exits when a card exists; always comment with G-LIT dual plan (revise/weaken/delete sentence; keep sentence + ask 00 whether to call 03 for substitute refs). Do not invent citations.
+- Literature verify fail: follow `base/write-paper/references/evidence.md` exits when a card exists; always comment with G-LIT dual plan (revise/weaken/delete sentence; keep sentence + ask 00 whether to call 03 for substitute refs). Do not invent citations.
 - **New citation numbers:** before inserting `[n]`, scan the manuscript for existing `[digits]`, take `max + 1`, and confirm the new `n` is unused (grep). Never reuse a number that already points at another paper. When swapping a ref, do not copy the old paper’s unique numbers into the new paper.
-- This-round new or changed citations (literature `[n]` / bibliography, or numbers and tables taken from used paths such as `ref/refer/`, `result.html`, `ref/tables/`): one Word comment on each affected IMRAD major heading. Procedure: `advanced/process/heading-source-comment.md`. Pure wording edits get no heading comment. Do not recrawl already-recorded sections to backfill old manuscripts.
+- This-round new or changed citations (literature `[n]` / bibliography, or numbers and tables taken from used paths such as `ref/refer/`, `result.html`, `ref/tables/`): one Word comment on each affected IMRAD major heading. Procedure: `base/write-paper/references/heading-source-comment.md`. Pure wording edits get no heading comment. Do not recrawl already-recorded sections to backfill old manuscripts.
 
 ## Writing QC (domain)
 

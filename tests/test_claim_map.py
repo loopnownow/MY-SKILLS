@@ -7,18 +7,18 @@ import yaml
 
 from tests.support import ONE, ROOT
 
-CLAIM_MAP = ROOT / "05_manuscript" / "advanced" / "process" / "claim-map.md"
+CLAIM_MAP = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "claim-map.md"
 WRITE_PAPER_MODULE = ROOT / "05_manuscript" / "base" / "write-paper" / "MODULE.md"
 WRITE_PAPER_SKILL = ROOT / "05_manuscript" / "base" / "write-paper" / "SKILL.md"
-EVIDENCE = ROOT / "05_manuscript" / "advanced" / "process" / "evidence.md"
-ROUTE = ROOT / "05_manuscript" / "advanced" / "route.md"
+EVIDENCE = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "evidence.md"
+ROUTE = ROOT / "05_manuscript" / "route.md"
 
 
 class ClaimMapContract(unittest.TestCase):
     def test_claim_map_file_exists(self) -> None:
         self.assertTrue(
             CLAIM_MAP.is_file(),
-            "missing 05_manuscript/advanced/process/claim-map.md",
+            "missing 05_manuscript/base/write-paper/references/claim-map.md",
         )
 
     def test_hard_constraints_and_boundary_are_stated(self) -> None:

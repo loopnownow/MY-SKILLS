@@ -1,6 +1,6 @@
 # Figure and table plan (display needs, not production)
 
-**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/advanced/route.md`).
+**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/route.md`).
 **Not a QC gate**, and not a new form, scorecard, second router, or fine id.
 
 ## Purpose
@@ -14,7 +14,7 @@ After the Claim Map exists, decide which main-text figures and tables are actual
 
 ## When to load
 
-Load this file after `05_manuscript/advanced/process/study-type.md` and `05_manuscript/advanced/process/claim-map.md`, before asking 02 to generate or regenerate a main-text display. Revisit a row only if a load-bearing claim or a supplied result file changes.
+Load this file after `05_manuscript/base/write-paper/references/study-type.md` and `05_manuscript/base/write-paper/references/claim-map.md`, before asking 02 to generate or regenerate a main-text display. Revisit a row only if a load-bearing claim or a supplied result file changes.
 
 ## Fields (keep light)
 
@@ -51,12 +51,12 @@ Status `awaiting data` means the display is needed but the real output is not in
 
 | Direction | File | Role |
 |---|---|---|
-| Upstream | `05_manuscript/advanced/process/claim-map.md` | Which claims need a visible display; do not copy that map here |
+| Upstream | `05_manuscript/base/write-paper/references/claim-map.md` | Which claims need a visible display; do not copy that map here |
 | Entry | `05_manuscript/base/write-paper/MODULE.md` | Load this plan after the Claim Map, before a 02 display request |
 | Production | `02_data-processing` (`plot-figures` / `draw-flowchart`) | How to generate the display correctly from the data |
 | Later QC | `05_manuscript/qc/figure-qa-minima.md`, `figure-stats-legend.md`, `claim-number-align.md` | Legend, number, and callout checks after the display exists; this file does not emit those verdicts |
 
-Study-type wording constraints stay in `05_manuscript/advanced/process/study-type.md`. This plan does not restack those rules.
+Study-type wording constraints stay in `05_manuscript/base/write-paper/references/study-type.md`. This plan does not restack those rules.
 
 ## Out of scope
 

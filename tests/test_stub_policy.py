@@ -22,7 +22,7 @@ ENTRY_NAMES = {"SKILL.md", "README.md", "MODULE.md", "INDEX.md"}
 # path as its entry point. Key = repo-relative POSIX path, value = reason.
 ALLOW = {
     "05_manuscript/base/vocab/L2/preferred.md":
-        "base-layer L2 entry; 05_manuscript/SKILL.md and advanced/route.md read it as the base index",
+        "base-layer L2 entry; 05_manuscript/SKILL.md and route.md read it as the base index",
 }
 
 CUE = re.compile(r"pointer stub|pointer shell|moved to|已移至|已迁移|Body moved|thin pointer", re.I)

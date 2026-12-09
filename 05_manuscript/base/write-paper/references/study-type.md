@@ -1,6 +1,6 @@
 # Study-type route (writing constraints)
 
-**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/advanced/route.md`).
+**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/route.md`).
 **Not a second router.** Also not a new fine id, a top-level module, or a QC gate.
 
 ## Purpose
@@ -9,7 +9,7 @@ Before drafting, name a **coarse** study type from the *user-locked* design and 
 
 ## When to load
 
-Load this file with `write-paper` modes `draft-section` or `full-imrad`, **before** building or refreshing the Claim Map (`05_manuscript/advanced/process/claim-map.md`). Re-load only if the locked design itself changes (the user says so).
+Load this file with `write-paper` modes `draft-section` or `full-imrad`, **before** building or refreshing the Claim Map (`05_manuscript/base/write-paper/references/claim-map.md`). Re-load only if the locked design itself changes (the user says so).
 
 ## How to choose (four coarse classes only)
 
@@ -77,7 +77,7 @@ Uncertainties / confirmation asked: ...
 
 ## Relation to Claim Map
 
-This route supplies design-level constraints (what wording and distinctions the locked design allows). The writing-entry summary is in `05_manuscript/advanced/process/intake-brief.md`. `05_manuscript/advanced/process/claim-map.md` then traces each load-bearing claim to its evidence, statistical support, wording, and location. The two-way method-experiment trace is in `05_manuscript/advanced/process/method-experiment-align.md`. Do not copy those rule bodies here. After drafting, existing claim QC and reporting-guideline gates still run unchanged.
+This route supplies design-level constraints (what wording and distinctions the locked design allows). The writing-entry summary is in `05_manuscript/base/write-paper/references/intake-brief.md`. `05_manuscript/base/write-paper/references/claim-map.md` then traces each load-bearing claim to its evidence, statistical support, wording, and location. The two-way method-experiment trace is in `05_manuscript/base/write-paper/references/method-experiment-align.md`. Do not copy those rule bodies here. After drafting, existing claim QC and reporting-guideline gates still run unchanged.
 
 ## Out of scope
 

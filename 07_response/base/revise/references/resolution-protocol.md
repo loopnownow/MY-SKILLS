@@ -22,7 +22,7 @@ Live review source (this-run pick: session fine ids from the 00 registry menu)
 
 Specialist packs **propose** findings. They do **not** free-collaborate with each other, do not own Aitor review voice, and do not silently close an issue. A **07** **judges** Resolved / Partially resolved / Unresolved / New issue. 00 owns cross-skill QC and whether to re-invoke siblings.
 
-Related: English peer-review envelope `06_review/advanced/review.md`; response letter voice this file; claim gaps while writing `05_manuscript/advanced/process/evidence.md`.
+Related: English peer-review envelope `06_review/advanced/review.md`; response letter voice this file; claim gaps while writing `05_manuscript/base/write-paper/references/evidence.md`.
 
 Disk bank (external reviewer comments and revise replies; pointer only): `{doc_glossary}\banks\` (`flattened.jsonl`, `FLATTENED.tsv`, `review-text.jsonl`).
 

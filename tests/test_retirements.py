@@ -41,6 +41,7 @@ def _scan_paths() -> list[Path]:
     out: list[Path] = []
     for pat in (
         "*_*/SKILL.md",
+        "*_*/route.md",
         "*_*/advanced/route.md",
         "*_*/base/**/MODULE.md",
         "00_orchestrator/gates.md",

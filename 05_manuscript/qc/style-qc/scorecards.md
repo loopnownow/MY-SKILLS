@@ -45,19 +45,19 @@ Seven dimensions, 0-10 each, total 70. Start every dimension at 10, apply the de
 | CIT-1 | 3 | A literature claim with no citation in its sentence or its same-source group | 1 per 2 claims | `05_manuscript/advanced/process/evidence.md` § Claim coverage |
 | CIT-2 | 3 | More than 15 references without a recorded ranking, or an incomplete entry (volume, pages, DOI) | 1 | `05_manuscript/advanced/Aitor-format.md` § Citation (quota) |
 | CIT-3 | 3 | Numbers verified below L2, or a guideline definition or appraisal verified below L3 | 1 | `05_manuscript/advanced/process/evidence.md` § Verification levels |
-| CIT-4 | 3 | No retraction and correction check on the reference list | 1 | `05_manuscript/advanced/process/citation-and-language.md` § Citation hygiene |
+| CIT-4 | 3 | No retraction and correction check on the reference list | 1 | `05_manuscript/base/write-paper/references/citation-and-language.md` § Citation hygiene |
 | CIT-5 | 3 | Introduction opening paragraph has no citation although a verified source for that claim exists | 2 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 1) |
 | CIT-6 | 3 | Consecutive sentences cite the same paper without a new claim that paper supports | 1 | `05_manuscript/advanced/Aitor-format.md` § Introduction (structure bans) |
-| CIT-7 | 3 | DOI, author list, year, or volume copied from another manuscript, or a year/volume change without a source check | 2 | `05_manuscript/advanced/process/citation-and-language.md` § Citation hygiene |
+| CIT-7 | 3 | DOI, author list, year, or volume copied from another manuscript, or a year/volume change without a source check | 2 | `05_manuscript/base/write-paper/references/citation-and-language.md` § Citation hygiene |
 | RES-1 | 4 | Only favourable results are reported | 1.5 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 6) |
-| RES-2 | 4 | Fewer than two of the three result classes covered, or the search log lacks a second source | 1.5 | `05_manuscript/advanced/process/evidence.md` § When to raise a card |
+| RES-2 | 4 | Fewer than two of the three result classes covered, or the search log lacks a second source | 1.5 | `05_manuscript/base/write-paper/references/evidence.md` § When to raise a card |
 | GLD-1 | 5 | Beat 3 (guideline definition, para 2) is missing, cites a superseded edition, or the gap is not traceable to the guideline | 2 | `05_manuscript/advanced/process/evidence.md` § Guideline rule with `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 3) |
 | GAP-1 | 5 | A scarcity claim with no logged search | 1 | `05_manuscript/advanced/process/evidence.md` § Claim coverage (scarcity check) |
 | GAP-2 | 5 | A field-wide statement drawn from one study | 1 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 7) |
 | GAP-3 | 5 | The gap does not say what existing evidence already shows | 1 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 7) |
 | MET-1 | 6 | No map from gap to method to expected benefit to measured output | 2 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 7) |
 | MET-2 | 6 | The method is said to solve the gap (*solves*, *overcomes*, *resolves*) | 2 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 7) |
-| MET-3 | 6 | The link rests on an assertion with no support and no hedge | 2 | `05_manuscript/advanced/process/evidence.md` § When to raise a card |
+| MET-3 | 6 | The link rests on an assertion with no support and no hedge | 2 | `05_manuscript/base/write-paper/references/evidence.md` § When to raise a card |
 | AIM-1 | 7 | The endpoint origin is not stated in one clause when it differs from the guideline construct | 2 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 8) |
 | AIM-2 | 7 | The hypothesis has no set or no comparator | 2 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 8) |
 | AIM-3 | 7 | The endpoint name differs between Abstract, Methods, and Introduction | 1 | `05_manuscript/advanced/Aitor-format.md` § Abstract and § Introduction (beat 8) |

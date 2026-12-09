@@ -3,7 +3,7 @@
 **Owner:** `00_orchestrator` (composes **G-FACT** / Integrity · pre-06).
 **Seat:** Aitee (05) drafts claim language; **independent reviewer** judges support. Loopnow (02) if more experiments needed. Victor (03) if claim needs lit framing.
 **Distill of:** ARIS `result-to-claim` + `evidence-precheck.md`.
-**Link, don’t duplicate:** number alignment → `claim-number-align.md`; forensic arithmetic → `06_review/qc/forensic-consistency.md`; method-experiment trace → `05_manuscript/advanced/process/method-experiment-align.md` (not this gate).
+**Link, don’t duplicate:** number alignment → `claim-number-align.md`; forensic arithmetic → `06_review/qc/forensic-consistency.md`; method-experiment trace → `05_manuscript/base/write-paper/references/method-experiment-align.md` (not this gate).
 
 ## Purpose
 
@@ -17,7 +17,7 @@ Does the **scientific claim** follow from the reported result (scope, direction,
 
 ## Inputs
 
-- Intended claims list (id, text, cited value, source path); optional pre-draft plan from `05_manuscript/advanced/process/claim-map.md` (planning artifact only, not a substitute for this gate)
+- Intended claims list (id, text, cited value, source path); optional pre-draft plan from `05_manuscript/base/write-paper/references/claim-map.md` (planning artifact only, not a substitute for this gate)
 - Primary results (`*-results.html`, tables)
 - Optional: `EXPERIMENT_AUDIT.json` (integrity_status)
 - Deterministic pre-check: value exists in source file before any merit judgment
