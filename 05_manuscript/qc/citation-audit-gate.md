@@ -49,7 +49,7 @@ Uncited bib entries (optional detect) are **advisory only** — never upgrade ov
 
 ## Heading source comments (this round only)
 
-If this round newly created or changed citations and the matching IMRAD heading comments (`[cite-src]`) are missing, emit **WARN** only. Do not FAIL this gate for missing heading source comments. Do not check or require backfill on old manuscripts. Procedure: `05_manuscript/advanced/process/heading-source-comment.md`. Missing heading comments alone must not upgrade a `PASS` into `FAIL`.
+If this round newly created or changed citations and the matching IMRAD heading comments (`[cite-src]`) are missing, emit **WARN** only. Do not FAIL this gate for missing heading source comments. Do not check or require backfill on old manuscripts. Procedure: `05_manuscript/base/write-paper/references/heading-source-comment.md`. Missing heading comments alone must not upgrade a `PASS` into `FAIL`.
 
 ## Fail → rollback
 

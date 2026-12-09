@@ -1,6 +1,6 @@
 # Intake Brief (writing-entry summary, not a form)
 
-**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/advanced/route.md`).
+**Owner:** `05_manuscript` advanced, on the existing writing route (`05_manuscript/route.md`).
 **Not a QC gate**, and not a new form, scorecard, fine id, skill, or second router.
 
 ## Purpose
@@ -9,7 +9,7 @@ Before `write-paper` starts a draft, gather in one short note the research quest
 
 ## When to load
 
-Load first, on the same 05 route, before `draft-section` / `full-imrad`. Then load `05_manuscript/advanced/process/study-type.md` and `05_manuscript/advanced/process/claim-map.md`. Refresh the brief only if a locked aim, a supplied result file, or a user-locked decision changes.
+Load first, on the same 05 route, before `draft-section` / `full-imrad`. Then load `05_manuscript/base/write-paper/references/study-type.md` and `05_manuscript/base/write-paper/references/claim-map.md`. Refresh the brief only if a locked aim, a supplied result file, or a user-locked decision changes.
 
 ## Fields (keep light)
 
@@ -30,10 +30,10 @@ Missing / unverified: ...
 | Field | What to record |
 |---|---|
 | Question / aim | The locked research question or primary aim, in the user's words |
-| Study type | The coarse class already named in `05_manuscript/advanced/process/study-type.md`; do not restate that route's constraints here |
+| Study type | The coarse class already named in `05_manuscript/base/write-paper/references/study-type.md`; do not restate that route's constraints here |
 | Main claims | Working labels from the Claim Map (C1, C2, …), not a second claim list |
 | Data / analyses in hand | Named tables, result files, or 02 handoffs that actually exist |
-| Figure / table constraints | Display needs already planned in `05_manuscript/advanced/process/figure-table-plan.md`, or a brief note if that plan is still empty |
+| Figure / table constraints | Display needs already planned in `05_manuscript/base/write-paper/references/figure-table-plan.md`, or a brief note if that plan is still empty |
 | Locked decisions | Design or statistical choices the user has already locked |
 | Missing / unverified | Facts not in hand; mark them `missing` and stop there |
 
@@ -57,10 +57,10 @@ Optional cells (population or n, a named target venue, already confirmed limitat
 | Direction | File | Role |
 |---|---|---|
 | Entry | `05_manuscript/base/write-paper/MODULE.md` (and the thin `SKILL.md`) | Load this summary before drafting |
-| Downstream | `05_manuscript/advanced/process/study-type.md` | Coarse study type; do not copy those wording rules here |
-| Downstream | `05_manuscript/advanced/process/claim-map.md` | Claim-evidence plan; do not copy that map here |
-| Downstream | `05_manuscript/advanced/process/figure-table-plan.md` | Which claims need a display; do not copy that plan here |
-| Later | `05_manuscript/advanced/process/method-experiment-align.md` | Two-way aim-methods-results trace after drafting starts |
+| Downstream | `05_manuscript/base/write-paper/references/study-type.md` | Coarse study type; do not copy those wording rules here |
+| Downstream | `05_manuscript/base/write-paper/references/claim-map.md` | Claim-evidence plan; do not copy that map here |
+| Downstream | `05_manuscript/base/write-paper/references/figure-table-plan.md` | Which claims need a display; do not copy that plan here |
+| Later | `05_manuscript/base/write-paper/references/method-experiment-align.md` | Two-way aim-methods-results trace after drafting starts |
 
 ## Out of scope
 

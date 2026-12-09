@@ -1,6 +1,6 @@
 # Introduction evidence pack (03 side)
 
-**Owner:** `03_research`. Serves the `05_manuscript` Introduction cards (`05_manuscript/advanced/process/evidence.md`). 03 searches and verifies; 05 decides.
+**Owner:** `03_research`. Serves the `05_manuscript` Introduction cards (`05_manuscript/base/write-paper/references/evidence.md`). 03 searches and verifies; 05 decides.
 
 ## Intake
 

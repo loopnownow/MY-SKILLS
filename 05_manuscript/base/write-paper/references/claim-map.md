@@ -77,13 +77,13 @@ Do not force every cell on every row. Introduction background usually needs a ve
 | Direction | File | Role |
 |---|---|---|
 | Entry | `05_manuscript/base/write-paper/MODULE.md` (and the thin `SKILL.md`) | Load this plan before `draft-section` / `full-imrad` |
-| Upstream | `05_manuscript/advanced/process/intake-brief.md` | Writing-entry summary of known constraints; do not copy that brief here |
-| Literature gaps | `05_manuscript/advanced/process/evidence.md` | Request, consume, and judge citations; do not copy that protocol here |
+| Upstream | `05_manuscript/base/write-paper/references/intake-brief.md` | Writing-entry summary of known constraints; do not copy that brief here |
+| Literature gaps | `05_manuscript/base/write-paper/references/evidence.md` | Request, consume, and judge citations; do not copy that protocol here |
 | After drafting | `05_manuscript/qc/result-to-claim.md` | Layer 2: does the reported result support the scientific claim |
 | After drafting | `05_manuscript/qc/paper-claim-audit-gate.md` | Layer 3: does the manuscript report numbers truthfully |
 | After drafting | `05_manuscript/qc/claim-number-align.md` | Prose / table / figure number alignment |
-| Downstream | `05_manuscript/advanced/process/figure-table-plan.md` | Which claims need a main-text display; do not copy that plan here |
-| Downstream | `05_manuscript/advanced/process/method-experiment-align.md` | Two-way aim-methods-results-interpretation trace; do not copy that check here |
+| Downstream | `05_manuscript/base/write-paper/references/figure-table-plan.md` | Which claims need a main-text display; do not copy that plan here |
+| Downstream | `05_manuscript/base/write-paper/references/method-experiment-align.md` | Two-way aim-methods-results-interpretation trace; do not copy that check here |
 
 ## Out of scope
 

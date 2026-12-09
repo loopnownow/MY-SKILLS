@@ -12,9 +12,9 @@
 
 ## Related (do not duplicate here)
 
-- Format gold parameters → `../Aitor-format.md` + `{doc_root}\templates\Aitor-format-gold-response.docx`
+- Format gold parameters → `05_manuscript/advanced/Aitor-format.md` + `{doc_root}\templates\Aitor-format-gold-response.docx`
 - Authority map → `writing-rules-map.md`
-- Vocab / QC bans → `../vocab/`, `../../qc/manuscript-local-qc.md`, `../../qc/claim-number-align.md`
+- Vocab / QC bans → `05_manuscript/base/vocab/`, `05_manuscript/qc/manuscript-local-qc.md`, `05_manuscript/qc/claim-number-align.md`
 
 
 ## Ask before overwrite (global; 2026-10-24)
@@ -22,4 +22,4 @@
 If Word/manuscript body **differs from text 城城 already edited** (tracked changes / known owner edits), **ask before overwriting**. Do not silently restore prior agent wording.
 
 - Authority: `{RULES}` `My rule.md` §3 交付与清理（if 城城 already edited, ask first）.
-- Also: `../Aitor-format.md`; `../../../06_review/advanced/word-edit.md`; revise skill must point here — do not bury only in revise.
+- Also: `05_manuscript/advanced/Aitor-format.md`; `06_review/advanced/word-edit.md`; revise skill must point here — do not bury only in revise.

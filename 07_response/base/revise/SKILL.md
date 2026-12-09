@@ -15,7 +15,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting re
 
 Protocol: [rebuttal-protocol.md](references/rebuttal-protocol.md). Gates: [response-audit-gate.md](references/response-audit-gate.md).
 
-This-round new citations in the response letter: heading source comment (`05_manuscript/advanced/process/heading-source-comment.md`).
+This-round new citations in the response letter: heading source comment (`05_manuscript/base/write-paper/references/heading-source-comment.md`).
 
 ## Owner-edit stop (2026-10-24)
 

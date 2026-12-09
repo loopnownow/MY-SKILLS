@@ -4,7 +4,7 @@ Formerly `house-format.md`.
 
 **Owner:** `05_manuscript/advanced/`. Single source for **every English SCI full paper** in this lab.
 
-**Writing-prep pointers only (not a second format):** before drafting, load `process/intake-brief.md`, `process/study-type.md`, and `process/claim-map.md`, then `process/figure-table-plan.md` and `process/method-experiment-align.md`, as already routed in `route.md` and `write-paper`. Style metrics stay in `05_manuscript/qc/style-qc/`. This file remains the house-shape SSOT; do not copy those rule bodies here.
+**Writing-prep pointers only (not a second format):** before drafting, load `05_manuscript/base/write-paper/references/intake-brief.md`, `05_manuscript/base/write-paper/references/study-type.md`, and `05_manuscript/base/write-paper/references/claim-map.md`, then `05_manuscript/base/write-paper/references/figure-table-plan.md` and `05_manuscript/base/write-paper/references/method-experiment-align.md`, as already routed in `05_manuscript/route.md` and `write-paper`. Style metrics stay in `05_manuscript/qc/style-qc/`. This file remains the house-shape SSOT; do not copy those rule bodies here.
 
 **Blank manuscript template (new SCI paper: copy, then fill):**
 `{doc_root}\templates\SCI-manuscript-scaffold.docx`（**空白 SCI 稿件骨架**，2026-11-04 建于 `{doc_root}\templates`；A4 + 2.54 cm、TNR 12 / 1.5、comments in the existing scaffold may still show author **A** and must not be rewritten; new comments use the executing seat name、无 Heading 1/2/3、无黄底。新稿起手只用这一份）
@@ -27,7 +27,7 @@ Later-polish live files follow `Manuscript_<project-slug>_V<major>.<minor>.docx`
 If a rule is unclear, **ask the user**. Do not invent a second Aitor-format.
 Letters / short communications: apply only if the user asks.
 
-Voice and de-AI lists stay in `05_manuscript/advanced/route.md` + `05_manuscript/base/vocab/L1/ban-phrases.md` (+ optional `05_manuscript/advanced/vocab/L1/sci-overrides.md`; and `SKILL.md`); stats checklist stays in `02_data-processing/qc/report-checks.md`.
+Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/vocab/L1/ban-phrases.md` (+ optional `05_manuscript/advanced/vocab/L1/sci-overrides.md`; and `SKILL.md`); stats checklist stays in `02_data-processing/qc/report-checks.md`.
 
 ---
 
@@ -48,7 +48,7 @@ Voice and de-AI lists stay in `05_manuscript/advanced/route.md` + `05_manuscript
 - **No yellow fills.** Do not yellow-highlight empty slots (ethics Date/NO, author `[]`, missing *n*/AUC/DOI, unfinished phrases, placeholder cells). Missing method or product facts go in **Word comments only**, never in the body, never as yellow placeholders. Do not fabricate those facts. Same rule for **new writing and revision**.
 - Word **Track Changes** and **comments** author: **A**. Never `Grok`.
 - Ownership: see `00_orchestrator/references/ownership-contract.md`.
-- **Do not change Word format** on an existing `.docx`: any writing, including Track Changes increments, must keep the original typography and page layout. Journal-format or layout changes require a same-turn named request and a separately saved 目标刊格式版; never apply them in-place on the 母本. If a sentence differs from text 城城 already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/advanced/word-edit.md`; `references/writing-rules-hard.md`.
+- **Do not change Word format** on an existing `.docx`: any writing, including Track Changes increments, must keep the original typography and page layout. Journal-format or layout changes require a same-turn named request and a separately saved 目标刊格式版; never apply them in-place on the 母本. If a sentence differs from text 城城 already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/advanced/word-edit.md`; `05_manuscript/base/write-paper/references/writing-rules-hard.md`.
 - **Do not overwrite existing front-matter:** if the manuscript already states corresponding author, funding, ethics (Date/NO), or affiliations, keep that text. Never replace it with lab defaults/templates unless the user explicitly asks. Missing items → Word comment / ask; do not fill placeholders with defaults.
 
 ---

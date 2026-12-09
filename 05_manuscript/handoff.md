@@ -15,22 +15,22 @@ Use `00_orchestrator/templates/handoff.yaml` for formal handoffs.
 | Glossary evidence (instances only) | `GLOSSARY_ROOT` four layers + `index.csv`; criteria = `base/vocab/` (+ named advanced); `rule_ptr` only |
 
 ## Intake Brief
-- Before drafting, use `process/intake-brief.md` (writing-entry summary of known constraints). This is not a QC gate or a new form.
+- Before drafting, use `base/write-paper/references/intake-brief.md` (writing-entry summary of known constraints). This is not a QC gate or a new form.
 
 ## Study-type route
-- Before drafting, use `process/study-type.md` (coarse writing constraints on the existing 05 route, not a second router).
+- Before drafting, use `base/write-paper/references/study-type.md` (coarse writing constraints on the existing 05 route, not a second router).
 
 ## Claim Map
-- Before drafting, use `process/claim-map.md` (writing-prep plan, not a QC gate).
+- Before drafting, use `base/write-paper/references/claim-map.md` (writing-prep plan, not a QC gate).
 
 ## Figure and table plan
-- After the Claim Map, use `process/figure-table-plan.md` (why a display is needed; 02 generates it). This is not a QC gate.
+- After the Claim Map, use `base/write-paper/references/figure-table-plan.md` (why a display is needed; 02 generates it). This is not a QC gate.
 
 ## Method-experiment alignment
-- When drafting Methods, Results, or Discussion, use `process/method-experiment-align.md` (two-way aim-methods-results-interpretation trace). This is not a QC gate.
+- When drafting Methods, Results, or Discussion, use `base/write-paper/references/method-experiment-align.md` (two-way aim-methods-results-interpretation trace). This is not a QC gate.
 
 ## Evidence
-- Use `process/evidence.md`: raise gaps → 03 searches → 05 Accept / Weaken / Delete.
+- Use `base/write-paper/references/evidence.md`: raise gaps → 03 searches → 05 Accept / Weaken / Delete (I/D consumption → `advanced/process/evidence.md`).
 
 ## Track Changes
 - Aitee owns TC on manuscript body; Lee marks decidable fixes; 05 applies after user pick on undecidable issues (`00_orchestrator/references/ownership-contract.md`).

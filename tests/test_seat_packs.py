@@ -463,7 +463,7 @@ class ReviewInteract(unittest.TestCase):
         self.assertTrue(len(resp) > 50)
 
     def test_evidence_request_protocol(self) -> None:
-        text = read("05_manuscript/advanced/process/evidence.md")
+        text = read("05_manuscript/base/write-paper/references/evidence.md")
         self.assertIn("Evidence Request", text)
         self.assertIn("Accept", text)
         self.assertIn("Weaken", text)
@@ -471,9 +471,9 @@ class ReviewInteract(unittest.TestCase):
         self.assertIn("03_research", text)
         self.assertNotIn("B05 = Advanced Writing", text)
         skill = read("05_manuscript/SKILL.md")
-        self.assertIn("process/evidence.md", skill)
+        self.assertIn("base/write-paper/references/evidence.md", skill)
         gates = read("00_orchestrator/gates.md")
-        self.assertIn("process/evidence.md", gates)
+        self.assertIn("base/write-paper/references/evidence.md", gates)
 class LocalLinkHygiene(unittest.TestCase):
     def test_no_broken_relative_markdown_links(self) -> None:
         errors = []
@@ -755,7 +755,7 @@ class PreSubmitWiring(unittest.TestCase):
         self.assertIn("training set", voice)
         self.assertIn("opening paragraph", voice.lower())
 
-        cites = pre_submit_checks_read("05_manuscript/advanced/process/citation-and-language.md")
+        cites = pre_submit_checks_read("05_manuscript/base/write-paper/references/citation-and-language.md")
         for token in (
             "consecutive_same_cite",
             "claim_matches_source",
@@ -826,7 +826,7 @@ class CitationVerifyRequired(unittest.TestCase):
         for rel in (
             "03_research/SKILL.md",
             "05_manuscript/SKILL.md",
-            "05_manuscript/advanced/process/citation-and-language.md",
+            "05_manuscript/base/write-paper/references/citation-and-language.md",
             "05_manuscript/qc/manuscript-local-qc.md",
             "06_review/SKILL.md",
             "06_review/qc/cross-manuscript-qc.md",
@@ -1009,7 +1009,7 @@ class AdvancedL2PhraseTable(unittest.TestCase):
         for rel in (
             "05_manuscript/base/vocab/README.md",
             "05_manuscript/base/vocab/MODULE.md",
-            "05_manuscript/advanced/route.md",
+            "05_manuscript/route.md",
             "05_manuscript/advanced/voice-portrait.md",
         ):
             self.assertIn("preferred-advanced.md", (ROOT / rel).read_text(encoding="utf-8"), rel)

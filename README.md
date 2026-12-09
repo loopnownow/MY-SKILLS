@@ -63,7 +63,7 @@ Grants (Voice A reviewing others' proposals / Voice B your own) is an advanced 0
 | Intent | Route |
 |--------|--------|
 | Polish in my voice / SCI writing | `05_manuscript` (Aitee) |
-| Write Introduction / Discussion (prose) | `03_research` retrieves (Victor); `05_manuscript` writes (Aitee) (`05_manuscript/advanced/process/evidence.md`) |
+| Write Introduction / Discussion (prose) | `03_research` retrieves (Victor); `05_manuscript` writes (Aitee) (`05_manuscript/base/write-paper/references/evidence.md`) |
 | Pre-submit find issues / dealbreaker | `06_review` (Lee) |
 | Reply to reviewers | `07_response` only as entry (Aitee) |
 | Topic / literature / journal selection | `03_research` (Victor) |

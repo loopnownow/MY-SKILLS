@@ -25,27 +25,27 @@ Venue shape is in this pack (MODULE mode `venue-shape`): `05_manuscript/advanced
 
 ## Intake Brief
 
-Before `draft-section` / `full-imrad`, gather a short writing-entry summary: `05_manuscript/advanced/process/intake-brief.md`. It is not a QC gate or a new form. Then the study-type route.
+Before `draft-section` / `full-imrad`, gather a short writing-entry summary: `05_manuscript/base/write-paper/references/intake-brief.md`. It is not a QC gate or a new form. Then the study-type route.
 
 ## Study-type route
 
-Before `draft-section` / `full-imrad`, load coarse study-type constraints: `05_manuscript/advanced/process/study-type.md` (part of `05_manuscript/advanced/route.md`, not a second router). Then the Claim Map.
+Before `draft-section` / `full-imrad`, load coarse study-type constraints: `05_manuscript/base/write-paper/references/study-type.md` (part of `05_manuscript/route.md`, not a second router). Then the Claim Map.
 
 ## Claim Map (pre-draft)
 
-Before `draft-section` / `full-imrad`, build or refresh the claim-evidence plan: `05_manuscript/advanced/process/claim-map.md`. It does not replace `evidence.md` or the claim QC files.
+Before `draft-section` / `full-imrad`, build or refresh the claim-evidence plan: `05_manuscript/base/write-paper/references/claim-map.md`. It does not replace `evidence.md` or the claim QC files.
 
 ## Evidence and manuscript SSOT
 
-Write from the verified Evidence Pack and this study's results HTML. Missing support → Evidence Request comment and Accept / Weaken / Delete (`05_manuscript/advanced/process/evidence.md`); never invent citations or numbers. The manuscript SSOT is the Word `.docx` 通稿 — do not migrate the draft to a Markdown manuscript file as SSOT. `[EVIDENCE NEEDED]` is an optional shorthand for an Evidence Request, not a required body marker. `owner_verified` on a pack row records the owner's nod; it does not by itself block Accept or drafting.
+Write from the verified Evidence Pack and this study's results HTML. Missing support → Evidence Request comment and Accept / Weaken / Delete (`05_manuscript/base/write-paper/references/evidence.md`); never invent citations or numbers. The manuscript SSOT is the Word `.docx` 通稿 — do not migrate the draft to a Markdown manuscript file as SSOT. `[EVIDENCE NEEDED]` is an optional shorthand for an Evidence Request, not a required body marker. `owner_verified` on a pack row records the owner's nod; it does not by itself block Accept or drafting.
 
 ## Figure and table plan
 
-After the Claim Map, plan which main-text displays are needed and why: `05_manuscript/advanced/process/figure-table-plan.md`. 02 still generates the graphics.
+After the Claim Map, plan which main-text displays are needed and why: `05_manuscript/base/write-paper/references/figure-table-plan.md`. 02 still generates the graphics.
 
 ## Method-experiment alignment
 
-When drafting or revising Methods, Results, or Discussion, run the two-way trace: `05_manuscript/advanced/process/method-experiment-align.md`. It is not a QC gate.
+When drafting or revising Methods, Results, or Discussion, run the two-way trace: `05_manuscript/base/write-paper/references/method-experiment-align.md`. It is not a QC gate.
 
 ## 伦理采集窗口核对
 

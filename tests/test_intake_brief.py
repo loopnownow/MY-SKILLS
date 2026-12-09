@@ -7,20 +7,20 @@ import yaml
 
 from tests.support import ONE, ROOT
 
-BRIEF = ROOT / "05_manuscript" / "advanced" / "process" / "intake-brief.md"
+BRIEF = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "intake-brief.md"
 WRITE_PAPER_MODULE = ROOT / "05_manuscript" / "base" / "write-paper" / "MODULE.md"
 WRITE_PAPER_SKILL = ROOT / "05_manuscript" / "base" / "write-paper" / "SKILL.md"
-ROUTE = ROOT / "05_manuscript" / "advanced" / "route.md"
-HANDOFF = ROOT / "05_manuscript" / "advanced" / "handoff.md"
-CLAIM_MAP = ROOT / "05_manuscript" / "advanced" / "process" / "claim-map.md"
-STUDY_TYPE = ROOT / "05_manuscript" / "advanced" / "process" / "study-type.md"
+ROUTE = ROOT / "05_manuscript" / "route.md"
+HANDOFF = ROOT / "05_manuscript" / "handoff.md"
+CLAIM_MAP = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "claim-map.md"
+STUDY_TYPE = ROOT / "05_manuscript" / "base" / "write-paper" / "references" / "study-type.md"
 
 
 class IntakeBriefContract(unittest.TestCase):
     def test_brief_file_exists(self) -> None:
         self.assertTrue(
             BRIEF.is_file(),
-            "missing 05_manuscript/advanced/process/intake-brief.md",
+            "missing 05_manuscript/base/write-paper/references/intake-brief.md",
         )
 
     def test_thin_summary_and_hard_constraints_are_stated(self) -> None:
