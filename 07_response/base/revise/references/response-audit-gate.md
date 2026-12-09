@@ -47,10 +47,13 @@ Nothing silently disappears.
 
 Every reviewer/editor comment receives a row:
 
-| ID | Comment summary | Category | Action | Manuscript location | Evidence artifact | Provenance | Commitment | Coverage | Status |
-|---|---|---|---|---|---|---|---|---|---|
-| R1-1 | External validation concern | validation | SOFTEN_CLAIM / ADD_ANALYSIS | Abstract, Discussion | new Table S2 | user_confirmed_result | approved | answered | resolved / pending |
-| R2-3 | Calibration requested | statistics/figure | ADD_RESULT | Results, Fig 3 | calibration script/output | needs_user_input | — | needs_user_input | pending author input |
+| ID | Comment summary | Category | Purpose | Action | Landing | Manuscript location | Evidence artifact | Provenance | Commitment | Coverage | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| R1-1 | External validation concern | validation | SUPPLEMENT·3b | DECLINE_EXPERIMENT | 改稿+TC | Discussion | new Table S2 | user_confirmed_result | approved | answered | resolved / pending |
+| R2-3 | Calibration requested | statistics/figure | SUPPLEMENT·3a | ADD_RESULT | 改稿+TC | Results, Fig 3 | calibration script/output | needs_user_input | — | needs_user_input | pending author input |
+
+Purpose values: REVISE / DISCUSS / SUPPLEMENT·3a / SUPPLEMENT·3b / PROVIDE (SSOT: `comment-purpose.md`).
+Landing values: 改稿+TC / 只回信.
 
 Status options:
 
@@ -104,6 +107,10 @@ When reviewers ask for incompatible changes:
 | All claimed new analyses verified | yes/no | ... |
 | Numbers match revised manuscript | yes/no | ... |
 | Unresolved items are explicit | yes/no | ... |
+| Every comment tagged Purpose / Action / Landing | yes/no | ... |
+| DECLINE_EXPERIMENT items meet four-beat + softened claim + verbatim limitation | yes/no | ... |
+| Decline reasons have no time/cost/effort as primary; no fabricated "in progress"; no "we will add…" for done work | yes/no | ... |
+| PROVIDE items have accession/ethics/data-availability (else blocking, not a "糊弄式" done) | yes/no | ... |
 | Tone is cooperative and evidence-forward | yes/no | ... |
 
 If any audit item fails, return the response letter with a fix list rather than calling it final.

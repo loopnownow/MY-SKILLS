@@ -12,7 +12,7 @@ Full protocol (atomize, three gates, journal default, checklist): [rebuttal-prot
 ## Workflow
 
 1. Stable ID per comment (R1-1, R1-2, R2-1, …)
-2. Classify: methods / statistics / writing / extra experiment / disagree
+2. Classify purpose first (REVISE / DISCUSS / SUPPLEMENT / PROVIDE) via `comment-purpose.md`, then map the action
 3. Map action: manuscript location + English reply; **do not invent unrun experiments**
 4. Audit: every claimed change is locatable; run provenance / commitment / coverage ([response-audit-gate.md](response-audit-gate.md))
 5. Action table: [action-mapping.md](action-mapping.md)
