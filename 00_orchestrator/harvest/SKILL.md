@@ -54,7 +54,7 @@ Harvest organization is not fine-id-only. A draft sits on a **track** that is on
 
 | Track | What it is |
 |---|---|
-| Live fine id | one of the current fine ids (today 22; `{SKILLS}\00_orchestrator\registry.yaml`). Never invent a fine id. |
+| Live fine id | one of the current fine ids (`fine_id_count_canonical` in `{SKILLS}\00_orchestrator\registry.yaml`). Never invent a fine id. |
 | Destination class | a rules / library-folder / codes class. Live `{doc_root}` folders are listed below. These go to `{RULES}`, `{doc_root}`, or `{code_root}` by destination; they do not have to be forced into a fine id first. |
 | 待定 | reusable how-to that has no live fine id and no ready destination class. Park it as 待定 (it stays in the live harvest-park until a destination is assigned and absorbed). This is not H2 and must not be discarded for lack of a fine id. |
 
