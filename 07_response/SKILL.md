@@ -10,7 +10,7 @@ description: >
 
 # Manuscript Response -- advanced upper layer
 
-**Route:** `advanced/route.md`. **Handoff:** `advanced/handoff.md`.
+**Route:** `route.md`. **Handoff:** `handoff.md`.
 
 ## Purpose
 
@@ -32,8 +32,8 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 |---|---|
 | Response letter voice + opener templates | `advanced/response.md` |
 | Resolution protocol (issue card, roles, exits) | `base/revise/references/resolution-protocol.md` |
-| Route | `advanced/route.md` |
-| Handoff | `advanced/handoff.md` |
+| Route | `route.md` |
+| Handoff | `handoff.md` |
 
 ## Live capability ids (bodies in `base/`; source my-skills)
 
