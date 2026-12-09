@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-08 t3049u / t3050u: QC-only literature check now includes citation order and reference-list sorting. Numbered citations in the text, tables, and figure legends must follow the order of first appearance, and the reference list must be sorted in that same order (`05_manuscript/base/write-paper/radiology-citation/export-formats.md`). A smaller citation number that first appears after a larger one, or a reference list not in first-appearance order, is a QC-LIT hit. Comments only; do not edit, renumber, or reorder the reference table. Recorded in `00_orchestrator/workflows/qc-only.md` item 2 (QC-LIT). No new fine ID.
+
 - 2026-12-07 t2995u / t2998: normalize `03_research/base/find-journal/data/2026/submission-urls.csv` to no BOM and LF-only line endings, keeping the Skeletal Radiology last row (t2831u); record t2995u and t2831u in this changelog and align `methods.md` lab pipeline version text to MY-CODES 4.3.4 (v4.3.3 → v4.3.4, three places; CI prose). AIT-211. No new fine ID.
 
 - 2026-12-07 t2831u: add the Skeletal Radiology submission URL row (Springer Editorial Manager, https://www.editorialmanager.com/skra/) as the last row of `03_research/base/find-journal/data/2026/submission-urls.csv`. No new fine ID.
