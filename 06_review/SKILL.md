@@ -63,7 +63,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 
 ## Comments / Track Changes
 
-See `advanced/review.md` section 0. Response / re-audit resolution status -> `07_response/advanced/response.md` (07 judges).
+See `base/peer-review/references/comment-delivery.md` (§0). Response / re-audit resolution status -> `07_response/advanced/response.md` (07 judges).
 
 ## Not this skill
 

@@ -7,11 +7,10 @@ wording.
 - **Absolutes**: "accurate," "proves," "eliminates," "always/never" → soften to the measured
   performance with its CI.
 - **Unverified novelty**: "first to," "unprecedented" → remove unless verifiable;
-  replace with the concrete contribution. **"Novel" itself is not banned** — it's
-  bank-verified (59 occurrences in the deduplicated manuscript bank) as a normal,
-  sparingly-used word when the novelty claim is actually verifiable (e.g. describing a
-  genuinely new procedure). Flag "novel" only when the claim behind it is *unverified*, not on sight.
-  Advanced phrase banks stay in A; this pack does not ship one.
+  replace with the concrete contribution. "Novel" itself is a hard-banned L1 word
+  (`05_manuscript/base/vocab/L1/ban-terms.yaml`, `always`), so it does not pass even when the
+  novelty claim is verifiable — say what is new concretely (the procedure, the cohort, the
+  comparison). Advanced phrase banks stay in A; this pack does not ship one.
 - **Scope creep**: single-center retrospective result → "clinically ready," "should be
   adopted." Bound to the evidence and call for validation.
 - **Reader/▢ comparison without statistic**: "outperformed radiologists" → give the

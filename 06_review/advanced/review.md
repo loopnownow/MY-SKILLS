@@ -26,47 +26,14 @@ Early Chinese review forms can be blunt («并无新意» / «选择偏倚» / �
 
 **Bank harvest (2026-10-23):** checklist themes in `06_review/advanced/references/bank-review-habits.md` (methods / consistency / overclaim). Envelope rules in this file win on conflict.
 
-### 0. Comments and conflicts (lab hard rules)
+### 0. Comment delivery (moved)
 
-Ownership: see `00_orchestrator/references/ownership-contract.md`.
+Lab hard rules for the comment author field, source prefix / dual tag, conflict escalation,
+decidable / undecidable handoff, process-negation comments, edit unit, and opinion-item
+localization now live in `06_review/base/peer-review/references/comment-delivery.md`
+(§0-§0.2). Read it before annotating.
 
-- Word / 稿面批注 **作者字段** is the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`). Author **A** is the owner only. Do not newly write **Adm**. Local DeepSeek / Cline use `DSH` / `Cline`, never **A**. No yellow highlight. 作者栏 ≠ 来源标签. Source tags stay in the comment body; they are not the author field.
-- Source goes only in the comment **body prefix** (lead-in): which layer this judgment came from — not an envelope label.
-  - **Format (live items):** `[源:包内skill-id]`. Forbid source-only tags (bare `[Nature:]` / `[Scientific:]`). B uses v4 fine IDs: `[peer-review]`.
-  - Examples: `[advanced]` · `[peer-review]` · `[Nature:simulate-reviewers]` · `[self-review]` · `[peer-review]` · `[lit-search]` (advanced / fine-ID tasks)
-  - Fine id + advanced both apply → **双标** (dual tag), e.g. `[Nature:simulate-reviewers] [advanced]` / `[self-review] [advanced]`
-- **Mandatory:** when this round fine ids an external review source (Nature / peer-review / self-review, or non-advanced B), every finding/gate/checklist item from that fine id **must** carry a **skill-level** tag in the prefix (e.g. `[Nature:simulate-reviewers]`), not source-only. Forbid rewriting everything as `[advanced]` just because the advanced eight-chapter envelope was used. **Forbid defaulting to `[advanced]`** (Rules: `My rule.md` §3 交付落点 + this file §0).
-- With no fine id, empty source prefixes must not appear. Pure lab sentence edits (grammar, Aitor punctuation) take `[advanced]` only. Use `[advanced]` only when the source cannot be determined.
-- **When a fine-id suggestion conflicts with lab doctrine:** do not silently adopt the fine id fix. Put everything in the comment: conflict point + **fix plan** (before/after sentence, or “keep sentence + swap reference”). **最终由用户决定.** After the user agrees, Aitee still lands Track Changes; Lee comments only.
-- **Decidable issues:** Lee writes a clear comment (locus, defect, 词或句 to change) and hands Aitee a TC-fix. Lee does not edit the body by default.
-- Undecidable facts (missing n, ethics, analysis not done): mark `cannot_invent`, ask the user. Chinese comment plus English suggested wording and/or suggested literature (see ownership-contract). Victor supplies suggested literature. Lee does not land manuscript edits; after the user chooses, Aitee applies Track Changes to the body.
-- **Process-negation / not-done class (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as*) **must not enter the body** (manuscript, revision, response letter). Actively scan; Word **comments** only (author = executing seat name), and every comment must include **建议修改后内容**; report to 城城; do not silently delete or rewrite. Bare flags are forbidden. True negative study results (e.g. *no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
-- Edit unit: **word or sentence**; forbid whole-paragraph rewrites.
-- This-round new or changed citation sources on the review report: one `[cite-src]` Word comment on that report's major heading (`05_manuscript/base/write-paper/references/heading-source-comment.md`). Do not mix with comments aimed at the manuscript. Lee does not edit the manuscript body.
-
----
-
-
-### 0.1 Opinion-item localization (hard rules)
-
-- Every Major / Minor **body**: `Lines n-m:` (or figure/table/section locus) + what is wrong + Please how to fix.
-- **Prefer:** Proof/manuscript line numbers, e.g. `Lines 76-79:` / `Line 216:`.
-- **When no reliable line numbers:** `Introduction, paragraph 2, line 3:`; or `Table 1 legend:` / `Figure 5A:` / `Section 2.3, paragraph 1:`.
-- **If line numbers are given, do not restate or quote the manuscript sentence.**
-- **Source tags** (e.g. `[self-review][advanced]`) go only at the Word **comment** lead-in; author field is the executing seat name. Write the Chinese reason in the same comment after the source tag. `cannot_invent` / G-LIT dual-track also go in comments only (not the envelope body).
-- **Forbid** burying line numbers mid-sentence or at the end; forbid unlocalized vague attacks (Opening summary excepted — Opening may omit line numbers).
-- **When the locus is uncertain:** do not invent precise line numbers. In the Word **comment**, state why it is uncertain + suggested locator + suggested revision; comment **author field = A**. After the user confirms, change only that item in the review **envelope**. Do not Track-Change the manuscript body here (see ownership-contract).
-- If the user pastes a source sentence: align line numbers on Proof/plain first, then write into the matching chapter; do not spawn a new review docx.
-
-### 0.2 Standing — condensed findings → Word comments on 原文 (2026-10-27 owner)
-
-For future **peer-review / pre-review / 06 re-review** on a manuscript `.docx`:
-
-1. Collect review findings (envelope / simulate-reviewers / self-review / peer-review / owner-pasted comments).
-2. **Condense** each item (**精简**): keep locator + defect + actionable ask / suggested fix; strip fluff.
-3. Land them as **Word comments (批注)** anchored on the **matching span of the manuscript 原文** — not a separate review-only dump as the sole deliverable.
-4. Comment author field is the executing seat name. Source-tag lead-in and localization stay as in §0 / §0.1 (cross-ref only; do not restate those rules here).
-5. Lee comments-only; Aitee still owns body Track Changes (`word-edit.md`). Do not silently rewrite the body when only annotating.
+This file keeps the English review voice (§1, §3-§6) and the comment habits (Part B).
 
 ---
 
@@ -84,7 +51,7 @@ Do not put Accept / Reject / Major revision scores in the body; scores go in int
 
 ### 2. Default envelope (2024-2026) — moved
 
-Generic envelope moved 2026-11-14 to `06_review/base/peer-review/references/review-envelope.md` §2. This file keeps the house hard rules (§0-§0.2), §3 opener/disclosure voice, §4.9 pre-submit asks and Part B habits.
+Generic envelope moved 2026-11-14 to `06_review/base/peer-review/references/review-envelope.md` §2. This file keeps the §3 opener/disclosure voice, §4.9 pre-submit asks and Part B habits; the comment-delivery hard rules (§0-§0.2) live in `06_review/base/peer-review/references/comment-delivery.md`.
 
 ### 3. Opening (2-4 sentences)
 
@@ -185,7 +152,7 @@ Review like a careful editor + statistician: numbers, abbreviations, reference h
 - Prefer **actionable** comments: what is wrong, where, and what to do.
 - Prefer finite choices at decision points; still stop for real ambiguity.
 - Uncertain facts: mark `cannot_invent` / ask — never pick a number silently.
-- Assistant vs lab conflict: write both options in the comment; **user decides** (`review.md` §0).
+- Assistant vs lab conflict: write both options in the comment; **user decides** (`06_review/base/peer-review/references/comment-delivery.md` §0).
 
 ---
 

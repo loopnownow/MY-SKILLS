@@ -1,6 +1,6 @@
 # English peer-review envelope (generic templates)
 
-Generic letter envelope and per-chapter attack points for an English review. Moved out of `06_review/advanced/review.md` on 2026-11-14: base keeps the envelope, advanced keeps the house hard rules (§0-§0.2), the opener/AI-disclosure voice (§3), the pre-submit consistency asks (§4.9), the tone/forbidden lists (§5-§6) and the comment habits (Part B). Section numbers are preserved, so `§2` / `§4.7` anchors still mean the same thing.
+Generic letter envelope and per-chapter attack points for an English review. Moved out of `06_review/advanced/review.md` on 2026-11-14: base keeps the envelope and the comment-delivery hard rules (§0-§0.2, [comment-delivery.md](comment-delivery.md)), advanced keeps the opener/AI-disclosure voice (§3), the pre-submit consistency asks (§4.9), the tone/forbidden lists (§5-§6) and the comment habits (Part B). Section numbers are preserved, so `§2` / `§4.7` anchors still mean the same thing.
 
 ## 2. Default envelope (2024-2026)
 
@@ -10,7 +10,7 @@ Issue items by the owner's eight-chapter template. Inside each chapter: **Major 
 [Opening 2-4 sentences: design + clinical question + overall value + the methodological catch]
 
 1. Title
-Major Issues: [Lines n-m: / Section, paragraph, line: + defect + Please fix]  (source tags go in comments; see `06_review/advanced/review.md` §0.1)
+Major Issues: [Lines n-m: / Section, paragraph, line: + defect + Please fix]  (source tags go in comments; see `comment-delivery.md` §0.1)
 Minor Issues: …
 
 2. Abstract
@@ -44,7 +44,7 @@ Minor Issues:
 
 Add a `Major Comments` line when needed. Do not write a 25-item questionnaire (unless the editorial form forces it). Empty chapters: write `None` or omit — do not pad.
 
-**Per item:** `Lines n-m:` (or section) → defect → **Please** with a clear fix. Source tags and Chinese reasons go in comments (`06_review/advanced/review.md` §0.1). Do not invent experiments not done; do not invent AUCs for the authors.
+**Per item:** `Lines n-m:` (or section) → defect → **Please** with a clear fix. Source tags and Chinese reasons go in comments (`comment-delivery.md` §0.1). Do not invent experiments not done; do not invent AUCs for the authors.
 
 ---
 
@@ -123,4 +123,3 @@ Reusable short lines (placeholders; no unpublished numbers):
 - `Please comply with the STROBE / TRIPOD reporting guidelines.`
 - `Please discuss how the model would be used in practice.`
 - `The authors should more clearly justify the clinical utility given the modest discriminative performance.`
-

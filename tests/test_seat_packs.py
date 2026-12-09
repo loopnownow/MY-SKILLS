@@ -404,14 +404,14 @@ class OrchestratorLoop(unittest.TestCase):
 class AttributionAndFetch(unittest.TestCase):
 
     def test_skill_level_prefix_rules(self) -> None:
-        style = read("06_review/advanced/review.md")
+        style = read("06_review/base/peer-review/references/comment-delivery.md")
         self.assertIn("[Nature:simulate-reviewers]", style)
         self.assertIn("包内skill-id", style.replace(" ", ""))
         gates = read("00_orchestrator/gates.md")
         self.assertIn("skill-level prefix", gates)
 
     def test_author_vs_prefix(self) -> None:
-        text = read("06_review/advanced/review.md")
+        text = read("06_review/base/peer-review/references/comment-delivery.md")
         self.assertIn("作者字段", text)
         self.assertIn("作者栏 ≠ 来源标签", text)
         self.assertIn("双标", text)
@@ -428,6 +428,7 @@ class AttributionAndFetch(unittest.TestCase):
 class ReviewInteract(unittest.TestCase):
     def test_advanced_review_eight_sections(self) -> None:
         text = read("06_review/advanced/review.md")
+        delivery = read("06_review/base/peer-review/references/comment-delivery.md")
         envelope = read("06_review/base/peer-review/references/review-envelope.md")
         for h in (
             "1. Title",
@@ -441,8 +442,8 @@ class ReviewInteract(unittest.TestCase):
         ):
             self.assertIn(h, envelope)
         self.assertIn("Major Issues", envelope)
-        self.assertIn("用户决定", text)
-        self.assertIn("词或句", text)
+        self.assertIn("用户决定", delivery)
+        self.assertIn("词或句", delivery)
         self.assertNotIn("mode-2-prereview.md", text)
 
     def test_00_05_06_interact_rules(self) -> None:
@@ -1148,4 +1149,3 @@ class ReviewerResponseEntryRouting(unittest.TestCase):
                         continue
                     bad.append(f"{path.relative_to(ROOT).as_posix()}:{i}: {line.strip()}")
         self.assertEqual(bad, [], msg="reviewer response routed to 06 alone:\n" + "\n".join(bad))
-
