@@ -13,6 +13,10 @@
 
 Use this file to map every reviewer concern to a concrete response action.
 
+Canonical action codes and the purpose → action mapping are SSOT in
+`07_response/base/revise/references/comment-purpose.md` (Step 6, incl. its legacy-alias table).
+This file keeps the operational action labels, tracker fields, work status, readiness, and risk.
+
 ## Action labels
 
 | Action label | Meaning | Use when |

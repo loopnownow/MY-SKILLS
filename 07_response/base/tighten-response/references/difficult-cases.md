@@ -28,15 +28,8 @@ Strategy:
 4. Soften the claim or add a limitation.
 5. Avoid time, budget, convenience, or ability excuses.
 
-Template:
-
-```text
-We agree that [experiment] would provide an additional test of [claim]. However, the central
-conclusion of the present study is based on [existing evidence], and the requested experiment
-would require [new system/cohort/longitudinal design] beyond the scope of this revision.
-To avoid overstatement, we have revised [location] to acknowledge this limitation and now state
-that [revised text or placeholder].
-```
+Wording: `07_response/advanced/references/decline-templates.md` (3-constraint templates) and
+`07_response/advanced/references/reply-patterns.md` (generic out-of-scope template).
 
 ## Reviewer factual error
 
@@ -51,13 +44,7 @@ Strategy:
 5. Make or propose a small wording, placement, signposting, legend, or cross-reference improvement.
 6. Cite the revised manuscript location or use a visible placeholder when the author has not supplied it.
 
-Template:
-
-```text
-We appreciate the reviewer raising this point. We agree that the original presentation did not
-make [specific point] sufficiently clear. We have therefore revised [location] to state that
-[revised text or faithful summary].
-```
+Wording: `07_response/advanced/references/reply-patterns.md` (misunderstanding / factual-error pattern).
 
 ## Conflicting reviewer requests
 
