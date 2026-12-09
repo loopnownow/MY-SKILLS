@@ -1,0 +1,81 @@
+---
+name: comment-purpose
+description: >
+  Purpose-first classification SSOT for reviewer comments. One atomic comment →
+  one purpose (REVISE / DISCUSS / SUPPLEMENT / PROVIDE) plus orthogonal premise
+  and landing axes, then a canonical action code. Supersedes the classification
+  blocks in action-mapping.md and comment-taxonomy.md.
+owner: "07_response/base/revise/MODULE.md"
+---
+
+# Comment purpose (目的分类 SSOT)
+
+Use this file **first**, before `action-mapping.md` and before drafting prose. A
+comment's purpose drives the whole response path; severity/domain only rank and
+route it.
+
+## Step 1 — Atomize
+
+Split each reviewer/editor comment into atomic items (`R1-1a`, `R1-1b`, …). One
+comment that asks "clarify X and validate Y" is two items with two purposes. One
+item → one purpose → one action code → one reply row.
+
+## Step 2 — Judge purpose (主轴)
+
+| Purpose | 审稿人要你做什么 | Sub-types | Typical trigger |
+|---|---|---|---|
+| `REVISE` 修改 | 改已有内容，不质疑证据链 | wording/presentation · citation · reporting-guideline · **correct-error** | "clarify/rephrase", "cite", "add the p/CI", "follow STROBE", "legend unclear", "X is wrong" |
+| `DISCUSS` 讨论 | 澄清 / 辩护 / 质疑新意与定位 | clarify-QA · justify · novelty/positioning | "why", "claim X but", "could be explained by", "novelty limited", "I disagree" |
+| `SUPPLEMENT` 补充证据 | 要更多证据支撑某 claim | **3a existing-data** · **3b new-experiment** | "add sensitivity/subgroup", "show AUC", "validate in cohort", "animal/primary cells", "knockdown" |
+| `PROVIDE` 提供/登记 | 交付物 / 透明度声明，非改稿非补实验 | data/code/materials · accession · ethics/consent · declarations | "provide accession/data/code", "ethics number", "raw images", "availability statement", "COI" |
+
+`correct-error` (审稿人抓到一个事实/数字/图表错误) is a REVISE subtype but uses
+the admit-then-correct posture, not the polish posture.
+
+## Step 3 — Judge premise (前提, orthogonal)
+
+Layered over any purpose; do not make it a 5th purpose.
+
+| Premise | Handling |
+|---|---|
+| correct 正确 | accept / concede (normal path for the purpose) |
+| misread 误读 (missed existing text) | CLARIFY + revise wording/placement so it is visible; never write "you missed it" |
+| factual-error 事实错误 | polite correction with the source (table/data/guideline) + still improve wording if possible |
+
+## Step 4 — Judge landing (落点, orthogonal)
+
+| Landing | Meaning |
+|---|---|
+| 改稿 + TC | the response requires a manuscript change (Track Changes), quoted verbatim in the letter |
+| 只回信 | the answer lives only in the letter; no manuscript edit (common for clarify-QA) |
+
+Never invent a "we have revised…" sentence when the landing is 只回信.
+
+## Step 5 — Secondary axes (rank + route)
+
+- **severity**: minor / major / blocking / unclear — sets priority; blocking items must not get a confident draft.
+- **domain** (8 categories, routing only): method / statistics / interpretation / data-code-materials / citation / scope-feasibility / ethics / presentation — routes to 02 stats-figures / 03 literature / 05 prose per the ownership contract.
+
+## Step 6 — Purpose → canonical action code
+
+Reconciles the two divergent lists in `action-mapping.md` and
+`comment-taxonomy.md`; those files should point here, not keep their own.
+
+| Purpose (× sub) | Action code | Response shape |
+|---|---|---|
+| REVISE (wording/present/citation) | ACCEPT_TEXT / ACCEPT_FIGURE / ADD_CITATION | "We have revised … (p X, lines …)" + verbatim quote |
+| REVISE (correct-error) | ACCEPT_TEXT (admit-then-correct posture) | thank → state what was wrong → corrected value → location |
+| DISCUSS (clarify-QA) | CLARIFY | answer directly; landing 只回信 unless wording needs fixing |
+| DISCUSS (justify) | SOFTEN_CLAIM / CLARIFY / DISAGREE_WITH_REASON | calibrate verb + quote new sentence + location |
+| DISCUSS (novelty/positioning) | DISAGREE_WITH_REASON or SOFTEN_CLAIM | may route to resubmission gate, not ordinary revision |
+| SUPPLEMENT (3a existing-data) | ADD_RESULT / ACCEPT_ANALYSIS | report/rerun from existing data; route 02 |
+| SUPPLEMENT (3b new-experiment, doable) | NEW_EXPERIMENT → AUTHOR_INPUT_NEEDED | plan (P0–P3) only; not in final letter until user_confirmed_result |
+| SUPPLEMENT (3b new-experiment, decline) | DECLINE_EXPERIMENT | four-beat + soften claim + limitation verbatim → `no-new-experiment.md` |
+| PROVIDE | PROVIDE / AUTHOR_INPUT_NEEDED | register/deposit/state; blocking if not supplied |
+| any (ethics/compliance/integrity) | BLOCKING | request exact facts; do not draft around missing compliance |
+
+## Pointers
+
+- Action-code table detail: `action-mapping.md` (kept as the code reference; classification stays here).
+- Decline path: `no-new-experiment.md`; decline wording: `07_response/advanced/references/decline-templates.md`.
+- Voice / opener / micro-habits: `07_response/advanced/response.md` (SSOT).

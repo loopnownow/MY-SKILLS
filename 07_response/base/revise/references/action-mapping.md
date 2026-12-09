@@ -1,5 +1,7 @@
 # Comment classification → action → location
 
+Classification SSOT: `comment-purpose.md` (use it first). This file keeps the action-code table only.
+
 ## Classify each comment
 - **Severity**: major (affects validity/conclusions) vs minor (clarity/presentation).
 - **Type**: analysis/method · result/interpretation · claim/overreach · reference ·
