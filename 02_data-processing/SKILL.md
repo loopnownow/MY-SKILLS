@@ -3,9 +3,11 @@ name: medical-data-processing
 description: >
  Advanced data-processing and analysis top layer: raw clinical/imaging/picture/fMRI to analysis-ready,
  then valid statistics, prediction, survival, diagnostic accuracy, and publication figures.
- Triggers: Excel/CSV clean, DICOM/NIfTI, radiomics prep, extraction, coding, leakage checks,
- stats, AUC, DeLong, DCA, KM, calc-sample-size, plot-figures, draw-flowchart.
- Capability bodies for 02 fine ids live in 02_data-processing/base/.
+ Base contracts for 02 fine ids live in 02_data-processing/base/; house pipeline rules in
+ 02_data-processing/advanced/.
+ Triggers: Excel/CSV 清洗, DICOM/NIfTI, radiomics prep, 特征提取, 编码/coding, leakage/泄漏,
+ stats/统计, AUC, DeLong, 校准/calibration, DCA, KM/Cox, 样本量/calc-sample-size, 出图/plot-figures,
+ 流程图/draw-flowchart, VAL_MODE.
  Literature -> 03. Writing -> 05. Review -> 06. Response -> 07.
 ---
 

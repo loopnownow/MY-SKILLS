@@ -1,7 +1,10 @@
 ---
 name: "clinical-translation"
 domain: "03_research"
-description: Clinical translation, reader studies, and prospective/real-world validation plans.
+description: >
+  Clinical translation, reader studies, and prospective/real-world validation plans.
+  Triggers: 转化, clinical translation, reader study, 读者研究, 临床转化, 前瞻性验证, PACS/RIS,
+  deployment readiness. Retrospective AUC is not clinical readiness. Stats -> 02_data-processing.
 owner: "03_research/base/clinical-translation/MODULE.md"
 ---
 
