@@ -78,6 +78,7 @@ Principles extracted from cross-package research (not a fine id; rule reference 
 
 | File | Open when |
 |---|---|
+| [`references/comment-delivery.md`](references/comment-delivery.md) | Writing or handing off Word comments: author field, source prefix / dual tag, conflict escalation, localization, condensed findings → comments (§0–§0.2) |
 | `references/manuscript-quality.md` | What "quality" means in an other-paper review report |
 | `references/journal-review-form.md` | The journal supplies a review form, severity tiers are expected, or a contested claim needs the Claim / Challenge / Recommendation schema |
 | `references/object-criteria.md` | The object is a grant, a thesis, or another peer manuscript, and the criterion set or the anonymity red line is needed |
