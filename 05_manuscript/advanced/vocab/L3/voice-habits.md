@@ -12,7 +12,7 @@ These already live in MY-SKILLS and **must not** be flipped by Lab-STE defaults:
 - Split names use **set** (`training` / `test` / `validation set`), never rewrite set→group (`voice-portrait.md`).
 - Short sentences, inside continuous paragraphs (`voice-portrait.md`).
 - Track Changes: Aitee owns; Lee marks/comments only.
-- Do not overwrite corresponding-author / funding / ethics defaults on an existing `.docx` (`06_review/advanced/word-edit.md`).
+- Do not overwrite corresponding-author / funding / ethics defaults on an existing `.docx` (`06_review/base/word-edit.md`).
 - Hard ban table and process/placeholder bans stay in `05_manuscript/base/vocab/L1/ban-phrases.md` (source of truth for English ban words).
 
 #### Chinese manuscript-comment (稿面批注) five slots → 06

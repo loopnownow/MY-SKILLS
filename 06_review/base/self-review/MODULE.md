@@ -34,6 +34,6 @@ Contract only: this pack states scope, bans, and pointers. The generic review en
    naming, executable inclusion, statistics as reported, reproducibility, format nits).
 3. Output Blocking / Major / Minor with a concrete fix each.
 4. Do not invent rescue experiments. Prose rewrite → `write-paper`.
-5. For number fidelity vs primary tables → [paper-claim-audit.md](references/paper-claim-audit.md). After first full draft, prefer a fresh session with manuscript + library full text + verified Evidence Pack; also check citation support, association-vs-causation, and missing counterexamples (`06_review/advanced/review-isolation.md` § Post-draft independent audit).
+5. For number fidelity vs primary tables → [paper-claim-audit.md](references/paper-claim-audit.md). After first full draft, prefer a fresh session with manuscript + library full text + verified Evidence Pack; also check citation support, association-vs-causation, and missing counterexamples (`06_review/base/review-isolation.md` § Post-draft independent audit).
 
 Numeric compressibility audit against `{lib_root}\lab-ref-ranges`: [lab-ref-audit.md](references/lab-ref-audit.md).

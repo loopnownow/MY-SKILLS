@@ -112,9 +112,9 @@ Route / load order: `route.md`. Do not harvest or move rule bodies into the glos
 
 - Ownership: see `00_orchestrator/references/ownership-contract.md`. When 06 marks a decidable fix, apply Track Changes here.
 - Revise at **word or sentence** unit. Never rewrite a whole paragraph to satisfy one comment.
-- Do **not** change Word format on an existing `.docx`. If a sentence differs from the last agent wording, ask the user; do not restore the old sentence. HTML / PDF / scripts are out of scope (`06_review/advanced/word-edit.md`).
+- Do **not** change Word format on an existing `.docx`. If a sentence differs from the last agent wording, ask the user; do not restore the old sentence. HTML / PDF / scripts are out of scope (`06_review/base/word-edit.md`).
 - After a 05/06 Word pass, append the project `ref/manuscript-revision.md`. Do not re-polish logged sections.
-- After comment-based revisions are finished, mark each addressed comment with Word's Resolve / 解决 mark; do not delete the comment. Unaddressed or pending (`待裁断`) comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/advanced/word-edit.md`).
+- After comment-based revisions are finished, mark each addressed comment with Word's Resolve / 解决 mark; do not delete the comment. Unaddressed or pending (`待裁断`) comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/base/word-edit.md`).
 - Project `ref/` subfolders: follow `00_orchestrator/references/project-ref-layout.md` (keep manuscript-revision + settings.ini at root).
 - Word comments: author = executing seat name, never yellow. Tag source (`[advanced]`, `[advanced:de-AI]`, …). Author **A** is the owner only.
 - Fine id advice vs lab rules: put conflict + before/after sentence in the comment; **user decides** before applying.

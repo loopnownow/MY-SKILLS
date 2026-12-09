@@ -850,7 +850,7 @@ class WordTrackChangesOwnership(unittest.TestCase):
     FILES = (
         "06_review/SKILL.md",
         "06_review/advanced/review.md",
-        "06_review/advanced/word-edit.md",
+        "06_review/base/word-edit.md",
         "07_response/advanced/response.md",
         "07_response/SKILL.md",
         "06_review/qc/cross-manuscript-qc.md",

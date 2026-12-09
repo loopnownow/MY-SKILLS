@@ -15,7 +15,7 @@ trigger is documentation only; not independently discoverable.
 
 Mechanical tooling for the rule in MY-RULES `My rule.md` §3 交付落点,
 `{RULES}\projects\manuscript-docx.md` (稿件硬闸), and
-`06_review/advanced/word-edit.md`: **every `.docx` edit lands under Track Changes with the executing seat's
+`06_review/base/word-edit.md`: **every `.docx` edit lands under Track Changes with the executing seat's
 author name; word/sentence grain; never a silent overwrite.** This pack proves that rule was followed. Author `A` is the owner only.
 Contract only: the invariant plus the unpack / validate / pack commands; every text decision belongs to `05_manuscript/advanced/`, `06_review/advanced/`, or `07_response/advanced/`.
 
@@ -110,11 +110,11 @@ A revision round is not one file.
 4. Do not restyle. Fonts, spacing, margins and table geometry change only when the owner names them
    this turn.
 5. No new files to hold an intermediate — unpack into a `{DEL}` scratch directory and remove it.
-6. After revisions that address comments are finished, mark each addressed comment with Word's Resolve / 解决 mark. Do not delete the comment on the tracked file. Unaddressed or pending (`待裁断`) comments stay unresolved. This is a comment state, not Accept/Reject of `w:ins` / `w:del`. Workflow → `06_review/advanced/word-edit.md`.
+6. After revisions that address comments are finished, mark each addressed comment with Word's Resolve / 解决 mark. Do not delete the comment on the tracked file. Unaddressed or pending (`待裁断`) comments stay unresolved. This is a comment state, not Accept/Reject of `w:ins` / `w:del`. Workflow → `06_review/base/word-edit.md`.
 
 ## Handoffs
 
-- What to change and how to phrase it → `06_review/advanced/word-edit.md`,
+- What to change and how to phrase it → `06_review/base/word-edit.md`,
   `06_review/advanced/review.md`
 - Response letters → `07_response/base/revise/`
 - Formatting contract → `05_manuscript/advanced/Aitor-format.md`

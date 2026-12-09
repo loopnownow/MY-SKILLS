@@ -37,7 +37,7 @@ Use the `00` close rules. `pipeline.stage: done` when this run's file is in plac
 ## Output
 
 Overwrite the current manuscript in place (当前稿，按 `{RULES}/project-ref-layout`; or a polished copy after an archive pass).
-After a 05/06 Word pass, append `ref/manuscript-revision.md` (`06_review/advanced/word-edit.md`). Do not re-polish logged sections.
+After a 05/06 Word pass, append `ref/manuscript-revision.md` (`06_review/base/word-edit.md`). Do not re-polish logged sections.
 
 ## Project `ref/` layout
 

@@ -11,7 +11,7 @@
 | Local pre-submit + intro scorecard | `05_manuscript/qc/manuscript-local-qc.md` |
 | Cross-manuscript / sister-paper QC | `06_review/qc/cross-manuscript-qc.md` |
 
-Lee (06) annotates by default; does not own manuscript body TC (`word-edit.md`).
+Lee (06) annotates by default; does not own manuscript body TC (`base/word-edit.md`).
 
 ## R&R / re-review
 
