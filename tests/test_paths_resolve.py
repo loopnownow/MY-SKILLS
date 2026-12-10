@@ -61,16 +61,31 @@ ALLOW_MISSING.add(r"{doc_root}\templates\EXTRACT-LOG.md")  # optional write targ
 ALLOW_MISSING.add("{doc_root}\\harvest\\rounds\\")
 
 ALIASES = facility_aliases()
-ALIAS_TOKEN = re.compile(r"\{([a-z0-9_]+)\}([^\s`]*)")
+ALIAS_TOKEN = re.compile(r"\{([A-Za-z0-9_]+)\}([^`]*)")
 
 
 def _raw_aliases() -> dict:
-    """`lab-paths.yaml` verbatim — the live-disk targets, never the CI mock."""
+    """RULES `paths.yaml` verbatim — the live-disk targets, never the CI mock."""
     return lab_aliases()
 
 
 def _slash(value: str) -> str:
     return value.replace(chr(92), "/")
+
+
+def _rest_path(raw: str) -> str:
+    """Path part of a `{alias}...` token; later words are CLI arguments.
+
+    `My rule.md` is the one alias-relative path with a space, so keep that pair;
+    every other whitespace ends the path.
+    """
+    stripped = raw.strip()
+    if stripped.startswith(("&&", "|")):
+        return ""
+    parts = stripped.split()
+    if len(parts) >= 2 and parts[0].endswith(("\\My", "/My")) and parts[1] == "rule.md":
+        return parts[0] + " " + parts[1]
+    return parts[0] if parts else ""
 
 
 def _alias_problems(rel: str, tok: str) -> list[str]:
@@ -80,8 +95,12 @@ def _alias_problems(rel: str, tok: str) -> list[str]:
         if key not in ALIASES:
             continue
         root = Path(_slash(str(ALIASES[key])))
-        rest = _slash(match.group(2)).lstrip("/")
+        rest = _slash(_rest_path(match.group(2))).lstrip("/")
         if not rest or re.search(r"[<>*?\[\]{}]", rest):
+            continue
+        # `{DEL}` is a park: its contents may already be gone, so a citation
+        # there is not a live path this gate should require.
+        if key == "DEL":
             continue
         # Placeholders, not paths: "…" continuations and XX year/version slots.
         if "…" in rest or re.search(r"X{2,}", rest):
@@ -471,6 +490,9 @@ def _facility_cites_not_covered() -> list[str]:
                 key, rest = alias.group(1), alias.group(2)
                 if key not in real:
                     continue
+                # Trash is a park, not a live target: no skeleton entry needed.
+                if key == "DEL":
+                    continue
                 # ALLOW_MISSING cites are skipped by the gate itself, with cause
                 # recorded above; they are not pointers and cannot be materialized.
                 if "{" + key + "}" + rest in ALLOW_MISSING:
@@ -479,7 +501,7 @@ def _facility_cites_not_covered() -> list[str]:
                 if split is None:
                     continue
                 name, sub = split
-                raw = rest.replace("\\", "/").lstrip("/")
+                raw = _rest_path(rest).replace("\\", "/").lstrip("/")
                 if (
                     not raw
                     or re.search(r"[<>*?\[\]{}]", raw)

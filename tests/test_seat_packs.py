@@ -253,7 +253,7 @@ class ArchitectureSsot(unittest.TestCase):
 
     def test_readme_keeps_lab_homes(self) -> None:
         readme = read("README.md")
-        self.assertIn("{code_root}", readme)
+        self.assertIn("{CODES}", readme)
         self.assertIn("lab", readme.lower())
         self.assertIn("{doc_root}", readme)
         text = read("README.md")
@@ -672,10 +672,11 @@ class RuleLanding(unittest.TestCase):
     def test_workspace_layout_points_at_rules(self) -> None:
         self.assertFalse((ROOT / "02_data-processing/advanced/workspace.md").is_file())
         skill = t("02_data-processing/SKILL.md")
-        self.assertIn("{RULES}/workspace-layout.md", skill)
+        self.assertIn("{RULES}\\core\\workspace-layout.md", skill)
         self.assertNotIn("advanced/workspace.md", skill)
         sd = t("00_orchestrator/references/standing-delivery.md")
-        self.assertIn("{RULES}/workspace-layout.md", sd)
+        self.assertIn("{RULES}\\core\\workspace-layout.md", sd)
+        self.assertIn("{RULES}\\My rule.md", sd)
         self.assertNotIn("`{WORK_A}", sd)
         self.assertNotIn("`{WORK_B}", sd)
         self.assertNotIn("## A-class", sd)
@@ -971,7 +972,7 @@ HARVEST_SCRIPT_NAME = "harvest_write_phrases.py"
 
 
 def _harvest_script() -> Path | None:
-    """The counter lives in MY-CODES (t1521u P3-C); resolve {code_stats} from lab-paths."""
+    """The counter lives in MY-CODES (t1521u P3-C); resolve {CODES} from lab-paths."""
     root = codes_root()
     if root is None:
         return None
@@ -983,7 +984,7 @@ def _load_harvest():
     import importlib.util
 
     script = require_resolved(
-        _harvest_script(), "MY-CODES tools/vocab-harvest/harvest_write_phrases.py ({code_stats})"
+        _harvest_script(), "MY-CODES tools/vocab-harvest/harvest_write_phrases.py ({CODES})"
     )
     spec = importlib.util.spec_from_file_location("harvest_under_test", script)
     module = importlib.util.module_from_spec(spec)
@@ -1020,7 +1021,7 @@ class AdvancedL2PhraseTable(unittest.TestCase):
             ADVANCED_VOCAB / "README.md").read_text(encoding="utf-8")
         self.assertIn(HARVEST_SCRIPT_NAME, cited)
         script = require_resolved(
-            _harvest_script(), "MY-CODES tools/vocab-harvest/harvest_write_phrases.py ({code_stats})"
+            _harvest_script(), "MY-CODES tools/vocab-harvest/harvest_write_phrases.py ({CODES})"
         )
         source = script.read_text(encoding="utf-8")
         imports = {

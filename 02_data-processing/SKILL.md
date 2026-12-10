@@ -36,7 +36,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 |---|---|
 | Route / which advanced file | `route.md` |
 | Handoff (raw->analysis-ready; then results) | `handoff.md` |
-| Lab workspace (folder names, `exc`, false-classification) | `{RULES}/workspace-layout.md` |
+| Lab workspace (folder names, `exc`, false-classification) | `{RULES}\core\workspace-layout.md` |
 | Clinical / HIS / pathology extraction | `advanced/extract.md` |
 | Soft-coding / dry-run / complexity ladder | `advanced/coding.md` |
 | Deep code QC standards (00 / G-CODE) | `qc/coding-qc.md` |

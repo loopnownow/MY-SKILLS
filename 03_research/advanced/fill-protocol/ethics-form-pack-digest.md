@@ -7,7 +7,7 @@
 
 | Role | Path |
 |---|---|
-| Durable original | a retired harvest-sources park under `{del_root}` |
+| Durable original | a retired harvest-sources park under `{DEL}` |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\study-design\fill-protocol\`~~ |
 | Blank templates | `{doc_root}\templates\ethics-blank\` |
 | Filled/PHI | `{doc_ethics}\`（批准件 `approvals\`、提取物 `extract\`；`_DataBase` 侧不留伦理夹）— **never GitHub** |

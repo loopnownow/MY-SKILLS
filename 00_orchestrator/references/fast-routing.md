@@ -3,7 +3,7 @@
 Chinese trigger aliases are kept so owner utterances still match; English is the primary label.
 
 - grill-me / grill-with-docs / 盘问 / 烤透需求 / 需求盘问 → MY-RULES `My rule.md` §2.1 (grilling; not a 00 grilling skill)
-- Excel / 批处理 → `02_data-processing` (batch processing; tables). Project folder layout → `{RULES}/workspace-layout.md`
+- Excel / 批处理 → `02_data-processing` (batch processing; tables). Project folder layout → `{RULES}\core\workspace-layout.md`
 - Soft coding / 软编码 / dry-run / coding principles → `02_data-processing` (`02_data-processing/advanced/coding.md`)
 - Ethics application form / 伦理申请表 → Bai seats `03_research/base/fill-protocol` (path stays under 03; do not hand form-fill to Victor)
 - **`{doc_root}` library** lookup / search / inventory / locate approval letters or historical drafts → Victor (`03_research/advanced/docs-db.md`; Aitor routes only)
@@ -17,5 +17,5 @@ Chinese trigger aliases are kept so owner utterances still match; English is the
 - Writing / 写作 / polish / 润色 / Introduction / Discussion / de-AI → `05_manuscript`
 - 预审 / 审稿 → `06_review` (pre-review / review)
 - **回复审稿人** → `07_response` (reply to reviewers)
-- Skill evolution / 技能迭代 / chat tidy / benefit review → `00_orchestrator/references/skill-evolution.md` (propose-only; one-line policy in Rules `{RULES}\skills.md`)
+- Skill evolution / 技能迭代 / chat tidy / benefit review → `00_orchestrator/references/skill-evolution.md` (propose-only; one-line policy in Rules `{RULES}\core\skills.md`)
 - 质控 / QC / 只做质控 / 跑QC → `00_orchestrator/workflows/qc-only.md` (qc-only detect pack; comments only; not 05 write/polish; not 06 pre-review/review)

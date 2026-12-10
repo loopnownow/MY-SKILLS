@@ -56,7 +56,7 @@ Look in the working project folder. Echo one lock line when the artifact is clea
 |---|---|
 | `settings.ini` | lab project; 02, not a new scaffold |
 | `*-results.html` | numbers exist; may enter `sci-manuscript` |
-| 当前稿（按 `{RULES}/project-ref-layout`） | writing underway; 05, then maybe 06 |
+| 当前稿（按 `{RULES}\projects\project-ref-layout.md`） | writing underway; 05, then maybe 06 |
 | reviewer letter / reviewer comments | `06_review` (review) or `07_response` (response letter) |
 | imaging / ROI / features, no HTML | `statistics` unless the user says otherwise |
 | `ref/project-state.yaml` | read `pipeline.stage` and `qc`; do not re-init |
@@ -97,7 +97,7 @@ SOPs in `workflows/` (ask which on "full-pipeline" / N1 unless directory detecti
 |---|---|---|
 | 02 (data) | analysis-ready table / aligned IDs | 02 (stats) |
 | 02 (stats) | one `*-results.html` per endpoint (analysis mode + required fields: `02_data-processing/base/stats-analysis/references/analysis-workflow.md`) | 05 (numbers **only** from HTML; do not invent missing fields) |
-| 05 | 当前稿（按 `{RULES}/project-ref-layout`） | 06 |
+| 05 | 当前稿（按 `{RULES}\projects\project-ref-layout.md`） | 06 |
 | 06 | pre-review / re-review; inventable items = questions | user, then 05 for sentences |
 | 07 | response letter / resolution status | user, then 05 for sentences |
 | 00 | `ref/project-state.yaml` + last `handoff.yaml` | every later node |
@@ -117,8 +117,8 @@ After each node, verify the expected output **file exists and is non-empty**. Mi
 | G0 | every run |
 | G-PHI | before 02 tables / extraction |
 | G-STATS | after `*-results.html` |
-| G-FACT | after 02 HTML; again after the current manuscript (当前稿，按 `{RULES}/project-ref-layout`); before 06 if numbers cited |
-| G-05 | after the current manuscript (当前稿，按 `{RULES}/project-ref-layout`) |
+| G-FACT | after 02 HTML; again after the current manuscript (当前稿，按 `{RULES}\projects\project-ref-layout.md`); before 06 if numbers cited |
+| G-05 | after the current manuscript (当前稿，按 `{RULES}\projects\project-ref-layout.md`) |
 | G-06 | after pre-review / re-review (not response; response → 07) |
 | G-07 | after the response letter (entry 07); qc standards in `07_response/qc/` |
 | G-LIT | verify-refs before 05 done and inside 06; on fail |
@@ -146,6 +146,6 @@ Triggers 「这个研究还能做什么」 (what else can this study do) and pee
 
 **00 owns runtime decisions only:** schedule / route / pointers / flow order / QC. Domain knowledge stays in `02`-`07` (harvest for evolution). **Boundaries:** grilling policy → MY-RULES `My rule.md` §2.1 (grilling); visualization → `02_data-processing/advanced/visualization/`.
 
-**Lab SSOT:** [`references/lab-paths.yaml`](references/lab-paths.yaml). Do not vendor `MY-CODES\tools` or `{doc_root}` into this repo. Env: prefer `STATS_ROOT`. Do not recreate retired code-shell or script-root environment variables. Before adding to `00`: **runtime decision vs domain knowledge?**
+**Lab SSOT:** `{RULES}\paths.yaml` (this repo keeps only a pointer page, `references/lab-paths.yaml`). Do not vendor `MY-CODES\tools` or `{doc_root}` into this repo. Env: prefer `STATS_ROOT`. Do not recreate retired code-shell or script-root environment variables. Before adding to `00`: **runtime decision vs domain knowledge?**
 
 Do not create a top-level skill for a disease, package, manuscript section, statistical test, metric, or imaging modality. Load selected `SKILL.md` then only required files. Fine ids: [`registry.yaml`](registry.yaml) — **this-run pick first**. 00 does not write prose, invent numbers, click submission, or absorb harvest implementation.

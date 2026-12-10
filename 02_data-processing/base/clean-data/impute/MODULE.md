@@ -13,9 +13,9 @@ trigger is documentation only; not independently discoverable.
 
 # Group-stratified missing-value imputation
 
-Thin contract for clean-data `impute/` (nested under `clean-data`): when to impute, which method class, and the iron rules. The house working method and the revision authority live in `02_data-processing/advanced/`; the engines live in `{code_stats}` and are not copied into the skill tree.
+Thin contract for clean-data `impute/` (nested under `clean-data`): when to impute, which method class, and the iron rules. The house working method and the revision authority live in `02_data-processing/advanced/`; the engines live in `{CODES}` and are not copied into the skill tree.
 
-**Prose SSOT — the analysis code lives in `stats-analysis`.** This pack says when to impute, which method, and what to check; `{code_stats}` runs it:
+**Prose SSOT — the analysis code lives in `stats-analysis`.** This pack says when to impute, which method, and what to check; `{CODES}` runs it:
 
 ```text
 {code_model_validation}\impute_excel.py   # CLI: backup, per-sheet run, impute_qc

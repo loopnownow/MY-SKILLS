@@ -209,7 +209,7 @@ wrong band-pass, data-driven seeds, missing TIV, a voxel threshold other than
 0.001, cluster FWE other than 0.05, a pooled FDR family, or an EPI-template
 normalization.
 
-ANTsPy (`antspyx`) is declared in the `imaging` optional-dependencies extra of `pyproject.toml`. Install that extra in the imaging environment and record the version actually used. Entry points live in `{code_preprocess_imaging}` (the fmri subfolder is `{code_preprocess_fmri}`). `{code_preprocess_t1vbm}` still holds remaining CAT12 XML helpers; the MATLAB `.m` scripts are parked under `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u`.
+ANTsPy (`antspyx`) is declared in the `imaging` optional-dependencies extra of `pyproject.toml`. Install that extra in the imaging environment and record the version actually used. Entry points live in `{code_preprocess_imaging}` (the fmri subfolder is `{code_preprocess_fmri}`). `{CODES}\tools\preprocess-imaging\t1vbm` still holds remaining CAT12 XML helpers; the MATLAB `.m` scripts are parked under `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u`.
 Reusable algorithms live in `{code_modules_imaging}`, never in a second
 `modules` root. Import convention: `PYTHONPATH=<repo root>`.
 
@@ -217,7 +217,7 @@ Reusable algorithms live in `{code_modules_imaging}`, never in a second
 
 Eighteen legacy `.m` files (two under `fmri/`, sixteen under `t1vbm/`) are mapped function by function in `modules.imaging.matlab_map`, with Python targets in `{code_modules_imaging}`. Those scripts have been parked in `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u` and are no longer in the checkout. They are **not the execution engine**. The Python entry implements the chain and records ANTsPy as the segmentation/normalization backend. The parked `run_preprocess` and `parallel_preprocess` scripts still carry hard-coded paths and study values; do not copy those values into the Python config.
 
-This park folder is H3 while those live pointers remain (`{RULES}\core\workspace-layout.md` §5, this file, and `{code_root}\modules\imaging\matlab_map.py`). Do not move or auto-empty it until the pointers are rewritten. Do not vendor the `.m` tree back into skills or MY-CODES. MATLAB outside this park (including or-codes) and the remaining t1vbm Python helpers were not moved with the `.m` scripts.
+This park folder is H3 while those live pointers remain (`{RULES}\core\workspace-layout.md` §5, this file, and `{CODES}\modules\imaging\matlab_map.py`). Do not move or auto-empty it until the pointers are rewritten. Do not vendor the `.m` tree back into skills or MY-CODES. MATLAB outside this park (including or-codes) and the remaining t1vbm Python helpers were not moved with the `.m` scripts.
 
 ## QC checklist
 

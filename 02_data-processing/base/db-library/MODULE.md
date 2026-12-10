@@ -15,7 +15,7 @@ trigger is documentation only; not independently discoverable.
 Contract only for db-library: scope, phases, bans, verification, and pointers. Recipes live in
 [references/merge-tables.md](references/merge-tables.md)（散表归并）、[references/build-db.md](references/build-db.md)（建库）、
 [references/single-lab-db.md](references/single-lab-db.md)（单库化与 core-6t）、[references/db-fix.md](references/db-fix.md)（库内修库）、[references/load-pipeline.md](references/load-pipeline.md)（契约驱动建库）、[references/precheck.md](references/precheck.md)（建库前自查）、[references/leaf-and-align.md](references/leaf-and-align.md)（叶内五件套与化验对齐）。
-Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）；build contract in `{RULES}\db-build-contract.md` — do not restate them here.
+Path / ledger / gate rules live in `{RULES}\zones\zone-database.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）；build contract in `{RULES}\database\db-build-contract.md` — do not restate them here.
 
 ## Scope
 
@@ -42,7 +42,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 
 ## 契约驱动建库（与 P0–P5 并列）
 
-与上面「P0–P5 批量合并」并列，不合并：那是一批表进一个库，这是从零建标准库。硬约束只在 `{RULES}\db-build-contract.md`，判据见 `{RULES}\db-gates.md` D93–D99（尚未机器化 / report-only）。
+与上面「P0–P5 批量合并」并列，不合并：那是一批表进一个库，这是从零建标准库。硬约束只在 `{RULES}\database\db-build-contract.md`，判据见 `{RULES}\database\db-gates.md` D93–D99（尚未机器化 / report-only）。
 
 | 阶段 | 产物 | 卡口 |
 |---|---|---|
@@ -54,7 +54,7 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 | 5 回填 | 按列组八组顺序，每格写 `src_id` + `src_row` | dry-run 计数 → 审 → apply |
 | 6 收口 | `fix_sha` + `gates` 全绿 | D96 计数守恒（尚未机器化） |
 
-详细步骤见 `references/load-pipeline.md`。目录契约见 `{RULES}\db-build-contract.md` 契 10。
+详细步骤见 `references/load-pipeline.md`。目录契约见 `{RULES}\database\db-build-contract.md` 契 10。
 
 ## 门禁（verify_db / 单库化 / 目录说明 QC）
 
@@ -83,12 +83,12 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 
 下列做法按现行 db5t 书写（家族库不留 dict；子库 `clin` / `_modules_<mod>` / `qc` 等，空席不垫）。不得用精简登记册或 blob 库骨架替换现行骨架；冻结旧库 core-6t 只读对账，不按旧骨架新建。
 
-- **`skipped` 只用于体积闸或空表**：入库状态（5t 记在 `src` 或入库台账；冻结旧库若仍见 `doc.status` 同此执行）标 `skipped`，仅当该表因体积闸（例如 >2 MiB）或空表不入 blob，且必须在 note 写明判据与回溯口径。不得当作「暂不处理」的停放位（与 `{RULES}\skills.md` §6：skip 不是绕过）。
+- **`skipped` 只用于体积闸或空表**：入库状态（5t 记在 `src` 或入库台账；冻结旧库若仍见 `doc.status` 同此执行）标 `skipped`，仅当该表因体积闸（例如 >2 MiB）或空表不入 blob，且必须在 note 写明判据与回溯口径。不得当作「暂不处理」的停放位（与 `{RULES}\core\skills.md` §6：skip 不是绕过）。
 - **可追溯**：原件进归档后，路径不一定还能直接打开；要能落到「哪只档 + 档内哪个成员」。用归档旁路清单（`.files.txt`）的成员名与 `src.rel_path`（旧库兼容视图则对 `doc.rel_path`）的 basename 匹配率衡量。归档校验三态：成员逐字节与记录的 sha256 相等 / 大档不解码 / 同名歧义未指派则留空。成员名按「全名 → 后缀 → 唯一 basename」三级解析；同名多成员必判歧义并留空，不可猜。
 - **归档退役顺序固定**：先标依赖 → 再搬字节 → 同批改台账。反过来会留 dangling 指针，且「sha256 ok」会变成假绿。搬档前先按 archive 分组计数谁还指着它；有引用就先改状态，再搬。退役不是删除：整档进 `{DEL}`，保相对路径 + sha256 台账；内容指纹仍可证明「曾是什么」，只是字节不在 `__zip`。
 - **`archive-moved` 是状态不是新路径**：不要把 archive 字段改写成 `{DEL}` 绝对路径（违反「禁活指针指 `{DEL}`」）。体积账要写进说明与索引 note，否则下次巡检会把「缺档」当事故。退役前确认该档没有被库内 blob 依赖；清单文件必须跟档一起搬。同一批若既改索引又搬档，先把索引原件备份到批次夹并记 sha256。
 - **L2 内容去重**：文件级 sha256 只能抓同一字节，抓不到「同一张表存了两个文件」。内容级必须比表头归一 + 行哈希多重集。去重标记的空串按空值处理；`status='new'` 且尚未入库，不等于重复，也不等于已入库。同名不同 sha 可能是不同版本（保留），只有整表全等或真子集才记边。先用便宜签名（维度，不读单元格）分组，只在「签名相同且 sha 不同」的组里做完整 L2。名字信号（`copy/`、`old/`、副本后缀）只作候选，不是结论。`--apply` 只写去重边 + 说明，台账只追加不覆盖。去重是否做完，看指纹分组与重算的表级签名，不看库内自述字段。
-- **改库后必须重生成说明与预览**，否则页面数字是旧账。预览页口径与 `{RULES}\zone-database.md`「家族库 `_PHI`」一致。删行后必须 `VACUUM`，否则空闲页让库虚涨。空库不建假库：记一句后把空壳移 `{DEL}`，说明里留指针。
+- **改库后必须重生成说明与预览**，否则页面数字是旧账。预览页口径与 `{RULES}\zones\zone-database.md`「家族库 `_PHI`」一致。删行后必须 `VACUUM`，否则空闲页让库虚涨。空库不建假库：记一句后把空壳移 `{DEL}`，说明里留指针。
 - schema 门若是子集判据：必须先加允许的 schema 集合再删表，顺序反了整批红。改 schema 必须与门同批改。
 
 ## Bans
@@ -106,8 +106,8 @@ Path / ledger / gate rules live in `{RULES}\zone-database.md`（「家族桶落�
 - 不得为「每行都有唯一标识」硬塞 `person_id` / `entity`：无可靠个体键时宁可不建（置 NULL + 记理由）。
 - 出库归档原件须两份异盘；库内 blob 保留的明文 PHI 外发前必须再脱敏（假名 ≠ 已脱敏）。
 - 手工发现「台账 dst 不存在」时：先取证（回收站 → 本机冻结快照 → 全盘落点），问过主人再动；确认清除才写 `REVOKED-*.tsv`，不得静默恢复或删除。
-- 契约未齐不得建表、dict 无行不得 ALTER：见 `{RULES}\db-build-contract.md` 契 1、律 4。
-- 中文映射与换算系数不进 `dict` / `qc`：见 `{RULES}\db-build-contract.md` 律 1。
+- 契约未齐不得建表、dict 无行不得 ALTER：见 `{RULES}\database\db-build-contract.md` 契 1、律 4。
+- 中文映射与换算系数不进 `dict` / `qc`：见 `{RULES}\database\db-build-contract.md` 律 1。
 
 ## Failure modes（本轮实测）
 

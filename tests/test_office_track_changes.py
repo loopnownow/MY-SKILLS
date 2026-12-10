@@ -22,7 +22,7 @@ from tests.support import ROOT, codes_root, require_resolved
 
 
 def _resolve_office() -> Path | None:
-    """The office package lives in MY-CODES (t1521u P3-D); resolve {code_stats} or the sibling clone."""
+    """The office package lives in MY-CODES (t1521u P3-D); resolve {CODES} or the sibling clone."""
     root = codes_root()
     if root is None:
         return None
@@ -31,7 +31,7 @@ def _resolve_office() -> Path | None:
 
 
 OFFICE = require_resolved(
-    _resolve_office(), "MY-CODES tools/office ({code_stats})"
+    _resolve_office(), "MY-CODES tools/office ({CODES})"
 )
 
 try:

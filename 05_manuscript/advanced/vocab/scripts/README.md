@@ -4,7 +4,7 @@
 
 | 原位置 | 现位置 |
 |---|---|
-| `scripts/harvest_write_phrases.py`、`scripts/harvest_sections.py` | `{code_stats}\tools\vocab-harvest\` |
+| `scripts/harvest_write_phrases.py`、`scripts/harvest_sections.py` | `{CODES}\tools\vocab-harvest\` |
 
 环境变量（无 lab 默认，缺则 exit 1）：`GLOSSARY_ROOT`（`<GROK_ROOT>\_Library\glossary`，读 `banks\paras.jsonl`）、
 `SKILLS_ROOT`（MY-SKILLS checkout，读 `05_manuscript\base\vocab\L1\ban-terms.yaml`）。

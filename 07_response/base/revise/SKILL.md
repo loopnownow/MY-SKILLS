@@ -11,7 +11,7 @@ owner: "07_response/base/revise/MODULE.md"
 
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
-If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting replies (see `{RULES}\project-ref-layout.md` 审稿意见台账 and `07_response/advanced/response.md` preflight).
+If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting replies (see `{RULES}\projects\project-ref-layout.md` 审稿意见台账 and `07_response/advanced/response.md` preflight).
 
 Protocol: [rebuttal-protocol.md](references/rebuttal-protocol.md). Gates: [response-audit-gate.md](references/response-audit-gate.md).
 

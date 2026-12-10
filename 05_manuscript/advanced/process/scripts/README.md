@@ -4,7 +4,7 @@
 
 | 原位置 | 现位置 |
 |---|---|
-| `scripts/check_rewrite_fidelity.py`、`scripts/check_sentence_variety.py` | `{code_stats}\tools\manuscript-qc\` |
+| `scripts/check_rewrite_fidelity.py`、`scripts/check_sentence_variety.py` | `{CODES}\tools\manuscript-qc\` |
 
 离线、stdlib；跑法见 `{SKILLS}\05_manuscript\advanced\process\polisher-sections.md`
 （De-AI 段的检测器代码块与 lint 表）。

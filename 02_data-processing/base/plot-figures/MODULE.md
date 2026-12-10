@@ -83,7 +83,7 @@ Patient-flow / STROBE / study-workflow / methods-pipeline cartoons → `../draw-
 
 ## Panel stitching (train + external validation)
 
-- Assemble panels with the helpers, never ad hoc: `{code_stats}\modules\stats\figure_panels.py`
+- Assemble panels with the helpers, never ad hoc: `{CODES}\modules\stats\figure_panels.py`
   (`stitch_row` / `stitch_grid` / `stitch_plain` / `stitch_train_ext`). Gap, panel-letter position and
   DPI come from `FIGURE_PANEL_*` settings, not from literals in the calling script.
 - **Derivation + external validation is one standard figure**: `stitch_train_ext()` runs at the end of

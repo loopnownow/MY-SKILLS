@@ -14,6 +14,6 @@ This folder carries the owner's **personality / voice / habits** that base must 
 
 **Conflict rule:** base stays canonical for bans and machine lists — where an advanced row and a base row disagree, base wins; counts never lift a ban. The only ban authority is `05_manuscript/base/vocab/L1/ban-terms.yaml`. Advanced files are a QCV/voice source (S3-S4), not a first-pass rule set.
 
-The counters live in `{code_stats}\tools\vocab-harvest\`; this pack keeps the pointer
+The counters live in `{CODES}\tools\vocab-harvest\`; this pack keeps the pointer
 `scripts/README.md`. They read `<GLOSSARY_ROOT>\banks\paras.jsonl` and need `SKILLS_ROOT` for the
 ban list — both env vars, no lab default; a missing env exits 1.

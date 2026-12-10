@@ -44,7 +44,7 @@ Do not start formal tests until the pre-stats structural hygiene note / workspac
 | [references/high-dimensional.md](references/high-dimensional.md) | Features ≫ samples: multiplicity, optimism, leakage, batch effects |
 | [references/clin-column-roles.md](references/clin-column-roles.md) | Which clinical / ID / name / date / reader columns hook to skip, remove, or reader keys |
 | [`../clean-data/references/main-workbook-format.md`](../clean-data/references/main-workbook-format.md) | Confirm the project-root workbook and `settings.ini` I/O keys match before formal tests |
-| `{code_stats}\tools\stats-analysis\assumption_checks.py` | Programmatic normality / variance / outlier checks |
+| `{CODES}\tools\stats-analysis\assumption_checks.py` | Programmatic normality / variance / outlier checks |
 
 Power / effect-size planning - `../calc-sample-size/references/effect_sizes_and_power.md`.
 
@@ -58,9 +58,9 @@ Always state which assumptions were checked and what was done if they failed. Mi
 violations with n > 30 per group may still support a parametric test; otherwise use the
 non-parametric alternative or Welch variants. Assumption theory and remedy tables are general statistical knowledge and are not restated here; ask a statistician before departing from the pre-specified plan.
 
-The checker lives in `{code_stats}\tools\stats-analysis\`; this pack keeps the pointer `scripts/README.md` (moved 2026-11-01, t1521u P3-A).
+The checker lives in `{CODES}\tools\stats-analysis\`; this pack keeps the pointer `scripts/README.md` (moved 2026-11-01, t1521u P3-A).
 
-Import the helper from `{code_stats}\tools\stats-analysis\assumption_checks.py` (module name `assumption_checks`); this pack keeps the pointer `scripts/README.md`.
+Import the helper from `{CODES}\tools\stats-analysis\assumption_checks.py` (module name `assumption_checks`); this pack keeps the pointer `scripts/README.md`.
 
 ## Handoffs
 

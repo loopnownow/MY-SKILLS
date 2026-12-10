@@ -43,6 +43,6 @@ the lab implements that; the generic rule is in the base model-evaluation refere
 
 ## Red lines
 
-- Do not vendor `{code_root}` Python into this skill.
+- Do not vendor `{CODES}` Python into this skill.
 - Do not restate a lab default that contradicts `pipeline.md`.
 - Do not copy general statistics text back into this page; add it to the base reference instead.

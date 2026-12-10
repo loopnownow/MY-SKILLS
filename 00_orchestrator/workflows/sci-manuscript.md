@@ -15,7 +15,7 @@ If `ref/project-state.yaml` exists, read `manuscript:` (journal, docx paths, rev
 2. **Methods / Results (`05_manuscript`)** — advanced upper layer + Aitor. Table 1 = training vs test. Nomogram not “Combined”.
 3. **Figure 1 (`02_data-processing`)** — Figure 1 is the study flowchart read from Methods (`Aitor-format.md`). STROBE / patient-flow: live `draw-flowchart`. Statistical plots / imaging panels: live `plot-figures`. Palette: `02_data-processing/advanced/analysis/figures.md` (lab palettes) / `FIG_PALETTE` in ini. Captions still 05. Do not draw Figure 1 with `plot-figures` and “no inclusion box”.
 4. **Introduction / Discussion** — literature via `03_research`; 05 consumes `05_manuscript/base/write-paper/references/evidence.md` then polisher §2/§5. Quotas only in Aitor.
-5. **De-AI (`05_manuscript`)** — `05_manuscript/base/vocab/L1/ban-phrases.md` then ai-isms. Methods stay passive. File check: 当前稿（按 `{RULES}/project-ref-layout`）.
+5. **De-AI (`05_manuscript`)** — `05_manuscript/base/vocab/L1/ban-phrases.md` then ai-isms. Methods stay passive. File check: 当前稿（按 `{RULES}\projects\project-ref-layout.md`）.
 5b. **Verify refs (`03_research`)** — **G-LIT** before **G-05**, including mid-entry. `03_research/advanced/verify-refs.md`: claim→ref table + spot-check strong claims against sources. call/require 03 citation-verify — do not self-certify lit. Handoff `05 → 06` if N4 PREVIEW only after this pass. A 05 pass does not waive the 06 **G-LIT** pass.
 5c. **Integrity · pre-06** — after **G-05** / before Lee 06 (also when mid-entering Need06). Composition only: G-FACT (if numbers cited) + G-LIT already required + short AI-failure / manuscript-local-qc spot checklist. **Not** a new gate id. HARD block before 06 if G-FACT/G-LIT fail. See `gates.md` / `runtime-flow.mmd` node `I25`.
 6. **Pre-review (`06_review`)** — Lee: statement consistency, then data consistency. Ownership: see `00_orchestrator/references/ownership-contract.md`. 03 verify-refs inside this review is **G-LIT** and cannot be skipped; a prior 05 pass does not waive it. Literature accuracy is joint with Victor. Inventable items → questions for the user. Gate **G-06**.
@@ -36,9 +36,9 @@ Use the `00` close rules. `pipeline.stage: done` when this run's file is in plac
 
 ## Output
 
-Overwrite the current manuscript in place (当前稿，按 `{RULES}/project-ref-layout`; or a polished copy after an archive pass).
+Overwrite the current manuscript in place (当前稿，按 `{RULES}\projects\project-ref-layout.md`; or a polished copy after an archive pass).
 After a 05/06 Word pass, append `ref/manuscript-revision.md` (`06_review/base/word-edit.md`). Do not re-polish logged sections.
 
 ## Project `ref/` layout
 
-Use `00_orchestrator/references/project-ref-layout.md`. Keep `ref/manuscript-revision.md` and `ref/settings.ini` at **ref root**. Put new review/citation/gate/code/results/exec artifacts in the matching subfolders; read manuscript-revision + citation ledger before re-running the same gate/layer. If `ref\review\comment-ledger.xlsx` exists, read it before QC / Word edit / response steps (see `{RULES}\project-ref-layout.md` section 审稿意见台账（comment-ledger）).
+Use `00_orchestrator/references/project-ref-layout.md`. Keep `ref/manuscript-revision.md` and `ref/settings.ini` at **ref root**. Put new review/citation/gate/code/results/exec artifacts in the matching subfolders; read manuscript-revision + citation ledger before re-running the same gate/layer. If `ref\review\comment-ledger.xlsx` exists, read it before QC / Word edit / response steps (see `{RULES}\projects\project-ref-layout.md` section 审稿意见台账（comment-ledger）).

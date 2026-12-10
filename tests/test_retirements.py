@@ -329,17 +329,17 @@ class Absorbed03Packs(unittest.TestCase):
         self.assertNotIn("fetch_oa.py", module.read_text(encoding="utf-8"))
         pointer = ROOT / "03_research/base/lit-fulltext/scripts/README.md"
         self.assertTrue(pointer.is_file(), "t1521u P3-B: scripts/ keeps a pointer README")
-        self.assertIn("{code_stats}", pointer.read_text(encoding="utf-8"))
+        self.assertIn("{CODES}", pointer.read_text(encoding="utf-8"))
         self.assertNotIn("03-lit-fulltext", RETIRED_FINE_IDS)
         self.assertIn("03-lit-fulltext", BANNED_UNALIASED_IDS)
 
     def test_lit_fulltext_script_resolves_in_my_codes(self) -> None:
-        """t1521u P3-B: fetch.py leaves this repo; resolve it through {code_stats}."""
+        """t1521u P3-B: fetch.py leaves this repo; resolve it through {CODES}."""
         root = codes_root()
         script = root / "tools" / "lit-fulltext" / "fetch.py" if root else None
         script = require_resolved(
             script if script is not None and script.is_file() else None,
-            "MY-CODES tools/lit-fulltext/fetch.py ({code_stats})",
+            "MY-CODES tools/lit-fulltext/fetch.py ({CODES})",
         )
         self.assertGreater(script.stat().st_size, 0)
 
@@ -360,13 +360,13 @@ class HumanizeRetired(unittest.TestCase):
             self.assertTrue((ROOT / pointer).is_file(), pointer)
 
     def test_manuscript_qc_scripts_resolve_in_my_codes(self) -> None:
-        """t1521u P3-C: the two detectors leave this repo; resolve them via {code_stats}."""
+        """t1521u P3-C: the two detectors leave this repo; resolve them via {CODES}."""
         root = codes_root()
         for name in ("check_rewrite_fidelity.py", "check_sentence_variety.py"):
             script = root / "tools" / "manuscript-qc" / name if root else None
             script = require_resolved(
                 script if script is not None and script.is_file() else None,
-                "MY-CODES tools/manuscript-qc/%s ({code_stats})" % name,
+                "MY-CODES tools/manuscript-qc/%s ({CODES})" % name,
             )
             self.assertGreater(script.stat().st_size, 0)
 

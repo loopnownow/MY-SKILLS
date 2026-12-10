@@ -26,7 +26,7 @@ Every independent run needs a selection. If `session_picked_fine_ids` already co
 Silence is not approval. Advanced layers are not session picks.
 Say **bodies are in-repo under NN_slug/base/**.
 
-After merge: `git pull` on the MY-SKILLS clone (`{SKILLS}` / `{skills_runtime}` / `{skills_git}` are the same working tree). Do not copy into a second runtime folder, and do not edit live skill bodies outside PR/merge.
+After merge: `git pull` on the MY-SKILLS clone (`{SKILLS}` is the single working tree). Do not copy into a second runtime folder, and do not edit live skill bodies outside PR/merge.
 
 Local DeepSeek (DSH) fine-id directories under `D:\DS\.dsh\skills` are directory junctions into this same `{SKILLS}` tree, not a second copy. After a path cutover, repoint those junctions as in [dsh-skills-junction.md](dsh-skills-junction.md). The retired GitHub folder that used to sit under `{doc_root}` is not a live path; `journal-format-compliance` has a special-case target under `05_manuscript\base\`.
 

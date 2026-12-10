@@ -12,7 +12,7 @@ Route moved to the skill root 2026-12-09 (same layout as 05/06); top-layer flow 
 
 ## Advanced load order
 
-1. Workspace / folders / `exc` / false-classification -> `{RULES}/workspace-layout.md`
+1. Workspace / folders / `exc` / false-classification -> `{RULES}\core\workspace-layout.md`
 2. Clinical / HIS / pathology **extraction** -> `advanced/extract.md`
 3. Soft-coding / dry-run / refactor / complexity ladder -> `advanced/coding.md`
 4. Deep code QC (Critical/Required/Optional) -> `qc/coding-qc.md`

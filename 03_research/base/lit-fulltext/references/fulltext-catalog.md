@@ -1,6 +1,6 @@
 # 全文编目补遗
 
-全文实体唯一存放处：`references\<L1>\<L2>\<file>`。书目仍在 `lit-bank\index.csv`。L1/L2 与三库分工见 `{RULES}\library-taxonomy.md`。不要把 PDF 全文抽进技能。其它落点与指针约定见 [library-landing.md](library-landing.md)。
+全文实体唯一存放处：`references\<L1>\<L2>\<file>`。书目仍在 `lit-bank\index.csv`。L1/L2 与三库分工见 `{RULES}\library\library-taxonomy.md`。不要把 PDF 全文抽进技能。其它落点与指针约定见 [library-landing.md](library-landing.md)。
 
 ## 命名与索引
 
@@ -20,5 +20,5 @@
 ## 注意事项
 
 - 不在此库存书目卡片、伦理批件、稿件或投稿件。
-- README 内 L2 枚举可能滞后；以 `{RULES}\library-taxonomy.md` 与主人点名的新 L2 为准。L2 判不出时目录落 `<L1>\_unmapped\`，索引标 `needs_owner=l2_unmapped`，不要硬编进 index。
+- README 内 L2 枚举可能滞后；以 `{RULES}\library\library-taxonomy.md` 与主人点名的新 L2 为准。L2 判不出时目录落 `<L1>\_unmapped\`，索引标 `needs_owner=l2_unmapped`，不要硬编进 index。
 - 中文期刊无 DOI 等「整批不入库」是主人裁定，不要用自动规则覆盖。

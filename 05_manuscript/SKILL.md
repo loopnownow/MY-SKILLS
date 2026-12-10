@@ -115,7 +115,7 @@ Route / load order: `route.md`. Do not harvest or move rule bodies into the glos
 - Do **not** change Word format on an existing `.docx`. If a sentence differs from the last agent wording, ask the user; do not restore the old sentence. HTML / PDF / scripts are out of scope (`06_review/base/word-edit.md`).
 - After a 05/06 Word pass, append the project `ref/manuscript-revision.md`. Do not re-polish logged sections.
 - After comment-based revisions are finished, mark each addressed comment with Word's Resolve / 解决 mark; do not delete the comment. Unaddressed or pending (`待裁断`) comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/base/word-edit.md`).
-- Project `ref/` subfolders: follow `00_orchestrator/references/project-ref-layout.md` (keep manuscript-revision + settings.ini at root).
+- Project `ref/` subfolders: follow `{RULES}\projects\project-ref-layout.md` (keep manuscript-revision + settings.ini at root).
 - Word comments: author = executing seat name, never yellow. Tag source (`[advanced]`, `[advanced:de-AI]`, …). Author **A** is the owner only.
 - Fine id advice vs lab rules: put conflict + before/after sentence in the comment; **user decides** before applying.
 - Literature verify fail: follow `base/write-paper/references/evidence.md` exits when a card exists; always comment with G-LIT dual plan (revise/weaken/delete sentence; keep sentence + ask 00 whether to call 03 for substitute refs). Do not invent citations.

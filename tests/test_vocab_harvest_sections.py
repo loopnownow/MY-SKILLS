@@ -2,8 +2,8 @@
 
 Config
 ------
-SCRIPT : `{code_stats}/tools/vocab-harvest/harvest_sections.py` (moved out of this repo
-         2026-11-01, t1521u P3-C; resolved through lab-paths `{code_stats}`)
+SCRIPT : `{CODES}/tools/vocab-harvest/harvest_sections.py` (moved out of this repo
+         2026-11-01, t1521u P3-C; resolved through lab-paths `{CODES}`)
 BANK   : synthetic JSONL fixtures written into a temporary directory
 
 Run
@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def _resolve_script() -> Path | None:
-    """The counter lives in MY-CODES (t1521u P3-C); resolve {code_stats} from lab-paths."""
+    """The counter lives in MY-CODES (t1521u P3-C); resolve {CODES} from lab-paths."""
     root = codes_root()
     if root is None:
         return None
@@ -35,7 +35,7 @@ def _resolve_script() -> Path | None:
 
 
 SCRIPT = require_resolved(
-    _resolve_script(), "MY-CODES tools/vocab-harvest/harvest_sections.py ({code_stats})"
+    _resolve_script(), "MY-CODES tools/vocab-harvest/harvest_sections.py ({CODES})"
 )
 
 

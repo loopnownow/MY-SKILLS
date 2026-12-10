@@ -75,9 +75,9 @@ Authoritative standing rules (CONFIG on top / comment only config + how-to-run /
 
 ### 7. Deep QC
 - Triggers, severity, Preflight→Verdict, Data Safety / Reproducibility: `../qc/coding-qc.md`
-- Scrap → `{del_root}`, submodule dry-run, no silent success: `../qc/coding-qc.md`
+- Scrap → `{DEL}`, submodule dry-run, no silent success: `../qc/coding-qc.md`
 - Critical/Required/Optional are primary labels; P0-P3 are report aliases
-- Boundary: ≠ the retired `skill-harvest/qc` / MY-RULES `{RULES}\skills.md` (skill-evolution); ≠ `preprocess-imaging`; ≠ 02 model/figure QC; ≠ Copilot playbooks/`quality/`
+- Boundary: ≠ the retired `skill-harvest/qc` / MY-RULES `{RULES}\core\skills.md` (skill-evolution); ≠ `preprocess-imaging`; ≠ 02 model/figure QC; ≠ Copilot playbooks/`quality/`
 - Do not vendor the whole `{code_modules}` tree
 - 00 routing: `gates.md` **G-CODE**
 
@@ -88,7 +88,7 @@ Authoritative standing rules (CONFIG on top / comment only config + how-to-run /
 - Write a percent and ETA only when a countable n/N is available; otherwise leave them unknown. Do not invent progress from CPU or similar.
 - Chat and handoff reports stay at milestone, stuck, or done (see `../../00_orchestrator/references/handoff-monitor.md`); do not flood the chat every 60 s.
 - The monitor exits when the job exits.
-- Prefer a reusable watcher under `{code_root}` when one exists; the job should expose n/N or a status file the watcher can read.
+- Prefer a reusable watcher under `{CODES}` when one exists; the job should expose n/N or a status file the watcher can read.
 
 ## Bundled template
 - `{code_data_processing}\templates\soft_code_template.py` — soft-coding + checkpoint resume + dry-run template

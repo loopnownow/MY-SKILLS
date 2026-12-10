@@ -1,7 +1,7 @@
 # Harvest digest — project-ref ingest (手稿母本入库)
 
 - harvest: t2901u round `{DEL}\harvest-park\rounds\20261208a-del-floor\HARVEST-destination-class-project-ingest.md`; 「进skills」by 城城 t2903u
-- track: destination class (project-ref; script proposal `{code_root}\tools`)
+- track: destination class (project-ref; script proposal `{CODES}\tools`)
 - evidence_type: 用户纠正 + 成功案例
 - 归属: R / Cap
 - disposition: 已进skills 提案（t2903u PR）

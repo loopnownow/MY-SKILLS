@@ -2,7 +2,7 @@
 
 Analysis mode, HTML result contract, and feasibility statuses (not a new Gate id): `02_data-processing/base/stats-analysis/references/analysis-workflow.md`.
 
-**Owner:** `02_data-processing`. Implementation lives in gold `{code_modules}` (projects point at it; do not keep a per-project `modules` copy — layout in `{RULES}/workspace-layout.md`). Coding conventions → `stats-analysis` + `02_data-processing/advanced/coding.md`.
+**Owner:** `02_data-processing`. Implementation lives in gold `{code_modules}` (projects point at it; do not keep a per-project `modules` copy — layout in `{RULES}\core\workspace-layout.md`). Coding conventions → `stats-analysis` + `02_data-processing/advanced/coding.md`.
 
 Formal tests wait on the `clean-data` pre-stats hygiene ledger and 00 S2 (`02_data-processing/qc/pre-stats-table-hygiene.md`). When lab analyte columns exist, review them in `02_data-processing/advanced/lab-ref-review.md` against `{lib_root}\lab-ref-ranges\`. This file does not restate those checks and does not replace `table-signals.md`.
 
@@ -26,7 +26,7 @@ General threshold doctrine (never tune the cut on the test set to maximise accur
 
 Version SSOT is `{code_modules}\__init__.py` `__version__`. Do not restate a different number here.
 
-Do **not** vendor `{code_root}` Python into this skill. Implementation stays in `modules/`.
+Do **not** vendor `{CODES}` Python into this skill. Implementation stays in `modules/`.
 Paper numbers come from `python -m modules.pipeline` → `Results{subproject}.html` (e.g. `Resultsperfusion.html`). Manuscript numbers come only from that page. Old `{endpoint}-results.html` and `results.html` are still recognized for reading; newly written files use the new name. Habitat-tree `LassoCV` is a coding helper, **not** the paper primary.
 
 | Topic | Live behavior | Not the lab |

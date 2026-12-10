@@ -18,9 +18,9 @@ from pathlib import Path
 
 import yaml
 
-from tests.support import ONE, ROOT
+from tests.support import ONE, ROOT, lab_aliases, rules_paths_file
 
-LAB_PATHS = ONE / "references" / "lab-paths.yaml"
+LAB_PATHS = rules_paths_file()
 REGISTRY = ONE / "registry.yaml"
 
 ALLOW_MISSING_SIBLINGS_ENV = "MY_SKILLS_ALLOW_MISSING_SIBLINGS"
@@ -35,12 +35,12 @@ REQUIRED_STATS_REL = (
 )
 
 RULES_SKILL_PATH_RE = re.compile(
-    r"(?:\{SKILLS\}|\{skills_git\}|\{skills_runtime\}|MY-SKILLS)"
+    r"(?:\{SKILLS\}|MY-SKILLS)"
     r"[\\/]+"
     r"([A-Za-z0-9_.\\/-]+\.(?:md|yaml|yml|txt|mmd))",
 )
 RULES_SKILL_DIR_RE = re.compile(
-    r"(?:\{SKILLS\}|\{skills_git\}|\{skills_runtime\}|MY-SKILLS)"
+    r"(?:\{SKILLS\}|MY-SKILLS)"
     r"[\\/]+"
     r"((?:00|02|03|05|06|07)_[a-z0-9-]+(?:[\\/][A-Za-z0-9_.\\/-]+)*)(?:[\\/])?",
 )
@@ -74,12 +74,11 @@ def _sibling(name: str) -> Path | None:
     cand = ROOT.parent / name
     if cand.is_dir():
         return cand
-    data = yaml.safe_load(LAB_PATHS.read_text(encoding="utf-8"))
-    aliases = data.get("aliases") or {}
+    aliases = lab_aliases()
     key = {
-        "MY-RULES": "rules_git",
-        "MY-CODES": "code_stats",
-        "MY-SKILLS": "skills_git",
+        "MY-RULES": "RULES",
+        "MY-CODES": "CODES",
+        "MY-SKILLS": "SKILLS",
     }.get(name)
     if key and key in aliases:
         p = Path(str(aliases[key]))
@@ -145,21 +144,20 @@ class CrossRepoContract(unittest.TestCase):
             "Rules->Skills broken cites:\n" + "\n".join(missing),
         )
 
-    def test_code_stats_layout_matches_my_codes(self) -> None:
-        """lab-paths {code_stats}/{code_modules} must match the MY-CODES layout."""
-        data = yaml.safe_load(LAB_PATHS.read_text(encoding="utf-8"))
-        aliases = data["aliases"]
-        for key in ("code_stats", "code_modules", "rules_git"):
+    def test_codes_layout_matches_my_codes(self) -> None:
+        """lab-paths {CODES}/{code_modules} must match the MY-CODES layout."""
+        aliases = lab_aliases()
+        for key in ("CODES", "code_modules", "RULES"):
             self.assertIn(key, aliases)
         stats = _require_sibling(self, "MY-CODES")
         modules_alias = Path(str(aliases["code_modules"]))
-        stats_alias = Path(str(aliases["code_stats"]))
+        stats_alias = Path(str(aliases["CODES"]))
         for rel in REQUIRED_STATS_REL:
-            self.assertTrue((stats / rel).exists(), f"code_stats missing {rel}")
+            self.assertTrue((stats / rel).exists(), f"CODES missing {rel}")
         self.assertEqual(
             modules_alias,
             stats_alias / "modules",
-            "code_modules must be code_stats/modules",
+            "code_modules must be CODES/modules",
         )
         init = (stats / "modules" / "__init__.py").read_text(encoding="utf-8")
         m = VERSION_MARK_RE.search(init)
@@ -171,8 +169,7 @@ class CrossRepoContract(unittest.TestCase):
 
     def test_lab_mode_stats_provenance_public_path_contract(self) -> None:
         """N9: lab-paths + stats public-path / MODULES provenance stay aligned."""
-        data = yaml.safe_load(LAB_PATHS.read_text(encoding="utf-8"))
-        aliases = data["aliases"]
+        aliases = lab_aliases()
         # No live alias may still point at retired _code/04-analysis/stats-analysis.
         stale_alias = [
             f"{k}={v}"
@@ -196,7 +193,7 @@ class CrossRepoContract(unittest.TestCase):
             "lab-paths still points at retired figures path:\n" + "\n".join(stale_fig),
         )
         fig = Path(str(aliases["code_figures"]))
-        stats_alias = Path(str(aliases["code_stats"]))
+        stats_alias = Path(str(aliases["CODES"]))
         self.assertEqual(
             fig,
             stats_alias / "tools" / "draw-flowchart",
@@ -220,6 +217,7 @@ class CrossRepoContract(unittest.TestCase):
         self.assertIn("Lab topology SSOT remains MY-SKILLS lab-paths.yaml", policy)
         readme = (stats / "README.md").read_text(encoding="utf-8")
         self.assertIn("Public-path policy", readme)
+        # MY-CODES body rename to {CODES} is pending owner approval (task B/H).
         self.assertIn("{code_stats}", readme)
         # Rules pointers must not contradict public stats path.
         rules = _require_sibling(self, "MY-RULES")

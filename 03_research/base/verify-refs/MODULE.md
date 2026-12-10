@@ -38,7 +38,7 @@ Minimum: a DOI / PMID / arXiv ID, a `.bib` file, or a reference list to audit. I
 - Never bypass a paywall or use Sci-Hub (OA-only retrieval belongs to `lit-fulltext`).
 - Never rename or correct a DOI in only one layer: entity filename, index row and project pointer move together in one operation (`references/library-pointer-sync.md`).
 - Network gate (2026-11-01): every script that reaches PubMed / OpenAlex / Crossref / Unpaywall / Retraction Watch refuses to run by default and exits 1 with `network disabled`; opt in per call with `--allow-network`, or per shell with `SKILLS_ALLOW_NETWORK=1`. Offline scripts (`format_bibtex.py`, `search_google_scholar.py`) need no flag; `validate_citations.py` takes the flag even for a local-only run. Command examples omit the flag for readability only.
-- Scripts live under `{code_stats}\tools\verify-refs\`; this pack keeps pointers, not a copy.
+- Scripts live under `{CODES}\tools\verify-refs\`; this pack keeps pointers, not a copy.
 
 ## Output and handoff
 
