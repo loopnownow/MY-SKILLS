@@ -34,7 +34,7 @@ Recipes:
 
 Hard pointers:
 
-- 路径 / 留痕 / 门禁契约 → `{RULES}\zones\zone-database.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）
+- 路径 / 留痕 / 门禁契约 → `{RULES}\database\db-library-layout.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）
 - 建库硬约束 → `{RULES}\database\db-build-contract.md`（契 1–10、律 1–5）；本技能不重述禁令，只给步骤
 - 临床底表清洗、缺失值、ID 完整性 → `clean-data`（本技能只做库化与归并）
 
@@ -42,4 +42,4 @@ Hard pointers:
 
 - **有 PHI 的家族：** 一 family 一 `Family\<family>\_PHI\<family>db`，身份只落 `id` / `id_number`；PHI 永不下沉子库 `Family\<family>\<slug>\<slug>db`。活路径只认 `{RAW}\Family\<family>\`；无 Family 层的旧根不是活布局。家族库不留 `dict` 表，格式真源为 `{RAW}\Family\dict.db`。
 - **无 PHI 的家族：** 不建 `id` / `id_number` 身份表，家族库只留 `meta` / `ref_project`（不留 `dict`）；家族级登记用**家族编码**（family code）+ `ref_project` 映射，子库在 `meta.family_code` 记录所属家族编码，跨库引用用家族编码而非 `family_uid`；`id` / `id_number` / `family_uid` 及依赖它们的 D24 / D27 / D54 / D63 / D75 只约束有 PHI 家族。
-- **`OTHERS` 按有 PHI 家族对待**（与 `{RULES}\zones\zone-database.md` 一致）：`_PHI\OTHERSdb` 保留 `id` / `id_number`，PHI 不拆进子库；身份不合并到家族级。落点 / 库文件命名 / 门禁 → `{RULES}\zones\zone-database.md`（「家族桶落点」「家族库 `_PHI`」）。
+- **`OTHERS` 按有 PHI 家族对待**（与 `{RULES}\database\db-library-layout.md` 一致）：`_PHI\OTHERSdb` 保留 `id` / `id_number`，PHI 不拆进子库；身份不合并到家族级。落点 / 库文件命名 / 门禁 → `{RULES}\database\db-library-layout.md`（「家族桶落点」「家族库 `_PHI`」）。

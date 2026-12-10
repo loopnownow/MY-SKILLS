@@ -59,6 +59,8 @@ fine_ids:
   source: my-skills
   path: 03_research/base/verify-refs/
   a_domain: 03_research
+  code:
+  - '{CODES}\tools\verify-refs'
   status: LIVE
 - id: lit-search
   label: Lit search and public datasets
@@ -120,12 +122,22 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/clean-data/
   a_domain: 02_data-processing
+  code:
+  - '{CODES}\tools\clean-data'
+  - '{CODES}\model-validation\impute_excel.py'
+  - '{CODES}\model-validation\mi_impute.py'
+  - '{CODES}\model-validation\recalc_xlsx.py'
+  - '{CODES}\modules\utils\u_impute.py'
+  - '{CODES}\modules\utils\u_outlier_detection.py'
   status: LIVE
 - id: db-library
   label: Family SQLite library + loose-table merge
   source: my-skills
   path: 02_data-processing/base/db-library/
   a_domain: 02_data-processing
+  code:
+  - '{CODES}\tools\db-library'
+  - '{CODES}\tools\db-library\db5t'
   status: LIVE
 - id: preprocess-imaging
   label: Imaging I/O and ROI/reader QC
@@ -133,12 +145,19 @@ fine_ids:
   path: 02_data-processing/base/preprocess-imaging/
   note: 'Absorbed imaging-io 2026-10-30 (I/O + ROI/reader/mask QC).'
   a_domain: 02_data-processing
+  code:
+  - '{CODES}\tools\preprocess-imaging'
+  - '{CODES}\modules\imaging'
   status: LIVE
 - id: stats-analysis
   label: Test selection and Bayesian/assumption notes
   source: my-skills
   path: 02_data-processing/base/stats-analysis/
   a_domain: 02_data-processing
+  code:
+  - '{CODES}\tools\stats-analysis\assumption_checks.py'
+  - '{CODES}\modules\stats'
+  - '{CODES}\modules\pipeline.py'
   status: LIVE
   note: 'Absorbed meta-analysis 2026-10-30 (Bayesian notes + assumption_checks). Test-selection core kept.'
 - id: model-evaluation
@@ -158,12 +177,19 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/draw-flowchart/
   a_domain: 02_data-processing
+  code:
+  - '{CODES}\tools\draw-flowchart'
+  - '{CODES}\modules\flowfigure'
   status: LIVE
 - id: plot-figures
   label: Stats plots and imaging panels
   source: my-skills
   path: 02_data-processing/base/plot-figures/
   a_domain: 02_data-processing
+  code:
+  - '{CODES}\modules\stats\figure_panels.py'
+  - '{CODES}\modules\config\style.py'
+  - '{CODES}\tools\visualization\gen_visualization.py'
   status: LIVE
 - id: peer-review
   label: Reviewer-comment generation
@@ -176,6 +202,8 @@ fine_ids:
   source: my-skills
   path: 06_review/base/track-changes/
   a_domain: 06_review
+  code:
+  - '{CODES}\tools\office'
   status: LIVE
   note: 'Mechanical: unpack/validate/pack a .docx and prove every change is tracked by the executing seat name. Word-format mechanics, no patient data.'
 - id: self-review

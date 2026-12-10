@@ -1,6 +1,6 @@
 """禁止旧桶路径回归。
 
-口径（{RULES}/zone-database.md）：家族目录只认 `_PHI` / `__zip`（学位目标落点 `__zip\\thesis`；勿再新建 `_thesis`）；
+口径（{RULES}/database/db-library-layout.md）：家族目录只认 `_PHI` / `__zip`（学位目标落点 `__zip\\thesis`；勿再新建 `_thesis`）；
 旧名 `_db` / `_share` / `modal_` 只允许出现在历史台账行（含 `PR #` 的说明）里。
 
 匹配只针对「路径形态」：
