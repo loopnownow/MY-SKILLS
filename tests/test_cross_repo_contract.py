@@ -214,11 +214,10 @@ class CrossRepoContract(unittest.TestCase):
             stats / "modules" / "tests" / "test_public_path_policy.py"
         ).read_text(encoding="utf-8")
         self.assertIn("DEFAULT_GROK_ROOT", policy)
-        self.assertIn("Lab topology SSOT remains MY-SKILLS lab-paths.yaml", policy)
+        self.assertIn("Lab topology SSOT remains {RULES}\\paths.yaml", policy)
         readme = (stats / "README.md").read_text(encoding="utf-8")
         self.assertIn("Public-path policy", readme)
-        # MY-CODES body rename to {CODES} is pending owner approval (task B/H).
-        self.assertIn("{code_stats}", readme)
+        self.assertIn("{CODES}", readme)
         # Rules pointers must not contradict public stats path.
         rules = _require_sibling(self, "MY-RULES")
         check_paths = _load_check_paths(rules)
