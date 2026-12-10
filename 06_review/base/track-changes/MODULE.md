@@ -25,14 +25,14 @@ pack only inspects and repacks the file.
 
 **Scripts moved out (2026-11-01, t1521u P3).** They used to sit in `scripts/office/` as a
 deliberate exception to the "code goes to MY-CODES" rule: Word-format mechanics, no patient data,
-and they travel with the redlining contract. They now live in `{code_stats}\tools\office\`, and the
-Anthropic attribution moved with them (`{code_stats}\tools\office\LICENSE.txt`). This pack keeps the
+and they travel with the redlining contract. They now live in `{CODES}\tools\office\`, and the
+Anthropic attribution moved with them (`{CODES}\tools\office\LICENSE.txt`). This pack keeps the
 contract plus a pointer (`scripts/README.md`) — no second copy in this repo.
 
 ## Tools
 
 ```text
-{code_stats}\tools\office\
+{CODES}\tools\office\
   unpack.py     # .docx -> directory of XML (optionally merge runs / simplify redlines)
   validate.py   # structural checks + "was every change tracked by --author?"
   pack.py       # directory -> .docx (condense XML, validate, write)
@@ -47,7 +47,7 @@ contract plus a pointer (`scripts/README.md`) — no second copy in this repo.
 requested author's revisions. If anything still differs, the edit was not tracked:
 
 ```bash
-python {code_stats}\tools\office\validate.py edited.docx --original comments-org.docx --author <executing-seat-name>
+python {CODES}\tools\office\validate.py edited.docx --original comments-org.docx --author <executing-seat-name>
 ```
 
 Exit `0` = every new change versus the original is under Track Changes by that seat; pre-existing revisions or comments by `A`, `Adm`, or other seat names already in the file are allowed. Exit `1` = something was overwritten silently
@@ -62,14 +62,14 @@ relationship targets, whitespace preservation, `w:del`/`w:ins` nesting, comment 
    (`ref/review/`); `{RULES}\projects\project-ref-layout.md`.
 2. **Unpack** when an edit needs XML-level surgery:
    ```bash
-   python {code_stats}\tools\office\unpack.py comments-org.docx unpacked/
+   python {CODES}\tools\office\unpack.py comments-org.docx unpacked/
    ```
 3. Edit the XML. Every changed run goes inside `<w:ins w:author="A" …>`; every removed run inside
    `<w:del w:author="A" …>`. To reject someone else's insertion, nest `<w:del>` inside their
    `<w:ins>` rather than deleting their tag.
 4. **Pack** back:
    ```bash
-   python {code_stats}\tools\office\pack.py unpacked/ revised.docx --original comments-org.docx
+   python {CODES}\tools\office\pack.py unpacked/ revised.docx --original comments-org.docx
    ```
    `pack.py` re-validates before writing and refuses on failure.
 5. **Re-validate** the delivered file against the original (step above). Record the outcome in the

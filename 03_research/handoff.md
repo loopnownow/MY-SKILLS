@@ -20,10 +20,7 @@
 
 ## Dual sync
 
-Keep identical:
-
-1. `{SKILLS}/03_research`
-2. `{skills_git}\03_research`
+Keep `{SKILLS}\03_research` identical to the GitHub clone (no second runtime tree).
 
 ## find-journal data split
 

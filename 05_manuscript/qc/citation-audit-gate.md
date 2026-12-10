@@ -59,7 +59,7 @@ If this round newly created or changed citations and the matching IMRAD heading 
 
 ## Verdict artifact
 
-- `ref/citation/CITATION_AUDIT.json` (+ optional `.md` sibling); see `00_orchestrator/references/project-ref-layout.md`
+- `ref/citation/CITATION_AUDIT.json` (+ optional `.md` sibling); see `{RULES}\projects\project-ref-layout.md`
 - `details.per_entry[]` with axis_failures
 - Cross-link RV-1…4 and G-LIT claim→ref table in summary
 

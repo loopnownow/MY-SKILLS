@@ -30,7 +30,7 @@ os.environ.setdefault("SKILLS_ROOT", str(REPO_ROOT))  # the linter reads the ban
 
 
 def _resolve_script() -> Path | None:
-    """The linter lives in MY-CODES (t1521u P3); resolve {code_stats} from lab-paths."""
+    """The linter lives in MY-CODES (t1521u P3); resolve {CODES} from lab-paths."""
     root = codes_root()
     if root is None:
         return None
@@ -39,7 +39,7 @@ def _resolve_script() -> Path | None:
 
 
 SCRIPT_PATH = require_resolved(
-    _resolve_script(), "MY-CODES tools/orchestrator/style_lint.py ({code_stats})"
+    _resolve_script(), "MY-CODES tools/orchestrator/style_lint.py ({CODES})"
 )
 BAN_TERMS_PATH = REPO_ROOT / "05_manuscript" / "base" / "vocab" / "L1" / "ban-terms.yaml"
 ALLOWED_IMPORTS = {"argparse", "copy", "json", "os", "re", "sys", "pathlib"}

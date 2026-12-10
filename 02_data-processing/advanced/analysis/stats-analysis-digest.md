@@ -21,4 +21,4 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archiv
 - Do not change outcome / inclusion / cutoff / covariates / missingness “to make it run”.
 - When analysis finds missing values: impute and record, or stop and ask if missingness is large-area; do not silently complete-case or drop columns (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy).
 - After an exclusion list fires, re-check denominators (n must drop in lockstep).
-- Algorithm library path is `{code_stats}` (`GitHub\MY-CODES`) — **not** under `base/stats-analysis/`. Detail: `pipeline.md`, `../../qc/report-checks.md`.
+- Algorithm library path is `{CODES}` (`GitHub\MY-CODES`) — **not** under `base/stats-analysis/`. Detail: `pipeline.md`, `../../qc/report-checks.md`.

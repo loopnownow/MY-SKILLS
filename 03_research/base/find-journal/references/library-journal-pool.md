@@ -9,7 +9,7 @@
 - `layer` 现役写法：`1-Q1且IF大于10` / `2-Q1且IF小于5` / `2补-Q1且IF5到10` / `3-Q2` / `4-Q3`。
 - `whitelist` 多值用分号 `;` 分隔（禁止逗号）：`submitted` / `reviewed` / `bmc` / `mdpi`。
 - `gate`：`blacklist` / `graylist` / 空。名单本体不在本库，仍在技能 `data\<year>\`。
-- `l1` / `l2` 按 `{RULES}\library-taxonomy.md`；学科只能定到 L1 时 `l2` 可空，需按课题再定。
+- `l1` / `l2` 按 `{RULES}\library\library-taxonomy.md`；学科只能定到 L1 时 `l2` 可空，需按课题再定。
 - `l1-l2-map.csv` 列：`discipline, journals_in_category, l1, l2, source, note`。`source=default_other` 的行待主人细化。
 
 选刊侧私有表打平在 `journals\`，不建年夹：`whitelist-submitted.csv` 与 `submission-prior.jsonl`（累计追加，不按年分夹）。`submission-prior` 不要写入影响因子、分区或卷期字段。本库不存 `submission-urls.csv`、不存文献 PDF、不恢复派生 `index.xlsx`。可保留官方期刊目录 PDF 与 JCR 源工作簿（gitignore 可变源表）；二者不替代 `index.csv`。

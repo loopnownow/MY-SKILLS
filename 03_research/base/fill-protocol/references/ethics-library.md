@@ -1,6 +1,6 @@
 # 伦理批件与分节取用
 
-填表取用走 `{lib_root}\ethics\sections\`（栏目指针 + 短引）；短引不足再回 `extract\briefs\`。两者冲突以 briefs 为准。批件 PDF、已填方案或知情同意正文、briefs 全文与历史短引不进本技能。跨技能路径与索引列契约见 `{RULES}\library-taxonomy.md` §3。
+填表取用走 `{lib_root}\ethics\sections\`（栏目指针 + 短引）；短引不足再回 `extract\briefs\`。两者冲突以 briefs 为准。批件 PDF、已填方案或知情同意正文、briefs 全文与历史短引不进本技能。跨技能路径与索引列契约见 `{RULES}\library\library-taxonomy.md` §3。
 
 ## 批件路径与索引
 

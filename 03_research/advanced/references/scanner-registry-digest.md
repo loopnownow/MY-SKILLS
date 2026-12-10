@@ -7,7 +7,7 @@
 
 | Role | Path |
 |---|---|
-| Durable original (README + xlsx) | a retired harvest-sources park under `{del_root}` |
+| Durable original (README + xlsx) | a retired harvest-sources park under `{DEL}` |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\scanner-registry\`~~ |
 | Live xlsx (query) | `{lib_root}\scanner-registry\scanner-parameter-registry.xlsx` |
 | Build scripts (MY-CODES tools) | `{code_data_processing}\lab-reference\scanner_registry_{extract,build,rows}.py` |
@@ -56,7 +56,7 @@ See workbook `05_gaps` (and parked README) for known missing device/params — n
 
 ## Named gap — MAGNETOM Skyra / SOMATOM Sensation (search 2026-10-19)
 
-Search scope then: `{lib_root}` scanner-registry, related manuscripts, and the raw DB (`{raw_root}`). Record only what that search stated. Do **not** invent protocol parameters.
+Search scope then: `{lib_root}` scanner-registry, related manuscripts, and the raw DB (`{RAW}`). Record only what that search stated. Do **not** invent protocol parameters.
 
 - **Not found:** the literal model names MAGNETOM Skyra and SOMATOM Sensation, and no protocol table for either.
 - Closest hit in that search: manuscripts that name SOMATOM only (64-row / 128-slice). No Sensation subtype. No complete Ultravist / iopromide protocol.

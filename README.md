@@ -10,9 +10,9 @@ Live medical and imaging research skill library. Seats `00`, `02`, `03`, `05`, `
 | **MY-SKILLS** (this repo) | Professional skills: `NN_slug/base/` capability bodies + `advanced/` revision layer (voice, habits, confirmed methods) + `qc/` gate standards (**prose SSOT**). Seats and `00_orchestrator` may keep **thin helpers** under `**/scripts/` | Heavy analysis or cleaning code; patient data |
 | **MY-CODES** | Runnable code: `modules/` plus modeling/validation CLIs plus `tools/` — the 02 scripting half | Skill prose; project config; patient data |
 
-Rule of thumb: frequently used operating policy goes in RULES, professional skills go in SKILLS, heavy or reusable analysis goes in MY-CODES / `{code_root}`.
-This repo treats prose as SSOT. Thin helpers (lint, flowchart drawer, citation check, viz generator) may live under seat `**/scripts/` and `00_orchestrator/scripts/`. Heavy analysis, cleaning, and modeling CLIs are cited only as path aliases (`{code_stats}` / `{code_modules}` / `{code_model_validation}` / `{code_root}`); this repo does not vendor those trees.
-`{RULES}\skills.md` governs how this repo is changed (propose-only + PR). `{RULES}\My rule.md` is the global priority policy.
+Rule of thumb: frequently used operating policy goes in RULES, professional skills go in SKILLS, heavy or reusable analysis goes in MY-CODES / `{CODES}`.
+This repo treats prose as SSOT. Thin helpers (lint, flowchart drawer, citation check, viz generator) may live under seat `**/scripts/` and `00_orchestrator/scripts/`. Heavy analysis, cleaning, and modeling CLIs are cited only as path aliases (`{CODES}` / `{code_modules}` / `{code_model_validation}` / `{CODES}`); this repo does not vendor those trees.
+`{RULES}\core\skills.md` governs how this repo is changed (propose-only + PR). `{RULES}\My rule.md` is the global priority policy.
 
 ## Seats
 
@@ -25,7 +25,7 @@ This repo treats prose as SSOT. Thin helpers (lint, flowchart drawer, citation c
 | 06 review | `06_review` | Peer review (Lee) |
 | 07 response | `07_response` | Reviewer response (Aitee) |
 
-Capability bodies for seats 02-07 live in-repo under `NN_slug/base/`. The routing index is `00_orchestrator/registry.yaml`. Lab path aliases (`{code_root}`, `{doc_root}`, `STATS_ROOT`, and the rest) are in `00_orchestrator/references/lab-paths.yaml`. Heavy / reusable analysis stays on `{code_root}` (02 operations) and `{code_stats}` (stats engine + modeling CLIs); human docs stay on `{doc_root}`. This repo may keep **thin helper scripts** under seat `**/scripts/` and `00_orchestrator/scripts/`; it is not a vendor of the MY-CODES library.
+Capability bodies for seats 02-07 live in-repo under `NN_slug/base/`. The routing index is `00_orchestrator/registry.yaml`. Live path aliases (`{CODES}`, `{doc_root}`, `{RAW}`, and the rest) live only in `{RULES}\paths.yaml`; this repo keeps no second alias table. Heavy / reusable analysis stays on `{CODES}` (02 operations and the stats engine + modeling CLIs); human docs stay on `{doc_root}`. This repo may keep **thin helper scripts** under seat `**/scripts/` and `00_orchestrator/scripts/`; it is not a vendor of the MY-CODES library.
 
 Paths under the six seat roots (`00_orchestrator`, `02_data-processing`, `03_research`, `05_manuscript`, `06_review`, `07_response`) are at most five parts from the repo root, except `NN_slug/base/**`.
 
@@ -54,7 +54,7 @@ The orchestrator classifies the task and selects the **smallest** set of skills 
 | Scientific writing / advanced style / de-AI | `05_manuscript` (Aitee) |
 | Peer review / re-review | `06_review` (Lee) |
 | Reviewer response / response letter | `07_response` (Aitee) |
-| Evolution governance | MY-RULES `{RULES}\skills.md` (skill-evolution) |
+| Evolution governance | MY-RULES `{RULES}\core\skills.md` (skill-evolution) |
 
 Grants (Voice A reviewing others' proposals / Voice B your own) is an advanced 03 path (`03_research/advanced/intake.md`), not a LIVE fine id.
 
@@ -72,7 +72,7 @@ Grants (Voice A reviewing others' proposals / Voice B your own) is an advanced 0
 | AUC / DeLong / DCA / stats plan / figures | `02_data-processing` (Loopnow) |
 | Radiomics / ROI / leakage audit / preprocess | `02_data-processing` (Loopnow) |
 | Soft coding / dry-run / scripts | `02_data-processing` (Loopnow, default coding seat) → `02_data-processing/advanced/coding.md` |
-| Batch / Excel folders | `{RULES}/workspace-layout.md` |
+| Batch / Excel folders | `{RULES}\core\workspace-layout.md` |
 | VAL_MODE / pairwise compare / subgroup ROC | `02_data-processing` → `02_data-processing/advanced/analysis/pipeline.md` |
 | Ethics application form fill | `03_research` → `base/fill-protocol/` — **executor Bai** (`a_domain` `03_research`, the one route exception) |
 | Library lookup | **Victor** (`{doc_root}` / `{lib_root}` search and inventory; `03_research/advanced/docs-db.md`) |

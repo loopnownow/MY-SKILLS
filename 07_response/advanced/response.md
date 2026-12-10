@@ -7,7 +7,7 @@ Letter skeleton + unique bans: `references/response-structure-digest.md`. Type s
 
 ## Comment ledger preflight
 
-If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or tightening a response letter. Follow `{RULES}\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: one semantic item stays one ledger row; do not re-open `不改` unless re-named or data changed; contradictions stay pending 城城; map reply points to ledger status rather than inventing a parallel tracker.
+If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or tightening a response letter. Follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: one semantic item stays one ledger row; do not re-open `不改` unless re-named or data changed; contradictions stay pending 城城; map reply points to ledger status rather than inventing a parallel tracker.
 
 ## Hard rules (owner 2026-10-19)
 
@@ -25,7 +25,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or
 
 ## Package and wording hard rules
 
-- Deliver as `.docx` named `Response_<project-slug>_R<round>.<minor>.docx` (same token as that round’s manuscript; Rules SSOT → `{RULES}/project-ref-layout.md`). Requirements read `Please …`, never `Please fix:`.
+- Deliver as `.docx` named `Response_<project-slug>_R<round>.<minor>.docx` (same token as that round’s manuscript; Rules SSOT → `{RULES}\projects\project-ref-layout.md`). Requirements read `Please …`, never `Please fix:`.
 - Quote the reviewer comment in full; use past tense for changes already made.
 - Do not open a resolved item with `We agree that…`. Do not write `we will…` for a change already claimed.
 - `ACCEPT-*.html` only when the user names it this run. Delivery goes to the folder the user already used for the project (e.g. `{lab_root}\reviewing\<project>`).

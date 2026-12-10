@@ -14,7 +14,7 @@ This body owns the harvest procedure only. Rules, the skill tree, `{doc_root}` a
 SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their steward.
 
 - `extract ≠ promote`: extraction writes drafts only. Only the owner saying 「进skills」 may change live skills, and only 「进库」 or 「放 _Library」 may write durable entries into `{doc_root}`.
-- `抽完即搬`: absorb into skills or `{doc_root}` first, then move the round working folder from `{DEL}\harvest-park\rounds\<round>\` to `{DEL}\harvested\rounds\<round>\`, and record the left date and harvested path on the ledger row. Extraction and intake QC alone are not enough to move the folder. 待定 stays in the live harvest-park until a destination is assigned and absorbed. Harvest still does not empty `{DEL}`, and does not move, rename, delete, or ingest any other tree (project closeout stays in `{RULES}\zone-projects.md`).
+- `抽完即搬`: absorb into skills or `{doc_root}` first, then move the round working folder from `{DEL}\harvest-park\rounds\<round>\` to `{DEL}\harvested\rounds\<round>\`, and record the left date and harvested path on the ledger row. Extraction and intake QC alone are not enough to move the folder. 待定 stays in the live harvest-park until a destination is assigned and absorbed. Harvest still does not empty `{DEL}`, and does not move, rename, delete, or ingest any other tree (project closeout stays in `{RULES}\zones\zone-projects.md`).
 - 00 keeps scheduling, routing, gates and the round review; this body holds the extraction how-to and the
   intake gates.
 
@@ -28,12 +28,12 @@ SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their st
 | No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **A** comments and tracked changes may be harvested (marks only). Bot-named marks are not owner harvest. The owner confirmed previously processed **A** marks are the owner. Do not newly write **Adm**. Do not rewrite existing `w:author` values |
 
 `archived` is read-only by default: extracting from the cold store also needs the same-turn name. A lifecycle
-stage never triggers harvest by itself. Source and stage authority: `{RULES}\zone-projects.md`
+stage never triggers harvest by itself. Source and stage authority: `{RULES}\zones\zone-projects.md`
 「工作区关系：阶段 · 分流 · harvest · 冷库」.
 
 ## 2 Triage before extracting (H1-H4)
 
-Owner rule: `{RULES}\zone-docs.md` §1（H1–H4）. Classify the batch first; only H1 reaches extraction.
+Owner rule: `{RULES}\zones\zone-docs.md` §1（H1–H4）. Classify the batch first; only H1 reaches extraction.
 
 | Class | Test | Action |
 |---|---|---|
@@ -55,7 +55,7 @@ Harvest organization is not fine-id-only. A draft sits on a **track** that is on
 | Track | What it is |
 |---|---|
 | Live fine id | one of the current fine ids (`fine_id_count_canonical` in `{SKILLS}\00_orchestrator\registry.yaml`). Never invent a fine id. |
-| Destination class | a rules / library-folder / codes class. Live `{doc_root}` folders are listed below. These go to `{RULES}`, `{doc_root}`, or `{code_root}` by destination; they do not have to be forced into a fine id first. |
+| Destination class | a rules / library-folder / codes class. Live `{doc_root}` folders are listed below. These go to `{RULES}`, `{doc_root}`, or `{CODES}` by destination; they do not have to be forced into a fine id first. |
 | 待定 | reusable how-to that has no live fine id and no ready destination class. Park it as 待定 (it stays in the live harvest-park until a destination is assigned and absorbed). This is not H2 and must not be discarded for lack of a fine id. |
 
 Live `{doc_root}` destination folders (do not invent a fine id to match them):
@@ -136,14 +136,14 @@ route and the close. Nothing is absorbed before that review.
 | a data body | its own SSOT | never into harvest, skills, or rules |
 | nothing reusable | discard; remaining bytes go to `harvested` | three checks, then `MOVED.tsv` |
 
-`by-fine-id` notes belong only under `{DEL}` (`{RULES}\zone-docs.md` §3). Do not treat
+`by-fine-id` notes belong only under `{DEL}` (`{RULES}\zones\zone-docs.md` §3). Do not treat
 `harvest\rounds` + `by-fine-id` as a live SSOT under `{doc_root}`.
 
 Deposit by type (still propose-only; live `{SKILLS}` needs 「进skills」, live `{RULES}` needs a PR):
 
-- Runnable, reusable scripts → `{code_root}\tools\<group>\` (script plus that group's README). A one-off
+- Runnable, reusable scripts → `{CODES}\tools\<group>\` (script plus that group's README). A one-off
   script stays out of the code repo: record its SHA and move it to `{DEL}` unless it has already been reused
-  and is functionally similar (then it is H1, same as `{RULES}\zone-docs.md` §1).
+  and is functionally similar (then it is H1, same as `{RULES}\zones\zone-docs.md` §1).
 - Cross-skill hard contracts, gates, aliases, or disk policy → `{RULES}`.
 - Process how-to, criteria, and traps → `{SKILLS}`.
 
@@ -220,7 +220,7 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 
 - Collection standard (disk SSOT): `HARVEST-STANDARD.md` under `{doc_skill_harvest}`.
 - Thin fine-id track card: `00_orchestrator/references/text-harvest-by-fine-id.md` (notes only; the files themselves land in `{DEL}`). Other tracks follow §3.
-- Rules gate: `{RULES}\skills.md` §3 and `{RULES}\zone-docs.md` §3; source and stage authority: `{RULES}\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」.
+- Rules gate: `{RULES}\core\skills.md` §3 and `{RULES}\zones\zone-docs.md` §3; source and stage authority: `{RULES}\zones\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」.
 - Library-shape gates: `{doc_root}\test\structure_check.py` with `{doc_root}\test\QC-REQUIREMENTS.md`; database
   criteria: `{doc_root}\test\DB-QC-STANDARD.md`. Durable ledger: `{doc_root}\harvest\LEDGER.tsv`. S29
   (`harvest-rounds`) is aligned with the `{DEL}` working-directory policy in §8.

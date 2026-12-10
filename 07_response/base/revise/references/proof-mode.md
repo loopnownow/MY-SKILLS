@@ -44,4 +44,4 @@
 
 - Re-extract the comment-id map from every new proof file; ids are renumbered and must not be reused from a previous round.
 - Read-only first: deliver a status plus action opinion, edit only after the owner approves.
-- Mechanics: Track Changes unpack and repack are `06_review/base/track-changes/`; the `P` filename token is `05_manuscript/advanced/Aitor-format.md`; OOXML or pixel scripts belong to `{code_root}`, not here.
+- Mechanics: Track Changes unpack and repack are `06_review/base/track-changes/`; the `P` filename token is `05_manuscript/advanced/Aitor-format.md`; OOXML or pixel scripts belong to `{CODES}`, not here.

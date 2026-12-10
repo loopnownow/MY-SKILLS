@@ -4,7 +4,7 @@ description: Recommend medical journals from the user's JCR2026 curated pool and
 metadata:
   type: workflow
   version: "1.20"
-  source_table: {jcr2026_xlsx}
+  source_table: '{doc_root}\journals\医学投稿推荐_JCR2026.xlsx'
   owner: "03_research/base/find-journal/MODULE.md"
   seat_route: A 03_research/find-journal (Victor)
   home: 03_research/base/find-journal (A 03_research/find-journal is Victor seat pointer only)

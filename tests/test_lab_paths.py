@@ -14,9 +14,13 @@ from tests.support import (
     GATES,
     ONE,
     ROOT,
+    expand_aliases,
+    lab_aliases,
+    raw_lab_aliases,
+    rules_paths_file,
 )
 
-LAB_PATHS = ROOT / "00_orchestrator" / "references" / "lab-paths.yaml"
+RULES_PATHS = rules_paths_file()
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "tests"}
 RAW_RE = re.compile(r"[A-Za-z]:\\{1,2}(0Grok|0del|00db|00used|MyProjects\\+_Docs)\b")
 HIST_LINE = re.compile(
@@ -33,35 +37,31 @@ ALLOW_FILES = {
 
 class LabPaths(unittest.TestCase):
     def test_aliases_file_and_required_keys(self) -> None:
-        data = yaml.safe_load(LAB_PATHS.read_text(encoding="utf-8"))
-        aliases = data["aliases"]
+        aliases = raw_lab_aliases()
         for key in (
             "lab_root",
             "github_root",
             "mem_root",
             "lib_root",
-            "code_root",
+            "CODES",
             "doc_root",
-            "skills_git",
-            "skills_runtime",
-            "jcr2026_xlsx",
+            "SKILLS",
+            "RULES",
+            "RAW",
             "find_journal_submission",
-            "raw_root",
         ):
             self.assertIn(key, aliases)
             self.assertTrue(str(aliases[key]).strip())
 
     def test_local_disk_aliases_exist_when_on_lab_machine(self) -> None:
-        data = yaml.safe_load(LAB_PATHS.read_text(encoding="utf-8"))
-        aliases = data["aliases"]
+        aliases = lab_aliases()
         # Local disk aliases (drive-letter paths). Skip whole check if any D: root is missing.
-        # raw_root is required on the alias map.
+        # RAW is required on the alias map.
         keys = (
             "lab_root",
-            "del_root",
-            "code_root",
+            "DEL",
+            "CODES",
             "doc_root",
-            "jcr2026_xlsx",
             "find_journal_submission",
         )
         missing = []
@@ -74,7 +74,7 @@ class LabPaths(unittest.TestCase):
         if missing:
             self.skipTest(f"lab paths absent ({', '.join(missing)}); skip off non-lab host")
         for key in keys:
-            self.assertIn(key, aliases, f"lab-paths.yaml missing alias {key}")
+            self.assertIn(key, aliases, f"paths.yaml missing alias {key}")
             val = str(aliases[key])
             p = Path(val)
             self.assertTrue(p.is_absolute(), f"{key} must be an absolute path, got {val!r}")
@@ -118,28 +118,29 @@ class NoRawLabPaths(unittest.TestCase):
         self.assertEqual(
             bad,
             [],
-            "raw lab drive paths in live bodies (use {doc_root} / {DEL} / {raw_root} / "
-            "{code_modules} / {skills_git} / {lab_root}):\n" + "\n".join(bad[:40]),
+            "raw lab drive paths in live bodies (use {doc_root} / {DEL} / {RAW} / "
+            "{code_modules} / {SKILLS} / {lab_root}):\n" + "\n".join(bad[:40]),
         )
 
 
-ALIAS_TOKEN = re.compile(r"\{([a-z][a-z0-9_]+)\}")
+ALIAS_TOKEN = re.compile(r"\{([A-Za-z][A-Za-z0-9_]+)\}")
 
 
 def _alias_tokens() -> dict[str, set[str]]:
-    """alias -> files that cite it as `{alias}`."""
+    """alias -> files that cite it as `{alias}` (Rules + Skills trees)."""
     uses: dict[str, set[str]] = {}
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in {".md", ".yaml", ".yml", ".mmd", ".py"}:
-            continue
-        if SKIP_DIRS & set(path.parts):
-            continue
-        if path.name == "lab-paths.yaml":
-            continue
-        rel = path.relative_to(ROOT).as_posix()
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        for token in ALIAS_TOKEN.findall(text):
-            uses.setdefault(token, set()).add(rel)
+    for base in (ROOT, RULES_PATHS.parent):
+        for path in base.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in {".md", ".yaml", ".yml", ".mmd", ".py"}:
+                continue
+            if SKIP_DIRS & set(path.parts):
+                continue
+            if path.name in {"lab-paths.yaml", "paths.yaml", "aliases.yaml"}:
+                continue
+            rel = f"{base.name}/{path.relative_to(base).as_posix()}"
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            for token in ALIAS_TOKEN.findall(text):
+                uses.setdefault(token, set()).add(rel)
     return uses
 
 
@@ -155,7 +156,7 @@ class AliasMapIsTight(unittest.TestCase):
     HISTORY_ONLY = {"code_06_review", "doc_xml", "code_md_bank"}
 
     def test_no_dead_alias(self) -> None:
-        aliases = yaml.safe_load(LAB_PATHS.read_text(encoding="utf-8"))["aliases"]
+        aliases = expand_aliases()
         uses = _alias_tokens()
         dead = sorted(name for name in aliases if name not in uses)
         self.assertEqual(
@@ -166,19 +167,19 @@ class AliasMapIsTight(unittest.TestCase):
         )
 
     def test_no_dangling_alias(self) -> None:
-        aliases = yaml.safe_load(LAB_PATHS.read_text(encoding="utf-8"))["aliases"]
+        aliases = expand_aliases()
         uses = _alias_tokens()
         dangling = sorted(
             token
             for token in uses
-            if token.startswith(self.PATH_PREFIXES)
+            if token.lower().startswith(self.PATH_PREFIXES)
             and token not in aliases
             and token not in self.HISTORY_ONLY
         )
         self.assertEqual(
             dangling,
             [],
-            "path-shaped {tokens} with no entry in lab-paths.yaml "
+            "path-shaped {tokens} with no entry in RULES paths.yaml "
             "(cite an existing alias, or add the alias):\n"
             + "\n".join(f"  {{{t}}}: {sorted(uses[t])[:3]}" for t in dangling),
         )

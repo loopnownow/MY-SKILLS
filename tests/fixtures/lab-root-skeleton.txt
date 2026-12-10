@@ -1,6 +1,6 @@
 # Lab facility-root skeleton (mock roots for the CI alias gate).
 #
-# The four facility aliases (lib_root/doc_root, raw_root, del_root, mem_root)
+# The four facility aliases (lib_root/doc_root, RAW, DEL, mem_root)
 # point at drive-letter trees a GitHub runner does not have. The alias gate in
 # test_paths_resolve.py skips a cite whenever its alias root is absent, so on CI
 # that gate used to pass without checking anything. CI sets MY_SKILLS_MOCK_ROOT
@@ -18,8 +18,6 @@
 # either the cite is wrong, or the path is real and belongs here.
 
 [_Library]
-authors/
-authors/authors.xlsx
 ethics/
 ethics/approvals/
 ethics/sections/
@@ -38,6 +36,7 @@ INDEX.md
 MOVED-FROM.md
 README.md
 STRUCTURE.md
+authors/authors.xlsx
 ethics/approvals-index.xlsx
 glossary/banks/flattened.jsonl
 glossary/banks/paras.jsonl
@@ -64,13 +63,42 @@ test/QC-REQUIREMENTS.md
 test/structure_check.py
 
 [_DataBase]
+Family/
 _grants/
 _lab/
+_lab/db-runtime/acceptance-20261114/
+_lab/db-runtime/replay/
 _lab/doc-word/
 _lab/doc-word/03-research/grants/
 _reviews/
+Family/dict.db
 
 [.Del]
+_keep-do-not-purge/_by-function/20261129-intake/_lab/originals/_Docs-03-07-seats-20261023/
+_keep-do-not-purge/_by-function/20261129-intake/_lab/originals/_Docs-library-methods-20261023/
+_keep-do-not-purge/_by-function/20261129-intake/_lab/originals/_Docs-library-methods-20261023/lit-corpus-method/
+_keep-do-not-purge/_by-function/20261129-intake/_lab/originals/_Docs-struct-20261022/
+_keep-do-not-purge/_by-function/20261129-intake/_lab/originals/_Docs-struct-20261022/03-research/briefs/
+_keep-do-not-purge/_by-function/db-ethics-purge-20261113/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-figures-20261023/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-ftp-20261023/fulltext/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-ftp-20261023/grants/_index/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-ftp-20261023/papers/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-methods-20261023/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-methods-20261023/study-design/fill-protocol/
+_keep-do-not-purge/_lab/originals/_leftover-20261024/_by-project/lit-corpus/
+harvest-park/
+harvested/
+harvested/rounds/
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-methods-20261023/lab-ref-method/ADVICE.md
+_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-methods-20261023/lit-bank-method/README.md
+harvested/_by-function/append_ingest_ledger_20261205.py
+harvested/_by-function/ds-unify-20261204/README.md
+harvested/_by-function/ds-unify-20261204/unify-dsh-dotdirs.bat
+harvested/_by-function/ingest_downloads_20261205.py
+harvested/_by-function/ingest_fill_20261205.py
 
 [.Mem]
 README.md

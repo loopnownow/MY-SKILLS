@@ -7,7 +7,7 @@
 
 | Role | Path |
 |---|---|
-| Durable original | a retired harvest-sources park under `{del_root}` |
+| Durable original | a retired harvest-sources park under `{DEL}` |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\lab-ref-method\`~~ |
 | Data SSOT (stays live) | `{lib_root}\lab-ref-ranges\` (`README` + `schema.yaml` + xlsx + `qc\gate-hooks.md`) |
 | Related method | `scanner-registry-digest.md`（抽取结构先例）; Lab-STE = 语言 only |

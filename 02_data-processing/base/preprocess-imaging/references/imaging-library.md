@@ -27,7 +27,7 @@
 
 已有结果表优先入库（模态宽表 + 长表；一行一个检查或病灶，`entity` 为 ROI 名，无 ROI 轴填 `global`；特征名归一：全小写、去尾点、`Shape.` 改为 `shape_`）。无结果才重抽：`pyradiomics 3.0.1`，固定 `binWidth=25`、`resampledPixelSpacing=[1,1,1]`、`interpolator=sitkBSpline`、`normalize=False`、特征类 `original + wavelet + log-sigma(1,3,5mm)`。参数文件与 sha256 写入批次提取字段。不同批次不得混用不同 Params，不得并池。
 
-有 DICOM 才建相应影像模态表，不建空表。结构门用的家族级与子库表清单以现行 `{RULES}\db-schema.md` 与建库契约为准，promote 时做差量，不要用规则包里的整份旧 DDL 覆盖活规则。
+有 DICOM 才建相应影像模态表，不建空表。结构门用的家族级与子库表清单以现行 `{RULES}\database\db-schema.md` 与建库契约为准，promote 时做差量，不要用规则包里的整份旧 DDL 覆盖活规则。
 
 ## 五步 stage
 

@@ -1,7 +1,7 @@
 # 散表归并 SOP（merge-tables）
 
 适用：家族根 / 叶根散落 xlsx / xls / csv → 一个可查询的合并工作簿。路径、留痕、门禁契约见
-`{RULES}\zone-database.md`（「散表归并与表格入库」）；本文件只讲做法。
+`{RULES}\zones\zone-database.md`（「散表归并与表格入库」）；本文件只讲做法。
 
 ## 1 盘点（只读）
 

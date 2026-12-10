@@ -132,7 +132,7 @@ When the user wants “recommend journals / JCR·JCI tiered selection / ease-of-
 
 - `03_research/base/find-journal/SKILL.md` (authoritative flow; Victor; version ≥ **1.14**; Gemini+ChatGPT 2026-09)
 - `03_research/base/find-journal/references/AGENTS.md` (must stay consistent with SKILL/policy)
-- Curated table: `{jcr2026_xlsx}`
+- Curated table: `{doc_root}\journals\医学投稿推荐_JCR2026.xlsx`
 - Indices and modules: `03_research/base/find-journal/rules/jesi-model.md` (JESI/JEI / JDI / JCI-C / **MJF=MFI** / PAI), `modules.md`, `query-sources.md`
 - Persistence: `03_research/base/find-journal/rules/persistence.md` — **absorb / query / delete** table; submission URLs and advanced priors may be stored; annual IF/quartile/volume/APC etc. **QUERY ONLY** (do not write journal-pool CSVs); **Unknown ≠ Low Risk**; no fixed-weight policy (dynamic weighting)
 

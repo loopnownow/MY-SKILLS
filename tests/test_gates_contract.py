@@ -323,7 +323,7 @@ class AdvancedNamingAndFigureEngine(unittest.TestCase):
 
 
 def _resolve_generator() -> Path | None:
-    """The generator lives in MY-CODES (t1521u P3-A); resolve {code_stats} from lab-paths."""
+    """The generator lives in MY-CODES (t1521u P3-A); resolve {CODES} from lab-paths."""
     root = codes_root()
     if root is None:
         return None
@@ -333,7 +333,7 @@ def _resolve_generator() -> Path | None:
 
 def _generator_text(case: unittest.TestCase) -> str:
     generator = require_resolved(
-        _resolve_generator(), "MY-CODES tools/visualization/gen_visualization.py ({code_stats})"
+        _resolve_generator(), "MY-CODES tools/visualization/gen_visualization.py ({CODES})"
     )
     return generator.read_text(encoding="utf-8")
 

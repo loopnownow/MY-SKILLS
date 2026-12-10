@@ -1,7 +1,7 @@
 # db5t 建库流水线（load-pipeline）
 
 > 适用：从零建一个标准子库（`{RAW}\Family\<FAM>\<slug>\<slug>db`），或把一批源表规整进新库。
-> 硬约束在 `{RULES}\db-build-contract.md`（契 1–10、律 1–5）；判据见 `{RULES}\db-gates.md` D93–D99（尚未机器化 / report-only，不在此复述判据文字）。
+> 硬约束在 `{RULES}\database\db-build-contract.md`（契 1–10、律 1–5）；判据见 `{RULES}\database\db-gates.md` D93–D99（尚未机器化 / report-only，不在此复述判据文字）。
 > 本文件只讲**怎么做**，不重述禁令。全部实测数字来自 2026-11-28 的 `{RAW}`（28 家族 / 80 子库 / 43,290 行）。
 
 ## 0 七条铁律
@@ -18,7 +18,7 @@
 
 ### 1.1 `map.csv`（13 列固定）
 
-列定义见 `{RULES}\db-build-contract.md` 契 1。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库（见 `{RULES}\zone-database.md` §8）。写法要点：
+列定义见 `{RULES}\database\db-build-contract.md` 契 1。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库（见 `{RULES}\zones\zone-database.md` §8）。写法要点：
 
 - `src_header` 写**源文件里的原文**（可以是中文，这是唯一允许中文的位置）；`target_column` 写英文。
 - 多行表头：`src_header_row` 写起始行，`src_column` 写拼接后的子列（`行1|行2`）。
@@ -62,8 +62,8 @@ PHI_EXCLUDED      P2  clean  列含 PHI，移入 `_PHI` 后删列
 
 ### 1.3 `schema.sql`
 
-由 `{code_root}\tools\db-library\db5t\schema-v1.md` 反编译生成，**不由现有库 dump**。产物是
-`{code_root}\tools\db-library\db5t\schema.sql`（已生成，随代码仓提交；`mkschema.py --check` 校验是否与
+由 `{CODES}\tools\db-library\db5t\schema-v1.md` 反编译生成，**不由现有库 dump**。产物是
+`{CODES}\tools\db-library\db5t\schema.sql`（已生成，随代码仓提交；`mkschema.py --check` 校验是否与
 schema-v1.md 同步）。内容：
 
 - 家族库段（`@section family`）：`meta` / `id` / `id_number` / `ref_project` / `ref_study` / `ref_batch`，
@@ -327,7 +327,7 @@ python -B tools/sync/gen_code_manifest.py
 
 ## 13 清洗裁定手册（2026-11-28 实测，照此办）
 
-依据：`{RULES}/db-build-contract.md` 契 11。这里只写**动手步骤**与**判据**，遇到与契 11 冲突以契 11 为准。
+依据：`{RULES}\database\db-build-contract.md` 契 11。这里只写**动手步骤**与**判据**，遇到与契 11 冲突以契 11 为准。
 
 ### 13.1 先分四类，再动手
 
@@ -364,7 +364,7 @@ DB5T_ROOT="<root>" python -B tools/db-library/db5t/gates.py <FAM>   # 必须 0 �
 
 ### 13.4 新 qc.code 先入词表
 
-新增任何 `qc.code` 之前，先加到 `{code_root}\tools\db-library\db5t\qc_codes.tsv`（列：`code` / `severity` / `meaning` / `since`），否则 D94 报「未登记码」。词表是给人看的判据字典，不是自由文本：meaning 写清「什么情况下写这一行」，severity 用 P0/P1/P2。
+新增任何 `qc.code` 之前，先加到 `{CODES}\tools\db-library\db5t\qc_codes.tsv`（列：`code` / `severity` / `meaning` / `since`），否则 D94 报「未登记码」。词表是给人看的判据字典，不是自由文本：meaning 写清「什么情况下写这一行」，severity 用 P0/P1/P2。
 
 ### 13.5 不许自行决定的四类（记 qc + 交付时回告作者）
 

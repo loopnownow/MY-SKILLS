@@ -17,7 +17,7 @@ Not a fine id and not a session-pick capability. Still the `qc/` layer under 00 
 
 ## Comment ledger preflight
 
-If `{project}\ref\review\comment-ledger.xlsx` exists, **read it first** and follow `{RULES}\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: idempotent rows, no duplicate same-meaning comments, contradictions stay for 城城 (do not pick a side into the body or close the other side), already-`不改` items stay untouched unless re-named or data changed, already-`已改` items are checked only for regression. Do not restate the whole contract here.
+If `{project}\ref\review\comment-ledger.xlsx` exists, **read it first** and follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: idempotent rows, no duplicate same-meaning comments, contradictions stay for 城城 (do not pick a side into the body or close the other side), already-`不改` items stay untouched unless re-named or data changed, already-`已改` items are checked only for regression. Do not restate the whole contract here.
 
 ## Comment policy (fail-only)
 

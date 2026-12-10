@@ -8,7 +8,7 @@
 
 | Role | Path |
 |---|---|
-| Durable original | a retired harvest-sources park under `{del_root}` |
+| Durable original | a retired harvest-sources park under `{DEL}` |
 | Park (retired originals; `{DEL}\_by-project\library-methods-20261023\lit-bank-method\` **absent**) | `{DEL}\_keep-do-not-purge\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; live bank name remains **lit-bank**) |
 | Data SSOT (stays live) | `{lib_root}\lit-bank\` (`index.csv`, `themes.md`, layer READMEs) |
 | CSV header template | `03_research/advanced/references/lit-bank-index.template.csv` |
@@ -45,13 +45,13 @@ Batch artifacts (`ann-NN.tsv`, `batch-NN.txt`, `base-todo.csv`) live under the *
 | A candidates | `prepare_base`, `survey_*`, `gen_*`, `analyze_advanced`, `list_*` | no |
 | B metadata | `fetch_advanced`, `fetch_base_abstracts`, `verify_crossref`, `verify_base` | **`--net` required** |
 | C annotate/fix | `merge_ann`, `merge_base_ann`, `fix_base_rc`, `fix_base_tags`, `gen_needs_check` | no |
-| D ingest/QC | `build_index`, `build_base`, `validate_index`, `check_index`, `make_report` | no (report → `{del_root}`) |
+| D ingest/QC | `build_index`, `build_base`, `validate_index`, `check_index`, `make_report` | no (report → `{DEL}`) |
 
 Hosts when `--net`: `eutils.ncbi.nlm.nih.gov:443`, `api.crossref.org:443` only. Scripts default `NET_ENABLED = False`. Fail → leave field empty + `notes=待补`; **never invent** DOI/pages/authors. Log each round: host, port, data class, whether written.
 
 ## Do not put in skills / `_library` method tree
 
-- The 26 script bodies (middleware → `{del_root}` park)
+- The 26 script bodies (middleware → `{DEL}` park)
 - Intermediate TSV/JSONL/xlsx batches
 - Identity-filter person/org specifics (keep in `lit-bank.md` / advanced data only)
 - Any PDF / full text

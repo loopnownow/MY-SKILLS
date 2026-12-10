@@ -1,6 +1,6 @@
 # 建库前自查（15 条）
 
-新开子库或把源表纳入现行工作簿之前，先走完下列自查，再动手建库。本页只收判据，不收录样例编号或身份值。硬契约仍以 `{RULES}\db-build-contract.md` / `{RULES}\db-schema.md` 为准；清洗与收尾步骤见 [load-pipeline.md](load-pipeline.md)。
+新开子库或把源表纳入现行工作簿之前，先走完下列自查，再动手建库。本页只收判据，不收录样例编号或身份值。硬契约仍以 `{RULES}\database\db-build-contract.md` / `{RULES}\database\db-schema.md` 为准；清洗与收尾步骤见 [load-pipeline.md](load-pipeline.md)。
 
 1. 先按诊断过滤病种，再按「有日期 + 有身份键」选主表。
 2. 列名以源 blob 首行为准，header 字段只作比对；不一致记 `HEADER_SOURCE_MISMATCH`。

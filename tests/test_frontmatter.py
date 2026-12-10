@@ -23,7 +23,7 @@ os.environ.setdefault("SKILLS_ROOT", str(ROOT))
 
 
 def _resolve_script() -> Path | None:
-    """Resolve {code_stats} from lab-paths; the generator is a MY-CODES tool now."""
+    """Resolve {CODES} from lab-paths; the generator is a MY-CODES tool now."""
     root = codes_root()
     if root is None:
         return None
@@ -40,7 +40,7 @@ FORBIDDEN_FACT_SOURCES = (
 )
 def load_generator():
     script = require_resolved(
-        _resolve_script(), "MY-CODES tools/visualization/gen_visualization.py ({code_stats})"
+        _resolve_script(), "MY-CODES tools/visualization/gen_visualization.py ({CODES})"
     )
     spec = importlib.util.spec_from_file_location("gen_visualization", script)
     module = importlib.util.module_from_spec(spec)

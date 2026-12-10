@@ -4,7 +4,7 @@
 
 | 原位置 | 现位置 | 归属 |
 |---|---|---|
-| `scripts/fetch.py` | `{code_stats}\tools\lit-fulltext\fetch.py` | 上游通知与版权见 `{code_stats}\tools\lit-fulltext\LICENSE_NOTE.txt` |
+| `scripts/fetch.py` | `{CODES}\tools\lit-fulltext\fetch.py` | 上游通知与版权见 `{CODES}\tools\lit-fulltext\LICENSE_NOTE.txt` |
 
 网络闸：默认拒绝运行（`network disabled`，exit 1）；加 `--allow-network` 或设
 `SKILLS_ALLOW_NETWORK=1`。

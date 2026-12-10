@@ -1,7 +1,7 @@
 # Restore subject-level data from summary tables (synthetic reconstruction)
 
 Advanced layer page for `02_data-processing` (proposed 2026-11-11; no new fine id — an advanced reference page, routed from `clean-data`).
-Code: `{code_root}\tools\restore-from-summary\` (`restore_raw.py`, `smoke_test.py`).
+Code: `{CODES}\tools\restore-from-summary\` (`restore_raw.py`, `smoke_test.py`).
 First use: `re.xlsx` (mT2 / mT1 / mFA / mADC / GA / SINBAD / Age / BMI; n = 56: Pos 23 / Neg 13 / Ctrl 20; Sheet1 = 51-person subset).
 
 ## When it applies

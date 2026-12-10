@@ -52,12 +52,77 @@ def allow_missing_siblings() -> bool:
 MOCK_ROOT_ENV = "MY_SKILLS_MOCK_ROOT"
 LAB_ROOT_SKELETON = ROOT / "tests" / "fixtures" / "lab-root-skeleton.txt"
 FACILITY_ROOTS = ("_Library", "_DataBase", ".Del", ".Mem")
+RULES_PATHS_ENV = "RULES_PATHS"
+RULES_ROOT_ENV = "MY_RULES"
+
+
+def rules_paths_file() -> Path:
+    """The Rules alias SSOT (`{RULES}\\paths.yaml`).
+
+    Resolution order: RULES_PATHS -> MY_RULES / RULES_ROOT root ->
+    sibling checkout. A missing SSOT fails loud: there is no fallback copy.
+    """
+    direct = (os.environ.get(RULES_PATHS_ENV) or "").strip()
+    if direct:
+        p = Path(direct)
+        if p.is_file():
+            return p.resolve()
+        raise AssertionError(f"{RULES_PATHS_ENV}={p} is not a file")
+    for key in (RULES_ROOT_ENV, "RULES_ROOT"):
+        raw = (os.environ.get(key) or "").strip()
+        if not raw:
+            continue
+        base = Path(raw)
+        for cand in (base / "paths.yaml", base):
+            if cand.is_file():
+                return cand.resolve()
+        raise AssertionError(f"{key}={base} has no paths.yaml")
+    sibling = ROOT.parent / "MY-RULES" / "paths.yaml"
+    if sibling.is_file():
+        return sibling.resolve()
+    raise AssertionError(
+        f"Rules alias SSOT not found: set {RULES_PATHS_ENV} or {RULES_ROOT_ENV} "
+        f"to the MY-RULES checkout (looked at {sibling})"
+    )
+
+
+_ALIAS_REF = re.compile(r"\{([A-Za-z0-9_]+)\}")
+
+
+def raw_lab_aliases() -> dict:
+    """`paths.yaml` aliases exactly as committed (values may still hold {refs})."""
+    path = rules_paths_file()
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("aliases") or {}
+
+
+def expand_aliases(aliases: dict | None = None) -> dict[str, str]:
+    """Expand `{alias}` references inside alias values to a fixpoint."""
+    aliases = raw_lab_aliases() if aliases is None else aliases
+    resolved: dict[str, str] = {}
+
+    def resolve(key: str, stack: tuple[str, ...] = ()) -> str:
+        if key in resolved:
+            return resolved[key]
+        if key in stack:
+            raise AssertionError(f"alias cycle: {' -> '.join((*stack, key))}")
+        value = str(aliases.get(key, ""))
+
+        def sub(match: re.Match) -> str:
+            token = match.group(1)
+            return resolve(token, (*stack, key)) if token in aliases else match.group(0)
+
+        out = _ALIAS_REF.sub(sub, value)
+        resolved[key] = out
+        return out
+
+    for name in aliases:
+        resolve(name)
+    return resolved
 
 
 def lab_aliases() -> dict:
-    """`lab-paths.yaml` aliases, exactly as committed (no mocking)."""
-    lab = ONE / "references" / "lab-paths.yaml"
-    return (yaml.safe_load(lab.read_text(encoding="utf-8")) or {}).get("aliases") or {}
+    """RULES `paths.yaml` aliases, expanded (no mocking)."""
+    return expand_aliases()
 
 
 def mock_root() -> Path | None:
@@ -166,7 +231,7 @@ def facility_aliases() -> dict:
 
 _BT = re.compile(r"`([^`\n]+)`")
 _FENCE = re.compile(r"^```.*?^```", re.S | re.M)
-_FACILITY_TOKEN = re.compile(r"\{([a-z0-9_]+)\}([^\s`]*)")
+_FACILITY_TOKEN = re.compile(r"\{([A-Za-z0-9_]+)\}([^\s`]*)")
 # Placeholders rather than paths: `…` continuations and XX year/version slots are
 # skipped by the alias gate itself, so they never belong in the skeleton.
 _PLACEHOLDER = re.compile(r"[<>*?\[\]{}]")
@@ -229,7 +294,7 @@ def write_skeleton_from_lab_tree() -> list[str]:
                 if full in ("", "."):
                     continue
                 buckets[section]["d" if (root / rel_target).is_dir() else "f"].add(full)
-    # The alias table itself names facility targets (jcr2026_xlsx, doc_glossary, ...).
+    # The alias table itself names facility targets (doc_glossary, doc_grants, ...).
     # The mock must carry them too, or an alias would point at a path that does not
     # exist and the gate would skip it exactly as before.
     for key, value in sorted(aliases.items()):
@@ -246,7 +311,7 @@ def write_skeleton_from_lab_tree() -> list[str]:
     lines = [
         "# Lab facility-root skeleton (mock roots for the CI alias gate).",
         "#",
-        "# The four facility aliases (lib_root/doc_root, raw_root, del_root, mem_root)",
+        "# The four facility aliases (lib_root/doc_root, RAW, DEL, mem_root)",
         "# point at drive-letter trees a GitHub runner does not have. The alias gate in",
         "# test_paths_resolve.py skips a cite whenever its alias root is absent, so on CI",
         "# that gate used to pass without checking anything. CI sets MY_SKILLS_MOCK_ROOT",
@@ -291,14 +356,12 @@ def require_resolved(value, what: str, hint: str = ""):
 
 
 def codes_root() -> Path | None:
-    """MY-CODES root: lab-paths `{code_stats}` if that tree exists, else the sibling clone.
+    """MY-CODES root: `paths.yaml` `{CODES}` if that tree exists, else the sibling clone.
 
     Live aliases may name `{github_root}` before the disk cutover; sibling lookup
     must still find the current checkout (ROOT.parent / MY-CODES).
     """
-    lab = ONE / "references" / "lab-paths.yaml"
-    aliases = (yaml.safe_load(lab.read_text(encoding="utf-8")) or {}).get("aliases") or {}
-    raw = str(aliases.get("code_stats") or "").strip()
+    raw = str(lab_aliases().get("CODES") or "").strip()
     if raw:
         path = Path(raw)
         if path.is_dir():

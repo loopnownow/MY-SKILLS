@@ -23,7 +23,7 @@ BASE_NAME = "draw_strobe_flow"
 
 
 def _resolve_scripts() -> Path | None:
-    """The generators live in MY-CODES (t1521u P3-A); resolve {code_stats} from lab-paths."""
+    """The generators live in MY-CODES (t1521u P3-A); resolve {CODES} from lab-paths."""
     root = codes_root()
     if root is None:
         return None
@@ -32,7 +32,7 @@ def _resolve_scripts() -> Path | None:
 
 
 SCRIPTS = require_resolved(
-    _resolve_scripts(), "MY-CODES tools/draw-flowchart ({code_stats})"
+    _resolve_scripts(), "MY-CODES tools/draw-flowchart ({CODES})"
 )
 
 # 200 screened = 150 + 50 pre-split; training 150 - 40 downsampled = 110;

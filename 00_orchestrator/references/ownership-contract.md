@@ -43,7 +43,7 @@ Undecidable / missing-fact issues: state the reason in a Chinese comment, then a
 Helper Word comments / Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`; never `Grok`, never yellow, never `A`). Author **A** is the owner only. Do not newly write **Adm**. Local DeepSeek / Cline manuscript edits use `DSH` / `Cline`, never `A`. Source tags such as `[self-review]` stay in the comment body; they are not the author field. Do not rewrite existing `w:author` values in manuscript docx files. Do not harvest bot-named comments as owner corrections.
 
 **Verify, do not assume.** Before a `.docx` is delivered, run the tracked-changes gate:
-`python {code_stats}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>`.
+`python {CODES}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>`.
 Exit `0` = every new text difference versus the original is wrapped in a revision by that seat; pre-existing revisions or comments by `A`, `Adm`, or other seat names already in the file are allowed. Exit `1` = a silent overwrite
 happened and that span must be redone as a revision. Mechanics → `06_review/base/track-changes/`.
 

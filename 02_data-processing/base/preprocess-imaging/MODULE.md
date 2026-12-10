@@ -77,7 +77,7 @@ Covers volumetric **I/O** (DICOM/NIfTI read, convert, organise, geometry preserv
 
 ## House layout and conversion (disk contract)
 
-Leaf layout and DICOM→NIfTI rules for this lab. Do not vendor scripts here; implementations live in `{code_root}` when reusable.
+Leaf layout and DICOM→NIfTI rules for this lab. Do not vendor scripts here; implementations live in `{CODES}` when reusable.
 
 - A raw leaf has only two trees: `img\<sample>\` and `roi\<sample>\` (multiple segs for one case stay in the same `roi` folder). Do not colocate `img` and `roi` files in one folder.
 - Forms: raw DICOM, or NIfTI converted from DICOM (counts as raw). After conversion, nii lands in `img\<sample>\`, the source DICOM moves to `{DEL}` in the same batch with a ledger, and the raw volume does not keep both.

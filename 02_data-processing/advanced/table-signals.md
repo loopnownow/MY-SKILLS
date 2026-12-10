@@ -11,7 +11,7 @@ Raw measurement table QC signals: leading-digit distribution, terminal-digit pre
 ## Boundaries
 
 - Not `02_data-processing/advanced/coding.md` / `02_data-processing/qc/coding-qc.md` (deep code QC)
-- Not the retired `skill-harvest/qc/` / MY-RULES `{RULES}\skills.md` (skill-evolution)
+- Not the retired `skill-harvest/qc/` / MY-RULES `{RULES}\core\skills.md` (skill-evolution)
 - Not `preprocess-imaging`
 - Reported stats consistency → `02_data-processing/qc/report-checks.md`
 - Structural hygiene (missingness inventory, dtype/format uniformity, impossible values) → `base/clean-data` + `02_data-processing/qc/pre-stats-table-hygiene.md`

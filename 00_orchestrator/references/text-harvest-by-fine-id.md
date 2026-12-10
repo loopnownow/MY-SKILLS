@@ -7,9 +7,9 @@
 **Standing (2026-10-24, 城城):** harvest **task flow** lives in the harvest pack (`00_orchestrator/harvest/SKILL.md`); this file is the thin lane card. Candidate/evidence fields → collection standard §8.
 
 
-**Workspace (t1840u):** when/where harvest may run, and harvest ≠ closeout → `{RULES}/zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」 (same-turn owner auth; pointer only).
+**Workspace (t1840u):** when/where harvest may run, and harvest ≠ closeout → `{RULES}\zones\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」 (same-turn owner auth; pointer only).
 
-**Decide first (t1952u):** classify H1–H4 before extracting; **H2 (data / PHI / third-party source / build output / profiles / single-use one-off patches / logs) is never harvested — it goes straight to `harvested`**. Objects: `{DEL}`, `{lib_root}`, `_DataBase` (scope: harvest skill §1); fine-id tracks use existing fine ids only; destination-class and 待定 tracks follow harvest skill §3; no mirror snapshots. Authority: `{RULES}\zone-docs.md` §1（H1–H4）+ §3（对象与布局）.
+**Decide first (t1952u):** classify H1–H4 before extracting; **H2 (data / PHI / third-party source / build output / profiles / single-use one-off patches / logs) is never harvested — it goes straight to `harvested`**. Objects: `{DEL}`, `{lib_root}`, `_DataBase` (scope: harvest skill §1); fine-id tracks use existing fine ids only; destination-class and 待定 tracks follow harvest skill §3; no mirror snapshots. Authority: `{RULES}\zones\zone-docs.md` §1（H1–H4）+ §3（对象与布局）.
 
 **Standing (2026-12-01, t2479u, 城城; updates t2445u):** Word comments (批注) and tracked changes (修订/订正) whose author is **A** are the owner's own marks and first-class harvest content. Harvest the marks (decisions, wording, traps), never the full manuscript body. Helper/agent marks use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`) or `DSH` / `Cline`; those are not the owner and are not this lane's primary source. Do not newly write **Adm**. The owner confirmed previously processed **A** marks are the owner. Do not rewrite existing `w:author` values.
 

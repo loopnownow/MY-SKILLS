@@ -93,6 +93,6 @@ Gates must not skip or go false-green. Moves are always "to `{DEL}` + ledger". E
 are removed only after a confirmed 0-file check. Unowned staging is neither a project tree nor an
 archive, and the folder name may carry PHI: assign ownership or pack it before moving. HIS /
 Selenium scrape implementations stay out of this skill and out of the repo; only offline replay
-acceptance belongs here (same wall as `{RULES}\network-security.md`). An archive is not encryption;
+acceptance belongs here (same wall as `{RULES}\core\network-security.md`). An archive is not encryption;
 identifiers printed by a gate are a warning, not a reason to send the file out; de-identification
 needs the owner to name it.
