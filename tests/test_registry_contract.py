@@ -8,11 +8,13 @@ import re
 import subprocess
 import unittest
 import yaml
+from pathlib import Path
 
 from tests.support import (
     GATES,
     ONE,
     ROOT,
+    lab_aliases,
 )
 
 def registry() -> dict:
@@ -20,6 +22,26 @@ def registry() -> dict:
 REG = yaml.safe_load((ONE / "registry.yaml").read_text(encoding="utf-8"))
 def _base_name(path: str) -> str:
     return path.replace("\\", "/").rstrip("/").split("/")[-1]
+
+
+CODE_FINE_IDS = {
+    "clean-data",
+    "db-library",
+    "preprocess-imaging",
+    "stats-analysis",
+    "plot-figures",
+    "draw-flowchart",
+    "verify-refs",
+    "track-changes",
+}
+ALIAS_REF = re.compile(r"\{([A-Za-z0-9_]+)\}")
+
+
+def _expand_alias(value: str) -> str:
+    aliases = lab_aliases()
+    return ALIAS_REF.sub(
+        lambda m: aliases.get(m.group(1), m.group(0)), str(value)
+    )
 
 class RegistryMirrors(unittest.TestCase):
     def test_live_rows_are_in_repo_my_skills(self) -> None:
@@ -34,6 +56,18 @@ class RegistryMirrors(unittest.TestCase):
         self.assertGreaterEqual(len(live_a), 20)
         self.assertEqual(len(live_a), len(reg["fine_ids"]))
 class RegistryPaths(unittest.TestCase):
+    def test_code_pointers_present_and_resolve(self) -> None:
+        """The eight routed fine ids publish their real MY-CODES entry points."""
+        with_code = {m["id"] for m in REG["fine_ids"] if m.get("code")}
+        self.assertEqual(with_code, CODE_FINE_IDS)
+        for fine_id in REG["fine_ids"]:
+            for entry in fine_id.get("code") or []:
+                target = Path(_expand_alias(entry))
+                self.assertTrue(
+                    target.exists(),
+                    f"{fine_id['id']} code pointer missing: {target}",
+                )
+
     def test_fine_id_count_matches_meta(self) -> None:
         self.assertEqual(len(REG["fine_ids"]), REG["meta"]["fine_id_count_canonical"])
 

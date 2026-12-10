@@ -18,7 +18,7 @@
 
 ### 1.1 `map.csv`（13 列固定）
 
-列定义见 `{RULES}\database\db-build-contract.md` 契 1。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库（见 `{RULES}\zones\zone-database.md` §8）。写法要点：
+列定义见 `{RULES}\database\db-build-contract.md` 契 1。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库（见 `{RULES}\database\db-library-layout.md` §8）。写法要点：
 
 - `src_header` 写**源文件里的原文**（可以是中文，这是唯一允许中文的位置）；`target_column` 写英文。
 - 多行表头：`src_header_row` 写起始行，`src_column` 写拼接后的子列（`行1|行2`）。

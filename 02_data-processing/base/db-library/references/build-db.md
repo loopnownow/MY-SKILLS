@@ -1,6 +1,6 @@
 # 家族库 SOP（build-db）
 
-适用：把一个 / 多个短码的表格数据收进家族 SQLite 库。**位置 `Family\<family>\_PHI\<family>db`、一族一库、原件进 `{DEL}`** 是 RULES 契约（`{RULES}\zones\zone-database.md`「家族库 `_PHI`」），本文件只讲 schema / 算法 / QA。
+适用：把一个 / 多个短码的表格数据收进家族 SQLite 库。**位置 `Family\<family>\_PHI\<family>db`、一族一库、原件进 `{DEL}`** 是 RULES 契约（`{RULES}\database\db-library-layout.md`「家族库 `_PHI`」），本文件只讲 schema / 算法 / QA。
 
 ## 1 硬约束
 

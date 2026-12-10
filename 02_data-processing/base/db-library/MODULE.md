@@ -15,7 +15,7 @@ trigger is documentation only; not independently discoverable.
 Contract only for db-library: scope, phases, bans, verification, and pointers. Recipes live in
 [references/merge-tables.md](references/merge-tables.md)（散表归并）、[references/build-db.md](references/build-db.md)（建库）、
 [references/single-lab-db.md](references/single-lab-db.md)（单库化与 core-6t）、[references/db-fix.md](references/db-fix.md)（库内修库）、[references/load-pipeline.md](references/load-pipeline.md)（契约驱动建库）、[references/precheck.md](references/precheck.md)（建库前自查）、[references/leaf-and-align.md](references/leaf-and-align.md)（叶内五件套与化验对齐）。
-Path / ledger / gate rules live in `{RULES}\zones\zone-database.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）；build contract in `{RULES}\database\db-build-contract.md` — do not restate them here.
+Path / ledger / gate rules live in `{RULES}\database\db-library-layout.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）；build contract in `{RULES}\database\db-build-contract.md` — do not restate them here.
 
 ## Scope
 
@@ -88,7 +88,7 @@ Path / ledger / gate rules live in `{RULES}\zones\zone-database.md`（「家族�
 - **归档退役顺序固定**：先标依赖 → 再搬字节 → 同批改台账。反过来会留 dangling 指针，且「sha256 ok」会变成假绿。搬档前先按 archive 分组计数谁还指着它；有引用就先改状态，再搬。退役不是删除：整档进 `{DEL}`，保相对路径 + sha256 台账；内容指纹仍可证明「曾是什么」，只是字节不在 `__zip`。
 - **`archive-moved` 是状态不是新路径**：不要把 archive 字段改写成 `{DEL}` 绝对路径（违反「禁活指针指 `{DEL}`」）。体积账要写进说明与索引 note，否则下次巡检会把「缺档」当事故。退役前确认该档没有被库内 blob 依赖；清单文件必须跟档一起搬。同一批若既改索引又搬档，先把索引原件备份到批次夹并记 sha256。
 - **L2 内容去重**：文件级 sha256 只能抓同一字节，抓不到「同一张表存了两个文件」。内容级必须比表头归一 + 行哈希多重集。去重标记的空串按空值处理；`status='new'` 且尚未入库，不等于重复，也不等于已入库。同名不同 sha 可能是不同版本（保留），只有整表全等或真子集才记边。先用便宜签名（维度，不读单元格）分组，只在「签名相同且 sha 不同」的组里做完整 L2。名字信号（`copy/`、`old/`、副本后缀）只作候选，不是结论。`--apply` 只写去重边 + 说明，台账只追加不覆盖。去重是否做完，看指纹分组与重算的表级签名，不看库内自述字段。
-- **改库后必须重生成说明与预览**，否则页面数字是旧账。预览页口径与 `{RULES}\zones\zone-database.md`「家族库 `_PHI`」一致。删行后必须 `VACUUM`，否则空闲页让库虚涨。空库不建假库：记一句后把空壳移 `{DEL}`，说明里留指针。
+- **改库后必须重生成说明与预览**，否则页面数字是旧账。预览页口径与 `{RULES}\database\db-library-layout.md`「家族库 `_PHI`」一致。删行后必须 `VACUUM`，否则空闲页让库虚涨。空库不建假库：记一句后把空壳移 `{DEL}`，说明里留指针。
 - schema 门若是子集判据：必须先加允许的 schema 集合再删表，顺序反了整批红。改 schema 必须与门同批改。
 
 ## Bans
@@ -144,4 +144,3 @@ Path / ledger / gate rules live in `{RULES}\zones\zone-database.md`（「家族�
 - [ ] `目录说明.md` 追加段含口径、重算文件数 / 大小、库路径、台账指针
 - [ ] `_index.csv` note 追加日期 + 落点，不留悬空 `→` 路径
 - [ ] `structure_check.py` 全门 PASS
-
