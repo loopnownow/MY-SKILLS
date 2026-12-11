@@ -373,7 +373,7 @@ When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized s
 
 - Three-line (top / header / bottom); **no verticals**; **thin** single lines (`sz` about 4), **not bold**.
 - Title above: `Table 1. ` **bold**; remainder not bold; flush left.
-- Notes below: 12 pt, flush left, no indent (justified allowed). **No** `Source: *-results.html` and **no** file paths. Abbreviations expansions and the same explanatory note need appear only **once** in the manuscript (lab house rule); later tables or figures need not repeat them. A unique abbreviation or note not yet listed still belongs on that display. See `05_manuscript/base/write-paper/radiology-polishing/radiology-house-style.md` § Abbreviations.
+- Notes below: 12 pt, flush left, no indent (justified allowed). **No** `Source: *-results.html` and **no** file paths. Abbreviations expansions and the same explanatory note need appear only **once** in the manuscript (lab house rule); later tables or figures need not repeat them. A unique abbreviation or note not yet listed still belongs on that display. See `05_manuscript/advanced/venue/radiology-house-style.md` § Abbreviations.
 - Header cells: **no** `(n = 57)`.
 - Cells: **12 pt**, single spacing, header bold. (2026-10-24 adjudicated; was 11 pt)
 
