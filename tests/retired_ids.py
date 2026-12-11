@@ -34,7 +34,7 @@ RETIRED_FINE_IDS: dict[str, str] = {
     "scientific-visualization": "plot-figures",
     "manage-refs": "verify-refs",
     "peer-review-pdf-scan": "peer-review",
-    "radiomics-ml": "stats-analysis",
+    "radiomics-ml": "radiomics",
     "architecture-zoo": "design-study",
     "design-ai-benchmarking": "design-study",
     "frontier-hypothesize": "design-study",

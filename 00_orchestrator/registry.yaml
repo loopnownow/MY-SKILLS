@@ -11,8 +11,8 @@
 # Specialist roster is specialist_hint on each coarse_ids row. The only executor exception is fill-protocol -> Bai (body stays under 03). Do not maintain a separate bot-name table.
 
 meta:
-  version: '5.7'
-  fine_id_count_canonical: 23
+  version: '5.8'
+  fine_id_count_canonical: 24
   coarse_id_count: 5
 
 empty_fine_ids: notify-then-research-confirm
@@ -191,6 +191,18 @@ fine_ids:
   - '{CODES}\modules\config\style.py'
   - '{CODES}\tools\visualization\gen_visualization.py'
   status: LIVE
+- id: radiomics
+  label: Radiomics feature funnel and RadScore
+  source: my-skills
+  path: 02_data-processing/base/radiomics/
+  a_domain: 02_data-processing
+  code:
+  - '{CODES}\modules\stats\radiomics.py'
+  - '{CODES}\modules\stats\data_io.py'
+  status: LIVE
+  note: 'Radiomics modeling funnel (ICC/feature-source -> selection -> RadScore -> Table2 ->
+    VAL_MODE). Hosts the clinical-selection and Combined/nomogram funnels as shared pipeline
+    phases; owners stay stats-analysis (clinical) and model-evaluation (calibration/DCA/external).'
 - id: peer-review
   label: Reviewer-comment generation
   source: my-skills

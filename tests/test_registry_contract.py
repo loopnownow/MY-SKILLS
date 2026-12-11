@@ -29,6 +29,7 @@ CODE_FINE_IDS = {
     "db-library",
     "preprocess-imaging",
     "stats-analysis",
+    "radiomics",
     "plot-figures",
     "draw-flowchart",
     "verify-refs",

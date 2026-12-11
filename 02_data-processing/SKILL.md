@@ -74,7 +74,8 @@ A base pack that grows a long procedure has drifted: the procedure belongs in `0
 - `model-evaluation` -- calibration / DCA / external validation + leakage gates (`02_data-processing/base/model-evaluation/`)
 - `draw-flowchart` -- STROBE / patient-flow (`02_data-processing/base/draw-flowchart/`)
 - `plot-figures` -- statistical plots / imaging panels (`02_data-processing/base/plot-figures/`)
-- Radiomics / habitat **prep** -- via `stats-analysis` / `preprocess-imaging` (former `radiomics-ml` absorbed into `stats-analysis`; no live radiomics-habitat path)
+- `radiomics` -- radiomics feature-selection funnel → RadScore → Table2 → `VAL_MODE` (`02_data-processing/base/radiomics/`); hosts the clinical-selection and Combined/nomogram funnels
+- Radiomics/habitat **prep** (imaging side) -- via `preprocess-imaging` / `stats-analysis` (former `radiomics-habitat` absorb; modeling split out to `radiomics`)
 
 Neither `plot-figures` nor `draw-flowchart` may be duplicated as a second figure stack inside 05.
 
