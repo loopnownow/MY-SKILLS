@@ -53,5 +53,5 @@ Pick the template that matches the clinical question. Every blueprint ends with 
 
 - **Question:** does AI change radiologist performance or workflow?
 - **Required:** MRMC design, washout, with/without AI, reader experience reported; primary
-  outcome pre-specified (→ `03_research/base/clinical-translation/`).
+  outcome pre-specified (→ `clinical-translation/` in this folder).
 - **Guideline:** CLAIM + reader-study statistics (MRMC → `stats-analysis`).

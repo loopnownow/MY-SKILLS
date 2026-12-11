@@ -38,7 +38,7 @@ routes:
   - intent: coding-principles
     contains: ["coding", "02_data-processing"]
   - intent: translational
-    contains: ["clinical-translation", "03_research"]
+    contains: ["reader study", "design-study", "03_research"]
   - intent: grilling
     contains: ["grill-me", "grilling"]
   - intent: grant

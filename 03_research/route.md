@@ -45,7 +45,7 @@ Intake task mode: `project-start-lit` (chains the three fine ids). Mode `guideli
 
 Only after the owner accepts `ref/design-lock.md` may route continue to statistics / writing / deeper analysis modes. Loopnow does not start formal stats while the lock is missing or unaccepted (`done` is not `accepted`).
 
-1. **base first-pass** lit/design fine-IDs (`lit-search`, `design-study`, `clinical-translation`,...)
+1. **base first-pass** lit/design fine-IDs (`lit-search`, `design-study`,...)
 2. **00 QC**
 3. **03 re-loop** -- advanced protocols; may **trigger** `verify-refs` (integrity stage includes retraction scan) (bodies under `NN_slug/base/`) when check (c) says needed
 
@@ -53,8 +53,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 
 | Fine id / body | When |
 |---|---|
-| `03_research/base/design-study/` | Design contract, feasibility, estimands, study blueprints, validation, ethics framing |
-| `03_research/base/clinical-translation/` | Reader study / deployment design; prospective / real-world plans |
+| `03_research/base/design-study/` | Design contract, feasibility, estimands, study blueprints, validation, ethics framing; clinical utility / reader study / prospective plan (§ Clinical utility, absorbed 2026-12-11) |
 | `03_research/base/lit-search/` | Generic retrieval (first-pass) |
 | `03_research/base/verify-refs/` | **Post-QC 03-triggered** verify |
 | `03_research/base/lit-fulltext/` | OA full-text gate after verify-refs (project-start) |
@@ -72,8 +71,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 | live `verify-refs` | **Post-QC 03-triggered** verify |
 | live `lit-fulltext` | OA full-text gate after verify-refs (project-start) |
 | `advanced/lit-bank.md` | Lab citation bank (NLM store / Vancouver cite; advanced=group SCI; base=DOI-verified 5y or current guideline) |
-| `advanced/references/grant-fulltext-skeleton.md` | Grant full-text section outlines by scheme (absorbed from retired `_library\fulltext\`; park only; pairs with `intake.md` § Grant Voice B chapter skeleton) |
-| `advanced/references/lab-ref-method-digest.md` | Lab reference-range methodology digest; number-plausibility checks in manuscripts and reviews (not clinical decisions, not an LIS RI replacement) |
+| `advanced/references/README.md` | Snapshot pointer index: grant index/skeleton, lab-ref method, lit-bank method, card schema, scanner registry — bodies live in `{doc_root}` (moved out 2026-12-11) |
 
 ## Design & exploration (advanced)
 

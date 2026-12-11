@@ -142,33 +142,27 @@ Journal selection (选刊) routes through 03 `find-journal`; formatting through 
 
 ---
 
-## 2023-2026 journal patterns (merged from journal-patterns-2023-2026.md, 2026-10-16)
+## 2023-2026 journal patterns (pointer — snapshot moved out 2026-12-11)
 
-> Keep this section with the 选刊 SOP.
+Use this section when the user asks where to submit a radiomics, medical imaging AI, radiogenomics,
+or imaging deep-learning manuscript and wants advice grounded in recent high-impact patterns.
 
-Use this section when the user asks where to submit a radiomics,
-medical imaging AI, radiogenomics, or imaging deep learning manuscript and wants advice
-grounded in recent high-impact publication patterns.
+Two pointers, no copied tables:
 
-## Evidence boundary
+| What | Where |
+|---|---|
+| Journal-family **writing** pattern table (SSOT) | `05_manuscript/base/write-paper/references/journal-patterns-2023-2026.md` |
+| Dated **selection priors** (seed PMIDs + 2026 tier examples, `as_of` 2026-10-16) | `{doc_root}\journals\journal-pattern-seeds-2023-2026.md` |
 
-This file only owns the trade-off “evidence strength vs journal preference.” Journal-family pattern tables and disclaimers live in `05_manuscript/base/write-paper/references/journal-patterns-2023-2026.md` (SSOT) — do not duplicate here.
-
-## Journal pattern table
-
-| Journal-family signal table (2023-2026 seeds) | See `05_manuscript/base/write-paper/references/journal-patterns-2023-2026.md` (SSOT; not copied here) |
-
-Representative PMID seeds used for this pattern map include 37690911, 38876123,
-39775040, 41876649, 37268451, 38519154, 39070173, 37557177, 39244594, 39112796,
-41339572, and 38809149. Use live `stats-analysis` (`02_data-processing/base/stats-analysis/`; absorbed retired `meta-analysis`) for the full seed; `literature-evidence-2023-2026.md` was retired 2026-09-22
-table and DOI-level metadata.
+This file owns only the trade-off "evidence strength vs journal preference" plus the tier logic and
+positioning rules below.
 
 ## Submission-tier logic
 
 ### Tier A: top clinical AI journals
 
-Examples: Nature Medicine, The Lancet Digital Health, The Lancet Oncology for appropriate
-oncology questions.
+Examples: see the dated prior list (`{doc_root}\journals\journal-pattern-seeds-2023-2026.md`); take
+current candidates from the pool (`{find_journal_submission}\index.csv`, `layer` column).
 
 Usually needs at least one of:
 
@@ -180,8 +174,7 @@ Usually needs at least one of:
 
 ### Tier B: strong clinical/translational medical journals
 
-Examples: eClinicalMedicine, EBioMedicine, Cell Reports Medicine, Radiology, npj Digital
-Medicine, npj Precision Oncology depending on topic.
+Examples: same dated prior list; current candidates from the pool, topic dependent.
 
 Usually needs:
 
@@ -193,7 +186,7 @@ Usually needs:
 
 ### Tier C: focused radiology AI or specialty journals
 
-Usually suitable when:
+No fixed name list — current candidates come from the pool. Usually suitable when:
 
 - study is retrospective and clinically useful but not broad enough for top-tier;
 - external validation is limited or absent but methods are transparent;

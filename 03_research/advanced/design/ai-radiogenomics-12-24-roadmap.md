@@ -1,6 +1,6 @@
 # 12-24 month AI/radiogenomics study roadmap
 
-> **Snapshot note:** 文件名标注的是规划窗口 / 证据采集期，不是「当期实证」。具体数字在引用前须重新核验作者说明与最新期刊信息。
+> **Snapshot note:** 文件名标注的是规划窗口 / 证据采集期，不是「当期实证」。具体数字在引用前须重新核验作者说明与最新期刊信息。主题模板（disease → endpoint 配对）是市场快照，已移出技能：`{doc_root}\templates\design\ai-radiogenomics-topic-templates.md`（`as_of` 2026-10）。
 
 Use this reference when a team wants a realistic publication plan for radiology AI, deep radiomics, or radiogenomics rather than a one-off model. It is best for teams with access to clinical imaging and at least some labels, clinical variables, molecular data, or external collaborators.
 
@@ -34,12 +34,10 @@ The strongest 12-24 month projects usually have:
 
 ## Topic templates with high fit
 
-| Template | Minimum viable design | Stronger version |
-|---|---|---|
-| Glioma MRI -> MGMT/IDH/1p19q | clinical + radiomics + deep baseline; patient-level split; external public or institutional test | radiopathomics or molecular/pathway fusion; UQ; survival/therapy-response endpoint |
-| Lung CT -> EGFR/ALK/KRAS/PD-L1 | radiomics/deep hybrid with clinical variables; external center; calibration and DCA | multicenter fusion, pathology or genomics validation, reader/MDT decision study |
-| Breast MRI/DBT/US -> subtype or NAC response | clinical + imaging model; pathology-confirmed endpoint; temporal validation | pathology/omics fusion, pCR/recurrence endpoint, reader-assist trial |
-| Generic imaging foundation-model adaptation | pretrained encoder + fair task-trained baseline; external test | adapter/LoRA prompt tuning, site robustness, OOD/failure analysis |
+Dated topic→endpoint pairings are a snapshot, not method: open
+`{doc_root}\templates\design\ai-radiogenomics-topic-templates.md` (`as_of` 2026-10). Pick a pairing
+from there, then run it through the staged plan below; never treat the pairing as evidence that the
+data support it.
 
 ## Baseline ladder
 

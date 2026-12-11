@@ -3,7 +3,7 @@
 **When:** only when the analysis-ready table has laboratory analyte columns. Otherwise do not run this pack.
 **SSOT:** `{lib_root}\lab-ref-ranges\` (`README`, `schema.yaml`, xlsx, `qc\gate-hooks.md`). After the 2026-11-29 path cutover, `{lib_root}` is `D:\MyProjects\_Library`.
 **Compose:** existing Hook C / UU-4 (`02_data-processing/qc/uncertainty-units-minima.md`). Do not duplicate or replace `02_data-processing/advanced/table-signals.md` (Benford and related signals) or manuscript-time uncertainty/units checks.
-**Hard bans:** carry `03_research/advanced/references/lab-ref-method-digest.md` verbatim in spirit — do not invent or copy concrete RI values into this skill or the git repo.
+**Hard bans:** carry `{lib_root}\lab-ref-ranges\method-digest.md` (moved out of `03_research/advanced/references/` 2026-12-11) verbatim in spirit — do not invent or copy concrete RI values into this skill or the git repo.
 
 ## What to do
 

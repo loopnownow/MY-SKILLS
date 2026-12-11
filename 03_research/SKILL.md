@@ -3,7 +3,7 @@ name: medical-research-design-and-evidence
 description: >
  Advanced research top layer: study design, literature, evidence, frontier,
  journal/topic selection, grants, ethics, translational/reader-study design.
- Base contracts for 03 fine ids live in 03_research/base/ (incl. clinical-translation);
+ Base contracts for 03 fine ids live in 03_research/base/ (clinical translation folded into design-study);
  house method in 03_research/advanced/.
  Triggers: 文献/literature, 选刊/journal select, 基金/grants, 伦理/ethics, 研究设计/study design,
  临床转化/clinical translation, reader study/读者研究, 前瞻性验证, lit-search, find-journal, fill-protocol,
@@ -32,7 +32,7 @@ See `route.md` for the full pointer table.
 | Pillar | Owns |
 |---|---|
 | Evidence & literature | citation-verify, intro-evidence-pack, journal-selection SOP, lit-search (`base/`) |
-| Design & exploration | radiology-design/frontier, ethics, intake, grants, study blueprints/design; clinical-translation (`base/` fine id); ethics forms -> `03_research/base/fill-protocol/` (Bai) |
+| Design & exploration | radiology-design/frontier, ethics, intake, grants, study blueprints/design; clinical utility / reader study (`base/design-study/` § Clinical utility); ethics forms -> `03_research/base/fill-protocol/` (Bai) |
 | Journal selection | 选刊走 03 `find-journal` — Victor seats `03_research/base/find-journal/` (list gates in base/; runtime pools in `{doc_root}`) |
 
 ## Literature rule
@@ -52,7 +52,7 @@ See `route.md` for the full pointer table.
 | Intro evidence pack | `advanced/intro-evidence-pack.md` |
 | Journal-selection SOP | `advanced/journal-selection.md` |
 | Grants / ethics / intake / multicenter / radiology | under `advanced/` |
-| Clinical translation | `base/clinical-translation/` (fine id `clinical-translation`) |
+| Clinical translation | `base/design-study/` § Clinical utility & translation + `references/clinical-translation/` (no separate fine id) |
 | Ethics forms | Bai seats `03_research/base/fill-protocol/`; Jinshan PHI in `advanced/fill-protocol/` |
 | Find-journal pack | engine `03_research/base/find-journal/` |
 | Question-to-reference spine | `00_orchestrator/workflows/question-to-reference.md` |

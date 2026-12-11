@@ -3,7 +3,7 @@
 Thin contracts in this repo (scope, bans, phase names, pointers). The recipe and the authority live in `03_research/advanced/`; each pack keeps its own data library (`rules/`, `data/`, `references/`), which is data and not the contract.
 
 - design-study (house recipe: `03_research/advanced/radiology-design.md`; design/blueprints/ethics references in `03_research/base/design-study/references/`)
-- clinical-translation (promoted 2026-12-09 from the advanced supplement; bodies in `03_research/base/clinical-translation/`)
+- clinical-translation absorbed 2026-12-11 into design-study (§ Clinical utility; pages under `design-study/references/clinical-translation/`) — not a fine id
 - fill-protocol (Jinshan forms: `03_research/advanced/fill-protocol/`)
 - find-journal (selection SOP: `03_research/advanced/journal-selection.md`)
 - lit-search (workflow: `03_research/advanced/lit-bank.md`)

@@ -1,40 +1,13 @@
-# Registration-form fixed fields and five-site differences
+# Registration-form fixed fields and five-site differences (pointer)
 
-Aligned with the blank ethics-form templates under `{doc_root}\templates\ethics-blank\` (HISTORIC 2026-11-08: the old raw personnel sheet was moved out on 2026-10-23).
+The fixed field rules, the five site names and the fixed 6-item materials checklist are **institution
+facts**, so they left this repo on 2026-12-11:
 
-## Fixed fields
+`{doc_root}\ethics\forms\registration-fixed-fields.md` (`as_of` 2026-11) — re-check it against the
+blank template in `{doc_root}\templates\ethics-blank\` before each fill.
 
-| Field | Fixed content / fill rule |
-|---|---|
-| Institution | 复旦大学附属金山医院 (default); also 上海市第八人民医院 / 同济大学附属肺科医院 / 蚌埠市第一人民医院 / 常州市第二人民医院 |
-| Ethics email | (see mem:ethics_email) |
-| Funding source | 外来经费 / 院内经费 (match budget sheet; leave unchecked if no funding) |
-| Budget (CNY) | Hospital/district level check 500; municipal+ check 1000; self-selected leave unchecked |
-| Project type | By funding class, e.g.「科研-X级」; self-selected「自选课题」 |
-| Project ID | Funded → number; self-selected「无」(do not leave blank) |
-| Title | Match protocol and ICF |
-| Applicant PI | Match CV, declaration, and roster |
-| Department | Match CV |
-| Title/rank | Match CV |
-| Phone | (see mem:phone) |
-| Project source / sponsor | Per award / funding |
-| Other research sites | Fill for multicenter; single-center may blank |
-| Study period | Match protocol start/end |
-| Enrollment / total subjects | Match protocol sample size |
-| Number of centers | Single-center → 1 |
-| Protocol version + date | Match protocol cover |
-| ICF version + date | Match ICF cover; if waiver, follow application form |
-| Materials checklist | Fixed 6 items below |
-| Required mark | Yellow cells are required |
-| Submit method | Email completed forms to ethics office mailbox |
+What stayed in the skill: the fill mechanics (`03_research/base/fill-protocol/MODULE.md`), the
+default-pack self-check (`checklist.md`) and the per-form tips (`ethics-form-pack-digest.md`).
 
-## Materials checklist (fixed 6 items)
-
-1. 伦理初审申请表（科研）
-2. 临床研究方案（版本号+日期）
-3. 知情同意书（版本号+日期）
-4. 研究者简历
-5. 主要研究者声明
-6. 研究人员名单
-
-Registration `.xls` goes only to the ethics email — do not print into the paper pack.
+If the file is missing, report `unavailable` to the owner; never invent a field value, a site name or
+a required-materials list.

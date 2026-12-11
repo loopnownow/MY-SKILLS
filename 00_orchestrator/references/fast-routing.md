@@ -8,7 +8,7 @@ Chinese trigger aliases are kept so owner utterances still match; English is the
 - Ethics application form / 伦理申请表 → Bai seats `03_research/base/fill-protocol` (path stays under 03; do not hand form-fill to Victor)
 - **`{doc_root}` library** lookup / search / inventory / locate approval letters or historical drafts → Victor (`03_research/advanced/docs-db.md`; Aitor routes only)
 - Lab extraction / HIS / 提取检验 → `02_data-processing` (`02_data-processing/advanced/extract.md`)
-- Translational / 转化 / reader study / prospective deploy / evidence-to-action → `03_research` (`clinical-translation`)
+- Translational / 转化 / reader study / prospective deploy / evidence-to-action → `03_research` (`design-study` § Clinical utility & translation)
 - MRI / DICOM / NIfTI / preprocess / 预处理 / radiomics prep / impute → `02_data-processing`
 - Topic / 选题 / study design / 研究设计 / **literature** / **文献** → `03_research`
 - 选刊 → `03_research` (journal selection)

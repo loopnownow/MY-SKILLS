@@ -1,7 +1,11 @@
 ---
 name: "design-study"
 domain: "03_research"
-description: Study design, feasibility, validation blueprints.
+description: >-
+  Study design, feasibility, validation blueprints. Also clinical translation, reader studies,
+  prospective/real-world plans, PACS/RIS workflow and deployment readiness (absorbed fine id
+  2026-12-11). Triggers: 研究设计, 可行性, 样本量框架, 读者研究, reader study, 临床转化,
+  clinical translation, 前瞻性验证, PACS/RIS, deployment readiness.
 owner: "03_research/base/design-study/MODULE.md"
 ---
 
@@ -12,6 +16,7 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 ## Hard constraints (project-start)
 
 - When starting a project, run this chain **before** analysis: `design-study` → `lit-search` → `verify-refs`.
+- A clinician-impact claim needs a designed reader study; a deployment claim needs prospective/real-world evidence. Retrospective AUC is not clinical readiness.
 - Name the guideline that defines the endpoint or clinical decision (issuing body + year) before `lit-search`.
 - Do not invent clinical numbers.
 - Before fixing a collection window, run the check in `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对.

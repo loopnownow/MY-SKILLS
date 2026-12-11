@@ -5,7 +5,7 @@ AI request.
 
 Writing / figures → `05_manuscript`. Pre-submission / **journal** peer review → `06_review`. Reviewer response / response letter → `07_response`.
 Reviewing someone else's NSFC → Voice A (this file § Grant Voice A) (this skill, not 06_review). Writing your own → Voice B (this file § Grant Voice B). Do not mix the two voice habits.
-Clinical translation / reader studies → `clinical-translation/` (under `advanced/`). Ethics form packs → `fill-protocol`.
+Clinical translation / reader studies → `base/design-study/` § Clinical utility & translation (absorbed fine id 2026-12-11). Ethics form packs → `fill-protocol`.
 
 ## Task modes
 
@@ -35,7 +35,7 @@ Clinical translation / reader studies → `clinical-translation/` (under `advanc
 | `figures` | User asks about figures, tables, graphical abstracts, figure legends, workflows, ROC/calibration/DCA/KM plots, or mechanism diagrams | Figures |
 | `pre-submission` | User asks for pre-submission audit, simulated reviewer critique, manuscript risk review, or top-journal readiness | Pre-submission |
 | `journal-selection` | User has a draft/manuscript and asks where to submit, whether a journal fits, or how to choose target journals | Journal selection (选刊) → `journal-selection.md` + `find-journal/` |
-| `clinical-translation` | User asks about clinical utility, reader study, prospective validation, workflow integration, PACS/RIS, deployment, or real-world evaluation | Translation |
+| `clinical-translation` (mode) | User asks about clinical utility, reader study, prospective validation, workflow integration, PACS/RIS, deployment, or real-world evaluation | `design-study` § Clinical utility & translation |
 | `response` | User gives reviewer comments or revision notes | Response |
 
 ## Study card
@@ -644,4 +644,3 @@ Statement form fits early/youth: `使用在体和离体[技术]阐明[表型]干
 - `03_research/advanced/radiology-frontier.md` + live `design-study` / `lit-search`: whether the direction is new, whether data can support it, what journals require for validation.
 - **This file:** once the path is MRS → hyperpolarized 13C / flux → multimodal+ML, **which paragraph of the justification gets which sentence**.
 - Do not put Voice A critique (「创新性有限」) or English journal “Please clarify” into the justification.
-
