@@ -44,7 +44,7 @@ Discussion), plus venue house style and article shape once a journal family is k
 2. Introduction shape is not stated here: funnel beats and paragraph order live in `05_manuscript/advanced/Aitor-format.md` § Introduction (pack stub `radiology-writing/introduction.md`)
 3. Observational designs: *associated with*, not causal verbs
 4. Consistent terms; expand abbreviations at first use
-5. Sentence length and rhythm live in `05_manuscript/advanced/Aitor-format.md` § Introduction (sentence length) and `05_manuscript/advanced/voice-portrait.md` § 3
+5. Sentence length and rhythm live in `05_manuscript/advanced/Aitor-format.md` § Introduction (≤800 words) and `05_manuscript/advanced/voice-portrait.md` § 3
 6. Do not invent results, citations, ethics numbers, or unrun experiments
 7. Missing facts → comments / open questions, never fabricated body text
 8. **Negation / incompleteness (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class interpretation hedges, and CYA stacks (e.g. 「没有执行」「不能解释为」; *we did not* / *not performed* / *should not be interpreted as* / *is not a replacement for*) **must not appear in the body** (manuscript, revised manuscript, or response letter). Put them **only** in Word comments (author = executing seat name), and every such comment **must** include **suggested replacement text**. Actively scan; report the suggestion to CC; do not silently delete or rewrite. Bare flags fail. Does **not** ban empirical negative findings that are study results (e.g. *no significant difference*, *X was not associated with Y*). 03 must not write this class. Canonical: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.

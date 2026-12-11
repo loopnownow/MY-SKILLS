@@ -38,8 +38,6 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | Word comment delivery | `base/word-edit.md` |
 | Track Changes verify (unpack / validate / pack) | `base/track-changes/` (fine id `track-changes`) |
 | Dual-review isolation workflow | `base/review-isolation.md` |
-| Thesis review | `advanced/review.md` § Thesis review digest |
-| Chinese journal score sheet | `advanced/review.md` § Chinese journal score digest |
 | Response letter / resolution | **`07_response/advanced/response.md`** (moved 2026-10-17) |
 
 ## Live capability ids

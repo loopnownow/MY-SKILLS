@@ -14,10 +14,8 @@
 1. `base/review-isolation.md` -- when dual engines / simulate-reviewers used
 2. English peer review -- `advanced/review.md` (AI disclosure default **off**; exact sentence only in `advanced/review.md` §3 when the owner asks)
 3. Word annotate / TC boundary -- `base/word-edit.md` (condensed findings → comments on the original text; `base/peer-review/references/comment-delivery.md` §0.2)
-4. Chinese journal score -- `advanced/review.md` § Chinese journal score digest
-5. Thesis review -- `advanced/review.md` § Thesis review digest
-6. Cooperation -- `handoff.md`
-7. QC bodies -- domain ``qc/`` (invoked only by 00 at Gate time)
+4. Cooperation -- `handoff.md`
+5. QC bodies -- domain ``qc/`` (invoked only by 00 at Gate time)
 
 ## Do not
 

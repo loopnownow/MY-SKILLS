@@ -11,12 +11,7 @@ Source: 2014-2026 self-authored journal-review full-text bank, 57 deduplicated f
 
 On-disk bank (internal review; source of the owner's comment style): `{doc_glossary}\banks\review-text.jsonl`（+ `REVIEW-TEXT.tsv`）。This file does not copy the bank body.
 
-This file serves **English journal peer review** only (letters written for others and submittable to the system; lab pre-review may reuse the same chapter skeleton). The two tasks below use other templates — do not mix them into this envelope:
-
-| Task | File |
-|---|---|
-| Thesis / dissertation review | this file § Thesis review digest |
-| Chinese-journal 1-5 scores + A-F / academic review form | this file § Chinese journal score digest |
+This file serves **English journal peer review** only (letters written for others and submittable to the system; lab pre-review may reuse the same chapter skeleton). Thesis / dissertation review and Chinese-journal 1-5 scoring are **not** served here, and the two digests they used to point at are no longer in this repo; do not mix those tasks into this envelope.
 
 Early Chinese review forms can be blunt («并无新意» / «选择偏倚» / «未交代»). **Do not import that bluntness into English.** English uses polite, direct, actionable imperatives.
 
@@ -41,7 +36,7 @@ This file keeps the English review voice (§1, §3-§6) and the comment habits (
 
 | Approx. years | Form | How English peer review uses it |
 |---|---|---|
-| 2014-2018 | Chinese-journal review form | **Do not** use as an English-letter template. Use this file § Chinese journal score digest |
+| 2014-2018 | Chinese-journal review form | **Do not** use as an English-letter template. |
 | 2019-2023 | `Dear Editor` + line-number-first items (Lines n-m / Section, paragraph, line) | Only when the invitation/system still requires a salutation |
 | 2024-2026 | No salutation or one-line invite thanks; Opening → chapter Major/Minor | **Default envelope** |
 

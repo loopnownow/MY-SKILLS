@@ -62,7 +62,7 @@ Detailed steps in `references/load-pipeline.md`. The directory contract is contr
 
 **目录说明 QC section**: every library's `_PHI` root `目录说明.md` always contains `## QC`: date / standard / conclusion / not-passed items / `- PHI：` / impact / next check date / detail report path; `- PHI：` sits on its own line, which makes machine scanning easy.
 
-**Single-lab switch gate**: before merging multiple family libraries into 1 library (core-6t), four places must change in the same batch: (1) the RULES 「一族一库」 clause; (2) `structure_check.py` S25–S27; (3) this skill's build-db contract; (4) `verify_db.py` D1–D22 + core-6t layout recognition. Switching the library without changing all four in the same batch = bypassing the gate. The plan and 7 steps are in [references/single-lab-db.md](references/single-lab-db.md).
+**Single-lab switch gate**: before merging multiple family libraries into 1 library (core-6t), four places must change in the same batch: (1) the RULES 「1+N：一库一工程」 clause (one library per family) in `{RULES}\database\db-library-layout.md`; (2) `structure_check.py` S25–S27; (3) this skill's build-db contract; (4) `verify_db.py` D1–D22 + core-6t layout recognition. Switching the library without changing all four in the same batch = bypassing the gate. The plan and 7 steps are in [references/single-lab-db.md](references/single-lab-db.md).
 
 **Build gate**: run the key-usability pre-check before writing `entity`. A key duplication rate >5%, or key values that are only grade labels / feature names / group numbers rather than individual ids → refuse to build entity and raise P0, avoiding 「先建错再修」.
 
