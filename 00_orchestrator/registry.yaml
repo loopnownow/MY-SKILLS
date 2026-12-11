@@ -11,7 +11,7 @@
 # Specialist roster is specialist_hint on each coarse_ids row. The only executor exception is fill-protocol -> Bai (body stays under 03). Do not maintain a separate bot-name table.
 
 meta:
-  version: '5.8'
+  version: '5.9'
   fine_id_count_canonical: 24
   coarse_id_count: 5
 
@@ -122,12 +122,13 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/clean-data/
   a_domain: 02_data-processing
+  sub_domain: preprocessing
   code:
   - '{CODES}\tools\clean-data'
-  - '{CODES}\model-validation\impute_excel.py'
-  - '{CODES}\model-validation\mi_impute.py'
-  - '{CODES}\model-validation\recalc_xlsx.py'
+  - '{CODES}\tools\clean-data\impute_excel.py'
+  - '{CODES}\tools\clean-data\mi_impute.py'
   - '{CODES}\modules\utils\u_impute.py'
+  - '{CODES}\modules\utils\u_mi.py'
   - '{CODES}\modules\utils\u_outlier_detection.py'
   status: LIVE
 - id: db-library
@@ -135,6 +136,7 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/db-library/
   a_domain: 02_data-processing
+  sub_domain: preprocessing
   code:
   - '{CODES}\tools\db-library'
   - '{CODES}\tools\db-library\db5t'
@@ -145,6 +147,7 @@ fine_ids:
   path: 02_data-processing/base/preprocess-imaging/
   note: 'Absorbed imaging-io 2026-10-30 (I/O + ROI/reader/mask QC).'
   a_domain: 02_data-processing
+  sub_domain: preprocessing
   code:
   - '{CODES}\tools\preprocess-imaging'
   - '{CODES}\modules\imaging'
@@ -154,6 +157,7 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/stats-analysis/
   a_domain: 02_data-processing
+  sub_domain: analysis
   code:
   - '{CODES}\tools\stats-analysis\assumption_checks.py'
   - '{CODES}\modules\stats'
@@ -165,18 +169,33 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/model-evaluation/
   a_domain: 02_data-processing
+  sub_domain: analysis
+  code:
+  - '{CODES}\modules\validation\compare_val_modes.py'
+  - '{CODES}\modules\validation\downsample_train.py'
+  - '{CODES}\modules\validation\split_leakage_check.py'
+  - '{CODES}\modules\validation\radiology_audit.py'
+  - '{CODES}\modules\validation\recalc_xlsx.py'
   status: LIVE
+  note: 'Script half folded into modules/validation/ 2026-12-11 (was {CODES}\model-validation).'
 - id: calc-sample-size
   label: Sample-size calculation
   source: my-skills
   path: 02_data-processing/base/calc-sample-size/
   a_domain: 02_data-processing
+  sub_domain: analysis
+  code:
+  - '{CODES}\tools\stats-analysis\calc_sample_size.py'
   status: LIVE
+  note: 'Runnable half added 2026-12-11: prospective (survival/two-prop/two-mean), retrospective
+    (single-AUC precision, correlated-AUC approximation), high-dimensional (EPV, Riley criterion 1).
+    Riley criteria 2-4 and a true DeLong variance decomposition are NOT implemented.'
 - id: draw-flowchart
   label: Patient flow diagram
   source: my-skills
   path: 02_data-processing/base/draw-flowchart/
   a_domain: 02_data-processing
+  sub_domain: analysis
   code:
   - '{CODES}\tools\draw-flowchart'
   - '{CODES}\modules\flowfigure'
@@ -186,6 +205,7 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/plot-figures/
   a_domain: 02_data-processing
+  sub_domain: analysis
   code:
   - '{CODES}\modules\stats\figure_panels.py'
   - '{CODES}\modules\config\style.py'
@@ -196,6 +216,7 @@ fine_ids:
   source: my-skills
   path: 02_data-processing/base/radiomics/
   a_domain: 02_data-processing
+  sub_domain: analysis
   code:
   - '{CODES}\modules\stats\radiomics.py'
   - '{CODES}\modules\stats\data_io.py'

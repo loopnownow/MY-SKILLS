@@ -29,6 +29,8 @@ CODE_FINE_IDS = {
     "db-library",
     "preprocess-imaging",
     "stats-analysis",
+    "model-evaluation",
+    "calc-sample-size",
     "radiomics",
     "plot-figures",
     "draw-flowchart",
@@ -58,7 +60,7 @@ class RegistryMirrors(unittest.TestCase):
         self.assertEqual(len(live_a), len(reg["fine_ids"]))
 class RegistryPaths(unittest.TestCase):
     def test_code_pointers_present_and_resolve(self) -> None:
-        """The eight routed fine ids publish their real MY-CODES entry points."""
+        """The routed fine ids publish their real MY-CODES entry points."""
         with_code = {m["id"] for m in REG["fine_ids"] if m.get("code")}
         self.assertEqual(with_code, CODE_FINE_IDS)
         for fine_id in REG["fine_ids"]:
@@ -68,6 +70,62 @@ class RegistryPaths(unittest.TestCase):
                     target.exists(),
                     f"{fine_id['id']} code pointer missing: {target}",
                 )
+
+
+class SubDomainSplit(unittest.TestCase):
+    """2026-12-11: 02 carries a preprocessing half and an analysis half.
+
+    The split is a tag, not a second directory tree: ``advanced/`` is the
+    personal/house-revision layer, so relocating analysis packs there would make
+    one folder carry two meanings. The tag keeps the halves visible while the
+    three-layer contract stays intact.
+    """
+
+    EXPECTED = {
+        "preprocessing": {"clean-data", "db-library", "preprocess-imaging"},
+        "analysis": {
+            "stats-analysis",
+            "calc-sample-size",
+            "model-evaluation",
+            "radiomics",
+            "plot-figures",
+            "draw-flowchart",
+        },
+    }
+
+    def _packs(self) -> list[dict]:
+        return [m for m in REG["fine_ids"] if m.get("a_domain") == "02_data-processing"]
+
+    def test_each_02_fine_id_declares_one_sub_domain(self) -> None:
+        got: dict[str, set[str]] = {}
+        for m in self._packs():
+            self.assertIn("sub_domain", m, f"{m['id']} missing sub_domain")
+            got.setdefault(m["sub_domain"], set()).add(m["id"])
+        self.assertEqual(got, self.EXPECTED, "02 sub_domain split drifted")
+
+    def test_sub_domain_vocabulary_is_closed(self) -> None:
+        bad = [
+            f"{m['id']} -> {m['sub_domain']}"
+            for m in REG["fine_ids"]
+            if m.get("sub_domain") and m["sub_domain"] not in {"preprocessing", "analysis"}
+        ]
+        self.assertEqual(bad, [], "unknown sub_domain value")
+
+    def test_every_02_fine_id_publishes_a_script(self) -> None:
+        """A 02 pack whose capability has no MY-CODES entry point is prose-only drift."""
+        missing = [m["id"] for m in self._packs() if not m.get("code")]
+        self.assertEqual(missing, [], "02 fine id without a MY-CODES entry point")
+
+    def test_preprocessing_packs_do_not_point_at_validation_cli(self) -> None:
+        """Missing-value / cleaning work is data processing, not model validation."""
+        bad = [
+            f"{m['id']} -> {entry}"
+            for m in self._packs()
+            if m.get("sub_domain") == "preprocessing"
+            for entry in (m.get("code") or [])
+            if "modules\\validation" in str(entry)
+        ]
+        self.assertEqual(bad, [], "preprocessing pack points at a validation CLI")
 
     def test_fine_id_count_matches_meta(self) -> None:
         self.assertEqual(len(REG["fine_ids"]), REG["meta"]["fine_id_count_canonical"])
