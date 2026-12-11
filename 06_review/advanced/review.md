@@ -74,7 +74,7 @@ Thank you for inviting me to evaluate this article. The purpose of this study wa
 
 Do not put Accept/Reject in the Opening.
 
-**AI disclosure (owner 2026-10-24):** Do **not** write an AI-disclosure footnote by default. Only when 城城 explicitly asks for AI disclosure, append exactly: `AI was used to refine the readability of the peer review comments, all of which came from the reviewer.` — polish syntax only; do not change the judgment.
+**AI disclosure (owner 2026-10-24):** Do **not** write an AI-disclosure footnote by default. Only when the owner explicitly asks for AI disclosure, append exactly: `AI was used to refine the readability of the peer review comments, all of which came from the reviewer.` — polish syntax only; do not change the judgment.
 
 ---
 
@@ -237,11 +237,11 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
 Decidable issues: Lee annotates for Aitee to TC-fix. The note is concrete (locator, what is wrong, the word or sentence to change) so Aitee can apply Track Changes without guessing.
 
-Undecidable issues: Chinese 批注 plus English suggested wording and/or suggested literature (see ownership-contract). Do not invent the missing fact. call/require 03 citation-verify — do not self-certify lit. After the user picks, Aitee applies Track Changes.
+Undecidable issues: a Chinese comment plus English suggested wording and/or suggested literature (see ownership-contract). Do not invent the missing fact. call/require 03 citation-verify — do not self-certify lit. After the user picks, Aitee applies Track Changes.
 
 ---
 
-### 5.2 Chinese manuscript-comment five slots (稿面批注; Lab-STE CM-01)
+### 5.2 Chinese manuscript-face comment five slots (Lab-STE CM-01)
 
 Journal English envelope stays in `review.md` (`Lines n-m:` + defect + Please…).
 **Chinese Word face comments** (author field = the executing seat's display name, never **A**; source tag at text start) use five fixed slots, one problem per comment:

@@ -13,36 +13,36 @@ which holds `clinical.py` / `selectors.py`). Threshold SSOT: `02_data-processing
 ## 1. Column typing (before selection)
 
 ```
-C-TYPE  判定计量 vs 计数：非空水平数 ≤ ORDINAL_MAX_LEVELS[lab default 5] → 计数，否则计量。
-        CLIN_FORCE_CONTINUOUS / CLIN_FORCE_CATEGORICAL 覆盖默认。
-        全数字列默认连续；英文标签 / 罗马 / 有序 token 保持计数。
-C-ROLE  系统隐式跳过（不写进 SKIP_CLIN_FEATURES 也生效）：CLIN_ID_COL, LABEL_COL, 身份列,
-        Group/group, OUTCOME_COLS, 姓名列(PatientName/Name/name), StudyDate。
-C-SKIP  SKIP_CLIN_FEATURES（不进 Table1、不进模型）> FORCE_REMOVE_FEATURES（进 Table1、不进模型）。
-        重叠留在 skip。读者列除非 owner 点名，不进 Table1 / 模型。
+C-TYPE  decide continuous vs categorical: non-empty level count ≤ ORDINAL_MAX_LEVELS [lab default 5] → categorical, else continuous.
+        CLIN_FORCE_CONTINUOUS / CLIN_FORCE_CATEGORICAL override the default.
+        All-numeric columns default to continuous; English labels / Roman numerals / ordinal tokens stay categorical.
+C-ROLE  implicit system skips (in effect even when not written into SKIP_CLIN_FEATURES): CLIN_ID_COL, LABEL_COL, identity columns,
+        Group/group, OUTCOME_COLS, name columns (PatientName/Name/name), StudyDate.
+C-SKIP  SKIP_CLIN_FEATURES (out of Table1, out of the model) > FORCE_REMOVE_FEATURES (in Table1, out of the model).
+        Overlaps stay in skip. Reader columns do not enter Table1 / the model unless the owner names them.
 ```
 
 ## 2. Decision tree (action codes)
 
 ```
-C-FORCE FORCE_MODEL_FEATURES 非空？ → 手动名单 = 唯一选源（Selected/Clinical/Combined 临床列/单临床 ROC）
-C-POOL  FORCE_MODEL_FEATURES 空 → 候选池：
-        1. 单因素 Logistic p < TABLE1_P_THRESHOLD[lab default 0.1]
-        2. 去完全分离
-        3. 单因素 VIF ≥ VIF_THRESHOLD_WARN[lab default 5] 剔除
-        4. 多因素 p < ROC_MV_P_THRESHOLD[lab default 0.05] 入选
-C-STEP  AIC 后向步进 = 信息性，不入模（不因它删特征）
-C-FIT   入选变量原始尺度 OLS → Clinical 分数（CLIN_SCORE_LINEAR=true 站立口径）
-C-TBL   单因素 / 多因素表：多因素表列全进入特征（不只显著行）；列序 Variable, OR, 95% CI, P, VIF, Significance
+C-FORCE FORCE_MODEL_FEATURES non-empty? → the manual list is the only selection source (Selected/Clinical/Combined clinical columns / single-clinical ROC)
+C-POOL  FORCE_MODEL_FEATURES empty → candidate pool:
+        1. univariate Logistic p < TABLE1_P_THRESHOLD [lab default 0.1]
+        2. drop complete separation
+        3. drop univariate VIF ≥ VIF_THRESHOLD_WARN [lab default 5]
+        4. multivariate p < ROC_MV_P_THRESHOLD [lab default 0.05] enters
+C-STEP  AIC backward stepwise = informational, does not enter the model (never drop a feature because of it)
+C-FIT   entered variables raw-scale OLS → Clinical score (CLIN_SCORE_LINEAR=true, the standing lab convention)
+C-TBL   univariate / multivariate tables: the multivariate table lists every entered feature (not only the significant rows); column order Variable, OR, 95% CI, P, VIF, Significance
 ```
 
 ## 3. Hard bans
 
-- 不因模型失败 / P 大 / 样本薄就改锁定的结局、人群、协变量、缺失策略或主模型（design-lock）。
-- `FORCE_INTER_FEATURES` 是兼容保留键，**不再参与筛选**。
-- 不把 Table 1 组间 p 当候选池入口判据。
-- 不在 test/external 重筛临床特征；不把未用的 lab 列随手写进 `SKIP_CLIN_FEATURES`（除非 owner 点名）。
+- Do not change the locked outcome, population, covariates, missing-data strategy, or primary model just because a model failed / a P value was large / the sample was thin (design-lock).
+- `FORCE_INTER_FEATURES` is a retained compatibility key and **no longer takes part in selection**.
+- Do not use the Table 1 between-group p as a candidate-pool entry criterion.
+- Do not re-select clinical features on test/external; do not casually write unused lab columns into `SKIP_CLIN_FEATURES` (unless the owner names them).
 
 ## 4. Handoff
 
-临床分数 → Combined / nomogram（`combined-funnel.md`）。缺值处理 → `clean-data/impute/`。
+Clinical score → Combined / nomogram (`combined-funnel.md`). Missing-value handling → `clean-data/impute/`.

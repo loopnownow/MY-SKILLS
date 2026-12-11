@@ -1,19 +1,19 @@
-# 扫描参数登记
+# Scanner parameter registry
 
-本席与 `{lib_root}\lab-ref-ranges` 分立：实验室参考区间不进扫描登记。写 methods 时先查稿件摘录工作簿，再用 DICOM 头汇总核对，不要把 csv 当作唯一 SSOT 覆盖稿件摘录。
+This seat stays separate from `{lib_root}\lab-ref-ranges`: laboratory reference ranges do not enter the scanner registry. When writing Methods, check the manuscript-excerpt workbook first, then cross-check against the DICOM header summary; do not treat the csv as the only SSOT and overwrite the manuscript excerpt.
 
-## 两个互补件
+## Two complementary pieces
 
-- `scanner-parameter-registry.xlsx`：稿件摘录的扫描参数登记（methods 引用 SSOT）。现役业务表包括查询、设备、对比剂时相、来源、缺口与词典（Excel 筛选缓存名不是业务表）。
-- `protocol-registry.csv`：DICOM 头汇总清单。列契约包括模态、家族、规范名、序列与病例目录计数、来源与层级、厂商与型号、场强与软件、检查部位、层厚与间距、矩阵与像素间距、重建直径、核与螺距、管电压 / 管电流 / 曝光、剂量相关字段，以及 MR 常用的 TR / TE / TI / 翻转角等。本表含机构或站点字段，属于机读数据行，不要把单元格值写入技能正文。
+- `scanner-parameter-registry.xlsx`: the scanner-parameter registry excerpted from the manuscript (the SSOT cited in Methods). Current business tables cover query, scanner, contrast phase, source, gaps and dictionary (an Excel filter cache name is not a business table).
+- `protocol-registry.csv`: the DICOM header summary list. The column contract covers modality, family, canonical name, series and case-directory counts, source and level, vendor and model, field strength and software, body part, slice thickness and spacing, matrix and pixel spacing, reconstruction diameter, kernel and pitch, tube voltage / tube current / exposure, dose-related fields, and the MR-common TR / TE / TI / flip angle. This table carries institution or site fields; it is a machine-readable data row, so do not write cell values into skill prose.
 
-生成器指针：`{CODES}\tools\lab-reference\scanner_registry_build.py`。本夹尚无独立 `schema.yaml`；补列契约时不要把 csv 整表贴进技能。
+Generator pointer: `{CODES}\tools\lab-reference\scanner_registry_build.py`. This folder has no standalone `schema.yaml` yet; when extending the column contract, do not paste the whole csv table into the skill.
 
-## 过程
+## Procedure
 
-1. methods 写扫描参数时先查 xlsx 登记，再用 csv 对 DICOM 头汇总。
-2. 已合并同一采集的派生参数图和 MIP 重建，避免重复行。
-3. 不同层厚 / 矩阵 / 螺距的重建仍应分行。
-4. 新机型或新 DICOM 清单入库即追加；复查节奏见 `{lib_root}\INDEX.md` Harvest watch。
+1. When writing scanner parameters in Methods, check the xlsx registry first, then use the csv against the DICOM header summary.
+2. Derived parametric maps and MIP reconstructions from the same acquisition are already merged; avoid duplicate rows.
+3. Reconstructions with a different slice thickness / matrix / pitch should still be separate rows.
+4. Append a new scanner model or a new DICOM list as soon as it registers; for the review cadence see `{lib_root}\INDEX.md` Harvest watch.
 
-工作簿数值行是数据体，本技能只保留 sheet 名、列名与用法。
+The workbook's numeric rows are the data body; this skill keeps only sheet names, column names, and usage.

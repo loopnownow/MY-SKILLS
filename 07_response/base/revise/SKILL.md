@@ -7,7 +7,7 @@ owner: "07_response/base/revise/MODULE.md"
 
 # revise
 
-**Hard rule (修改稿件 / 回复):** process 否定句 / 未做类 / 不能解释为 / CYA hedges → Word 批注 only + 建议修改后内容; never 回复信或修订稿正文. Actively scan; report to 城城; do not silently delete or rewrite. See MODULE Hard rules / `07_response/qc/disclaimer-comment-only.md` / AL-5.
+**Hard rule (manuscript revision / reply):** process negation / 未做-class / 不能解释为 / CYA hedges → Word comments only + suggested replacement text; never in the response letter or revised-manuscript body. Actively scan; report to the owner; do not silently delete or rewrite. See MODULE Hard rules / `07_response/qc/disclaimer-comment-only.md` / AL-5.
 
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
@@ -19,4 +19,4 @@ This-round new citations in the response letter: heading source comment (`05_man
 
 ## Owner-edit stop (2026-10-24)
 
-If body differs from 城城 edits → **ask before overwrite**. Global: `{RULES}` `My rule.md` §3 交付与清理. Skill pointer: `../../advanced/references/ask-before-overwrite-pointer.md`.
+If body differs from the owner's edits → **ask before overwrite**. Global: `{RULES}` `My rule.md` §3 交付与清理. Skill pointer: `../../advanced/references/ask-before-overwrite-pointer.md`.

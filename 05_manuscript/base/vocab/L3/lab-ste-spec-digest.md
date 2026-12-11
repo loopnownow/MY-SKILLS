@@ -1,6 +1,6 @@
 # lab-ste-spec-digest
 
-**Absorbed:** 2026-10-23 thin index from former `_library\lab-ste\` (SPEC + config + CHANGELOG) — the `lab-ste` park copy is **未找到** under `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\`; the full tree was restored to `{doc_lab_ste}` on 2026-11-14.
+**Absorbed:** 2026-10-23 thin index from former `_library\lab-ste\` (SPEC + config + CHANGELOG) — the `lab-ste` park copy is **not found** under `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\`; the full tree was restored to `{doc_lab_ste}` on 2026-11-14.
 **Full narrative/examples:** durable/park only — do not re-vendor `Lab-STE-SPEC.md` / `spec.html` / `tools/`.
 **Version on absorb:** 0.2.1
 **Everyday rules:** `lab-ste.md` (same folder). **Lexicons:** `lexicons/*.tsv` + `term-lock-default.tsv` (vendored — small). **Approved EN:** `../L2/approved-en.tsv` (hash-matched to former disk SSOT).
@@ -9,7 +9,7 @@
 
 | Role | Path |
 |---|---|
-| Durable full tree | `{doc_lab_ste}\`（16 件全本，2026-11-14 由 park 归位） |
+| Durable full tree | `{doc_lab_ste}\` (all 16 files, restored from park on 2026-11-14) |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\lab-ste\`~~ |
 | Tools / HTML (run from park or restore) | `…\lab-ste\tools\`, `spec.html` — **not in MY-SKILLS** |
 
@@ -34,7 +34,7 @@
 | Profile | Use |
 |---|---|
 | `manuscript-methods-en` | Methods EN (with house **conventional_passive** override) |
-| `review-comment-zh` | manuscript-face 批注 five slots |
+| `review-comment-zh` | manuscript-face comment five slots |
 | `llm-reply-zh` | Chinese LLM reply hygiene |
 | `manuscript-id-en` | I/D readability + de-AI (no approved-lexicon coverage force) |
 

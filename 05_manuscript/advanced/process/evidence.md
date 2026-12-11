@@ -1,6 +1,6 @@
 # Introduction / Discussion evidence
 
-**Owner:** `05_manuscript` advanced. Purpose: consume verified evidence so this manuscript's Introduction and Discussion can be written. 05 does not run a literature-research route. Retrieval, guideline lookup, and full-text checks belong to `03_research`; 选题 / 选刊 also stay in `03_research` (选刊 is not a 05 task; `find-journal` routes to 03; journal formatting is `write-paper`; not 01).
+**Owner:** `05_manuscript` advanced. Purpose: consume verified evidence so this manuscript's Introduction and Discussion can be written. 05 does not run a literature-research route. Retrieval, guideline lookup, and full-text checks belong to `03_research`; topic selection / journal selection also stay in `03_research` (journal selection is not a 05 task; `find-journal` routes to 03; journal formatting is `write-paper`; not 01).
 
 Gap discovery from live packs → `05_manuscript/base/write-paper/references/evidence.md` (Part A — Evidence Request) (A 05 judges; 03 searches).
 

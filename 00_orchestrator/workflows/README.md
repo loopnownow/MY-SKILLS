@@ -5,7 +5,7 @@ Canonical SOP bodies for lab composites. **00 calls these files directly**; no s
 | SOP | When | File |
 |-----|------|------|
 | statistics | image/ROI/features -> 02 HTML | `statistics.md` |
-| sci-manuscript | HTML -> 当前稿（按 `{RULES}\projects\project-ref-layout.md`）-> pre-review / response | `sci-manuscript.md` |
+| sci-manuscript | HTML -> current manuscript (per `{RULES}\projects\project-ref-layout.md`) -> pre-review / response | `sci-manuscript.md` |
 | research-exploration-loop | research gaps / topic exploration | `research-exploration-loop.md` |
 | review-isolation | review isolation / simulate->self/peer | `review-isolation.md` |
 | question-to-reference | question -> evidence -> design -> data -> brief (R1–R5) | `question-to-reference.md` |

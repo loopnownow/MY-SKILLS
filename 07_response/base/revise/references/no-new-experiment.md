@@ -7,7 +7,7 @@ description: >
 owner: "07_response/base/revise/MODULE.md"
 ---
 
-# No-new-experiment (说服不补实验 · 框架)
+# No-new-experiment (persuade against the new experiment · framework)
 
 Applies only to `SUPPLEMENT` → **3b new-experiment** items that the author
 cannot or should not do this round. Re-analysis from existing data (3a) is a
@@ -20,7 +20,7 @@ different path (`ADD_RESULT` / `ACCEPT_ANALYSIS`) and does not use this file.
 | blocking (central claim depends on it) | Decline framing is **not** credible. Downgrade the claim / author decision / resubmission assessment. Do not use four-beat persuasion on a load-bearing experiment. |
 | major / minor (nice-to-have) | Enter the four-beat decline path below. |
 
-## Step 1 — Split 3a vs 3b (判定清单)
+## Step 1 — Split 3a vs 3b (decision checklist)
 
 Confirm the work is truly 3b before declining. Ask: does the data we already
 hold answer it?
@@ -37,10 +37,10 @@ hold answer it?
 
 | Beat | Do | Never |
 |---|---|---|
-| 1 认可价值 | Acknowledge the requested test would add a more direct test of the claim | Skip the acknowledgment and argue immediately |
-| 2 技术/伦理边界 | State the specific scientific / regulatory boundary (animal ethics cycle, primary-cell availability, antibody specificity, …) | Lead with time / money / effort / convenience |
-| 3 替代证据 | Offer what we already have or can do, in priority order (below) | Claim "in progress" or fabricate |
-| 4 降级 + limitation | Downgrade the claim verb and add a limitation; quote the new limitation verbatim in the letter | Leave the claim at its original strength |
+| 1 Acknowledge value | Acknowledge the requested test would add a more direct test of the claim | Skip the acknowledgment and argue immediately |
+| 2 Technical / ethics boundary | State the specific scientific / regulatory boundary (animal ethics cycle, primary-cell availability, antibody specificity, …) | Lead with time / money / effort / convenience |
+| 3 Substitute evidence | Offer what we already have or can do, in priority order (below) | Claim "in progress" or fabricate |
+| 4 Downgrade + limitation | Downgrade the claim verb and add a limitation; quote the new limitation verbatim in the letter | Leave the claim at its original strength |
 
 ## Step 3 — Substitution-evidence priority (highest first)
 

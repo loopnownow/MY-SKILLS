@@ -99,7 +99,7 @@ Do not invent numbers the HTML does not contain. 05 consumes that HTML and its t
 
 raw files -> integrity/IDs -> preprocessing -> QC -> derived features -> analysis-ready table.
 
-Before stats, the project-root 主数据 must match that project's `settings.ini` I/O keys (`base/clean-data/references/main-workbook-format.md`). Analysis mode, sample-flow records, result contract, and feasibility statuses: `base/stats-analysis/references/analysis-workflow.md`.
+Before stats, the project-root main workbook must match that project's `settings.ini` I/O keys (`base/clean-data/references/main-workbook-format.md`). Analysis mode, sample-flow records, result contract, and feasibility statuses: `base/stats-analysis/references/analysis-workflow.md`.
 
 **Analysis**
 

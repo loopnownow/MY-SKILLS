@@ -7,7 +7,7 @@ Letter skeleton + unique bans: `references/response-structure-digest.md`. Type s
 
 ## Comment ledger preflight
 
-If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or tightening a response letter. Follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: one semantic item stays one ledger row; do not re-open `不改` unless re-named or data changed; contradictions stay pending 城城; map reply points to ledger status rather than inventing a parallel tracker.
+If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or tightening a response letter. Follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: one semantic item stays one ledger row; do not re-open `不改` unless re-named or data changed; contradictions stay pending with the owner; map reply points to ledger status rather than inventing a parallel tracker.
 
 ## Hard rules (owner 2026-10-19)
 
@@ -186,18 +186,18 @@ When drafting a reply:
 
 ### 9. Edit unit and comment source (aligned with 00/05)
 
-- When landing a point, the edit unit is **词或句** (word or sentence); forbid whole-paragraph rewrite. Quoted text in the letter is that revised sentence. Ownership: see `00_orchestrator/references/ownership-contract.md`.
+- When landing a point, the edit unit is **word or sentence**; forbid whole-paragraph rewrite. Quoted text in the letter is that revised sentence. Ownership: see `00_orchestrator/references/ownership-contract.md`.
 - Whether each point is truly resolved: use this file's status (Resolved / Partially resolved / Unresolved / New issue); do not only check “whether a sentence was added.”
-- Manuscript comments (稿面批注) carry source: `[advanced]` / `[revise]` / `[…]`, etc.
-- Fine-id suggestion vs lab doctrine conflict: comment states conflict + fix plan (before/after); **用户决定** (user decides). After agreement, Aitee still applies Track Changes. Lee does not edit the body by default.
+- Manuscript-face comments carry source: `[advanced]` / `[revise]` / `[…]`, etc.
+- Fine-id suggestion vs lab doctrine conflict: comment states conflict + fix plan (before/after); **the user decides**. After agreement, Aitee still applies Track Changes. Lee does not edit the body by default.
 - Decidable body edits: Lee comments for Aitee TC-fix. Past tense only for edits already landed.
-- Still undecidable (missing source/analysis, ethics Date/NO unset): the **matching response point** must say pending and name the pending source. Do not write that point as already done. `Suggested …` stays in Word 批注 (see ownership-contract), not as invent/disclaimer in the letter body. Do not pretend experiments were done.
-- **Process-negation / 未做-class (owner 2026-10-23):** Sentences that flag work not done («未做 / 未进行 / 我们未…» or similar CYA) **must not enter the body** (manuscript, revision, response letter). Word **批注** only (author = executing seat name), and every comment **must** include **建议修改后内容**; bare flags forbidden. Empirical negative findings (*no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
+- Still undecidable (missing source/analysis, ethics Date/NO unset): the **matching response point** must say pending and name the pending source. Do not write that point as already done. `Suggested …` stays in Word comments (see ownership-contract), not as invent/disclaimer in the letter body. Do not pretend experiments were done.
+- **Process-negation / 未做-class (owner 2026-10-23):** Sentences that flag work not done («未做 / 未进行 / 我们未…» or similar CYA) **must not enter the body** (manuscript, revision, response letter). Word **comments** only (author = executing seat name), and every comment **must** include **suggested replacement text**; bare flags forbidden. Empirical negative findings (*no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
 - This-round new citations in the response letter: one `[cite-src]` comment on the letter's major heading (`05_manuscript/base/write-paper/references/heading-source-comment.md`). New citations added into the manuscript are still placed by Aitee on the manuscript headings.
 
 ---
 
-### Uncertainty and disagreement (回复审稿人画像)
+### Uncertainty and disagreement (回复审稿人 portrait)
 
 Bank habit for **审稿回复** / response letters (not for inventing data):
 

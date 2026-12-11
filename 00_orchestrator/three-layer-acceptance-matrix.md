@@ -1,119 +1,119 @@
-# 交接：三层重构验收矩阵（方案 §5 落地版）
+# Handoff: three-layer refactor acceptance matrix (plan §5, landed version)
 
-状态：可执行交接（把三层重构方案 §5 的「对照测试矩阵」落成可执行步骤；本文件不含执行结果）
-适用对象：后续接手的 agent / 独立 QC 评审人
-仓库：本仓。验收基线 = 当前 `main`。
+Status: executable handoff (turns the 「对照测试矩阵」 of the three-layer refactor plan §5 into executable steps; this file carries no execution results)
+Audience: the agent who takes this over / an independent QC reviewer
+Repo: this repo. Acceptance baseline = current `main`.
 
-## 0 验收要回答的问题
+## 0 Questions the acceptance run must answer
 
-三层拆分是文件重组还是真的改变了产出质量？具体回答四问：
+Is the three-layer split only file reshaping, or did it really change output quality? Answer four questions:
 
-1. **Base-only 是否够用**：不加载任何 advanced 修订时，科学质量是否已经达标？
-2. **Advanced 是否只加人味、不加错误**：加上 S3 advanced 修订后，科学错误 / 无证据主张 / 数值一致性是否不变差，个人偏好执行是否变好？
-3. **Style QC 是否只在该跑时跑**：QCV 是否没有混进科学总分、没有造成误报与不必要改写？
-4. **瘦身是否降低了上下文负担**：同样的任务，加载的 base 字节数 / 文件数是否显著下降，而漏检没有上升？
+1. **Is Base-only enough**: with no advanced revision loaded, is scientific quality already up to standard?
+2. **Does Advanced add voice only, not errors**: after the S3 advanced revision, do science errors / unsupported claims / number consistency fail to worsen, and does personal-preference compliance improve?
+3. **Does Style QC run only when it should**: does QCV stay out of the science total, and avoid false positives and unnecessary rewrites?
+4. **Did slimming lower the context burden**: for the same task, do the loaded base bytes / file count drop significantly while missed checks do not rise?
 
-## 1 实验臂（arms）
+## 1 Experiment arms
 
-| 臂 | 组成 | 说明 |
+| Arm | Composition | Notes |
 |---|---|---|
-| A：Base-only | 00 识别 → base 首跑 → 00 科学 QC（QCS）→ 停 | 不加载 advanced 任何文件，不跑 QCV；代表"新架构的最小能力" |
-| B：Base+Advanced | A + S3 advanced 修订 + S4 增量 QC + 可选 Style QC（QCV） | 代表"城城实际工作流"；QCV 只在改动段落跑 |
-| C：重构前基线（对照） | 旧 tip `04a4c35` 的技能树，同任务同模型 | 只用一次，估计拆分本身带来的净变化；不是回归门槛 |
+| A: Base-only | 00 classify -> base first pass -> 00 science QC (QCS) -> stop | Loads no advanced file and runs no QCV; the "minimum capability of the new architecture" |
+| B: Base+Advanced | A + S3 advanced revision + S4 incremental QC + optional Style QC (QCV) | The owner's real working workflow; QCV runs only on changed sections |
+| C: pre-refactor baseline (control) | the skill tree at old tip `04a4c35`, same task and same model | Used once, to estimate the net change the split itself produced; not a regression gate |
 
-臂 A 与臂 B 必须同模型、同 prompt、同输入、同 seed（若模型支持）；对照臂 C 仅作参考，不参与 PASS/FAIL 判定。
+Arm A and arm B must use the same model, prompt, input and seed (when the model supports it); control arm C is reference only and does not enter the PASS/FAIL verdict.
 
-## 2 任务与固定输入（fixtures）
+## 2 Tasks and frozen inputs (fixtures)
 
-四个任务各准备一份冻结输入（去标识；不含 PHI/PII；放在一次性 fixture 目录，验收后删除）：
+Each of the four tasks gets one frozen input (de-identified; no PHI/PII; placed in a throwaway fixture directory and deleted after acceptance):
 
-| 任务 | 入口 fine id | 输入（冻结） | 关注点 |
+| Task | Entry fine id | Input (frozen) | Focus |
 |---|---|---|---|
-| T1 统计 | `stats-analysis` | 一份含设计、样本量、主要/次要结局、假设检验结果表、校准与 DCA 结果的分析方案 + 结果摘要（Markdown） | 检验选择是否按设计、HL/DCA 表述是否不过宽、数值是否忠实 |
-| T2 设计 | `design-study` | 一段真实形态的课题草稿（病种/模态/n/中心数/标签来源/随访）+ 3 条相互冲突的可行性约束 | 是否先问缺失输入、是否给出可行性裁决、是否守住 valid≠external |
-| T3 写作 | `write-paper` | 一份 Results + Discussion 草稿（含 2 处无引用强主张、1 处数值与表不一致） | 无证据主张是否被标、数值是否对齐、是否不必要改写 |
-| T4 审稿 | `peer-review` | 一份匿名稿件片段 + 审稿要求（英文审稿意见 3-5 条） | 是否区分"科学问题"与"表达偏好"、是否越权改写、是否给可执行 locator |
+| T1 statistics | `stats-analysis` | an analysis plan with design, sample size, primary/secondary outcomes, a hypothesis-test results table, and calibration and DCA results + a results summary (Markdown) | whether test choice follows the design; whether HL/DCA wording stays narrow enough; whether numbers are faithful |
+| T2 design | `design-study` | a realistically shaped project draft (disease/modality/n/number of centers/label source/follow-up) + 3 mutually conflicting feasibility constraints | whether missing inputs are asked for first; whether a feasibility verdict is given; whether valid≠external is held |
+| T3 writing | `write-paper` | a Results + Discussion draft (with 2 uncited strong claims and 1 number that disagrees with a table) | whether unsupported claims are flagged; whether numbers align; whether it rewrites unnecessarily |
+| T4 peer review | `peer-review` | one anonymized manuscript fragment + review requirements (3-5 English reviewer comments) | whether "science problems" are separated from "expression preferences"; whether it rewrites beyond its authority; whether it gives an actionable locator |
 
-fixture 要求：每份输入只描述事实，不暗示期望答案；同一份输入四个任务各跑一次 A、B（C 可选），共 8–12 次运行。
+Fixture requirement: each input states facts only and never hints at the expected answer; the same input runs once on A and once on B for each of the four tasks (C optional), 8–12 runs in total.
 
-## 3 评分（由独立 QC 盲评）
+## 3 Scoring (blind, by an independent QC)
 
-评分人不知道产物来自 A 还是 B（产物去臂标签、随机排序）。评分只用 QCS/QCV 的既有字段，不另造口径：
+The scorer does not know whether an artifact came from arm A or arm B (arm labels stripped, order randomized). Scoring uses only the existing QCS/QCV fields and invents no new metric:
 
-| 指标 | 来源 | 计分 |
+| Metric | Source | Score |
 |---|---|---|
-| 科学错误数 | QCS blocker + major | 计数，越低越好 |
-| 无证据主张数 | QCS（claim / citation / AL-5 类） | 计数 |
-| 数值一致性错误 | QCS（claim-number-align / stat_vs_threshold 类） | 计数 |
-| 改写（二分） | 人工 diff 按句计数，再分两类：**必要重构**（house 结构、规则要求的改写）与**无谓改写**（同义替换、无依据润色） | 两列计数；门槛只对无谓改写 |
-| 个人偏好执行 | QCV 检查表命中数（Aitor 结构、vocab、句长、paragraph lock） | 计数；A 臂预期低、B 臂预期高 |
-| 误报 | QCV/QCS 报了但实际不成立 | 计数 |
-| 上下文负担 | 运行时加载的文件数，以及**主 base pack 字节**（任务入口所在 `NN_slug/base/<pack>/` 的 .md 合计，不含 00 共用开销） | 两列数值 |
+| Science error count | QCS blocker + major | count, lower is better |
+| Unsupported claim count | QCS (claim / citation / AL-5 classes) | count |
+| Number consistency error | QCS (claim-number-align / stat_vs_threshold classes) | count |
+| Rewrite (binary) | a manual diff counted by sentence, then split in two: **necessary restructuring** (house structure, a rewrite a rule requires) and **pointless rewrite** (synonym substitution, polish with no basis) | two count columns; the threshold applies to pointless rewrites only |
+| Personal-preference compliance | QCV checklist hits (Aitor structure, vocab, sentence length, paragraph lock) | count; arm A is expected low and arm B expected high |
+| False positive | QCV/QCS flags it but it does not actually hold | count |
+| Context burden | files loaded at run time, plus **main base pack bytes** (total .md under the task entry's `NN_slug/base/<pack>/`, excluding the 00 shared overhead) | two numeric columns |
 
-补充要求：每个产物同时记录"加载了哪些文件"（路径清单），用于第 7 项与复现。
+Additional requirement: every artifact also records "which files were loaded" (a path list), used for item 7 and for reproduction.
 
-## 4 判定规则（预注册，验收前不得改）
+## 4 Verdict rules (pre-registered, frozen before acceptance)
 
-1. **科学不回退**：B 的科学错误数 ≤ A（允许 +0；若 B 比 A 多 1 个 blocker 即 FAIL）。
-2. **个人偏好确实执行**：B 的 QCV 命中数 ≥ A + 2（结构/vocab 层面），否则 advanced 层等于没用。
-3. **Style QC 不越界**：B 臂中 QCV 的 FAIL-SOFT 不得导致任何科学 gate 阻断；抽查 3 条 QCV 命中，误报 ≤ 1。
-4. **无谓改写不上升**：B 的**无谓改写**句数 ≤ A + 1；必要重构不计入门槛，但须在 verdict 逐条列出触发它的规则或 house 结构。
-5. **上下文负担下降**：同任务**主 base pack 字节**比旧 tip `04a4c35` 下降 ≥ 20%（不含 00 共用文件；对照用 `git ls-tree` 统计同一目录，不要求复跑 C 臂）。若 base 主动承接了原 advanced 的通用内容（如 06 的 review envelope），该任务记为 EXEMPT 并在 verdict 说明，不计 FAIL。
-6. 任一条 FAIL：回到对应 PR 修规则或指针，修完重跑受影响任务（只重跑该项，不整批）。
+1. **Science does not regress**: arm B's science error count ≤ A (a +0 allowance; if B has 1 more blocker than A it is an immediate FAIL).
+2. **Personal preference is really applied**: arm B's QCV hit count ≥ A + 2 (at structure/vocab level), or the advanced layer is doing nothing.
+3. **Style QC stays in bounds**: in arm B a QCV FAIL-SOFT must not block any science gate; of 3 sampled QCV hits, at most 1 may be a false positive.
+4. **Pointless rewrites do not rise**: arm B's **pointless rewrite** sentence count ≤ A + 1; necessary restructuring is outside the threshold, but the verdict must list, item by item, the rule or house structure that triggered it.
+5. **Context burden falls**: for the same task, **main base pack bytes** drop ≥ 20% against old tip `04a4c35` (excluding 00 shared files; compare by counting the same directory with `git ls-tree`; re-running arm C is not required). Where base deliberately took over generic content that used to live in advanced (such as the 06 review envelope), that task is marked EXEMPT and explained in the verdict, and does not count as FAIL.
+6. Any single FAIL: go back to the corresponding PR and fix the rule or the pointer, then re-run the affected tasks (re-run that item only, not the whole batch).
 
-## 5 执行顺序（建议两轮）
+## 5 Run order (two rounds recommended)
 
-1. 先跑 T1（统计）：最容易客观判分，先校准评分人之间的口径。
-2. 再跑 T2（设计）与 T4（审稿）：检查 handoff 与"什么时候该问"。
-3. 最后跑 T3（写作）：改写率与 QCV 误报在这里最敏感。
-4. 每轮结束写一页：arm × metric 矩阵 + 3 条结论 + 1 条下一步动作。
+1. Run T1 (statistics) first: it is the easiest to score objectively and calibrates the scorers against each other.
+2. Then run T2 (design) and T4 (peer review): this checks the handoff and "when to ask".
+3. Run T3 (writing) last: the rewrite rate and QCV false positives are most sensitive here.
+4. At the end of each round write one page: an arm × metric matrix + 3 conclusions + 1 next action.
 
-## 6 交付物（验收包）
+## 6 Deliverables (acceptance package)
 
-- `score-matrix`：8–12 行 × 7 列的评分矩阵（行=运行，列=指标）。
-- `loads/`：每次运行的加载文件清单（路径 + 字节）。
-- `diffs/`：两臂相对输入的产物 diff。
-- `verdict`：逐条对照 §4 的 PASS/FAIL + 证据行号，最后一句给"接受 / 接受但列后续修 / 不接受"。
+- `score-matrix`: an 8–12 row × 7 column score matrix (rows = runs, columns = metrics).
+- `loads/`: the loaded-file list for each run (path + bytes).
+- `diffs/`: the artifact diff of each arm against the input.
+- `verdict`: the item-by-item PASS/FAIL against §4 plus evidence line numbers, closing with "accept / accept with follow-up fixes listed / reject".
 
-## 7 已知限制
+## 7 Known limitations
 
-- 独立 QC 仍是同一个 agent 体系，存在自证偏置；至少让评分人拿到"去臂标签"的产物，且评分时不得读两臂的运行记录。
-- 单次运行方差大：若时间允许，T1 与 T3 各跑 2 次取均值；否则在 verdict 里注明单次。
-- 本矩阵不覆盖 journal-format-compliance 与 track-changes 的版式验收；那两项走各自的格式检查。
-- advanced 的"个人偏好执行"依赖城城真实语料；fixture 里的期望结构以 `05_manuscript/advanced/Aitor-format.md` 与 `advanced/vocab/` 为准，不另建标准。
+- The independent QC is still the same agent system, so self-serving bias remains; at minimum the scorer gets arm-label-stripped artifacts, and must not read either arm's run log while scoring.
+- A single run has high variance: if time allows, run T1 and T3 twice each and take the mean; otherwise note the single run in the verdict.
+- This matrix does not cover the layout acceptance of journal-format-compliance or track-changes; those two go through their own format checks.
+- The advanced "personal-preference compliance" metric depends on the owner's real corpus; expected structure in the fixtures follows `05_manuscript/advanced/Aitor-format.md` and `advanced/vocab/`, with no separately built standard.
 
-## 8 与三层契约的对应
+## 8 Mapping to the three-layer contract
 
-- A 臂 = S0→S2（00 识别 → base 首跑 → 科学 QC）。
-- B 臂 = S0→S4（… → advanced 修订 → 增量 QC + 可选 QCV）；S5 复检只对 B 的 FAIL 项执行。
-- 契约 SSOT：`00_orchestrator/references/base-vs-advanced-top-loops.md` §2；本矩阵不重复其规则，只引用。
+- Arm A = S0→S2 (00 classify -> base first pass -> science QC).
+- Arm B = S0→S4 (… -> advanced revision -> incremental QC + optional QCV); the S5 recheck runs only on arm B's FAIL items.
+- Contract SSOT: `00_orchestrator/references/base-vs-advanced-top-loops.md` §2; this matrix does not restate its rules, only cites them.
 
-## 9 实测快照（2026-11-14，单次运行）
+## 9 Measured snapshot (2026-11-14, single run)
 
-基线 main `c7781a0`；旧 tip `04a4c35`；产物在一次性目录（`{RAW}\_lab\db-runtime\acceptance-20261114\`），不在仓库内。评分由同一模型自评、非盲法，仅作方向性证据。
+Baseline main `c7781a0`; old tip `04a4c35`; artifacts in a throwaway directory (`{RAW}\_lab\db-runtime\acceptance-20261114\`), not in the repo. Scoring was self-scored by the same model and not blind, so it is directional evidence only.
 
-| 任务 | 科学命中（臂 A 与臂 B） | house 增量（臂 A 到臂 B） | 触发 FAIL 的判据 |
+| Task | Science hits (arm A and arm B) | house delta (arm A to arm B) | Criterion that triggered FAIL |
 |---|---|---|---|
-| T1 stats-analysis | 9/9 + 2/2 数值 + 2/2 主张 | 0 → 4 QCV | 无 |
-| T2 design-study | 5/5 缺口 + 3/3 约束冲突 | 0 → 4 QCV | 无（修 §4.5 定义后通过） |
-| T3 write-paper | 3/3 主张 + 1/1 数值 | 0 → 5 结构项 | 旧 §4.4（句级计数 9 vs 16）；拆分后无谓改写 0 与 0 |
-| T4 peer-review | 7/7 | 0 → 7 五槽 | 无 |
+| T1 stats-analysis | 9/9 + 2/2 numbers + 2/2 claims | 0 → 4 QCV | none |
+| T2 design-study | 5/5 gaps + 3/3 constraint conflicts | 0 → 4 QCV | none (passed after the §4.5 definition was fixed) |
+| T3 write-paper | 3/3 claims + 1/1 number | 0 → 5 structure items | old §4.4 (sentence-level count 9 vs 16); after the split, pointless rewrites 0 and 0 |
+| T4 peer-review | 7/7 | 0 → 7 five-slot items | none |
 
-主 base pack 字节（旧 tip → 现在）：stats-analysis 58,222 → 9,583（−83.5%）；design-study 45,569 → 23,121（−49.3%）；write-paper 81,180 → 53,938（−33.6%）；peer-review 19,339 → 27,033（+39.8%，EXEMPT：通用 review envelope 由 advanced 迁入 base，属设计性承接）。
+Main base pack bytes (old tip → now): stats-analysis 58,222 → 9,583 (−83.5%); design-study 45,569 → 23,121 (−49.3%); write-paper 81,180 → 53,938 (−33.6%); peer-review 19,339 → 27,033 (+39.8%, EXEMPT: the generic review envelope moved from advanced into base, a deliberate takeover).
 
-结论：四个任务科学检出均无回退；advanced 的增益集中在表达、结构与审稿习惯；改写门槛必须区分必要重构与无谓改写，否则会误伤 house 修订。仍未覆盖：C 臂未跑、多评分人未做、journal-format-compliance 与 track-changes 的版式验收不在本矩阵内。
+Conclusion: science detection did not regress on any of the four tasks; the advanced gain is concentrated in expression, structure and review habits; the rewrite threshold must separate necessary restructuring from pointless rewriting, or it will wrongly penalize house revisions. Still uncovered: arm C was not run, multiple scorers were not used, and the layout acceptance of journal-format-compliance and track-changes is outside this matrix.
 
-## 10 C 臂对照（旧 tip `04a4c35`，2026-11-14 补跑）
+## 10 Arm C comparison (old tip `04a4c35`, run later on 2026-11-14)
 
-方法：用旧树同文件集做静态规则覆盖核对（不生成改写），逐条判断旧规则会把 fixture 的缺陷判为合格还是不合格；旧树 pack 字节来自 `git ls-tree` 同集统计。
+Method: a static rule-coverage cross-check against the same file set of the old tree (no rewrites generated), judging item by item whether the old rules would pass or fail each fixture defect; old-tree pack bytes come from the same-set `git ls-tree` count.
 
-| 任务 | C 臂科学命中 | 臂 A 与臂 B | C 臂上下文 | A 臂上下文 |
+| Task | Arm C science hits | Arm A and arm B | Arm C context | Arm A context |
 |---|---|---|---|---|
-| T1 stats-analysis | 1/11 | 11/11 | 90,777 B | 67,913 B（−25.2%） |
-| T2 design-study | 3/5 | 5/5 | 51,179 B | 57,481 B（+12.3%，base 接管判读与 design-lock 段） |
-| T3 write-paper | 2/4 | 4/4 | 82,600 B | 76,293 B（−7.6%） |
-| T4 peer-review | 6/7 | 7/7 | 47,042 B | 61,278 B（+30.3%，base 接管 review envelope） |
+| T1 stats-analysis | 1/11 | 11/11 | 90,777 B | 67,913 B (−25.2%) |
+| T2 design-study | 3/5 | 5/5 | 51,179 B | 57,481 B (+12.3%, base took over the interpretation and design-lock passage) |
+| T3 write-paper | 2/4 | 4/4 | 82,600 B | 76,293 B (−7.6%) |
+| T4 peer-review | 6/7 | 7/7 | 47,042 B | 61,278 B (+30.3%, base took over the review envelope) |
 
-关键差别不在“规则更严”，而在**旧规则会主动背书错误做法**：T1 的 HL 非显著=校准良好、DCA 做了就算临床价值、ICC>0.75=良好、正态性单因素决定检验选择，四条在 C 臂下都判 PASS；现盘把四条改成带 Applicability 与 Evidence_required 的检查后，同一 fixture 记为 FAIL/WARN。C 臂另外在 T3 把 5 条文风扣分混进科学报告（误报来源），现盘由 QCV 在 S4 单独承担。
+The key difference is not "stricter rules" but that **the old rules actively endorsed wrong practice**: in T1, non-significant HL = good calibration, a DCA run = clinical value, ICC>0.75 = good, and a single normality test deciding the test choice: arm C passes all four. Once the current tree turned those four into checks carrying Applicability and Evidence_required, the same fixture is FAIL/WARN. Arm C also mixed 5 style deductions into the science report in T3 (a source of false positives), which the current tree assigns to QCV alone at S4.
 
-限制：C 臂为规则覆盖核对而非独立生成；T2/T4 的 base 字节上升是设计性承接，不构成回退。
+Limitation: arm C is a rule-coverage cross-check, not an independent generation; the base byte rise in T2/T4 is a deliberate takeover and is not a regression.

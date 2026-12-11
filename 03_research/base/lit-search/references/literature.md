@@ -1,4 +1,4 @@
-# 文献
+# Literature
 
 Use this file when searching, screening, or organizing radiology AI literature.
 
@@ -25,8 +25,8 @@ Search for concepts, not only exact titles. Combine:
 When the user asks for "近三年", "前沿", "高水平期刊", "发表规律", "选题依据",
 or journal-fit evidence, load the in-domain frontier notes under `03_research/base/design-study/references/`
 and `02_data-processing/base/stats-analysis/` (absorbed retired `meta-analysis`), plus the advanced lit bank (`03_research/advanced/lit-bank.md`).
-选刊 / where to submit → `03_research` (journal-selection). Do not use `05_manuscript/base/write-paper/`
-as a 选刊 SOP (house style there applies after a venue is known).
+journal selection / where to submit → `03_research` (journal-selection). Do not use `05_manuscript/base/write-paper/`
+as a journal-selection SOP (house style there applies after a venue is known).
 
 Use this evidence layer as a PubMed-verified seed map. Do not call it exhaustive.
 For final manuscript citation lists, run a fresh search and update the search date.
@@ -42,7 +42,7 @@ For final manuscript citation lists, run a fresh search and update the search da
 
 ## Appraisal during brainstorm / exploration
 
-When the owner is brainstorming (头脑风暴), exploring a topic, or running question-to-reference R1-R2, literature search is mandatory. Do not lock a study design on an un-searched brainstorm.
+When the owner is brainstorming, exploring a topic, or running question-to-reference R1-R2, literature search is mandatory. Do not lock a study design on an un-searched brainstorm.
 
 After retrieval, appraise each item on these axes (qualitative; do not invent a single numeric score):
 

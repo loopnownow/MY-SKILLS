@@ -1,7 +1,7 @@
 # Response-letter structure digest (former _Docs base absorb)
 
 > Digested 2026-10-23 from park `…/07-response/base/response-structure/README.md`.
-> Provenance（原件公园 2026-11-14 退役并迁入 `{DEL}`；本文件才是耐久摘要，不再引用原件路径）。
+> Provenance (the originals park was retired on 2026-11-14 and moved into `{DEL}`; this file is the durable digest and no longer cites the original paths).
 > **Voice / opener / thanks bank SSOT remains** `../response.md` — this file is skeleton + unique bans only. Do not triplicate opener nouns.
 
 ## Letter skeleton (fixed order)
@@ -53,5 +53,5 @@ Already covered in `../response.md` Hard rules — **do not fork:** no invent fo
 - Letter voice SSOT: `../response.md`
 - Template type stubs (no PII dump): `response-letter-template-digest.md`
 - Bank stems: `bank-reply-skeletons.md`
-- Reply units: ~~`{code_md_bank}\s18_reply_units.py`~~ — **2026-10-27 md-bank retired**（脚本曾在 `{DEL}\_by-function\docs-deep-clean-20261027\removed`（HISTORIC；可能已清），只读）；原始计数 `reply-cards.md`
+- Reply units: ~~`{code_md_bank}\s18_reply_units.py`~~ — **2026-10-27 md-bank retired** (the script sat at `{DEL}\_by-function\docs-deep-clean-20261027\removed` (HISTORIC; may already be purged), read-only); original counts `reply-cards.md`
 - Bulk cards / flattened: HISTORIC park cleared — ~~`{DEL}\_by-project\seats-05-07-roles-20261023\07-response\advanced\`~~（t1490u；do not resolve）

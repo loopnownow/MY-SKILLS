@@ -1,6 +1,6 @@
-# 实验室文献库（lit-bank）
+# Lab literature bank (lit-bank)
 
-**Standing (2026-10-21 owner):** maintain a reusable citation bank — **no PDF/full text**. Store bibliographic records in **NLM** form; when inserting into a manuscript, render as **Vancouver**. Every record must carry a short **主要结果|结论** line for next-time reuse.
+**Standing (2026-10-21 owner):** maintain a reusable citation bank, **no PDF/full text**. Store bibliographic records in **NLM** form; when inserting into a manuscript, render as **Vancouver**. Every record must carry a short **main result | conclusion** line for next-time reuse.
 
 **Owner:** Victor (ingest / QC / theme tags). **Router:** Aitor. **Path lookup in `{doc_root}`:** Victor.
 
@@ -50,7 +50,7 @@ doi,pmid,year,citation_nlm,result_conclusion,themes,layer,kind,edition,verified_
 | `pmid` | Optional |
 | `year` | Publication year |
 | `citation_nlm` | Full NLM citation string |
-| `result_conclusion` | **Required.** Chinese or English, 1-3 sentences: main result **then** conclusion (use `\|` or `；` between 结果 and 结论). No abstract dump. |
+| `result_conclusion` | **Required.** Chinese or English, 1-3 sentences: main result **then** conclusion (use `\|` or `；` between the result and the conclusion). No abstract dump. |
 | `themes` | Pipe-separated tags, e.g. `ASL\|DSI` / `sarcopenia` / `RC` / `organoid-IF` |
 | `layer` | `advanced` \| `base` |
 | `kind` | `research` \| `guideline` \| `standard` \| `other` |
@@ -106,7 +106,7 @@ When drafting Introduction / Related Work / Discussion needs **group evidence**,
 
 - ORCID iD (public): `0000-0001-5062-0230` — works via `https://pub.orcid.org/v3.0/0000-0001-5062-0230/works`
 - Data SSOT: `{lib_root}\lit-bank\index.csv` (`layer=advanced`). Skills hold **procedure only** — never mirror the paper list here.
-- ORCID iD roster: 城城指定的一份含 ORCID 列的表格（不在 repo 内，旧文件名已失效；取数走下文 `index.csv` 与 disposition ledger）。Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{lib_root}\lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
+- ORCID iD roster: a table with an ORCID column designated by CC (not in the repo; the old filename is no longer valid; take data from the `index.csv` and disposition ledger below). Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{lib_root}\lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
 - Prefer-cite: see section above (`layer=advanced` before `base`).
 
 ## Pointers

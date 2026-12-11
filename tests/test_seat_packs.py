@@ -332,7 +332,7 @@ class FastRouting(unittest.TestCase):
         self.assertIn("journal-selection.md", three)
         self.assertIn("lit-search", three)
         self.assertNotIn("03-lit-search", three)
-        self.assertIn("选刊走 03 `find-journal`", three)
+        self.assertIn("Journal selection routes through 03 `find-journal`", three)
 class DeAiAndFigures(unittest.TestCase):
     def test_sci_manuscript_paths(self) -> None:
         sop = read("00_orchestrator/workflows/sci-manuscript.md")
@@ -406,19 +406,19 @@ class AttributionAndFetch(unittest.TestCase):
     def test_skill_level_prefix_rules(self) -> None:
         style = read("06_review/base/peer-review/references/comment-delivery.md")
         self.assertIn("[Nature:simulate-reviewers]", style)
-        self.assertIn("包内skill-id", style.replace(" ", ""))
+        self.assertIn("[source:in-pack-skill-id]", style)
         gates = read("00_orchestrator/gates.md")
         self.assertIn("skill-level prefix", gates)
 
     def test_author_vs_prefix(self) -> None:
         text = read("06_review/base/peer-review/references/comment-delivery.md")
-        self.assertIn("作者字段", text)
-        self.assertIn("作者栏 ≠ 来源标签", text)
-        self.assertIn("双标", text)
+        self.assertIn("**author field**", text)
+        self.assertIn("Author field ≠ source tag", text)
+        self.assertIn("**dual tag**", text)
         self.assertNotIn("[ARS:", text)
         self.assertIn("[Nature:simulate-reviewers]", text)
         self.assertIn("[self-review]", text)
-        self.assertIn("同一 DOI", read("06_review/base/peer-review/references/review-envelope.md"))
+        self.assertIn("same DOI", read("06_review/base/peer-review/references/review-envelope.md"))
         zero = read("00_orchestrator/SKILL.md")
         self.assertIn("06_review/advanced/review.md", zero)
         gates = read("00_orchestrator/gates.md")
@@ -442,8 +442,8 @@ class ReviewInteract(unittest.TestCase):
         ):
             self.assertIn(h, envelope)
         self.assertIn("Major Issues", envelope)
-        self.assertIn("用户决定", delivery)
-        self.assertIn("词或句", delivery)
+        self.assertIn("The user decides", delivery)
+        self.assertIn("**word or sentence**", delivery)
         self.assertNotIn("mode-2-prereview.md", text)
 
     def test_00_05_06_interact_rules(self) -> None:
@@ -1068,7 +1068,7 @@ class AdvancedL2PhraseTable(unittest.TestCase):
         """`could assist [task]` is a mandated replacement, so a 0 count keeps it."""
         text = ADVANCED_L2.read_text(encoding="utf-8")
         self.assertIn("could assist [task]", text)
-        self.assertIn("格式锁", text, "the Locked tier must be documented in the table")
+        self.assertIn("| **Locked** |", text, "the Locked tier must be documented in the table")
         self.assertIn("Frequency never overrides a lock", text)
 
 

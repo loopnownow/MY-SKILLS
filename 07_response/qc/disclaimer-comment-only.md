@@ -5,7 +5,7 @@
 
 ## Standard
 
-Rule text (scope, out-of-scope boundary, 批注 mechanics): **AL-5** in `05_manuscript/qc/anti-leak-placeholders.md`; G-06 consequence: `06_review/qc/disclaimer-comment-only.md`. Neither is restated here.
+Rule text (scope, out-of-scope boundary, comment mechanics): **AL-5** in `05_manuscript/qc/anti-leak-placeholders.md`; G-06 consequence: `06_review/qc/disclaimer-comment-only.md`. Neither is restated here.
 
 
 **PASS:** letter + revised ms body clean; needed incompleteness notes are comments with suggested rewrite.

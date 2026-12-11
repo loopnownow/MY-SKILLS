@@ -32,7 +32,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 
 - After revisions that address comments are finished, mark each addressed comment with Word's **Resolve / 解决** mark. Do not delete the comment.
 - Unaddressed or still-pending comments (`待裁断`) stay unresolved.
-- This is about comments (批注). It is not Accept/Reject of Track Changes.
+- This is about comments. It is not Accept/Reject of Track Changes.
 
 ## Language and layout
 
@@ -43,7 +43,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 
 ## Handoff
 
-- Condensed review items (**精简**) → Word comments (**批注**) on the manuscript locus (原文); see `peer-review/references/comment-delivery.md` §0.2.
+- Condensed review items → Word comments on the manuscript locus (the original text); see `peer-review/references/comment-delivery.md` §0.2.
 - Localization rules: `peer-review/references/comment-delivery.md` section 0.1.
 - Source tags and Chinese reasons: `peer-review/references/comment-delivery.md` section 0.1 (comment lead-in; this file does not copy the rule body).
 - This-round new or changed citations: one `[cite-src]` comment on each affected major heading (`05_manuscript/base/write-paper/references/heading-source-comment.md`). Aitee lands those comments on the manuscript. If the review report itself newly cites literature, Lee comments that report's major heading. Do not mix with comments aimed at the manuscript.

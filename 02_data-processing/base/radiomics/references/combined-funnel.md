@@ -12,14 +12,14 @@ assembly rules are in `02_data-processing/advanced/analysis/pipeline.md` (number
 ## 1. Decision tree (action codes)
 
 ```
-CB-SCORES 收集分数列: Clinical / RadScore / 各块分数(RadScore_<块名>)
-CB-PICK   进入 Combined 的分数: COMBINED_BLOCKS 白名单 / COMBINED_EXCLUDE 剔除
-          （COMBINED_MODE: per_block[默认]=临床+每块分别；joint=临床+全部块分数一次 GLM）
-CB-CLIN   Combined 的临床列 = FORCE_MODEL_FEATURES；有 rad sheet 时追加字面量 "RadScore"(组学分数，非临床列)
-CB-FIT    联合模型拟合（训练集）
-CB-NOMO   列线图自变量来源 NOMOGRAM_SOURCE: post[默认]=拟合后分数 | pre=拟合前入选特征 | both=探索
-CB-FIG    列线图禁画右侧 "max…pts" / "OR=" / "β=" 侧注；轴显示原始标签（含合并多水平），FIGO 保留罗马，不写 0/1/2/3 码
-CB-VAL    验证（下面）
+CB-SCORES collect the score columns: Clinical / RadScore / per-block scores (RadScore_<block name>)
+CB-PICK   scores that enter Combined: COMBINED_BLOCKS whitelist / COMBINED_EXCLUDE removal
+          (COMBINED_MODE: per_block[default]=clinical + each block separately; joint=clinical + all block scores in one GLM)
+CB-CLIN   Combined's clinical columns = FORCE_MODEL_FEATURES; when a rad sheet exists, append the literal "RadScore" (the radiomics score, not a clinical column)
+CB-FIT    fit the joint model (training set)
+CB-NOMO   nomogram predictor source NOMOGRAM_SOURCE: post[default]=fitted scores | pre=features selected before fitting | both=exploratory
+CB-FIG    the nomogram must not draw the right-side "max…pts" / "OR=" / "β=" annotations; axes show raw labels (including merged multi-level labels), FIGO keeps Roman numerals, do not write 0/1/2/3 codes
+CB-VAL    validation (below)
 ```
 
 ## 2. Validation (`VAL_MODE`)

@@ -7,16 +7,16 @@
 
 | Theme | Files |
 |---|---:|
-| methods clarity / 方法学 | 89 |
-| novelty / 创新性 | 69 |
-| data integrity / 数据与结论 | 55 |
+| methods clarity | 89 |
+| novelty | 69 |
+| data integrity | 55 |
 | statistics | 53 |
 | figures / tables | 42 |
-| control / 对照 | 33 |
-| consistency / 前后一致 | 32 |
+| control | 33 |
+| consistency | 32 |
 | ethics mention (in text, not ethics PDF) | 16 |
-| language / 表述 | 13 |
-| overclaim / 过度推断 | 3 |
+| language | 13 |
+| overclaim | 3 |
 
 Buckets: grant-review 40 · journal-review 25 · projects 50 · thesis-review 1.
 
@@ -31,7 +31,7 @@ Buckets: grant-review 40 · journal-review 25 · projects 50 · thesis-review 1.
 
 ## Standing (do not weaken)
 
-- Process 否定句 / CYA → Word 批注 only (author = executing seat name), with 建议修改后内容 — see `../../base/peer-review/references/comment-delivery.md` §0 and `05_manuscript/qc/anti-leak-placeholders.md` AL-5.
+- Process negation / CYA → Word comments only (author = executing seat name), with suggested replacement text — see `../../base/peer-review/references/comment-delivery.md` §0 and `05_manuscript/qc/anti-leak-placeholders.md` AL-5.
 - Source tags on comments; no invented ethics IDs / n / AUC.
 
 ## Pointers

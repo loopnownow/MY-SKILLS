@@ -1,24 +1,24 @@
-# Lab-STE（实验室可控语言）
+# Lab-STE (lab controlled language)
 
-给人读的规范 + 可配置词表。不是 ASD-STE100 原文，也不进 skill Gate。当前版本 0.2.1。
+A spec written for people, plus a configurable word list. It is not the text of ASD-STE100, and it does not enter the skill Gate. Current version 0.2.1.
 
-| 文件 | 说明 |
+| File | Description |
 |---|---|
-| [Lab-STE-SPEC.md](Lab-STE-SPEC.md) | 规则正文 v0.2.1 |
-| [spec.html](spec.html) | 规范的单文件网页版：流程图、规则表、阈值表（由规范与配置生成） |
-| [config.yaml](config.yaml) | 阈值、场景档案、批注体例（全部带注释） |
-| [approved-en.tsv](approved-en.tsv) | 英文批准词典，948 词元 / 1089 条目（通用词，无专业英语） |
-| [approved-en.lemmas.txt](approved-en.lemmas.txt) | 词元清单 |
-| [term-lock-default.tsv](term-lock-default.tsv) | 领域通用词默认锁定模板 |
-| [lexicons/](lexicons/) | 去 AI / 名词化 / 模糊词 / 四字格 |
-| [tools/check_spec_examples.py](tools/check_spec_examples.py) | 核对规范英文正例是否都在词典或锁定表内 |
-| [tools/build_spec_html.py](tools/build_spec_html.py) | 由规范和配置重新生成 spec.html |
-| [CHANGELOG.md](CHANGELOG.md) | 版本记录 |
+| [Lab-STE-SPEC.md](Lab-STE-SPEC.md) | rule body v0.2.1 |
+| [spec.html](spec.html) | single-file web version of the spec: process diagram, rule tables, threshold tables (generated from the spec and the config) |
+| [config.yaml](config.yaml) | thresholds, profiles, comment style (all with comments) |
+| [approved-en.tsv](approved-en.tsv) | approved English dictionary, 948 lemmas / 1089 entries (general words, no specialty English) |
+| [approved-en.lemmas.txt](approved-en.lemmas.txt) | lemma list |
+| [term-lock-default.tsv](term-lock-default.tsv) | default lock template for domain-general words |
+| [lexicons/](lexicons/) | de-AI / nominalization / hedges / four-character idioms |
+| [tools/check_spec_examples.py](tools/check_spec_examples.py) | check that every English positive example in the spec is in the dictionary or a lock table |
+| [tools/build_spec_html.py](tools/build_spec_html.py) | regenerate spec.html from the spec and the config |
+| [CHANGELOG.md](CHANGELOG.md) | version record |
 
-专业术语（IVIM、AUC、病名等）放各课题术语锁定表，不写入批准词典。
-领域通用名词（patient、feature、slice、reader 等）放 `term-lock-default.tsv`。
+Specialty terms (IVIM, AUC, disease names, and others) go into each project's term lock table, not into the approved dictionary.
+Domain-general nouns (patient, feature, slice, reader, and others) go into `term-lock-default.tsv`.
 
-改完词典或配置后：
+After changing the dictionary or the config:
 
 ```
 python tools/check_spec_examples.py

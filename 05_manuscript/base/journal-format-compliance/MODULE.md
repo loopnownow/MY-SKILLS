@@ -9,7 +9,7 @@ Contract only for journal-format-compliance (author instructions): scope, bans, 
 
 Bring an existing manuscript (usually a .docx) into compliance with a specific journal's author guidelines, deliver a plan before touching the file, and produce a submission-ready .docx with the changes visible as Word tracked changes.
 
-套刊或改版式须当轮点名；按 Rules「目标刊格式版（母本不动，按刊另存）」另存，不得就地改母本。 Hard-gate SSOT: `{RULES}\projects\manuscript-docx.md` §1 版式.
+Applying a journal or changing the layout must be named in that turn; follow the Rules 「目标刊格式版（母本不动，按刊另存）」 and save a separate copy, never change the master copy in place. Hard-gate SSOT: `{RULES}\projects\manuscript-docx.md` §1 版式.
 
 This skill assumes the `docx` skill is available for the actual file editing (unzip → edit `word/document.xml` → rezip → validate). Use the lab Word Track Changes workflow (`06_review/base/word-edit.md` + existing docx tooling). This skill covers journal-rule finding, planning, and knowing when to stop and ask.
 

@@ -1,57 +1,57 @@
-# 检索结果入库闸
+# Search-result intake gate
 
-检索结果不直接进库：先过三件套闸，再登记。列在这里的规则控制"什么能进 `_library`、进哪一层、进哪本账"。
+Search results do not enter the library directly: pass the three-part gate first, then register. The rules listed here control "what may enter `_library`, which layer it enters, and which ledger it enters".
 
-## 入库三件套
+## The three-part intake set
 
-进库必齐三项，缺一项留在项目侧：
+All three items are mandatory for intake; a missing item stays project-side:
 
-1. DOI（真核过的；核不到不算）。
-2. L1/L2 层级。
-3. `source_project` 登记（这条文献是为哪个项目收的）。
+1. DOI (genuinely verified; unverifiable does not count).
+2. L1/L2 level.
+3. `source_project` registration (which project this reference was collected for).
 
-三件齐才写 `references\index.csv` 并同步 `{lib_root}/INDEX.md` 计数（+N 后核对总数）。
+Only when all three are present, write `references\index.csv` and sync the `{lib_root}/INDEX.md` count (verify the total after +N).
 
-## L1/L2 取家族口径
+## L1/L2 follows the family taxonomy
 
-层级沿用家族口径（妇科肿瘤 → `obgyn`），不按个人偏好另立。新增 L2 前停下、由城城点名；检索 agent 不得自建层级，也不许把 `radiology` 当自造的 L1。
+Levels follow the family taxonomy (gynecologic oncology → `obgyn`) and are not set up by personal preference. Stop before adding a new L2 and let CC name it; a search agent must not build levels of its own, and must not treat `radiology` as a self-made L1.
 
-## 无 DOI 件
+## Items without a DOI
 
-走兜底层 `other/theses` + `NOID_<sha8>_<slug>.pdf`（sha8 = sha256 前 8 位），仍照常登记 index，不能因为没 DOI 就留在项目侧。
+Use the fallback layer `other/theses` + `NOID_<sha8>_<slug>.pdf` (sha8 = the first 8 characters of sha256) and still register the row in index as usual; a missing DOI is no reason to leave it project-side.
 
-## 项目侧只留指针
+## Project side keeps pointers only
 
-子工程只放 `ref\refer\DOI_<doi>.md` 指针，不存 PDF 副本、不存检索快照。index 只存书目字段，库里实体才是文件本体。
+A subproject holds only the `ref\refer\DOI_<doi>.md` pointer; it stores no PDF copy and no search snapshot. The index holds bibliographic fields only; the library entity is the file itself.
 
-`ref\refer\search_log.csv` 是检索策略台账（库名、检索式、日期、命中与筛选理由），不是检索结果快照，也不替代指针或实体件。`ref\refer\contradictions.md` 同属项目侧台账，不含 PDF。
+`ref\refer\search_log.csv` is the search-strategy ledger (database, query, date, hits and screening reason), not a retrieval snapshot, and it replaces neither the pointer nor the entity file. `ref\refer\contradictions.md` is likewise a project-side ledger and holds no PDF.
 
-## 两本账不混填
+## The two ledgers are not mixed
 
-| 账本 | 存什么 |
+| Ledger | What it stores |
 |---|---|
-| `lit-bank\index.csv` | 书目池：题录、结论、主题词，含 layer/kind/edition |
-| `references\index.csv` | 实体件：rel_path、sha256、L1/L2、source_project |
+| `lit-bank\index.csv` | bibliography pool: citation, conclusion, themes, including layer/kind/edition |
+| `references\index.csv` | entity files: rel_path, sha256, L1/L2, source_project |
 
-同一篇可以两本都有，但字段各填各的；把实体字段填进书目池（或反之）会让计数与去重同时失效。
+One paper may appear in both, but each ledger fills its own fields; writing entity fields into the bibliography pool (or the reverse) breaks counting and dedupe at the same time.
 
-## 路由
+## Routing
 
-文献检索与文献替换归检索席，写作席只做路由、不自己检索。检索结果交给 `lit-fulltext` 取全文，交 `verify-refs` 核引用。
+Literature search and literature replacement belong to the search seat; the writing seat only routes and does not search itself. Search results go to `lit-fulltext` for full text and to `verify-refs` for citation checks.
 
-## 过程
+## Procedure
 
-1. 先查重：DOI、PMID、题名三项比对已有两本账。
-2. 结果先落候选清单，再逐条核 DOI 真实性；核不到的不写进正式结果。
-3. 定 layer（advanced / base / 其他）与 L1/L2；新 L2 前停下点名。
-4. 去重后一行一条：citation_nlm、result_conclusion（一句）、themes，留 verified_at。
-5. 需要全文转 `lit-fulltext`；需要核对引用转 `verify-refs`。取不到全文时，题录和摘要仍留在工作清单 / `lit-bank` 书目池，不因缺全文删条。重要但无全文的（现行诊断标准或指南，或相关性为 `direct` 且证据等级在系统综述 / RCT / 关键前瞻）须告知城城、由他提供后再按三件套入库，不要只写在 `manual_needed.txt` 里不说。
-6. 入库前查三件套，缺项退回，不带着缺口登记。
+1. Dedupe first: compare DOI, PMID and title against the two existing ledgers.
+2. Results land in a candidate list first, then each DOI is checked for authenticity; an unverifiable one is not written into the formal results.
+3. Fix the layer (advanced / base / other) and L1/L2; stop and get a name before a new L2.
+4. After dedupe, one row per item: citation_nlm, result_conclusion (one sentence), themes, plus verified_at.
+5. Hand full text to `lit-fulltext`; hand citation checks to `verify-refs`. When full text cannot be obtained, the citation and abstract still stay in the worklist / `lit-bank` bibliography pool; do not delete the row for lack of full text. Important items without full text (current diagnostic criteria or guidelines, or `direct` relevance with evidence level at systematic review / RCT / key prospective study) must be reported to CC and landed through the three-part gate only after he provides them; do not merely note them in `manual_needed.txt` and say nothing.
+6. Check the three-part set before intake; send back an item with a missing part rather than registering it with the gap.
 
-## 注意事项
+## Cautions
 
-- 不存 PDF 副本、不存检索快照；项目侧只留指针。
-- l1/l2 不许自造一级（如把 `radiology` 当 L1）。
-- 不编 DOI、题名；抓不到写「未找到」，不写推测值。
-- 同文多来源只留一行，其余记 notes。
-- 行数跨轮会变，引用具体数字时标日期。
+- No PDF copies and no search snapshots are stored; the project side keeps pointers only.
+- l1/l2 must not invent a first level (for example treating `radiology` as L1).
+- Do not invent a DOI or a title; when it cannot be retrieved write 「未找到」, never a guessed value.
+- Multiple sources of the same paper keep one row; record the rest in notes.
+- Row counts change between rounds; date any specific number you cite.

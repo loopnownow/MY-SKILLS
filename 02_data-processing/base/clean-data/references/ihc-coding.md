@@ -1,38 +1,38 @@
-# 免疫组化入库对照（入口层）
+# IHC ingest mapping (entry layer)
 
-与 [`main-workbook-format.md`](main-workbook-format.md) 第 4 节「免疫组化」配套：本表只列归并与例外，不另立标准。分析单元格的英文二分类只写 `Positive` / `Negative`。原文留在源表或附加列。
+Companion to [`main-workbook-format.md`](main-workbook-format.md) section 4 "IHC": this table lists only merges and exceptions and sets no standard of its own. Analysis cells take the English binary `Positive` / `Negative` only. Raw text stays in the source table or an extra column.
 
-## 1 有数值则写数字
+## 1 Write the number when one exists
 
-| 源格情况 | 分析格 |
+| Source-cell situation | Analysis cell |
 |---|---|
-| 具体数值（如 Ki67 `0.30` 或百分数） | 只留数字，单位放表头 |
-| 同一格既有数字又有阴阳性 | 取数字 |
-| 已有英文 `Positive` / `Negative` | 不覆盖 |
-| 仅有阴阳性、无数字 | 按第 2 节二分类；不要把阳性编成假数字 |
-| 肿瘤标志物检出限（如 `<2.00`） | 仍按阈值收成数字，不套免疫组化规则 |
+| A concrete number (e.g. Ki67 `0.30` or a percentage) | keep the number only; the unit goes in the header |
+| One cell holds both a number and a positive/negative call | take the number |
+| English `Positive` / `Negative` already present | do not overwrite |
+| A positive/negative call only, no number | apply the section 2 binary rule; do not code a positive as a fake number |
+| Tumor-marker detection limit (e.g. `<2.00`) | still take the number as the threshold value; do not apply the IHC rules |
 
-## 2 无数值时的归并
+## 2 Merging when there is no number
 
-| 源值（含常见写法） | 分析格 |
+| Source value (including common spellings) | Analysis cell |
 |---|---|
 | 阳性、`Positive`、弱阳、局灶阳、patchy、`Focal_positive`、`±` | `Positive` |
 | 阴性、`Negative` | `Negative` |
-| ARID1A 等「缺失 / 保留」：缺失、失表达、`Focal_loss`、局部缺失 | `Negative` |
-| ARID1A 等「缺失 / 保留」：保留、`Retained`、正常表达 | `Positive` |
-| 同一格两个结果能归到同一侧（如 `Patchy_positive；Positive`） | 归并到该侧 |
-| 同一格两个结果互相冲突（如 `Patchy_positive；Negative`） | 分析格留空；原文进附加列或日志；不擅自二选一，也不按空白填 `Negative` |
+| ARID1A-type 「缺失 / 保留」: 缺失, 失表达, `Focal_loss`, 局部缺失 | `Negative` |
+| ARID1A-type 「缺失 / 保留」: 保留, `Retained`, 正常表达 | `Positive` |
+| Two results in one cell fall on the same side (e.g. `Patchy_positive；Positive`) | merge to that side |
+| Two results in one cell conflict (e.g. `Patchy_positive；Negative`) | leave the analysis cell empty; raw text goes to an extra column or the log; do not pick one on your own, and do not fill `Negative` as if blank |
 
-## 3 空白即阴性（须留记录）
+## 3 Blank means negative (keep a record)
 
-二分类免疫组化的空白（未做或未记）按 `Negative` 填入分析格。源层原件不改。入口层用附加表或日志逐格记下 `Patient_ID`、列、原文（空）、写入值 `Negative`、规则。不得把这类填充记录写成正式临床结果。
+A blank in binary IHC (not done or not recorded) is filled into the analysis cell as `Negative`. The source-layer original is not changed. The entry layer records every such cell in an extra table or log: `Patient_ID`, column, raw text (empty), written value `Negative`, rule. Do not write these fills as formal clinical results.
 
-| 情况 | 空值 |
+| Situation | Blank value |
 |---|---|
-| 二分类免疫组化空白（未做或未记） | 分析格填 `Negative`，并留「原为缺失」记录 |
-| 数值类标记（如 Ki67） | 不得填 `Negative` 或 `0`，按缺失留空 |
-| 不是阴阳性两分的标记（如 p53 的 `Wild_type` / `Mutant`） | 不得填 `Negative`，按缺失留空 |
-| 淋巴结状态等非免疫组化列 | 不套本条 |
-| 因双结果冲突而留空的分析格 | 不按空白填 `Negative` |
+| Binary IHC blank (not done or not recorded) | fill the analysis cell `Negative` and keep a 「原为缺失」 record |
+| Numeric markers (e.g. Ki67) | do not fill `Negative` or `0`; leave blank as missing |
+| Markers that are not a positive/negative binary (e.g. p53 `Wild_type` / `Mutant`) | do not fill `Negative`; leave blank as missing |
+| Non-IHC columns such as lymph-node status | this rule does not apply |
+| Analysis cells left empty because two results conflict | do not fill `Negative` as if blank |
 
-本文件是整理目标；已能跑通的历史题，只有主人点名整理时才按此迁。
+This file is a tidying target; for historical projects that already run end to end, migrate to it only when the owner names the tidying.

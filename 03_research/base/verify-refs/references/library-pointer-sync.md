@@ -1,54 +1,54 @@
-# 指针与落库同步
+# Pointer and library-landing sync
 
-库里的实体、index 的一行、项目侧的指针是同一篇的三个位置；改一处必须三处同改。同步规则只服务于一件事：引用能落到实物。
+The library entity, the index row, and the project-side pointer are three positions of one paper; changing one requires changing all three. The sync rule serves one purpose: a citation must land on the physical object.
 
-## 指针形态
+## Pointer form
 
-- 指针 `DOI_<doi>.md` 与实体同目录同级；DOI 的 `/` 落盘转 `_`，例：`DOI_10.1016_s0140-6736(10)60279-6.md`。
-- 指针 `.md` 与实体 `.pdf` 同名不同扩展名，是设计，不要统一成同名文件。
-- 无 DOI 件 `NOID_<sha8>_<slug>.pdf` 归 `other/theses`，入 index 后 `{lib_root}/INDEX.md` 计数同步。
+- A pointer `DOI_<doi>.md` sits at the same level as the entity, in the same directory; a `/` in the DOI becomes `_` on disk, for example `DOI_10.1016_s0140-6736(10)60279-6.md`.
+- The pointer `.md` shares the entity's name with a different extension; that is by design, so do not unify them into same-name files.
+- A DOI-less item `NOID_<sha8>_<slug>.pdf` goes to `other/theses`; after intake the count in `{lib_root}/INDEX.md` is synced.
 
-## DOI 修正三段同步
+## DOI correction, three-part sync
 
-缺任何一段即断链：
+Missing any part breaks the chain:
 
-1. rename 实体 PDF（新名 = 更正后的 DOI，`/` 转 `_`）。
-2. 改 `references\index.csv` 的 `rel_path`。
-3. 改指针 `DOI_<doi>.md` 的文件名与文内链接。
+1. rename the entity PDF (new name = the corrected DOI, `/` becomes `_`).
+2. change `rel_path` in `references\index.csv`.
+3. change the file name of the pointer `DOI_<doi>.md` and the link inside it.
 
-三段必须在同一次操作里做完。只改实体不改指针 = 断链；只改 index 不改实体 = 假绿。
+All three must be done in one operation. Changing the entity but not the pointer = broken chain; changing the index but not the entity = false green.
 
-## 断言纪律
+## Assertion discipline
 
-改名前先断言两件事：旧文件存在、新名不存在。任一不成立即停，先查清是重复件还是命名冲突，不猜。
+Assert two things before renaming: the old file exists and the new name does not. Stop if either fails, and first establish whether this is a duplicate or a naming conflict; do not guess.
 
-## 文本保真
+## Text fidelity
 
-读写 index、指针、台账时用 `newline=''`，按原 EOL 回写；不改 CRLF、不加 BOM。文本行被改动会在 diff 里放大成整文件变更，后续无法分辨真实修改。
+When reading or writing index, pointer or ledger, use `newline=''` and write back with the original EOL; do not change CRLF and do not add a BOM. A changed text line is amplified into a whole-file diff, and real changes can no longer be told apart.
 
-## 变更台账
+## Change ledger
 
-每次改 DOI 或文件名，记一行 from / to / sha256。台账是本轮唯一可回溯记录，不靠记忆。
+Every DOI or file-name change records one line: from / to / sha256. The ledger is the only traceable record of this round; do not rely on memory.
 
-## 目标刊参考格式判据
+## Target-journal reference-format criterion
 
-改引用格式时按目标刊判据抽查 5 条：正文编号 `[n]` 非上标；作者全列、不用 et al；末两位作者用 and 连接；条目内不写 doi、PMID、PMCID；刊名按 PubMed 缩写。EndNote output style 与该刊对齐，不手搓风格。
+When changing citation format, spot-check 5 items against the target journal's criterion: in-text numbering `[n]` not superscript; all authors listed, no et al; the last two authors joined by and; no doi, PMID or PMCID inside the entry; journal names abbreviated per PubMed. Align the EndNote output style with that journal; do not hand-build a style.
 
-## 过程
+## Procedure
 
-1. 三处对齐做集合差：DOI 清单台账、稿件引用、指针目录。
-2. 逐条核验：命中项比对 rel_path 与 sha256；未命中项定态；不确定记 `unchecked`。
-3. 格式落目标刊抽查 5 条（作者数、标点、缩写、是否出现 doi 或 PMID）。
-4. 改 DOI / 文件名走三段同步，先断言后改名。
-5. 重跑 `validate_citations.py` 与 `retraction_scan.py`；结束核 index 行数与磁盘实体数相等。
-6. 变更记台账（from / to / sha256）。
+1. Align the three positions by set difference: the DOI list ledger, the manuscript citations, the pointer directory.
+2. Verify item by item: for a hit compare rel_path and sha256; for a miss fix the state; record `unchecked` when uncertain.
+3. Spot-check 5 items for the target-journal format (author count, punctuation, abbreviation, presence of doi or PMID).
+4. A DOI or file-name change goes through the three-part sync: assert first, then rename.
+5. Re-run `validate_citations.py` and `retraction_scan.py`; at the end check that the index row count equals the entity count on disk.
+6. Record the change in the ledger (from / to / sha256).
 
-## 注意事项
+## Cautions
 
-- 同一 DOI 在不同 layer 是不同键，不合并。
-- 只改实体不改指针 = 断链；只改 index 不改实体 = 假绿；三段须同一操作完成。
-- 指针 `.md` 与实体 `.pdf` 同名不同尾是设计，不要统一。
-- 不编 DOI；抓不到记 `unchecked`，不写推测值。
-- `retraction_scan.py` 每轮必跑，命中即降级，不沿用上一轮的 PASS。
-- 语料 PDF 正文不抽，只核元数据与落点。
-- 禁止无理由静默跳过。六态里的 `NOT_APPLICABLE`（稿件无引用，见 `05_manuscript/qc/citation-audit-gate.md`）必须写入台账，不等于没查。输入（稿件引用清单或 bib）哈希变了，上一轮 `PASS` 作废，必须重跑。
+- The same DOI in different layers is a different key; do not merge.
+- Changing the entity but not the pointer = broken chain; changing the index but not the entity = false green; all three must be done in one operation.
+- A pointer `.md` and an entity `.pdf` sharing a name with different endings is by design; do not unify them.
+- Do not invent a DOI; when it cannot be retrieved record `unchecked`, never a guessed value.
+- `retraction_scan.py` must run every round; a hit is downgraded immediately and the previous round's PASS is not carried over.
+- Corpus PDF body text is not extracted; only metadata and the destination are checked.
+- Silent skipping without a reason is forbidden. `NOT_APPLICABLE` among the six states (the manuscript has no citations; see `05_manuscript/qc/citation-audit-gate.md`) must be written into the ledger; it does not mean unchecked. If the hash of the input (manuscript citation list or bib) changed, the previous round's `PASS` is void and the run must be repeated.

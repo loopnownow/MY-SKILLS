@@ -1,48 +1,48 @@
-# 影像库源定义与 stage
+# Imaging-library source definition and stage
 
-本页是机构级通用影像库的源定义与五步 stage，不按病种建家族。病种筛选留给 `ref_study`，不进身份边界。临床 / 表型侧子库仍受 `db-library` 自查约束（见 [precheck.md](../../db-library/references/precheck.md)），此处不重复。表名用现行 `_modules_<mod>` + `<mod>_value`；不要用已退役的旧前缀或旧长表后缀。
+This page is the source definition and five-step stage for the institutional general imaging library; families are not built by disease. Indication filtering stays with `ref_study` and outside the identity boundary. Clinical / phenotype-side sub-libraries still follow the `db-library` self-check contract (see [precheck.md](../../db-library/references/precheck.md)); it is not repeated here. Table names use the current `_modules_<mod>` + `<mod>_value`; do not use the retired old prefix or the old long-table suffix.
 
-## 源与纳排
+## Source and inclusion
 
-- 源是原始 DICOM series（文件头偏移 128 起 4 字节为 `DICM`）。不收 `nii` / `nrrd` / `gzip` 等转换产物（派生物不是源）；不收无法归组的单文件；标记为 duplicate 的批次不收。
-- 纳排：能解析；有 `StudyDate`（缺则仍收但记 `DICOM_NO_DATE`）；有患者标识或可判定为伪匿名。
-- 普查按规则递归扫源（按 `SeriesInstanceUID` 归组），不要靠「点名某一个含姓名或病历号的目录」当范围。
+- The source is raw DICOM series (the 4 bytes starting at header offset 128 read `DICM`). Conversion products such as `nii` / `nrrd` / `gzip` are not accepted (a derivative is not a source); single files that cannot be grouped are not accepted; batches marked duplicate are not accepted.
+- Inclusion: parseable; has `StudyDate` (if missing, still accepted but recorded as `DICOM_NO_DATE`); has a patient identifier or can be judged pseudonymous.
+- The survey scans the source recursively by rule (grouping by `SeriesInstanceUID`); do not use 「点名某一个含姓名或病历号的目录」 as the scope.
 
-## 批次键
+## Batch keys
 
-`batch_id` 按设备厂商与型号划分；同型号但重建核 / kVp / 层厚不同则追加核与层厚；同一机器软件大版本升级则开新批次。**时间不切批**（时间只写 `ref_batch` 的起止日，交叉混乱记相应质控码）。批次是技术变异源，把时间当批次会把随访漂移混进设备效应。
+`batch_id` is split by scanner vendor and model; for the same model, append the reconstruction kernel and slice thickness when the kernel / kVp / slice thickness differ; open a new batch when one scanner gets a major software upgrade. **Time does not cut batches** (time is written only as `ref_batch` start and end dates; a crossed mix records the matching QC code). A batch is a technical source of variation; treating time as a batch mixes follow-up drift into the scanner effect.
 
-## 源格数四桶
+## Four buckets of source cell counts
 
-影像库必须显式定义源格数：纳入 series 行数乘以白名单头字段列数之和。四桶按格分类且合计相等：
+The imaging library must define source cell counts explicitly: included series row count times the sum of whitelist header-field columns. The four buckets classify by cell and add up to the same total:
 
-- `mapped`：落入表列
-- `phi`：命中家族库 PHI 值集，**只计数、不落值**
-- `constant`：该列全部 series 同值
-- `unmapped`：不在白名单且非 PHI
+- `mapped`: falls into a table column
+- `phi`: hits the family-library PHI value set; **counted only, value never stored**
+- `constant`: every series in that column shares one value
+- `unmapped`: not on the whitelist and not PHI
 
-白名单外的字段进 `unmapped`，不许临场加列。台账列形状用 `series_uid`、文件数、字节、模态、检查日、设备提示、`dir_sha256`。**目录名不入台账**。
+Fields outside the whitelist go into `unmapped`; do not add columns on the fly. Ledger columns take the shape `series_uid`, file count, bytes, modality, study date, scanner hint, `dir_sha256`. **The directory name does not enter the ledger**.
 
-## 组学参数
+## Radiomics parameters
 
-已有结果表优先入库（模态宽表 + 长表；一行一个检查或病灶，`entity` 为 ROI 名，无 ROI 轴填 `global`；特征名归一：全小写、去尾点、`Shape.` 改为 `shape_`）。无结果才重抽：`pyradiomics 3.0.1`，固定 `binWidth=25`、`resampledPixelSpacing=[1,1,1]`、`interpolator=sitkBSpline`、`normalize=False`、特征类 `original + wavelet + log-sigma(1,3,5mm)`。参数文件与 sha256 写入批次提取字段。不同批次不得混用不同 Params，不得并池。
+An existing results table is loaded first (modality wide table + long table; one row per study or lesion, `entity` is the ROI name, an axis with no ROI is filled `global`; feature names normalized: all lowercase, trailing dot removed, `Shape.` changed to `shape_`). Re-extract only when no results exist: `pyradiomics 3.0.1`, fixed `binWidth=25`, `resampledPixelSpacing=[1,1,1]`, `interpolator=sitkBSpline`, `normalize=False`, feature classes `original + wavelet + log-sigma(1,3,5mm)`. The parameter file and its sha256 go into the batch extraction fields. Different batches must not mix different Params, and must not be pooled.
 
-有 DICOM 才建相应影像模态表，不建空表。结构门用的家族级与子库表清单以现行 `{RULES}\database\db-schema.md` 与建库契约为准，promote 时做差量，不要用规则包里的整份旧 DDL 覆盖活规则。
+Build an imaging modality table only when its DICOM exists; do not build empty tables. The family-level and sub-library table list used by the structural gate follows the current `{RULES}\database\db-schema.md` and the build-database contract; on promote apply the delta, and do not overwrite the live rules with the whole old DDL from the rules pack.
 
-## 五步 stage
+## Five-step stage
 
-| 步 | 内容 | 写盘 |
+| Step | Content | Write |
 |---|---|---|
-| 1 | 只读普查：序列清单、设备清单、重复序列、PHI 命中（只统计不落值）、每批例数（过小预判） | stage |
-| 2 | stage 建库（DDL 从规则包 SCHEMA 读）+ 每库 sha256 | stage |
-| 3 | 门禁 + 对账表 + 批次概貌 + 样本说明 | stage |
-| 4 | 组学（有结果则入，无则按固定参数重抽） | stage |
-| 5 | 落入真实家族目录并改索引 | **须主人当轮点名** |
+| 1 | Read-only survey: series list, scanner list, duplicate series, PHI hits (counted only, no values), cases per batch (too-small pre-check) | stage |
+| 2 | Stage database build (DDL read from the rules-pack SCHEMA) + sha256 per database | stage |
+| 3 | Gate + reconciliation table + batch profile + sample description | stage |
+| 4 | Radiomics (load results when they exist, else re-extract with the fixed parameters) | stage |
+| 5 | Land into the real family directory and update the index | **the owner must name it in that round** |
 
-叶名若加 `_` 前缀以跳过通用统计门，须自建等价检查（叶内说明 + `<slug>db` + 表齐），并在报告写明替代口径。规则包缺上游 QC 文件时记缺口，不许静默造标准或校验脚本补齐。
+If a leaf name takes a `_` prefix to skip the generic statistics gate, it must build an equivalent check of its own (leaf readme + `<slug>db` + complete tables) and state the substitute convention in the report. When the rules pack lacks an upstream QC file, record the gap; do not silently invent a standard or a validation script to fill it.
 
-## 注意事项
+## Cautions
 
-- **目录名是 PHI**。源目录不改名；但报告与台账是外发物，写入真实目录名等于另存一份不受门禁管辖的 PHI 副本。产物只用 `dir_sha256` / `series_uid` / 计数；举例用占位符，不用真实路径。
-- PHI 只进家族库身份表；业务产物只计 PHI 格数，不落值。
-- 伪匿名标识不得当真名、不得据此合并身份。
+- **The directory name is PHI**. Source directories are not renamed; but reports and ledgers are outgoing artifacts, and writing a real directory name into them saves a second PHI copy outside the gate. Outputs use only `dir_sha256` / `series_uid` / counts; examples use placeholders, never real paths.
+- PHI enters only the family-library identity tables; business outputs count PHI cells only and never store their values.
+- A pseudonymous identifier must not be taken as a real name, and must not be used to merge identities.

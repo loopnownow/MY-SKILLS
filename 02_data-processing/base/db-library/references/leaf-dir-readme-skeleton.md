@@ -1,22 +1,22 @@
-# Leaf `目录说明.md` — startup-contract skeleton
+# Leaf `目录说明.md`: startup-contract skeleton
 
-**Absorbed:** t2922u keep harvest (extract 4). Whole build trees stay H2/H3 leave-keep. Live generator remains `gen_readme.py` (see [leaf-and-align.md](leaf-and-align.md)); this page keeps the copyable YAML + 来源/例外/待定 skeleton for early-stage leaves.
+**Absorbed:** t2922u keep harvest (extract 4). Whole build trees stay H2/H3 leave-keep. Live generator remains `gen_readme.py` (see [leaf-and-align.md](leaf-and-align.md)); this page keeps the copyable YAML + sources/exceptions/pending skeleton for early-stage leaves.
 
-**来源：** db5t-build 同构文件（只抽一份样例；不镜像整树）。
-**分类：** 构建产物树整体 H2/H3 留 keep。
+**Source:** db5t-build isomorphic files (one sample extracted only; the whole tree is not mirrored).
+**Class:** build-artifact trees are H2/H3 leave-keep as a whole.
 
 ## elements
-YAML 键：family, slug, db, built_at, schema_source, dict_owner。正文：来源/例外/待定。
+YAML keys: family, slug, db, built_at, schema_source, dict_owner. Body: sources/exceptions/pending.
 
 ## process
-1. 复制骨架填 family/slug/db。
-2. schema_source 指现行 schema。
-3. dict_owner 指家族 dict.db 活根（不得写 {DEL}）。
-4. 收口补全例外/待定。
+1. Copy the skeleton and fill family/slug/db.
+2. `schema_source` points at the live schema.
+3. `dict_owner` points at the live family `dict.db` root (must not write {DEL}).
+4. At closeout, complete exceptions/pending.
 
 ## cautions
-- db5t-build / path-mi-recode / _lab 大包留 keep，不迁 harvested。
-- 活依赖不得指向 {DEL} 内 stage/wip。
+- db5t-build / path-mi-recode / _lab large packages stay keep; do not migrate them to harvested.
+- A live dependency must not point at stage/wip inside {DEL}.
 
 ## skeleton
 ```markdown
@@ -25,7 +25,7 @@ family: SCC
 slug: mlh_AKSK
 db: mlh_AKSKdb
 built_at: 2026-11-28T15:51:48+08:00
-schema_source: schema-v1.md（schema.sql 反编译）
+schema_source: schema-v1.md (decompiled from schema.sql)
 dict_owner: {RAW}\Family\dict.db
 ---
 
@@ -33,16 +33,16 @@ dict_owner: {RAW}\Family\dict.db
 
 ## 来源
 
-- 原始文件：待登 src 表（src_id + src_row 回溯；原始文件入 `__zip\`，叶内不留）
-- map.csv：`_work\map.csv`（开工契约，收口随库）
+- Source files: pending registration in the src table (src_id + src_row traceback; source files go into `__zip\`, not kept in the leaf)
+- map.csv: `_work\map.csv` (startup contract, follows the library at closeout)
 
 ## 例外
 
-- 未入库文件：无
-- 未纳入列：无
+- Files not loaded: none
+- Columns not included: none
 
 ## 待定
 
-- 回填未开始；本文件随阶段 5/6 收口补全
+- Backfill has not started; this file is completed at closeout with stages 5/6
 ```
 

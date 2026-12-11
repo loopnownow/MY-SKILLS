@@ -62,7 +62,7 @@ analysis_plan:
 manuscript:
   target_journal: ""
   format: "Aitor-format"
-  current_manuscript: ""  # 当前稿（按 {RULES}/project-ref-layout）
+  current_manuscript: ""  # current manuscript (per {RULES}/project-ref-layout)
   polished_docx: ""
   results_html: ""   # one HTML per endpoint; numbers only from here
   intro_discussion_lit: pending   # pending | done

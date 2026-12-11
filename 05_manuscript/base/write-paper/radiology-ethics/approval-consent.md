@@ -16,10 +16,10 @@ Match the consent model to the design; report the approval honestly with author-
 
 - The approving body (institutional review board / ethics committee) — **named**.
 - The **approval number** and **date** (author-supplied; placeholder if unknown).
-- The **validity period / 伦理期** when the journal or form asks for it — the start and end dates
+- The **validity period** when the journal or form asks for it — the start and end dates
   printed on the approval, not a study-date back-fill. Collection-window check (prospective vs
-  retrospective): `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对 (design notes:
-  `03_research/advanced/ethics.md` § Ethics validity period / 伦理期).
+  retrospective): `05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check (design notes:
+  `03_research/advanced/ethics.md` § Ethics validity period).
 - The **consent status**: obtained, or waiver granted (+ basis).
 - For multi-center: the approval model and coverage.
 - Adherence to the Declaration of Helsinki (for studies involving human participants).

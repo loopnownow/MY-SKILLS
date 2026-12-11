@@ -6,20 +6,20 @@
 
 ## When
 
-Owner (or Aitor handoff) asks to 查 / 找 / 检索 / 盘点 / 定位 anything under:
+Owner (or Aitor handoff) asks to 查 / 找 / 检索 / 盘点 / 定位 (search / find / retrieve / inventory / locate) anything under:
 
 | Folder | Typical ask |
 |---|---|
-| `references\` | 文献全文实体（PDF/HTML，DOI 命名） + `index.csv` |
-| `lit-bank\` | 书目 `index.csv`（NLM 引用、结果/结论、主题） + 重建方法 digest |
-| `journals\` | 期刊池 `index.csv`、`l1-l2-map.csv`、投过白名单、投稿先验、期刊模式快照 |
-| `ethics\` | 批件（含 PHI）、`approvals-index.xlsx`、extract/sections、`forms\` 表单固定字段 |
-| `lab-ref-ranges\` / `scanner-registry\` | 参考区间 / 扫描仪参数工作簿 + 各自方法摘要（`{lib_root}\lab-ref-ranges\method-digest.md`、`{lib_root}\scanner-registry\method-digest.md`） |
-| `glossary\` | 自有写作语料四层 + `banks\` 证据层 |
-| `templates\` | 金模板（Aitor-format、ethics-blank、STROBE） + `design\` 快照 |
-| `test\` / `harvest\` | bank QC（`{code_bank_qc}`）/ harvest 台账 |
-| `{mem_root}` · `{github_root}` | 长期备忘 / 三仓克隆 |
-| `{doc_grants}` | 标书 Word 原件 + `_digests\` |
+| `references\` | Full-text literature entities (PDF/HTML, DOI-named) + `index.csv` |
+| `lit-bank\` | Bibliographic `index.csv` (NLM citations, result/conclusion, themes) + rebuild-method digest |
+| `journals\` | Journal pool `index.csv`, `l1-l2-map.csv`, submitted whitelist, submission priors, journal-pattern snapshot |
+| `ethics\` | Approval letters (with PHI), `approvals-index.xlsx`, extract/sections, `forms\` fixed form fields |
+| `lab-ref-ranges\` / `scanner-registry\` | Reference-interval / scanner-parameter workbooks + each method digest (`{lib_root}\lab-ref-ranges\method-digest.md`, `{lib_root}\scanner-registry\method-digest.md`) |
+| `glossary\` | In-house writing corpus in four layers + `banks\` evidence layer |
+| `templates\` | Gold templates (Aitor-format, ethics-blank, STROBE) + `design\` snapshot |
+| `test\` / `harvest\` | bank QC (`{code_bank_qc}`) / harvest ledger |
+| `{mem_root}` · `{github_root}` | Long-term memo / three-repo clones |
+| `{doc_grants}` | Grant-proposal Word originals + `_digests\` |
 
 Word originals live outside this tree: `{doc_word_archive}`.
 
@@ -35,7 +35,7 @@ Word originals live outside this tree: `{doc_word_archive}`.
 
 - Web / PubMed literature → Victor (`lit-search`)
 - Writing Track Changes on a live manuscript → Aitee
-- Stats / puzzle assembly (拼图) → Loopnow
+- Stats / puzzle assembly → Loopnow
 - Bulk bank rebuild scripts → Loopnow (coding / scripts default to 02)
 
 Ownership SSOT: `00_orchestrator/references/ownership-contract.md` §`{doc_root}` library lookup.

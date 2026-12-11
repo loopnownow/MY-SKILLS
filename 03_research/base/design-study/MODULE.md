@@ -30,7 +30,7 @@ Out: sample size / power (`calc-sample-size`), formal statistics (`stats-analysi
 
 ## Input
 
-Minimum: clinical question, modality, cohort sketch (n patients, centers, label source, event count, follow-up). Read `ref/refer/` first, then project tables. Missing ethics approval dates, n, events, or center counts: ask; never infer. Before fixing the collection window, run the check in `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对.
+Minimum: clinical question, modality, cohort sketch (n patients, centers, label source, event count, follow-up). Read `ref/refer/` first, then project tables. Missing ethics approval dates, n, events, or center counts: ask; never infer. Before fixing the collection window, run the check in `05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check.
 
 ## Workflow (decision nodes)
 

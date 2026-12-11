@@ -97,4 +97,4 @@ to stand alone from the main text.
   → `05_manuscript/advanced/`.
 - Reporting Summary / Editorial Policy Checklist → `05_manuscript/qc/check-reporting/`.
 - Numbered reference style, export format → `../../base/write-paper/radiology-citation/export-formats.md`.
-- 选刊 / venue fit → `03_research` (`03_research/advanced/journal-selection.md` + `base/find-journal/`) / `lit-search`. Word/figure limits (house style) → this pack.
+- Journal selection / venue fit → `03_research` (`03_research/advanced/journal-selection.md` + `base/find-journal/`) / `lit-search`. Word/figure limits (house style) → this pack.

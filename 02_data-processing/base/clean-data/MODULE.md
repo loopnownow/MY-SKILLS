@@ -30,7 +30,7 @@ Out of scope: LASSO / nomogram / ROC / DCA (`stats-analysis`); fill/outlier impl
 
 Minimum: the workbook (xlsx/csv) + which sheet + the analysis unit (usually patient). The three required columns below must exist or be mapped by the user. If the split column exists but its semantics are unclear (training/test vs external validation), ask before touching it.
 
-For a lab subproject, that workbook is the root 主数据 named in the project's `ref/settings.ini` (`INPUT`, sheet names, ID columns). Fill and align it per [`references/main-workbook-format.md`](references/main-workbook-format.md) before the header / ID / cohort pass below.
+For a lab subproject, that workbook is the root main workbook named in the project's `ref/settings.ini` (`INPUT`, sheet names, ID columns). Fill and align it per [`references/main-workbook-format.md`](references/main-workbook-format.md) before the header / ID / cohort pass below.
 
 ## Required columns
 

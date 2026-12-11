@@ -12,7 +12,7 @@ Hard rule. Do not rename fine ids to match a folder.
 8. Renaming a fine id requires an explicit registry migration.
 9. The live identity is `fine_id` / seat (`a_domain`, which is the coarse id) / `path`, plus A pack when the note names one (`find-journal` → `03_research/base/find-journal/`; `fill-protocol` → `03_research/base/fill-protocol/`). There is no separate coarse field, so a fine id cannot sit in a bucket its owner does not serve.
 
-A path must never be used to infer an id. QC tools use `registry.yaml` `id` as the only canonical identifier. Legacy call-site names (for example `02-tables` → `clean-data`) are not runtime ids. Do not reverse that direction. Retired names live in `tests/retired_ids.py` and in entry 激发词 only.
+A path must never be used to infer an id. QC tools use `registry.yaml` `id` as the only canonical identifier. Legacy call-site names (for example `02-tables` → `clean-data`) are not runtime ids. Do not reverse that direction. Retired names live in `tests/retired_ids.py` and in entry trigger words only.
 
 ## Promotion and absorption (owner rule, 2026-12-11)
 

@@ -9,7 +9,7 @@ base thin first pass (`03_research/base/`: contracts plus pack data) -> **00 QC*
 `advanced/` anchor or the base reference) -> post-QC revise **via `03_research/advanced/`** ->
 re-gate at 00.
 
-## 项目启动前置（project-start-lit）
+## Project-start pre-work (project-start-lit)
 
 Standing pipeline. Run this **before** analysis or deep project work when the project is new or the endpoint / grouping definition is unsettled. Fixed chain (do not skip or reorder):
 
@@ -78,7 +78,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 | File | When |
 |---|---|
 | `advanced/radiology-design.md` / `advanced/radiology-frontier.md` | Imaging design / novelty |
-| `advanced/ethics.md` | 伦理期 design/form reference (main window clause in 05; general framing in `base/design-study/references/ethics.md`) |
+| `advanced/ethics.md` | Ethics validity window design/form reference (main window clause in 05; general framing in `base/design-study/references/ethics.md`) |
 | `advanced/intake.md` | Triage; Grant Voice A/B bodies (absorbed 2026-10-30 from grant-* packs) |
 | `advanced/design/study-blueprints.md` / `advanced/design/study-design.md` | House MVP-vs-stronger tiering; high-impact archetypes and venue logic |
 | `advanced/design/ai-radiogenomics-12-24-roadmap.md` | Program-level 12-24 month roadmap (dated snapshot) |

@@ -1,4 +1,4 @@
-# 依据
+# Basis
 
 Use this file when the user asks why a rule exists or when final advice depends on
 current reporting guidelines.
@@ -25,8 +25,8 @@ current reporting guidelines.
 
 ## Literature scan embedded in this skill
 
-On 2026-06-18, a PubMed/NCBI E-utilities scan was used to seed the `前沿` and
-`文献` modules. Scope:
+On 2026-06-18, a PubMed/NCBI E-utilities scan was used to seed the `frontier` and
+`literature` modules. Scope:
 
 - Date range: 2023-06-18 to 2026-06-18.
 - Journals emphasized: Radiology, Radiology: Artificial Intelligence, Radiology:

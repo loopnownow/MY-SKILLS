@@ -2,9 +2,9 @@
 
 > **Snapshot note (QC 2026-10-18):** Filename dates a planning window / evidence harvest period. Treat contents as a **dated snapshot** — re-check current evidence, author instructions, and recent issues before relying on specifics.
 
-Venue-family **writing** patterns (what a known family tends to reward). This is not a 选刊 SOP.
+Venue-family **writing** patterns (what a known family tends to reward). This is not a journal-selection SOP.
 
-选刊 / “where to submit” → `03_research` (`03_research/advanced/journal-selection.md` + `base/find-journal/`) and B `lit-search`.
+Journal selection / “where to submit” → `03_research` (`03_research/advanced/journal-selection.md` + `base/find-journal/`) and B `lit-search`.
 Use this file after a venue family is known, to shape the manuscript — not to pick the journal.
 
 ## Evidence boundary
@@ -33,7 +33,7 @@ Representative PMID seeds used for this pattern map include 37690911, 38876123,
 41339572, and 38809149. Use `literature-evidence-2023-2026.md` for the full seed
 table and DOI-level metadata.
 
-## Not 选刊
+## Not journal selection
 
 Ranking journals / “where to submit” is **not** this pack. Use `03_research` (`03_research/advanced/journal-selection.md` + `base/find-journal/`)
 and B `lit-search`. The table above is venue-family **writing** context after a family is known.

@@ -10,7 +10,7 @@
 | Query-source list (capability, not values) | `query-sources.md` |
 | Blacklist names | `blacklist.csv` / `blacklist-names.csv` |
 | BMC/Medicine/MDPI priority whitelist | `whitelist-bmc-medicine.csv` |
-| 投过/选刊/审稿 whitelist | `{find_journal_submission}\whitelist-submitted.csv` (seed / sync from `data/2026/submission-urls.csv`, and from review-invite / reviewed titles that have a JCR quartile; t2016u) |
+| Submitted / review-invite whitelist | `{find_journal_submission}\whitelist-submitted.csv` (seed / sync from `data/2026/submission-urls.csv`, and from review-invite / reviewed titles that have a JCR quartile; t2016u) |
 | Graylist (not recommended) | `graylist.csv` / `graylist-names.csv` |
 | Yearly screening cache (layer membership + metrics) | `{doc_root}` `{find_journal_submission}` = `{lib_root}\journals\index.csv` (+ `index.xlsx`, `l1-l2-map.csv`) — rebuilt annually; archive under `journals\archive\<year>\` |
 | Absorbed methodology (rewrite, not copy) | Fit / Risk / Evidence / Submission Tier logic in modules 04 path (`modules.md`, `jesi-model.md`) |
@@ -47,7 +47,7 @@ Two layers, never merged:
 
 Stable methodology is rewritten into MY-SKILLS; changing journal numbers stay query-only; unsuitable prediction/fixed-scoring logic is deleted. Do **not** install `zero565656/journal-recommender` as a live skill.
 
-### ABSORB（改写吸收 / rewrite into 04 decision path）
+### ABSORB (rewrite into the 04 decision path)
 
 | Original capability | Final treatment | Destination |
 |---|---|---|
@@ -58,7 +58,7 @@ Stable methodology is rewritten into MY-SKILLS; changing journal numbers stay qu
 | Risk Check | Rewrite + absorb | Journal Risk Assessment; **Unknown ≠ Low Risk** |
 | Evidence / Confidence | Absorb | Every metric: `value` + `source` + `retrieval_date` + `confidence` |
 
-### QUERY ONLY（03 查询能力 / never bake values into skill or DB）
+### QUERY ONLY (03 query capability / never bake values into skill or DB)
 
 | Metric / data | Treatment |
 |---|---|
@@ -71,7 +71,7 @@ Stable methodology is rewritten into MY-SKILLS; changing journal numbers stay qu
 | Self-citation | Query only |
 | Author-experience values | Query only |
 
-### DELETE（删除 / do not absorb）
+### DELETE (do not absorb)
 
 | Item | Why |
 |---|---|

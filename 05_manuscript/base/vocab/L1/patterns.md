@@ -9,7 +9,7 @@ When de-AI flags conflict with manuscript house style: Methods stay **passive**;
 ## What to remove or fix
 
 ### Formatting
-- **Em dashes (— and --): hard ban.** Replace with **parentheses**, or a period / two sentences. Target: zero. En-dash (U+2013) is allowed for ranges, CIs and page spans (`5–10 mm`, `95% CI: X–X`); ASCII hyphen is fine too (owner t1683u, 2026-11-06). Unicode minus (U+2212) is allowed for signed numbers / difference spans (`−0.32`, `Q3−Q1`) (owner t1761u, 2026-11-07). Also ban ≈ (write about / exact number). Colon and semicolon are **discourage** (不推荐), not hard-ban — see ban-phrases.md.
+- **Em dashes (— and --): hard ban.** Replace with **parentheses**, or a period / two sentences. Target: zero. En-dash (U+2013) is allowed for ranges, CIs and page spans (`5–10 mm`, `95% CI: X–X`); ASCII hyphen is fine too (owner t1683u, 2026-11-06). Unicode minus (U+2212) is allowed for signed numbers / difference spans (`−0.32`, `Q3−Q1`) (owner t1761u, 2026-11-07). Also ban ≈ (write about / exact number). Colon and semicolon are **discourage** (not recommended), not hard-ban — see ban-phrases.md.
 - **Bold overuse**: Strip bold from most phrases. One bolded phrase per major section at most, or none. If something's important enough to bold, restructure the sentence to lead with it instead.
 - **Emoji in headers**: Remove entirely. No `## 🚀 What This Means`. Exception: social posts may use one or two emoji sparingly — at the end of a line, never mid-sentence.
 - **Excessive bullet lists**: Convert bullet-heavy sections into prose paragraphs. Bullets only for genuinely list-like content (feature comparisons, step-by-step instructions, API parameters).
@@ -305,4 +305,3 @@ These aren't individual word or phrase problems — they're patterns in how the 
 - **Read-aloud test**: If the text sounds like it could be read by a text-to-speech engine without sounding weird, it's probably too uniform. Human writing has rhythm that resists robotic delivery.
 - **Missing first-person perspective**: Where appropriate, the writer should have opinions, preferences, and reactions. AI is relentlessly neutral. If the piece is supposed to have a voice, the absence of "I think," "in my experience," or a stated preference is itself an AI tell.
 - **Over-polishing**: Aggressively editing out every irregularity can push human writing *toward* AI statistical profiles. Natural disfluency, idiosyncratic word choices, and uneven pacing are what keep text out of the "AI-generated" classification. Don't sand away all personality in pursuit of clean prose. This skill should make writing sound more human, not less — if you apply every rule at maximum strictness, you risk creating the very uniformity you're trying to avoid.
-

@@ -2,7 +2,7 @@
 
 > Curated from `voice-cards.md` (40-card sample of 312; in-repo since 2026-10-27).
 > **Additive** reference for `write-paper` / `voice-portrait`. Does **not** replace `voice-portrait.md` or `Aitor-format.md`.
-> Standing: process 否定句 / CYA hedges → Word 批注 only (AL-5). Do **not** copy disclaimer hedges into manuscript body from this file.
+> Standing: process-negation / CYA hedges → Word comments only (AL-5). Do **not** copy disclaimer hedges into manuscript body from this file.
 
 ## Habits seen in Discussion / conclusion cards
 

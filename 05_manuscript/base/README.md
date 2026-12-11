@@ -4,7 +4,7 @@ Thin contracts for 05 manuscript. No domain-level SKILL.md. The house voice and 
 
 | Pack | Path | Role |
 |---|---|---|
-| `write-paper` | `write-paper/` | Generic writing + venue templates / house style (not 选刊); shape authority is `05_manuscript/advanced/Aitor-format.md` |
+| `write-paper` | `write-paper/` | Generic writing + venue templates / house style (not journal selection); shape authority is `05_manuscript/advanced/Aitor-format.md` |
 | ** | — | De-AI + Intro/Discussion lint now advanced-only: `05_manuscript/advanced/process/polisher-sections.md` section De-AI pass; patterns/scripts under `advanced/references/` and `advanced/process/scripts/` |
 | `vocab` | `vocab/` | L1/L2/L3 vocabulary layers |
 

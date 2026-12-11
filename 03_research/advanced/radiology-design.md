@@ -46,9 +46,9 @@ Compact contract (details in that file):
 - Deep-learning architecture & training design → live `design-study` (`03_research`).
 - ROI/mask annotation SOP → `02_data-processing` (live `preprocess-imaging`).
 - Which checklist the design must satisfy → `05_manuscript` (live `05_manuscript/qc/check-reporting/`).
-- Ethics/consent/data-sharing feasibility → `03_research/base/design-study/references/ethics.md`; 伦理期 window → `03_research/advanced/ethics.md`.
+- Ethics/consent/data-sharing feasibility → `03_research/base/design-study/references/ethics.md`; ethics validity window → `03_research/advanced/ethics.md`.
 - Clinical-use scenario, reader study, prospective plan → `03_research/base/design-study/MODULE.md` § Clinical utility & translation.
-- Turning this design into **own** funding proposal (Voice B) → `intake.md` § Grant Voice B chapter skeleton + § Grant Voice B (sentence bank). Method upgrades into 立项 → `radiology-frontier`; `intake.md` § Grant Voice B method upgrade.
+- Turning this design into **own** funding proposal (Voice B) → `intake.md` § Grant Voice B chapter skeleton + § Grant Voice B (sentence bank). Method upgrades into the justification → `radiology-frontier`; `intake.md` § Grant Voice B method upgrade.
 - Reviewing **other people's** NSFC/general (Voice A) → `intake.md` § Grant Voice A. Never mix those tics into own text.
 - English journal peer review → `06_review`. Not this module.
 - This skill plans research; it does not provide clinical or diagnostic recommendations.

@@ -5,7 +5,7 @@
 
 ## Standard
 
-Rule text (scope, out-of-scope boundary, 批注 mechanics): **AL-5** in `05_manuscript/qc/anti-leak-placeholders.md`. Not restated here.
+Rule text (scope, out-of-scope boundary, comment mechanics): **AL-5** in `05_manuscript/qc/anti-leak-placeholders.md`. Not restated here.
 
 
 **PASS:** no disclaimer/未做-class in body; any needed notes are comments with suggested rewrite.

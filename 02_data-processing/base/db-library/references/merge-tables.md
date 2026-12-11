@@ -1,92 +1,92 @@
-# 散表归并 SOP（merge-tables）
+# Loose-table merge SOP (merge-tables)
 
-适用：家族根 / 叶根散落 xlsx / xls / csv → 一个可查询的合并工作簿。路径、留痕、门禁契约见
-`{RULES}\database\db-library-layout.md`（「散表归并与表格入库」）；本文件只讲做法。
+Applies to: xlsx / xls / csv scattered at a family root / leaf root → one queryable merged workbook. Path, audit-trail, and gate contracts are in
+`{RULES}\database\db-library-layout.md` (「散表归并与表格入库」); this file gives the method only.
 
-## 1 盘点（只读）
+## 1 Inventory (read-only)
 
 ```bash
-# 家族根 + 叶根（depth1-2）表格清单
+# family root + leaf root (depth1-2) table listing
 find "/d/MyProjects/_DataBase/<FAMILY>" -maxdepth 2 -type f \
   \( -iname '*.xlsx' -o -iname '*.xls' -o -iname '*.csv' \) -printf '%p\t%s\n'
 ```
 
-逐项目记录：文件数 / 字节 / 每 sheet 行列 / sha256 / 名称版本簇 / mtime。产出 `out/inventory.tsv`。
+Record per project: file count / bytes / rows and columns per sheet / sha256 / name version cluster / mtime. Output `out/inventory.tsv`.
 
-压缩档同轮盘点（`*.7z / *.zip / *.rar / *.tar.zst / *.tgz / *.gz / *.bz2 / *.xz`，叶内 + `__zip\`）：逐档列成员清单与成员类型，标出「档内表格」（供解档入库）与「非表格件」（随档留 `__zip`）。
+Archives are inventoried in the same round (`*.7z / *.zip / *.rar / *.tar.zst / *.tgz / *.gz / *.bz2 / *.xz`, in the leaf + `__zip\`): list each archive's member list and member types, marking 「档内表格」 (for unpacking and loading) and 「非表格件」 (stay with the archive in `__zip`).
 
-## 2 去重三层（判据优先级从硬到软）
+## 2 Three-layer dedupe (criteria from hard to soft)
 
-1. **文件级 sha256**：字节全等 = 同一文件（本轮全库仅 1 组：`PCOSdata.xlsx` ≡ `PCOSdata (2).xlsx`）。
-2. **整表级**：表头集合相同 + 行哈希集合全等 = 重复表；真子集 = `subset`。重复表只保留一份 blob，其余记 `sheet_dup` 边（`reason=dup|subset`，`kept_bytes`）；行哈希用 blake2b 逐行。
-3. **行级 / 实体级**：仅当自然键可识别（`_diseases` 无关；按表决定，如 医技号 / 检测项+批次+孔位 / 姓名缩写+文件夹名）且**整行全等**才去重；跨项目映射只人工建。
+1. **File-level sha256**: byte-identical = the same file (this round across the whole library only 1 group: `PCOSdata.xlsx` ≡ `PCOSdata (2).xlsx`).
+2. **Whole-table level**: same header set + identical row-hash set = duplicate table; a proper subset = `subset`. A duplicate table keeps one blob only; the rest get a `sheet_dup` edge (`reason=dup|subset`, `kept_bytes`). Row hashes use blake2b row by row.
+3. **Row / entity level**: dedupe only when a natural key is identifiable (`_diseases` is irrelevant; decided per table, for example 医技号 / test item+batch+well position / name initials+folder name) and the **whole row is identical**; cross-project mappings are built by hand only.
 
-**mtime 不作判据**：迁移 / 复制会刷新 mtime——本轮 258 张里 239 张挤在 13 个分钟桶；只能当留痕字段写进「来源清单」。
+**mtime is not a criterion**: migration / copying refreshes mtime, and this round 239 of 258 tables crowd into 13 minute-buckets; it can only be an audit-trail field written into 「来源清单」.
 
-**版本仲裁（文件层，不看 mtime）**：同归档 / 跨归档同名件按「文件内含最晚诊疗日期」→ 行数 → 字节 → sha256 依次取大；`sha256` 全同、仅容器不同 = 纯重复，不搬运。败者不删：移 `superseded\`，逐件记 `winner_src / date / lines / bytes / sha256 / losers` 到 `<档名>.files.txt`，可回滚。
+**Version arbitration (file level, ignoring mtime)**: for same-name files within or across archives, take the greater one in this order: 「文件内含最晚诊疗日期」 → row count → bytes → sha256; identical `sha256` with only a different container = a pure duplicate, not moved. The loser is not deleted: move it to `superseded\` and record `winner_src / date / lines / bytes / sha256 / losers` per file into `<档名>.files.txt`, which is rollbackable.
 
-**同名工作单三档**：行集全等 → 副本，留 1 份（实测 7 组 / 14 张完全同表）；真子集 → 留大者；否则视为不同批次，按拼接处理、不删。
+**Same-name worksheets, three tiers**: identical row sets → a copy, keep 1 (measured 7 groups / 14 tables that are fully identical); a proper subset → keep the larger; otherwise treat them as different batches, handle by concatenation, and do not delete.
 
-**批量文件去重**：按内容 hash 建重复组，不按文件名 / mtime（一次 39,755 件的扫描中，完全重复 16,844 件 = 10,580 组 / 45.8 GB）。台账 `duplicates.tsv` 记组 id / 件数 / 字节；校验口径：计划数 = 磁盘数、缺失 0、随机抽 12 件复核 sha256。
+**Bulk file dedupe**: build duplicate groups by content hash, not by filename / mtime (in one scan of 39,755 items, 16,844 items were fully duplicated = 10,580 groups / 45.8 GB). The `duplicates.tsv` ledger records group id / item count / bytes; verification convention: planned count = disk count, 0 missing, 12 items randomly drawn for a sha256 re-check.
 
-## 3 三类型判定
+## 3 Deciding the three types
 
-| 类型 | 判据 | 处理 |
+| Type | Criterion | Handling |
 |---|---|---|
-| 同构纵并 | 列名一致（或可映射），行可堆叠 | 表头驱动解析 → 纵向追加；加「来源文件 / 源表」列 |
-| 一簿多 sheet / 异构 | 单件多 sheet；或列不同但同项目 | 主表可并则并；其余 `NN_源_<表名>` 原样保留 |
-| 单件只改名 | 独立小表（阈值、位点、统计表） | 原样作 `NN_源_*`，不进主表 |
+| Isomorphic vertical union | column names identical (or mappable), rows stack | header-driven parse → append vertically; add 「来源文件 / 源表」 columns |
+| One workbook, many sheets / heterogeneous | one file, many sheets; or different columns but the same project | merge into the main table where possible; keep the rest as `NN_源_<表名>` unchanged |
+| One file, rename only | a standalone small table (thresholds, loci, statistics) | keep as `NN_源_*` unchanged, not in the main table |
 
-判不准就开表看 3–5 行 + 表头，不要凭文件名猜。
+When unsure, open the table and look at 3–5 rows + the header; do not guess from the filename.
 
-## 4 表头驱动解析（通用算法）
+## 4 Header-driven parsing (general algorithm)
 
-1. 读全部行（值即可，不需要公式）→ `norm()` 去掉 `\xa0`、首尾空白、全角空格。
-2. 逐行判定「是否表头行」：命中列名词典（≥2 个已知列名）→ 建 `列名→列序` 映射。
-3. 段内检测：若该段出现「年龄 / 性别」两列与映射互换（值域校验：年龄 ∈ 1–120 整数、性别 ∈ {男,女}），交换回来。
-4. 数据行按映射取列 → 规范化（`age()` 去「岁」、`sex()` 归一到男/女、`tel()` 留 ≥7 位数字）。
-5. 记录每行的 `列序布局`（表头序 / 表头序·年龄性别互换）+ `来源文件` + `源表`。
+1. Read all rows (values suffice, formulas are not needed) → `norm()` strips `\xa0`, leading and trailing whitespace, and full-width spaces.
+2. Decide row by row whether it is a header row: a hit on the column-name dictionary (≥2 known column names) → build a `列名→列序` mapping.
+3. In-segment check: if that segment has the two columns 「年龄 / 性别」 swapped against the mapping (domain check: 年龄 ∈ 1–120 integer, 性别 ∈ {男,女}), swap them back.
+4. Data rows take columns by the mapping → normalize (`age()` strips 「岁」, `sex()` normalizes to 男/女, `tel()` keeps ≥7 digits).
+5. Record each row's `列序布局` (header order / header order with 年龄 and 性别 swapped) + `来源文件` + `源表`.
 
-`COLS` 用固定列序（例：姓名 / 性别 / 年龄 / 组别 / 部位 / 病程 / 电话 / …），缺列留空，不新增同义列。
+`COLS` uses a fixed column order (for example 姓名 / 性别 / 年龄 / 组别 / 部位 / 病程 / 电话 / …); a missing column is left empty, and no synonym column is added.
 
-## 5 合并簿约定（入库中间件 / 点名交付）
+## 5 Merged-workbook convention (load middleware / named delivery)
 
-- sheet 顺序：`00_说明`（口径 / 数据源 / 处理 / 校验数字 / 限制）→ `01_合并_<主题>` → `02..NN_源_<文件或表>`（原样保留）→ `99_来源清单`。
-- `01_合并_*`：首行 note（唯一，写口径），第 2 行表头，第 3 行起数据；末三列 `列序布局` / `来源文件` / `源表`。
-- `99_来源清单`：`文件 / 大小 / mtime / sha256_12 / 工作表 / 行数 / 列数 / 处理 / 目标sheet`。
-- 原样保留 sheet 只保单元格值——**不保公式 / 样式 / 列宽 / 合并单元格**（说明段必须写明；原貌靠 `.Del` 原件）。
-- 文件名 `<项目名>_merged_YYYYMMDD.xlsx`；项目名 = 叶 slug（无叶例外用家族名）。
-- 合并簿默认是**入库中间件**：入 `Family\<family>\_PHI\<family>db`，入库后不留可读副本（Q5 默认）；只有用户点名交付才把现行工作簿留在叶内五件套中，并在 `目录说明.md` 写明交付口径。中间簿与源表同批落批次 staging，不落 `_DataBase`。
+- Sheet order: `00_说明` (convention / data sources / processing / check numbers / limitations) → `01_合并_<主题>` → `02..NN_源_<文件或表>` (kept unchanged) → `99_来源清单`.
+- `01_合并_*`: row 1 is the note (single, states the convention), row 2 is the header, data starts at row 3; the last three columns are `列序布局` / `来源文件` / `源表`.
+- `99_来源清单`: `文件 / 大小 / mtime / sha256_12 / 工作表 / 行数 / 列数 / 处理 / 目标sheet`.
+- A sheet kept unchanged keeps cell values only, and does **not** keep formulas / styles / column widths / merged cells (the 说明 section must say so; the original look comes from the `.Del` originals).
+- Filename `<项目名>_merged_YYYYMMDD.xlsx`; the project name = the leaf slug (with no leaf, the family name is the exception).
+- By default the merged workbook is **load middleware**: it goes into `Family\<family>\_PHI\<family>db`, and no readable copy is kept after loading (the Q5 default). Only on a user-named delivery does the live workbook stay in the leaf's five-file set, with the delivery convention stated in `目录说明.md`. The intermediate workbook lands in the batch staging together with the source tables, not in `_DataBase`.
 
-## 6 落盘 + 留痕
+## 6 Write to disk + audit trail
 
-1. 合并簿默认入 `Family\<family>\_PHI\<family>db`；点名交付的现行工作簿留在叶内五件套中，其余散表不留。原件移 `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\`（保留相对路径）。
-2. `*-MOVED-YYYYMMDD.tsv` 列：`from / to / bytes / sha256 / status`；移动后逐件复核 sha256（100% 通过才报完成）。
-3. 叶 / 家族 `目录说明.md` 末尾追加「## 散表归并（YYYY-MM-DD）」段：口径、重算文件数 / 大小、合并簿名 / 入库去向、台账指针；叶内收口为五件套，未入库例外写明原因。
-4. `_index.csv` note：`YYYY-MM-DD 散表归并 → Family\<family>\_PHI\<family>db`（有点名交付副本时另注 `<叶>/<项目>_merged_YYYYMMDD.xlsx`）。
-5. `structure_check.py` 全门 PASS。
+1. The merged workbook goes into `Family\<family>\_PHI\<family>db` by default; a named-delivery live workbook stays in the leaf's five-file set, and no other loose table stays. Originals move to `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` (relative path preserved).
+2. `*-MOVED-YYYYMMDD.tsv` columns: `from / to / bytes / sha256 / status`; after moving, re-check sha256 per file (report completion only at 100%).
+3. Append a 「## 散表归并（YYYY-MM-DD）」 section to the leaf / family `目录说明.md`: convention, recomputed file count / size, merged-workbook name / load destination, ledger pointer; the leaf closes out to the five-file set, and a not-loaded exception states its reason.
+4. `_index.csv` note: `YYYY-MM-DD 散表归并 → Family\<family>\_PHI\<family>db` (when there is a named-delivery copy, also note `<叶>/<项目>_merged_YYYYMMDD.xlsx`).
+5. `structure_check.py` all gates PASS.
 
-**台账三种格式（都 TSV、无表头，勿混用列名）**：
+**Three ledger formats (all TSV, no header; do not mix their column names)**:
 
-| 台账 | 列 / 约定 |
+| Ledger | Columns / convention |
 |---|---|
-| 移动台账 | `src dst kind bytes sha256 moved_at`；dir 行 sha256 空、文件行 64 hex，时间 ISO+0800 |
-| ref-pack 台账 | `kind=ref-packed`；dst = `<family>\__zip\<leaf>\<FAM>__<slug>__ref.zip` |
-| 出库内账 | 记在库内 `meta.external`，每行 `doc|name|rows|cols|fact|archive|sha256|moved_at` |
+| Move ledger | `src dst kind bytes sha256 moved_at`; dir rows have an empty sha256, file rows 64 hex, time ISO+0800 |
+| ref-pack ledger | `kind=ref-packed`; dst = `<family>\__zip\<leaf>\<FAM>__<slug>__ref.zip` |
+| De-ingest internal ledger | recorded inside the library in `meta.external`, one row each `doc|name|rows|cols|fact|archive|sha256|moved_at` |
 
-既有「搬库台账」列是 `kind rel_path dst size sha256 archive member`，与上表三种不是同一张表，别混用。
+The existing 「搬库台账」 columns are `kind rel_path dst size sha256 archive member`, which is not the same table as the three above; do not mix them.
 
-**归档删除纪律**：逐件 copy → SHA-256 校验一致 → 才删源，状态 `copied_verified_source_deleted`；副本与正本同哈希只删副本、保留正本（`verified_match_source_deleted_canonical_kept`）；dest 已有不同 sha → 冲突跳过、不覆盖。
+**Archive deletion discipline**: copy per file → SHA-256 check matches → only then delete the source, status `copied_verified_source_deleted`; when a copy and the canonical file share a hash, delete only the copy and keep the canonical (`verified_match_source_deleted_canonical_kept`); when dest already holds a different sha → skip on conflict, do not overwrite.
 
-**叶内压档**：zip 留叶内 + `<名>.files.txt`（size / md5 / 档内相对路径）；校验 zip 条目名 / 大小与清单完全一致且 `ZipFile.testzip()` 全通过。
+**In-leaf packing**: the zip stays in the leaf + `<名>.files.txt` (size / md5 / relative path inside the archive); verify that zip entry names / sizes match the listing exactly and that `ZipFile.testzip()` passes fully.
 
-## 7 已完成实例（可对照）
+## 7 Completed examples (for reference)
 
-| 项目 | 源 | 结果 | 关键发现 |
+| Project | Source | Result | Key finding |
 |---|---|---|---|
-| HZ 根 | 10 表 | 30 sheets；主表 92 行 × 17 列 | 主表 3 段拼接、表头行 1/25/41、段 2/3 年龄性别互换；`Sheet1` 与主表同人重复 |
-| SCH/ly_SCH | 12 表（8 年 2004–2011） | 13 sheets；影像报告 50,329 行 | 各年『头』sheet 是同年主表子集；`2011汇总.XLS` GBK；`sch-oho-data` ⊂ `sch-olhos` |
-| OC 根 | 13 表（10 酶标 + 2 金属 + 1 临床） | 6 sheets；818 孔 | 5 检测项 × 2 批次；`metal ion` 主表 ⊃ `Manganese, iron, calcium`；`Sheet2` 与主表数值有差（未并） |
-| PCOS/zar_PCOS3D | 5 表 | 8 sheets；主表 119 行 | 两表行序一致（Age 118/118 相等；BMI 差异仅四舍五入） |
+| HZ root | 10 tables | 30 sheets; main table 92 rows × 17 columns | the main table concatenates 3 segments, header rows 1/25/41, segments 2/3 have 年龄 and 性别 swapped; `Sheet1` duplicates the same people as the main table |
+| SCH/ly_SCH | 12 tables (8 years, 2004–2011) | 13 sheets; imaging reports 50,329 rows | each year's 『头』 sheet is a subset of that year's main table; `2011汇总.XLS` is GBK; `sch-oho-data` ⊂ `sch-olhos` |
+| OC root | 13 tables (10 ELISA + 2 metal + 1 clinical) | 6 sheets; 818 wells | 5 test items × 2 batches; main table `metal ion` ⊃ `Manganese, iron, calcium`; `Sheet2` differs from the main table in values (not merged) |
+| PCOS/zar_PCOS3D | 5 tables | 8 sheets; main table 119 rows | the two tables share row order (Age equal at 118/118; the BMI difference is rounding only) |
 
-`MHE/ly_THESIS` 77 表已随 `MHE_AN` 家族库入库（`Family/MHE_AN/_PHI/MHE_ANdb`：23 表入库 / 12 件跳过，压缩档原档现行盘面仍可能在 `MHE_AN/_thesis/ly_THESIS/`，目标落点 `__zip/thesis/<slug>/`，实体未搬）；整篇论文散件（色谱图 / 积分 / 行为学 / 免疫组化混放）后续按实验类型分桶再谈合并。
+The 77 tables of `MHE/ly_THESIS` are already loaded with the `MHE_AN` family library (`Family/MHE_AN/_PHI/MHE_ANdb`: 23 tables loaded / 12 items skipped; the original archives may still sit at `MHE_AN/_thesis/ly_THESIS/` in the live layout, target landing `__zip/thesis/<slug>/`, the entities not yet moved); loose pieces of the whole thesis (chromatograms / integrals / behavioral tests / immunohistochemistry mixed together) are bucketed by experiment type before any merge is discussed.

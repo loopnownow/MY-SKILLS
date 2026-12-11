@@ -20,7 +20,7 @@ may contradict `05_manuscript/advanced/Aitor-format.md` or `05_manuscript/advanc
 | A | ≥3 papers **and** ≥5 occurrences, and still usable in the next manuscript | recommend and reuse |
 | B | below the A line, or semantically identical to a base L2 row | record, do not push |
 | C | single-paper noun, one-off number, someone else's sentence | discard |
-| **Locked** | listed in `05_manuscript/base/vocab/L1/ban-terms.yaml`, or fixed by `05_manuscript/advanced/Aitor-format.md` | keep, tag `格式锁` / `禁词替代`; **frequency never decides** |
+| **Locked** | listed in `05_manuscript/base/vocab/L1/ban-terms.yaml`, or fixed by `05_manuscript/advanced/Aitor-format.md` | keep, tag `locked` / `ban replacement`; **frequency never decides** |
 
 A row without a filled `Count` / `Docs` is an unverified habit claim. Keep it out of
 Tier A until the harvest fills the columns.
@@ -90,13 +90,13 @@ Three families are all in use. Do not collapse to one.
 
 | Phrase | Count | Docs | Where | Note |
 |---|---:|---:|---|---|
-| The AUC was X (95% CI: X-X) in the training set and X (95% CI: X-X) in the test set | 0 | 0 | Abstract Results | report both sides; lock: 格式锁; frequency does not decide |
+| The AUC was X (95% CI: X-X) in the training set and X (95% CI: X-X) in the test set | 0 | 0 | Abstract Results | report both sides; lock: locked; frequency does not decide |
 
 ### Conclusion
 
 | Phrase | Count | Docs | Where | Note |
 |---|---:|---:|---|---|
-| could assist [task] | 0 | 0 | Abstract Conclusion | replaces the 0-hit `suggesting its potential`; lock: 禁词替代; frequency does not decide |
+| could assist [task] | 0 | 0 | Abstract Conclusion | replaces the 0-hit `suggesting its potential`; lock: ban replacement; frequency does not decide |
 | may provide / may optimize [workflow] | 2 | 2 | Abstract Conclusion | **B** — calibrated, no absolute claim |
 
 ## Introduction
@@ -109,13 +109,13 @@ Three families are all in use. Do not collapse to one.
 
 | Phrase | Count | Docs | Where | Note |
 |---|---:|---:|---|---|
-| Patients were randomly divided into a training set (n = N) and a test set (n = N) | 0 | 0 | Study population | body split is training / test; lock: 格式锁; frequency does not decide |
+| Patients were randomly divided into a training set (n = N) and a test set (n = N) | 0 | 0 | Study population | body split is training / test; lock: locked; frequency does not decide |
 
 ## Results
 
 | Phrase | Count | Docs | Where | Note |
 |---|---:|---:|---|---|
-| The nomogram exhibited good discrimination in the training set (AUC X [95% CI, X-X]) | 0 | 0 | Model performance | lock: 格式锁; frequency does not decide |
+| The nomogram exhibited good discrimination in the training set (AUC X [95% CI, X-X]) | 0 | 0 | Model performance | lock: locked; frequency does not decide |
 
 ## Discussion
 

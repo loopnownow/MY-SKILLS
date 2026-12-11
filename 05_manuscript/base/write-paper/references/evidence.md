@@ -25,9 +25,9 @@ Related: consume verified I/D rows via `05_manuscript/advanced/process/evidence.
 - 05/06 literature verify fails on a factual sentence that still needs a source
 - User asks to 补文献 / 核对引用 for a specific sentence (not “search the topic”)
 
-Do **not** use this file for 选题 / 选刊 / systematic review / Embase+Cochrane default sweeps.
+Do **not** use this file for 选题 / journal selection / systematic review / Embase+Cochrane default sweeps.
 
-The manuscript SSOT remains the Word `.docx` 通稿. Do not switch the draft to a Markdown manuscript file as SSOT. An optional inline `[EVIDENCE NEEDED]` marker is allowed only as a short equivalent of an Evidence Request card; it is not required in the body. Prefer the Word comment card above.
+The manuscript SSOT remains the Word `.docx` master manuscript. Do not switch the draft to a Markdown manuscript file as SSOT. An optional inline `[EVIDENCE NEEDED]` marker is allowed only as a short equivalent of an Evidence Request card; it is not required in the body. Prefer the Word comment card above.
 
 
 ### Card fields (required)

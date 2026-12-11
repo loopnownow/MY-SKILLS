@@ -11,7 +11,7 @@
 (`FIG_PALETTE`); hex must match `{code_modules}\config\style.py` `FIG_PALETTES` and
 `modules\console\console_schema.js` `PALETTES` (drift-tested). The former `_library\figures` mirror was
 absorbed there on 2026-11-01 (t1560u) / landed 2026-11-06 (t1712u); that library folder is **retired** —
-do not look for a live `_Library\figures`. Park copy (唯一副本, 勿清):
+do not look for a live `_Library\figures`. Park copy (only copy, do not delete):
 `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\library-figures-20261023\`.
 
 One palette per manuscript. Main roles in order: **Combined, RadScore, Clinical, Reader, Age**.

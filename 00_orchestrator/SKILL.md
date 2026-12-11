@@ -17,7 +17,7 @@ It does not duplicate research, statistical, imaging, writing, or discovery rule
 
 **Seats (07_response owns response letters):** 03 Victor · 02 Loopnow · 05 Aitee · 06 Lee · 00 Aitor (QC) · portal submit + ethics forms Bai (`fill-protocol` path stays under 03; off 00 main loop). Mid-entry allowed. Per-paper channel seats all six (max). Ownership: see `00_orchestrator/references/ownership-contract.md`. Do not adopt an external `orchestrate` pack as a third SOP.
 
-**Wall-clock estimate / sub-agents:** Before starting a project or task, estimate wall-clock runtime in good faith; do not inflate or deflate the estimate in order to open or avoid sub-agents. Short tasks still finish in place. If the estimate exceeds 1 hour, Aitor (00, 总调度) opens sub-agents under the current seating system to run parallelizable parts and shorten wall clock. "Sub-agent" means a specialist bot / child agent dispatched by 00 (Loopnow / Victor / Aitee / Lee / Bai and other on-seat executor sub-agents); do not create ad-hoc accounts or bypass seats. Each dispatched part still follows one task → one executor. Coding / scripts / `MY-CODES` still default to Loopnow. Write-disk authorization and three-repo merge (「合」 / 「推合」) stay in `{RULES}\My rule.md` and are not relaxed here. Rule SSOT: `{RULES}\My rule.md` §7; dispatch alignment: [`references/ownership-contract.md`](references/ownership-contract.md).
+**Wall-clock estimate / sub-agents:** Before starting a project or task, estimate wall-clock runtime in good faith; do not inflate or deflate the estimate in order to open or avoid sub-agents. Short tasks still finish in place. If the estimate exceeds 1 hour, Aitor (00, lab dispatcher) opens sub-agents under the current seating system to run parallelizable parts and shorten wall clock. "Sub-agent" means a specialist bot / child agent dispatched by 00 (Loopnow / Victor / Aitee / Lee / Bai and other on-seat executor sub-agents); do not create ad-hoc accounts or bypass seats. Each dispatched part still follows one task → one executor. Coding / scripts / `MY-CODES` still default to Loopnow. Write-disk authorization and three-repo merge (「合」 / 「推合」) stay in `{RULES}\My rule.md` and are not relaxed here. Rule SSOT: `{RULES}\My rule.md` §7; dispatch alignment: [`references/ownership-contract.md`](references/ownership-contract.md).
 
 **Comments / conflicts:** Word author field is the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`); **A** is the owner only. Prefix rules → `06_review/advanced/review.md` §0. Assistant vs lab conflict stays in the comment with an edit plan; **the user decides**.
 
@@ -56,7 +56,7 @@ Look in the working project folder. Echo one lock line when the artifact is clea
 |---|---|
 | `settings.ini` | lab project; 02, not a new scaffold |
 | `*-results.html` | numbers exist; may enter `sci-manuscript` |
-| 当前稿（按 `{RULES}\projects\project-ref-layout.md`） | writing underway; 05, then maybe 06 |
+| current manuscript (per `{RULES}\projects\project-ref-layout.md`) | writing underway; 05, then maybe 06 |
 | reviewer letter / reviewer comments | `06_review` (review) or `07_response` (response letter) |
 | imaging / ROI / features, no HTML | `statistics` unless the user says otherwise |
 | `ref/project-state.yaml` | read `pipeline.stage` and `qc`; do not re-init |
@@ -97,7 +97,7 @@ SOPs in `workflows/` (ask which on "full-pipeline" / N1 unless directory detecti
 |---|---|---|
 | 02 (data) | analysis-ready table / aligned IDs | 02 (stats) |
 | 02 (stats) | one `*-results.html` per endpoint (analysis mode + required fields: `02_data-processing/base/stats-analysis/references/analysis-workflow.md`) | 05 (numbers **only** from HTML; do not invent missing fields) |
-| 05 | 当前稿（按 `{RULES}\projects\project-ref-layout.md`） | 06 |
+| 05 | current manuscript (per `{RULES}\projects\project-ref-layout.md`) | 06 |
 | 06 | pre-review / re-review; inventable items = questions | user, then 05 for sentences |
 | 07 | response letter / resolution status | user, then 05 for sentences |
 | 00 | `ref/project-state.yaml` + last `handoff.yaml` | every later node |
@@ -117,8 +117,8 @@ After each node, verify the expected output **file exists and is non-empty**. Mi
 | G0 | every run |
 | G-PHI | before 02 tables / extraction |
 | G-STATS | after `*-results.html` |
-| G-FACT | after 02 HTML; again after the current manuscript (当前稿，按 `{RULES}\projects\project-ref-layout.md`); before 06 if numbers cited |
-| G-05 | after the current manuscript (当前稿，按 `{RULES}\projects\project-ref-layout.md`) |
+| G-FACT | after 02 HTML; again after the current manuscript (per `{RULES}\projects\project-ref-layout.md`); before 06 if numbers cited |
+| G-05 | after the current manuscript (per `{RULES}\projects\project-ref-layout.md`) |
 | G-06 | after pre-review / re-review (not response; response → 07) |
 | G-07 | after the response letter (entry 07); qc standards in `07_response/qc/` |
 | G-LIT | verify-refs before 05 done and inside 06; on fail |
@@ -126,7 +126,7 @@ After each node, verify the expected output **file exists and is non-empty**. Mi
 | G-DOC | any QC / delivery touching a `目录说明.md` / README / doc, or a move·rename·count change in data or library dirs |
 | G-JUNK | stage-project junk: `.bak` / `.bk` / `~$*` / `- copy` / `副本` are cleanup objects (move to `ref\tmp\` or `{DEL}` with ledger) |
 
-Cross-cut Consistency = **G-FACT**. Evolution QC → [`references/skill-evolution.md`](references/skill-evolution.md) (propose-only; Rules keeps the one-line gate). Harvest intake → [`harvest/SKILL.md`](harvest/SKILL.md) (extract ≠ promote; collection SSOT `{doc_skill_harvest}\HARVEST-STANDARD.md`). When a manuscript or design states collection dates, 00 QC follows `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对; do not invent dates or rewrite them without the owner's turn-level decision.
+Cross-cut Consistency = **G-FACT**. Evolution QC → [`references/skill-evolution.md`](references/skill-evolution.md) (propose-only; Rules keeps the one-line gate). Harvest intake → [`harvest/SKILL.md`](harvest/SKILL.md) (extract ≠ promote; collection SSOT `{doc_skill_harvest}\HARVEST-STANDARD.md`). When a manuscript or design states collection dates, 00 QC follows `05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check; do not invent dates or rewrite them without the owner's turn-level decision.
 
 **Local recovery:** re-run **only the broken node**; reuse session fine-id lock. Re-read the registry here only for a missing dependency, stale provenance, or a new capability. Max **3** rounds on the **same defect** (`defects[].rounds`), then `status: unresolved` and stop. Do not advance `pipeline.stage` or rerun correct stages. Standing problems that outlive this run go in `ref/review/issue-ledger.yaml` ([`references/issue-ledger.md`](references/issue-ledger.md)); `defects[]` is this-run recovery only. 00 reports open and accepted issues at close, and does not write `pipeline.stage: done` while a `critical` issue is `open` or `in_progress` unless the owner stops the run. Prose repair → **word/sentence** units only. Visual: FAIL → Locate → Impact → Local/Rollback → Budget → Resume in [`runtime-flow.mmd`](runtime-flow.mmd).
 

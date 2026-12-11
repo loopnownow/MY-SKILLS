@@ -1,4 +1,4 @@
-# Proof (校样) mode, a branch of `revise`
+# Proof mode, a branch of `revise`
 
 **Open when:** the journal returns a typeset proof (MDPI / Wiley / Elsevier / Springer) with layout queries in comment balloons and asks for confirmation or correction before printing.
 **Output:** answers written in the proof's own comment balloons plus Track Changes in the proof file. **No separate response letter.**

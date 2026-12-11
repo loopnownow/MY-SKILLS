@@ -20,22 +20,22 @@ SPEC = ROOT / "Lab-STE-SPEC.md"
 CONFIG = ROOT / "config.yaml"
 CHANGELOG = ROOT / "CHANGELOG.md"
 OUT = ROOT / "spec.html"
-PAGE_TITLE = "Lab-STE 可控语言规范"
+PAGE_TITLE = "Lab-STE controlled-language spec"
 # Rule groups shown as filter buttons: (key, label, id-prefix tuple)
-GROUPS = [("all", "全部", ()), ("en", "英文 EN", ("EN-",)), ("zh", "中文 ZH", ("ZH-",)),
-          ("cm", "批注 CM", ("CM-",)), ("ai", "去 AI", ("AI-",))]
+GROUPS = [("all", "All", ()), ("en", "English EN", ("EN-",)), ("zh", "Chinese ZH", ("ZH-",)),
+          ("cm", "Comment CM", ("CM-",)), ("ai", "De-AI", ("AI-",))]
 # Fields shown on each rule card, in order.
 FIELDS = ["语言 / 场景", "检测", "严重度", "正例", "反例", "豁免"]
 # Short labels for the ordered process flow (step text, config key shown at right).
 FLOW = [
-    ("输入文本", "稿件 / 批注 / 大模型回复", ""),
-    ("选定档案", "按场景取强度与启用规则", "profiles"),
-    ("分段分句，剥离豁免块", "代码、引文、公式、数字+单位", "exemptions"),
-    ("术语锁定", "课题表、默认模板、数值、引文标为“不动”", "paths.term_lock*"),
-    ("STE 可读性检查", "EN-* / ZH-* / CM-01", "thresholds"),
-    ("去 AI 扫描", "AI-L / AI-S / AI-D / AI-F", "thresholds.de_ai"),
-    ("冲突裁决", "按固定顺序取舍", "conflict_order"),
-    ("改写", "只改允许改的部分", ""),
+    ("Input text", "manuscript / comment / model reply", ""),
+    ("Select the profile", "take strength and enabled rules from the profile", "profiles"),
+    ("Segment into sections and sentences, strip exempt blocks", "code, quotations, equations, number+unit", "exemptions"),
+    ("Lock terms", "project table, default template, numerics, and quotations are marked as do-not-touch", "paths.term_lock*"),
+    ("STE readability check", "EN-* / ZH-* / CM-01", "thresholds"),
+    ("De-AI scan", "AI-L / AI-S / AI-D / AI-F", "thresholds.de_ai"),
+    ("Conflict ruling", "decide by the fixed order", "conflict_order"),
+    ("Rewrite", "change only what may be changed", ""),
 ]
 # ---------------- END CONFIG ----------------
 
@@ -110,29 +110,29 @@ def svg_flow():
     # decision diamond: semantic check
     cx, cy, dw, dh = bx + bw / 2, y + 48, 190, 48
     parts.append(f'<polygon class="dec" points="{cx},{cy - dh} {cx + dw},{cy} {cx},{cy + dh} {cx - dw},{cy}"/>')
-    parts.append(f'<text class="t1" x="{cx}" y="{cy - 4}" text-anchor="middle">9. 复检：语义保持？</text>')
-    parts.append(f'<text class="t2" x="{cx}" y="{cy + 14}" text-anchor="middle">数字、锁定术语、否定词集合不变</text>')
+    parts.append(f'<text class="t1" x="{cx}" y="{cy - 4}" text-anchor="middle">9. Recheck: semantics preserved?</text>')
+    parts.append(f'<text class="t2" x="{cx}" y="{cy + 14}" text-anchor="middle">numbers, locked terms, and negations unchanged</text>')
     # loop back to rewrite (step 8)
     rewrite_y = y0 + (n - 1) * (bh + gap) + bh / 2
     lx = cx - dw - 36
     parts.append(f'<path class="ar" d="M{cx - dw},{cy} H{lx} V{rewrite_y} H{bx}" marker-end="url(#a)" fill="none"/>')
-    parts.append(f'<text class="no" x="{lx - 6}" y="{cy - 8}" text-anchor="end">否：回到改写</text>')
-    parts.append(f'<text class="ok" x="{cx + 10}" y="{cy + dh + 22}">是</text>')
+    parts.append(f'<text class="no" x="{lx - 6}" y="{cy - 8}" text-anchor="end">No: back to the rewrite</text>')
+    parts.append(f'<text class="ok" x="{cx + 10}" y="{cy + dh + 22}">Yes</text>')
     parts.append(f'<line class="ar" x1="{cx}" y1="{cy + dh}" x2="{cx}" y2="{cy + dh + 30}" marker-end="url(#a)"/>')
     oy = cy + dh + 30
     parts.append(f'<rect class="box out" x="{bx}" y="{oy}" width="{bw}" height="{bh}" rx="8"/>')
-    parts.append(f'<text class="t1" x="{cx}" y="{oy + 22}" text-anchor="middle">10. 输出 + 验证指标</text>')
-    parts.append(f'<text class="t2" x="{cx}" y="{oy + 40}" text-anchor="middle">句长、术语一致率、命中数、误报率（§11）</text>')
-    parts.append(f'<text class="cfg" x="{bx + bw + 16}" y="{oy + 32}">失败即视为冲突层 1–2 失败</text>')
+    parts.append(f'<text class="t1" x="{cx}" y="{oy + 22}" text-anchor="middle">10. Output + verification metrics</text>')
+    parts.append(f'<text class="t2" x="{cx}" y="{oy + 40}" text-anchor="middle">sentence length, term consistency, hit count, false-positive rate (§11)</text>')
+    parts.append(f'<text class="cfg" x="{bx + bw + 16}" y="{oy + 32}">a failure counts as a conflict layer 1-2 failure</text>')
     h = oy + bh + 16
-    return svg_wrap(w, h, "".join(parts), "处理流程图")
+    return svg_wrap(w, h, "".join(parts), "Process flow")
 
 
 def svg_conflict(order):
-    labels = {"term_lock_and_numerics_and_citations": ("1", "术语锁定、数值、统计量、引文", "不动"),
-              "factual_accuracy": ("2", "事实准确性", "不得改变含义、不得增删否定"),
-              "ste_readability": ("3", "STE 可读性规则", "句长、语态、一词一义"),
-              "de_ai": ("4", "去 AI 规则", "最后取舍")}
+    labels = {"term_lock_and_numerics_and_citations": ("1", "term locks, numerics, statistics, quotations", "do not touch"),
+              "factual_accuracy": ("2", "factual accuracy", "must not change the meaning or add or drop a negation"),
+              "ste_readability": ("3", "STE readability rules", "sentence length, voice, one word one sense"),
+              "de_ai": ("4", "de-AI rules", "decided last")}
     w, y, parts = 860, 14, []
     for i, key in enumerate(order):
         num, name, note = labels.get(key, (str(i + 1), key, ""))
@@ -141,12 +141,12 @@ def svg_conflict(order):
         parts.append(f'<text class="t1" x="58" y="{y + 27}">{num}. {E(name)}</text>')
         parts.append(f'<text class="t2" x="{40 + bw + 14}" y="{y + 27}">{E(note)}</text>')
         y += 56
-    parts.append(f'<text class="cfg" x="40" y="{y + 12}">优先级自上而下降低。config: conflict_order；名词重复豁免只对已登记术语生效（term_repeat_exemption）。</text>')
-    return svg_wrap(w, y + 28, "".join(parts), "冲突优先级")
+    parts.append(f'<text class="cfg" x="40" y="{y + 12}">Priority decreases from top to bottom. config: conflict_order; the noun-repetition exemption applies only to registered terms (term_repeat_exemption).</text>')
+    return svg_wrap(w, y + 28, "".join(parts), "Conflict priority")
 
 
 def svg_slots(slots, example):
-    names = {"location": "位置", "problem": "问题", "basis": "依据", "fix": "修改建议", "severity": "严重度"}
+    names = {"location": "Location", "problem": "Problem", "basis": "Basis", "fix": "Suggested revision", "severity": "Severity"}
     parts_txt = [p.strip() for p in example.replace("\n", "").split("。") if p.strip()]
     w, parts, x, cw = 860, [], 20, 160
     for i, s in enumerate(slots):
@@ -155,28 +155,28 @@ def svg_slots(slots, example):
         txt = parts_txt[i] if i < len(parts_txt) else ""
         parts.append(f'<foreignObject x="{x}" y="78" width="{cw - 10}" height="70"><div xmlns="http://www.w3.org/1999/xhtml" class="slot-ex">{E(txt)}</div></foreignObject>')
         x += cw + 8
-    return svg_wrap(w, 150, "".join(parts), "批注五槽")
+    return svg_wrap(w, 150, "".join(parts), "Five comment slots")
 
 
 def svg_dict_flow():
     w = 860
     parts = []
-    boxes = [(20, "单词", "box"), (200, "在课题锁定表？", "dec2"), (400, "在默认锁定模板？", "dec2"), (610, "在批准词典？", "dec2")]
+    boxes = [(20, "word", "box"), (200, "In the project lock table?", "dec2"), (400, "In the default lock template?", "dec2"), (610, "In the approved dictionary?", "dec2")]
     for x, t, c in boxes:
         parts.append(f'<rect class="{c}" x="{x}" y="20" width="160" height="48" rx="8"/>')
         parts.append(f'<text class="t1" x="{x + 80}" y="49" text-anchor="middle">{E(t)}</text>')
     for i, (a, b) in enumerate([(180, 200), (360, 400), (560, 610)]):  # i=0: word -> first test
         parts.append(f'<line class="ar" x1="{a}" y1="44" x2="{b - 2}" y2="44" marker-end="url(#a)"/>')
         if i > 0:                                  # first arrow has no condition
-            parts.append(f'<text class="no" x="{(a + b) / 2}" y="36" text-anchor="middle">否</text>')
-    parts.append('<text class="ok" x="280" y="98" text-anchor="middle">任一层命中＝已登录</text>')
+            parts.append(f'<text class="no" x="{(a + b) / 2}" y="36" text-anchor="middle">No</text>')
+    parts.append('<text class="ok" x="280" y="98" text-anchor="middle">a hit in any layer = registered</text>')
     parts.append('<line class="ar" x1="690" y1="68" x2="690" y2="108" marker-end="url(#a)"/>')
-    parts.append('<text class="no" x="700" y="92">否</text>')
+    parts.append('<text class="no" x="700" y="92">No</text>')
     parts.append('<rect class="box warn" x="520" y="110" width="330" height="52" rx="8"/>')
-    parts.append('<text class="t1" x="685" y="132" text-anchor="middle">EN-L01 命中（should_fix）</text>')
-    parts.append('<text class="t2" x="685" y="150" text-anchor="middle">改成登录词，或登记进某一层锁定表</text>')
-    parts.append('<text class="cfg" x="20" y="150">禁止用专业近义词堆砌覆盖率；批准词典增词需记 CHANGELOG。</text>')
-    return svg_wrap(w, 176, "".join(parts), "词汇查找流程")
+    parts.append('<text class="t1" x="685" y="132" text-anchor="middle">EN-L01 hit (should_fix)</text>')
+    parts.append('<text class="t2" x="685" y="150" text-anchor="middle">change it to a registered word, or register it in a lock layer</text>')
+    parts.append('<text class="cfg" x="20" y="150">Padding coverage with specialty synonyms is banned; adding a word to the approved dictionary requires a CHANGELOG note.</text>')
+    return svg_wrap(w, 176, "".join(parts), "Word lookup flow")
 
 
 def svg_wrap(w, h, inner, label):
@@ -201,24 +201,24 @@ def rule_cards(rules):
 
 def thresholds_html(cfg):
     out = []
-    names = {"en": "英文 en", "zh": "中文 zh", "de_ai": "去 AI de_ai"}
+    names = {"en": "English en", "zh": "Chinese zh", "de_ai": "De-AI de_ai"}
     for grp, items in cfg["thresholds"].items():
         rows = "".join(f"<tr><td><code>{E(k)}</code></td><td>{E(str(v))}</td></tr>" for k, v in items.items())
-        out.append(f'<div class="card"><h4>{E(names.get(grp, grp))}</h4><div class="scroll"><table><thead><tr><th>键</th><th>值</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
+        out.append(f'<div class="card"><h4>{E(names.get(grp, grp))}</h4><div class="scroll"><table><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
     return '<div class="grid3">' + "".join(out) + "</div>"
 
 
 def profiles_html(cfg):
     rows = []
-    lvl = {"high": "高", "mid": "中", "low": "低"}
+    lvl = {"high": "high", "mid": "mid", "low": "low"}
     for name, p in cfg["profiles"].items():
         rules = " ".join(f"<code>{E(x)}</code>" for x in p.get("enable_rules", []))
         skip = " ".join(f"<code>{E(x)}</code>" for x in p.get("skip_rules", []))
-        extra = f"<br><small>跳过：{skip}</small>" if skip else ""
-        rows.append(f"<tr><td><code>{E(name)}</code></td><td>{'中文' if p['language'] == 'zh' else '英文'}</td>"
+        extra = f"<br><small>Skipped: {skip}</small>" if skip else ""
+        rows.append(f"<tr><td><code>{E(name)}</code></td><td>{'Chinese' if p['language'] == 'zh' else 'English'}</td>"
                     f"<td>{lvl.get(p['ste'], p['ste'])}</td><td>{lvl.get(p['de_ai'], p['de_ai'])}</td>"
                     f"<td class='rules'>{rules}{extra}</td><td>{E(p.get('notes', ''))}</td></tr>")
-    head = "<tr><th>档案</th><th>语言</th><th>STE</th><th>去 AI</th><th>启用规则</th><th>备注</th></tr>"
+    head = "<tr><th>Profile</th><th>Language</th><th>STE</th><th>De-AI</th><th>Enabled rules</th><th>Notes</th></tr>"
     return f'<div class="scroll"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
@@ -301,7 +301,7 @@ def main():
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     log = CHANGELOG.read_text(encoding="utf-8")
     rules = parse_rules(spec)
-    version, date = meta(spec, "版本"), meta(spec, "日期")
+    version, date = meta(spec, "Version"), meta(spec, "Date")
     if str(cfg.get("version")) != version:
         print(f"WARNING: spec version {version} != config version {cfg.get('version')}")
 
@@ -317,34 +317,36 @@ def main():
     buttons = "".join(f'<button type="button" data-g="{k}"{" class=on" if k == "all" else ""}>{E(l)}</button>' for k, l, _ in GROUPS)
 
     page = f"""<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(PAGE_TITLE)} {E(version)}</title><style>{CSS}</style></head><body>
 <header><h1>{E(PAGE_TITLE)}</h1>
-<div class="sub">版本 {E(version)} · {E(date)} · 实验室内部规范 · 不是 ASD-STE100 译本或摘录 · 本页由 Lab-STE-SPEC.md 与 config.yaml 生成，请勿手改</div></header>
-<nav><div><a href="#flow">流程</a><a href="#profiles">档案</a><a href="#rules">规则</a><a href="#conflict">冲突</a><a href="#comment">批注</a><a href="#dict">词典</a><a href="#thr">阈值</a><a href="#metrics">指标</a><a href="#log">变更</a>
-<button id="theme" type="button">深色 / 浅色</button></div></nav>
+<div class="sub">Version {E(version)} · {E(date)} · internal lab spec · not a translation or an excerpt of ASD-STE100 · this page is generated from Lab-STE-SPEC.md and config.yaml, do not hand-edit</div></header>
+<nav><div><a href="#flow">Flow</a><a href="#profiles">Profiles</a><a href="#rules">Rules</a><a href="#conflict">Conflicts</a><a href="#comment">Comments</a><a href="#dict">Dictionary</a><a href="#thr">Thresholds</a><a href="#metrics">Metrics</a><a href="#log">Changes</a>
+<button id="theme" type="button">Dark / light</button></div></nav>
 <main>
-<section><div class="note">Lab-STE 管“怎么写得可检测、可改、不改事实”。它不管统计是否做对、文献是否存在、伦理号是否真实。规则正文只写规则，数字全在 <code>config.yaml</code>。</div></section>
-<section id="flow"><h2>1. 处理流程</h2><div class="diagram">{svg_flow()}</div></section>
-<section id="profiles"><h2>2. 场景档案</h2>{profiles_html(cfg)}
-<p class="sub">同一规则集，强度按档案变。本版先落地 <code>manuscript-methods-en</code> 与 <code>review-comment-zh</code>。</p></section>
-<section id="rules"><h2>3. 规则速查（{len(rules)} 条）</h2>
-<div class="bar">{buttons}<input id="q" type="search" placeholder="搜索规则 ID、关键词" aria-label="搜索规则"><button id="openall" type="button">全部展开 / 收起</button></div>
+<section><div class="note">Lab-STE governs "how to write so the text is detectable, fixable, and factually unchanged". It does not govern whether the statistics are correct, whether the references exist, or whether the ethics number is real. The rule body states only rules; every number lives in <code>config.yaml</code>.</div></section>
+<section id="flow"><h2>1. Process flow</h2><div class="diagram">{svg_flow()}</div></section>
+<section id="profiles"><h2>2. Profiles</h2>{profiles_html(cfg)}
+<p class="sub">One rule set; the strength changes with the profile. This version implements <code>manuscript-methods-en</code> and <code>review-comment-zh</code> first.</p></section>
+<section id="rules"><h2>3. Rule reference ({len(rules)} rules)</h2>
+<div class="bar">{buttons}<input id="q" type="search" placeholder="Search rule ID or keyword" aria-label="Search rules"><button id="openall" type="button">Expand all / collapse all</button></div>
 {rule_cards(rules)}</section>
-<section id="conflict"><h2>4. 冲突优先级</h2><div class="diagram">{svg_conflict(cfg["conflict_order"])}</div></section>
-<section id="comment"><h2>5. 批注五槽（CM-01）</h2><div class="diagram">{svg_slots(cfg["comment_schema"]["slots"], example)}</div>
-<p class="sub">一条批注只写一个问题；建议必须可直接执行；Word 作者字段为执行席展示名（<code>{E(str(cfg["comment_schema"]["word_author_field"]))}</code>）；A 仅表示所有者。本规范不改该字段。</p></section>
-<section id="dict"><h2>6. 词典与锁定表</h2>
+<section id="conflict"><h2>4. Conflict priority</h2><div class="diagram">{svg_conflict(cfg["conflict_order"])}</div></section>
+<section id="comment"><h2>5. Five comment slots (CM-01)</h2><div class="diagram">{svg_slots(cfg["comment_schema"]["slots"], example)}</div>
+<p class="sub">One comment states only one problem; the suggested revision must be directly executable; the Word author field is the display name of the executing seat (<code>{E(str(cfg["comment_schema"]["word_author_field"]))}</code>); A only denotes the owner. This spec does not change that field.</p></section>
+<section id="dict"><h2>6. Dictionary and lock tables</h2>
 {"".join(table_html(h, r) for h, r in s10_tables)}
 <div class="diagram" style="margin-top:12px">{svg_dict_flow()}</div></section>
-<section id="thr"><h2>7. 阈值（来自 config.yaml）</h2>{thresholds_html(cfg)}</section>
-<section id="metrics"><h2>8. 验证指标</h2>{"".join(table_html(h, r) for h, r in metrics)}
-<p class="sub">没有指标就不能改阈值。语义保持失败视为冲突层 1–2 失败，不得用 STE 或去 AI 分数开脱。</p></section>
-<section id="log"><h2>9. 本版变更</h2><div class="card">{changelog_latest(log)}</div></section>
+<section id="thr"><h2>7. Thresholds (from config.yaml)</h2>{thresholds_html(cfg)}</section>
+<section id="metrics"><h2>8. Verification metrics</h2>{"".join(table_html(h, r) for h, r in metrics)}
+<p class="sub">Without metrics, thresholds cannot be changed. A semantic-preservation failure counts as a conflict layer 1-2 failure and may not be excused by an STE or de-AI score.</p></section>
+<section id="log"><h2>9. Changes in this version</h2><div class="card">{changelog_latest(log)}</div></section>
 </main>
-<footer>Lab-STE {E(version)} · 单文件，无外部资源，可离线查看与存档。</footer>
+<footer>Lab-STE {E(version)} · single file, no external resources, readable and archivable offline.</footer>
 <script>{JS}</script></body></html>"""
-    OUT.write_text(page, encoding="utf-8")
+    # Write bytes so the page keeps LF endings on every platform (text mode would
+    # translate LF to CRLF on Windows), and the repo stays free of CRLF files.
+    OUT.write_bytes(page.encode("utf-8"))
     print(f"wrote {OUT} ({len(page) // 1024} KB, {len(rules)} rules)")
 
 

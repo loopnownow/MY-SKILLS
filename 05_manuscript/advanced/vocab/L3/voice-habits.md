@@ -15,6 +15,6 @@ These already live in MY-SKILLS and **must not** be flipped by Lab-STE defaults:
 - Do not overwrite corresponding-author / funding / ethics defaults on an existing `.docx` (`06_review/base/word-edit.md`).
 - Hard ban table and process/placeholder bans stay in `05_manuscript/base/vocab/L1/ban-phrases.md` (source of truth for English ban words).
 
-#### Chinese manuscript-comment (稿面批注) five slots → 06
+#### Chinese manuscript-face comment five slots → 06
 
 Face comments (Word author = executing seat name) use the five-slot habit in `06_review/advanced/review.md` (CM-01). Journal English envelope stays `Lines n-m: + defect + Please…` in `06_review/advanced/review.md`. Lab-STE does not change the Word author field.

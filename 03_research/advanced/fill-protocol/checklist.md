@@ -15,7 +15,7 @@ Default pack = official 10 blank Kingsoft forms **plus** the project-initiation 
 - [ ] PI, department, title, phone, email consistent
 - [ ] Sample size (this site / total) consistent
 - [ ] Start/end dates consistent
-- [ ] 采集窗口按 `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对：前瞻性起点不早于批准日（批件另有起始日则取较晚者）、终点不晚于批件结束日；回顾性终点不晚于批件结束日，批件写了回顾起点则起点也不早于该日（`03_research/advanced/ethics.md`）
+- [ ] Collection window checked against `05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check: a prospective start is not earlier than the approval date (if the approval letter states its own start date, take the later one) and the end is not later than the approval letter's end date; a retrospective end is not later than the approval letter's end date, and if the letter states a retrospective start, the start is not earlier than that date either (`03_research/advanced/ethics.md`)
 - [ ] Protocol version/date = ICF version/date
 - [ ] Registration form materials list = actual files
 - [ ] Project-initiation application (1b) title/PI/n/duration/intervention-vs-observation matches the initial-review pack

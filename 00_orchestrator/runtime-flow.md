@@ -18,7 +18,7 @@ Layer duties, the normative run order, post-QC revise via `advanced/`, and drift
 6. **R&R.** 00 controls the loop. 05 applies body Track Changes. 07 writes the response letter. 06 re-reviews (verification only) and does not write letters. Loop cap and recovery are on the diagram / `gates.md`.
 7. **Done.** `结束`, or this run's file is on disk and the last gate PASS → `pipeline.stage: done`. Pause, or stop after the results page / before pre-review, leaves `stage` at the current station.
 
-The current manuscript file is 当前稿（按 `{RULES}\projects\project-ref-layout.md`）, not a hardcoded house-copy filename trigger.
+The current manuscript file is the current manuscript (per `{RULES}\projects\project-ref-layout.md`), not a hardcoded house-copy filename trigger.
 
 ## SOP entry points
 
@@ -27,7 +27,7 @@ The current manuscript file is 当前稿（按 `{RULES}\projects\project-ref-lay
 | SOP | When |
 |-----|------|
 | `statistics` | image/ROI/features → 02 HTML |
-| `sci-manuscript` | HTML → 当前稿（按 `{RULES}\projects\project-ref-layout.md`）→ pre-review / response |
+| `sci-manuscript` | HTML → current manuscript (per `{RULES}\projects\project-ref-layout.md`) → pre-review / response |
 | `research-exploration-loop` | research gaps / topic exploration |
 | `question-to-reference` | question → evidence → design → data → brief (**R1–R5**) |
 | `review-isolation` | review isolation / simulate→self/peer |

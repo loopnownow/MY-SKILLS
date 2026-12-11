@@ -2,10 +2,10 @@
 
 **Runnable code moved out of this repo (2026-11-01, t1521u P3-C).** No second copy lives here.
 
-| 原位置 | 现位置 |
+| Original location | Current location |
 |---|---|
-| `scripts/harvest_write_phrases.py`、`scripts/harvest_sections.py` | `{CODES}\tools\vocab-harvest\` |
+| `scripts/harvest_write_phrases.py`, `scripts/harvest_sections.py` | `{CODES}\tools\vocab-harvest\` |
 
-环境变量（无 lab 默认，缺则 exit 1）：`GLOSSARY_ROOT`（`<GROK_ROOT>\_Library\glossary`，读 `banks\paras.jsonl`）、
-`SKILLS_ROOT`（MY-SKILLS checkout，读 `05_manuscript\base\vocab\L1\ban-terms.yaml`）。
-跑法见 `{SKILLS}\05_manuscript\advanced\vocab\README.md`。
+Environment variables (no lab default; a missing variable exits 1): `GLOSSARY_ROOT` (`<GROK_ROOT>\_Library\glossary`, reads `banks\paras.jsonl`),
+`SKILLS_ROOT` (the MY-SKILLS checkout, reads `05_manuscript\base\vocab\L1\ban-terms.yaml`).
+How to run: see `{SKILLS}\05_manuscript\advanced\vocab\README.md`.

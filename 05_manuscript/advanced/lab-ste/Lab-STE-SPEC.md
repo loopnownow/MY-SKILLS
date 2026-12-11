@@ -1,305 +1,307 @@
-# Lab-STE 可控语言规范
+# Lab-STE controlled-language spec
 
-**版本：** 0.2.1
-**日期：** 2026-10-03
-**状态：** 实验室内部规范（给人读；阈值与词表在配置文件）
-**不是：** ASD-STE100 译本或摘录。规则按本实验室设计重写。例句自撰，不抄官方。
+**Version:** 0.2.1
+**Date:** 2026-10-03
+**Status:** internal lab spec (written for people; thresholds and word lists live in the config file)
+**This is not:** a translation or an excerpt of ASD-STE100. The rules are rewritten for this lab. The examples are our own, not copied from the official standard.
 
-| 文件 | 作用 |
+| File | Role |
 |---|---|
-| 本文件 | 规则、格式、冲突、场景、验证 |
-| `config.yaml` | 全部阈值、场景开关、冲突顺序 |
-| `approved-en.tsv` | 英文批准词典（948 词元，通用词） |
-| `term-lock-default.tsv` | 领域通用词默认锁定模板（patient、feature、slice、reader 等） |
-| `lexicons/` | 去 AI、名词化、模糊词、四字格 |
-| 课题 `term_lock` | 专业术语对照（不进批准词典） |
+| This file | rules, format, conflicts, profiles, verification |
+| `config.yaml` | all thresholds, profile switches, conflict order |
+| `approved-en.tsv` | approved English dictionary (948 lemmas, general words) |
+| `term-lock-default.tsv` | default lock template for domain-general words (patient, feature, slice, reader, and others) |
+| `lexicons/` | de-AI, nominalization, hedges, four-character idioms |
+| Project `term_lock` | specialty term mapping (does not go into the approved dictionary) |
 
 ---
 
-## 0. 范围与非目标
+## 0. Scope and non-goals
 
-Lab-STE 管**怎么写得可检测、可改、不改事实**。它不管统计是否做对、文献是否存在、伦理号是否真实。那些仍走 03/04/05/06 与 Gate。
+Lab-STE governs **how to write so the text is detectable, fixable, and factually unchanged**. It does not govern whether the statistics are correct, whether the references exist, or whether the ethics number is real. Those still go through 03/04/05/06 and the Gate.
 
-本版先落地两个场景档案：
+This version implements two profiles first:
 
-1. `manuscript-methods-en` — 英文 Methods
-2. `review-comment-zh` — 中文审稿/写作批注
+1. `manuscript-methods-en`: English Methods
+2. `review-comment-zh`: Chinese review and writing comments
 
-`llm-reply-zh` 与 `manuscript-id-en` 已在配置里占位，默认后开。
+`llm-reply-zh` and `manuscript-id-en` are already reserved in the config and are off by default.
 
-**批准词典不收录专业英语。** 成像、疾病、解剖、统计量、设备名、软件名、指南名一律进课题术语锁定表，不进 `approved-en.tsv`。
+**The approved dictionary does not take specialty English.** Imaging, disease, anatomy, statistic, device name, software name, and guideline name all go into the project term lock table, never into `approved-en.tsv`.
 
-**领域通用词走默认锁定模板。** `patient`、`feature`、`slice`、`reader`、`image`、`scan`、`cohort`、`dataset` 这类每个课题都要用、又不属于通用操作词的名词，登记在 `term-lock-default.tsv`。检查时按已锁定词计，不要求每个课题重新登记。
-
----
-
-## 1. 核心设计原则
-
-1. **一词一义。** 同一概念全文只用一个词。未登记的近义替换视为不一致。已登记术语必须重复，不得为了“避免重复”而换词。
-2. **一句一事。** 一个句子只承载一个动作或一个判断。
-3. **动作用动词。** 禁止“进行/开展 + 动词性名词”和 `perform an analysis of` 一类名词化。
-4. **指代明确。** `it / this / these / 其 / 该 / 这 / 此` 必须能唯一回指；不能则重复名词。
-5. **可检测。** 每条规则必须能写成程序条件（阈值、正则、词表或结构计数）。不能检测的条目不进规范。
-6. **有例外。** 术语、引文、数字与单位、代码块默认不检查。见 §3 豁免。
+**Domain-general words use the default lock template.** Nouns such as `patient`, `feature`, `slice`, `reader`, `image`, `scan`, `cohort`, and `dataset` are needed in every project and are not general operation words, so they are registered in `term-lock-default.tsv`. Checks count them as locked; each project does not have to register them again.
 
 ---
 
-## 2. 规则条目统一格式
+## 1. Core design principles
 
-每条规则使用同一字段，便于配置化与统计。
+1. **One word, one sense.** One concept uses one word throughout the text. A synonym swap that is not registered counts as inconsistency. A registered term must be repeated; do not vary it to "avoid repetition".
+2. **One sentence, one thing.** A sentence carries only one action or one judgment.
+3. **Actions use verbs.** "进行/开展 + verbal noun" and nominalizations such as `perform an analysis of` are banned.
+4. **Clear reference.** `it / this / these / 其 / 该 / 这 / 此` must point back uniquely; if it cannot, repeat the noun.
+5. **Detectable.** Every rule must be expressible as a program condition (threshold, regular expression, word list, or structural count). An entry that cannot be detected does not go into the spec.
+6. **There are exceptions.** Terms, quotations, numbers and units, and code blocks are not checked by default. See the exemptions in §3.
 
-| 字段 | 含义 |
+---
+
+## 2. Uniform format for rule entries
+
+Every rule uses the same fields, which makes the spec configurable and countable.
+
+| Field | Meaning |
 |---|---|
-| ID | 稳定编号，如 `EN-S01`、`ZH-NOM01`、`CM-01` |
-| 语言 | `en` / `zh` / `both` |
-| 场景 | 配置里的 profile 名；空=所有已启用档案 |
-| 检测 | 句长 / 词表 / 正则 / 结构 |
-| 严重度 | `must_fix` / `should_fix` / `hint`（档位名在配置，本文件不写死数字） |
-| 正例 | 自撰，一条 |
-| 反例 | 自撰，一条 |
-| 豁免 | 默认豁免之外的本条例外 |
+| ID | stable identifier, such as `EN-S01`, `ZH-NOM01`, `CM-01` |
+| Language | `en` / `zh` / `both` |
+| Profile | a profile name from the config; empty = every enabled profile |
+| Check | sentence length / word list / regular expression / structure |
+| Severity | `must_fix` / `should_fix` / `hint` (the tier names live in the config; this file never hard-codes numbers) |
+| Positive example | our own, one |
+| Counter-example | our own, one |
+| Exemption | exceptions to this rule beyond the defaults |
 
-严重度如何映射到必须改/建议改/提示：见 `config.yaml` → `severity`。
-
----
-
-## 3. 默认豁免（所有规则）
-
-不检查：
-
-- 围栏代码与行内代码
-- 引号内引文
-- 文献条目与文内编号引用跨度
-- 公式
-- 纯数字单元格
-- 术语锁定表中的规范形与已列别名
-- 数字 + 单位（单位格式仍受 `ZH-PUN01` / 数字体例约束，但批准词典覆盖率不计入这些词）
+How severity maps to must-fix, should-fix, and hint: see `config.yaml` → `severity`.
 
 ---
 
-## 4. 英文规则（EN）
+## 3. Default exemptions (all rules)
 
-适用稿件 Methods（高）、Introduction/Discussion 仅可读性子集（低）。邮件可复用 Methods 的句长与指代，不强制词表。
+Not checked:
 
-**例句的词汇来源。** 英文例句只用批准词典中的词，加上 `term-lock-default.tsv` 中的领域通用词。另假定课题锁定表含 `logistic regression`、`nomogram`、`AUC`、`calibrate`、`covariate`、`radiomics`。`tools/check_spec_examples.py` 逐条核对正例，失败即改例句，不改词典凑数。
+- Fenced code and inline code
+- Quotations inside quotation marks
+- Reference list entries and in-text citation number spans
+- Equations
+- Purely numeric cells
+- Canonical forms and listed aliases in the term lock tables
+- Number + unit (the unit format is still bound by `ZH-PUN01` / number style, but approved-dictionary coverage does not count these words)
 
-### EN-S01 句长
+---
 
-- **语言 / 场景：** en；Methods 步骤句用 `sentence_words_step_max`，描述句用 `sentence_words_desc_max`。
-- **检测：** 按空白切词，计词数。步骤句启发式：句首动词，或含 `then` / 序号。
-- **严重度：** 超过步骤上限 `must_fix`；超过描述上限 `should_fix`。
+## 4. English rules (EN)
+
+Applies to manuscript Methods (high); for Introduction/Discussion only a readability subset (low). Email may reuse the Methods sentence-length and reference rules, but the word list is not enforced.
+
+**Where the example vocabulary comes from.** English examples use only words from the approved dictionary, plus the domain-general words in `term-lock-default.tsv`. The project lock table is also assumed to contain `logistic regression`, `nomogram`, `AUC`, `calibrate`, `covariate`, and `radiomics`. `tools/check_spec_examples.py` checks every positive example; on failure, change the example, never pad the dictionary to make it pass.
+
+### EN-S01 Sentence length
+
+- **语言 / 场景：** en; Methods step sentences use `sentence_words_step_max`, description sentences use `sentence_words_desc_max`.
+- **检测：** split on whitespace and count words. Step-sentence heuristic: the sentence starts with a verb, or it contains `then` / an ordinal.
+- **严重度：** over the step limit `must_fix`; over the description limit `should_fix`.
 - **正例：** `We drew a region on the largest slice.`
 - **反例：** `We then carefully and subsequently performed the drawing of a region of interest on the slice that was considered to be the largest after a visual comparison of adjacent slices.`
-- **豁免：** 纳入/排除标准的分号列表可按配置改用描述上限。
+- **豁免：** a semicolon list of inclusion/exclusion criteria may use the description limit instead, per the config.
 
-### EN-V01 语态
+### EN-V01 Voice
 
-- **语言 / 场景：** en。默认主动；施动者不重要或不可知时保留被动。
-- **检测：** 结构：`be` + 过去分词。Methods 被动比上限按档案的 `methods_voice` 取键：`ste_active` 用 `passive_ratio_methods_max_ste_active`，`conventional_passive` 用 `passive_ratio_methods_max_conventional_passive`（映射在 `passive_ratio_key_by_voice`）。其他档案用 `passive_ratio_other_max`。
-- **严重度：** 有明确施动者仍用被动 → `should_fix`。
+- **语言 / 场景：** en. Active by default; keep the passive when the agent is unimportant or unknown.
+- **检测：** structure: `be` + past participle. The Methods passive ratio takes its key from the profile's `methods_voice`: `ste_active` uses `passive_ratio_methods_max_ste_active`, `conventional_passive` uses `passive_ratio_methods_max_conventional_passive` (the mapping is in `passive_ratio_key_by_voice`). Other profiles use `passive_ratio_other_max`.
+- **严重度：** the passive is still used although the agent is explicit → `should_fix`.
 - **正例：** `Two readers drew the region.` / `Patients were randomized.`
-- **反例：** `The region was drawn by two readers.`（施动者已知且重要）
-- **豁免：** 配置 `methods_voice: conventional_passive` 时，Methods 被动不因本条必改。该开关用于对齐 05 现行体例，与本条默认不同，冲突见 §8。
+- **反例：** `The region was drawn by two readers.` (the agent is known and important)
+- **豁免：** when the config sets `methods_voice: conventional_passive`, a Methods passive is not a mandatory fix under this rule. That switch aligns the spec with the current 05 style and differs from this rule's default; see §8 for the conflict.
 
-### EN-L01 一词一词性、一词一义
+### EN-L01 One word, one part of speech; one word, one sense
 
-- **语言 / 场景：** en；`manuscript-methods-en` 对批准词典做覆盖检查。`manuscript-id-en` 默认关闭覆盖，只做概念别名检查。
-- **检测：** 词表；一词多 POS 以词典行的 `pos` 为准，同形不同类须分行。未登录词且不在术语锁定、数字、专名中 → 命中。
-- **严重度：** 未登录词 `should_fix`；同一概念两个未锁定写法 `must_fix`。
-- **正例：** 全文只用 `use`，不用 `utilize`。
-- **反例：** 上一段 `use the tool`，下一段 `utilize the tool`。
-- **豁免：** 术语锁定；软件界面字符串。
+- **语言 / 场景：** en; `manuscript-methods-en` runs the coverage check against the approved dictionary. `manuscript-id-en` has coverage off by default and only checks concept aliases.
+- **检测：** word list; for a word with several parts of speech the dictionary row's `pos` is authoritative, and the same form in different classes must be on separate rows. A word that is not registered and is not in a term lock, a number, or a proper noun → hit.
+- **严重度：** unregistered word `should_fix`; one concept written two unlocked ways `must_fix`.
+- **正例：** the whole text uses only `use`, never `utilize`.
+- **反例：** `use the tool` in the previous paragraph, `utilize the tool` in the next.
+- **豁免：** term locks; software interface strings.
 
-### EN-VB01 动词：少短语动词、少多义、少名词化
+### EN-VB01 Verbs: few phrasal verbs, few polysemes, few nominalizations
 
-- **语言 / 场景：** en。
-- **检测：** 短语动词表计数 / 千词；名词化表正则；`perform/conduct/make/take + a/an + 名词`。改写目标动词（如 `analyze`、`evaluate`、`extract`）已在批准词典。名词 `analysis` 可用，但不得接 `perform`、`conduct`、`carry out`。
-- **严重度：** 名词化 `must_fix`；短语动词超阈 `should_fix`。
+- **语言 / 场景：** en.
+- **检测：** count of the phrasal verb list / per 1000 words; nominalization regular expressions; `perform/conduct/make/take + a/an + noun`. The target verbs for the rewrite (such as `analyze`, `evaluate`, `extract`) are already in the approved dictionary. The noun `analysis` is allowed, but it must not take `perform`, `conduct`, or `carry out`.
+- **严重度：** nominalization `must_fix`; phrasal verbs over the threshold `should_fix`.
 - **正例：** `We extracted features.`
 - **反例：** `We performed an extraction of features.` / `We carried out the analysis.`
-- **豁免：** 固定方法名（若已锁定）。
+- **豁免：** fixed method names (if they are already locked).
 
-### EN-R01 指代
+### EN-R01 Reference
 
-- **语言 / 场景：** en。
-- **检测：** `It/This/These` 独立作主语。需要前一句有唯一名词先行语。
-- **严重度：** `must_fix`。
+- **语言 / 场景：** en.
+- **检测：** `It/This/These` standing alone as the subject. The preceding sentence must contain a unique noun antecedent.
+- **严重度：** `must_fix`.
 - **正例：** `The nomogram had a higher AUC. The nomogram did not calibrate in the test set.`
 - **反例：** `The nomogram had a higher AUC. This was not adequate.`
-- **豁免：** `This study` 在摘要首句若档案允许；默认 Methods 不允许。
+- **豁免：** `This study` in the first sentence of an abstract if the profile allows it; Methods does not allow it by default.
 
-### EN-N01 名词串
+### EN-N01 Noun stacks
 
-- **语言 / 场景：** en。
-- **检测：** 连续名词（不含 of 结构）个数 > `noun_stack_max`。
-- **严重度：** `should_fix`。
+- **语言 / 场景：** en.
+- **检测：** number of consecutive nouns (excluding `of` structures) > `noun_stack_max`.
+- **严重度：** `should_fix`.
 - **正例：** `score of radiomics features`
 - **反例：** `radiomics feature selection model performance score`
-- **豁免：** 已锁定多词术语按一个词计。
+- **豁免：** a locked multi-word term counts as one word.
 
-### EN-T01 时态
+### EN-T01 Tense
 
-- **语言 / 场景：** en。
-- **检测：** Methods/Results 以过去时为主；普遍事实现在时。`tense_mix_same_subsection` 为真时，同一小节同时出现过去时限定动词与现在时限定动词即 `should_fix`。
-- **严重度：** `should_fix`。
+- **语言 / 场景：** en.
+- **检测：** Methods/Results are mainly past tense; general facts take the present tense. When `tense_mix_same_subsection` is true, a past-tense finite verb and a present-tense finite verb in the same subsection is `should_fix`.
+- **严重度：** `should_fix`.
 - **正例：** `We fitted the model. A byte has eight bits.`
-- **反例：** `We fit the model and report that patients are being scanned tomorrow.`（步骤与未发生的事混在一句）
-- **豁免：** `figure_present_tense_ok` 为真时，`Figure N shows` 允许现在时。
+- **反例：** `We fit the model and report that patients are being scanned tomorrow.` (a step and an event that has not happened are in one sentence)
+- **豁免：** when `figure_present_tense_ok` is true, `Figure N shows` may take the present tense.
 
-### EN-C01 从句与 which
+### EN-C01 Clauses and which
 
-- **语言 / 场景：** en。
-- **检测：** 从句数 > `subordinate_clauses_max`；非限制性 `which` 计数。
-- **严重度：** 多从句 `must_fix`；补充性 which `should_fix`。
+- **语言 / 场景：** en.
+- **检测：** clause count > `subordinate_clauses_max`; count of non-restrictive `which`.
+- **严重度：** several clauses `must_fix`; a supplementary which `should_fix`.
 - **正例：** `We used logistic regression. Age was a covariate.`
 - **反例：** `We used logistic regression, which was selected after a comparison that included age, which was coded as a continuous variable.`
-- **豁免：** 限制性 that 从句一条以内。
+- **豁免：** at most one restrictive that-clause.
 
 ---
 
-## 5. 中文规则（ZH）
+## 5. Chinese rules (ZH)
 
-中文无词形变化，风险在歧义与冗长。
+Chinese has no inflection, so the risk lies in ambiguity and verbosity.
 
-### ZH-S01 句长与逗号子句
+### ZH-S01 Sentence length and comma clauses
 
-- **检测：** 句号/问号/叹号切句；汉字数 > `sentence_chars_max`（`review-comment-zh` 用 `sentence_chars_comment_max`，由档案的 `sentence_chars_key` 指定）；逗号切分的子句数 > `comma_clauses_max`。
-- **严重度：** `must_fix`。
+- **检测：** split on the full stop / question mark / exclamation mark; Chinese character count > `sentence_chars_max` (`review-comment-zh` uses `sentence_chars_comment_max`, named by the profile's `sentence_chars_key`); comma-separated clause count > `comma_clauses_max`.
+- **严重度：** `must_fix`.
 - **正例：** `在 Methods 第二段写明连续入组。`
 - **反例：** `在仔细阅读全文并对照结果页之后，建议作者在方法、结果与讨论三处同时补充连续入组、排除标准与流程图，从而使读者能够理解队列是如何形成的。`
-- **豁免：** 引用整句；批注修改建议行中引号内的补写文本（按引文跳过）。
+- **豁免：** a whole quoted sentence; the added text inside quotation marks in a suggested-revision line of a comment (skipped as a quotation).
 
-### ZH-SUB01 主语完整
+### ZH-SUB01 Complete subjects
 
-- **检测：** 连续无主语句段（逗号或句号后无名词/代词主语）长度 > `dropped_subject_run_max`。
-- **严重度：** `must_fix`。
+- **检测：** length of a run of subjectless clauses (no noun or pronoun subject after a comma or a full stop) > `dropped_subject_run_max`.
+- **严重度：** `must_fix`.
 - **正例：** `作者未报告扫描参数。作者也未报告重建核。`
 - **反例：** `未报告扫描参数，未写重建核，未给 b 值，未说明方向数。`
-- **豁免：** 祈使句批注的修改建议行（见 CM-01）允许无主语句。
+- **豁免：** the suggested-revision line of an imperative comment (see CM-01) may contain subjectless clauses.
 
-### ZH-R01 指代
+### ZH-R01 Reference
 
-- **检测：** `该/其/此/这` + 名词或单独 `其`。前一句必须能唯一对齐对象。
-- **严重度：** `must_fix`。
+- **检测：** `该/其/此/这` + noun, or `其` alone. The preceding sentence must align to a unique referent.
+- **严重度：** `must_fix`.
 - **正例：** `列线图的 AUC 为 0.84。列线图在测试集未校准。`
 - **反例：** `列线图和临床模型都报告了 AUC。其并未校准。`
-- **豁免：** `该研究` 作为标题后首句，若对象唯一。
+- **豁免：** `该研究` as the first sentence after a heading, if the referent is unique.
 
-### ZH-NOM01 名词化
+### ZH-NOM01 Nominalization
 
-- **检测：** 词表 `进行/开展/实施/做出 + 动词性名词`。
-- **严重度：** `must_fix`。
+- **检测：** word list `进行/开展/实施/做出 + verbal noun`.
+- **严重度：** `must_fix`.
 - **正例：** `提取特征。`
 - **反例：** `进行特征提取。`
-- **豁免：** 法规或指南固定搭配（须写入术语锁定）。
+- **豁免：** a fixed regulatory or guideline collocation (it must be written into a term lock).
 
-### ZH-DE01 长定语
+### ZH-DE01 Long modifiers
 
-- **检测：** 同一名词短语内 `的` 连续嵌套层数 > `de_nest_max`。
-- **严重度：** `should_fix`。
+- **检测：** number of consecutive nested `的` layers inside one noun phrase > `de_nest_max`.
+- **严重度：** `should_fix`.
 - **正例：** `测试集上的 AUC。该 AUC 来自联合模型。`
 - **反例：** `来自联合模型的测试集上的未经校准的预测概率的均值的差异。`
-- **豁免：** 机构正式名称。
+- **豁免：** a formal institution name.
 
-### ZH-BEI01 被动
+### ZH-BEI01 Passive
 
-- **检测：** `被` 字句。有明确施动者且施动者重要 → 改主动。
-- **严重度：** `should_fix`。
+- **检测：** `被` sentences. When the agent is explicit and important → rewrite to the active.
+- **严重度：** `should_fix`.
 - **正例：** `两名医师勾画病灶。` / `患者被随机分组。`
 - **反例：** `病灶被两名医师进行了勾画。`
-- **豁免：** 施动者未知。
+- **豁免：** the agent is unknown.
 
-### ZH-Q01 量化
+### ZH-Q01 Quantification
 
-- **检测：** 模糊词表（较大、明显、一定程度 等）。
-- **严重度：** `must_fix`。
+- **检测：** hedge list (较大、明显、一定程度 and others).
+- **严重度：** `must_fix`.
 - **正例：** `测试集 AUC 比临床模型高 0.07。`
 - **反例：** `测试集表现有较大提升。`
-- **豁免：** 词表 `exempt_if` 列。
+- **豁免：** the `exempt_if` column of the list.
 
-### ZH-ID01 书面套话与四字格
+### ZH-ID01 Formulaic phrases and four-character idioms
 
-- **检测：** 成语/套话表密度 / 千字。
-- **严重度：** 超阈 `should_fix`。
+- **检测：** density of the idiom and formulaic-phrase list / per 1000 characters.
+- **严重度：** over the threshold `should_fix`.
 - **正例：** `这项研究是单中心回顾。`
 - **反例：** `本研究应运而生，具有至关重要的临床意义。`
-- **豁免：** 患者原文引语。
+- **豁免：** verbatim quotes from patients.
 
-### ZH-TERM01 术语对照
+### ZH-TERM01 Term mapping
 
-- **检测：** 课题术语表。首次：全称 + 缩写；此后只用缩写。中英混用别名计数 > 1 → 不一致。
-- **严重度：** `must_fix`。
-- **正例：** `intravoxel incoherent motion (IVIM)` 首次，其后 `IVIM`。
-- **反例：** 同段交替 `IVIM` / `体素内不相干运动` / `IVIM 成像`。
-- **豁免：** 题名可保留全称。
+- **检测：** project term list. First use: full form + abbreviation; after that only the abbreviation. More than 1 mixed Chinese/English alias → inconsistent.
+- **严重度：** `must_fix`.
+- **正例：** `intravoxel incoherent motion (IVIM)` first, then `IVIM`.
+- **反例：** `IVIM` / `体素内不相干运动` / `IVIM 成像` alternating in the same paragraph.
+- **豁免：** the title may keep the full form.
 
-### ZH-PUN01 标点与数字单位
+### ZH-PUN01 Punctuation and number units
 
-- **检测：** 中文语境出现 ASCII `,` `.` `:` 作句读；数字与单位之间空格策略与全文不一致。
-- **严重度：** `should_fix`。
+- **检测：** ASCII `,` `.` `:` used as sentence punctuation in Chinese context; the space policy between a number and a unit is inconsistent across the text.
+- **严重度：** `should_fix`.
 - **正例：** `间隔 2 mm。`
 - **反例：** `间隔2mm,然后重建.`
-- **豁免：** 英文专名、DOI、代码。
+- **豁免：** English proper nouns, DOI, code.
 
 ---
 
-## 6. 去 AI 规则（四层）
+## 6. De-AI rules (four layers)
 
-不要只做绝对黑名单。多数条目用**频率阈值**。字段固定：替换建议、可豁免场景、触发阈值（次/千词或千字）。词表在 `lexicons/de-ai-*.tsv`。
+Do not build an absolute blacklist only. Most entries use a **frequency threshold**. The fields are fixed: replacement suggestion, exemptible contexts, trigger threshold (hits per 1000 words or per 1000 characters). The word lists are in `lexicons/de-ai-*.tsv`.
 
-### AI-L01 词汇层
+### AI-L01 Vocabulary layer
 
-- **检测：** 词表命中 / 千词（英）或 / 千字（中）。
-- **严重度：** 阈值为 0 的条目 `must_fix`；其余超阈 `should_fix`。
+- **检测：** word-list hits / per 1000 words (English) or / per 1000 characters (Chinese).
+- **严重度：** an entry with a threshold of 0 is `must_fix`; the rest are `should_fix` over the threshold.
 - **正例：** `We used logistic regression.`
 - **反例：** `We leveraged a pivotal framework to delve into the tapestry of the data.`
-- **豁免：** 行内 `exempt_if`。
+- **豁免：** the inline `exempt_if`.
 
-### AI-S01 句式层
+### AI-S01 Sentence-pattern layer
 
-- **检测：** 三段并列；`不是……而是……` / `not X, but Y`；段首空总述；空泛升华结尾。
-- **严重度：** `should_fix`。
+- **检测：** three-part lists; `不是……而是……` / `not X, but Y`; an empty overview at the start of a paragraph; a vague uplifting ending.
+- **严重度：** `should_fix`.
 - **正例：** `测试集未做外部验证。`
 - **反例：** `这不仅是方法问题，而是关乎未来诊疗格局的深刻命题。`
-- **豁免：** 真纳入/排除三条（计数器不记这类规定列表）。
+- **豁免：** three genuine inclusion/exclusion items (the counter does not count such a prescribed list).
 
-### AI-D01 篇章层
+### AI-D01 Discourse layer
 
-- **检测：** 连续段首句式相同超过 `para_openers_same_pattern_run_max`；段落长度变异系数低于 `para_length_cv_min`；以总结句收尾的段落比例过高。
-- **严重度：** `hint`（误报高，先提示）。
-- **正例：** 长短段混排，段首动词变化。
-- **反例：** 每段都以“综上所述，本研究表明……”收尾。
-- **豁免：** Methods 逐步操作可以同构（档案可关此条）。
+- **检测：** the same paragraph-opening pattern for more than `para_openers_same_pattern_run_max` paragraphs in a row; paragraph-length coefficient of variation below `para_length_cv_min`; too high a proportion of paragraphs that end with a summary sentence.
+- **严重度：** `hint` (many false positives, so flag first).
+- **正例：** long and short paragraphs alternate, and the paragraph-opening verbs vary.
+- **反例：** every paragraph ends with "综上所述，本研究表明……".
+- **豁免：** Methods step-by-step operations may be isomorphic (a profile can turn this rule off).
 
-### AI-F01 格式层
+### AI-F01 Format layer
 
-- **检测：** 破折号密度、加粗密度、额外小标题、列表占比。
-- **严重度：** 破折号在 `emdash_must_fix_profiles` 所列档案（默认两个稿件档案）`must_fix`；其余档案和其余子项 `should_fix`。
-- **正例：** 中文批注连续成段，一条一个问题。
-- **反例：** 一条批注拆成五个加粗小标题加项目符号。
-- **豁免：** IMRAD 规定标题；真枚举。
+- **检测：** em dash density, bold density, extra subheadings, list share.
+- **严重度：** in the profiles listed in `emdash_must_fix_profiles` (the two manuscript profiles by default) an em dash is `must_fix`; in other profiles and for the other sub-items it is `should_fix`.
+- **正例：** Chinese comments run as continuous paragraphs, one problem per comment.
+- **反例：** one comment split into five bold subheadings plus bullet points.
+- **豁免：** prescribed IMRAD headings; a genuine enumeration.
 
 ---
 
-## 7. 批注体例（专章）
+## 7. Comment style (dedicated section)
 
-场景 `review-comment-zh`。一条批注只写一个问题。Word 作者字段为执行席展示名（`Aitor` / `Bai` / `Loopnow` / `Aitee` / `Victor` / `Lee`）；`A` 仅表示所有者。本规范不改作者字段。
+Profile `review-comment-zh`. One comment states only one problem. The Word author field is the display name of the executing seat (`Aitor` / `Bai` / `Loopnow` / `Aitee` / `Victor` / `Lee`); `A` only denotes the owner. This spec does not change the author field.
 
-固定五槽，顺序不可换：
+Five fixed slots, and the order cannot change:
 
-1. **位置** — 行号或 `节, 段, 句` / 图 / 表。
-2. **问题** — 错什么，一句。
-3. **依据** — 规则 ID 或数据源（结果页、术语表）。
-4. **修改建议** — 以动作动词开头，可直接粘贴或执行。
-5. **严重度** — `must_fix` / `should_fix` / `hint`。
+1. **Location**: line number, or `section, paragraph, sentence` / figure / table.
+2. **Problem**: what is wrong, one sentence.
+3. **Basis**: the rule ID or the data source (results page, term list).
+4. **Suggested revision**: starts with an action verb and can be pasted or executed directly.
+5. **Severity**: `must_fix` / `should_fix` / `hint`.
 
-### CM-01 批注五槽
+### CM-01 Five comment slots
 
-- **语言 / 场景：** zh；`review-comment-zh`。
-- **检测：** 先按 `source_tag_strip` 剥文首来源标签，再按 `comment_schema.slots` 用句号切槽。槽 1 匹配 `location_patterns`；只命中 `location_coarse_patterns` 为过粗。槽 3 以 `basis_prefix` 开头，且须命中 `basis_source_patterns`（规则 ID 或数据源）。槽 4 首词在 `action_verbs` 内，且不含 `vague_phrases`。槽 5 为三档严重度之一。槽 2：句号数大于 `multi_problem.max_sentences`，或命中 `conjunction_re`，判一条多问。
-- **严重度：** 缺槽、顺序错、位置两表都不中、建议不可执行、一条多问 `must_fix`；位置过粗 `should_fix`。
+- **语言 / 场景：** zh; `review-comment-zh`.
+- **检测：** first strip the leading source tag with `source_tag_strip`, then split the slots on the full stop with `comment_schema.slots`. Slot 1 matches `location_patterns`; matching only `location_coarse_patterns` is too coarse. Slot 3 starts with `basis_prefix` and must match `basis_source_patterns` (a rule ID or a data source). The first word of slot 4 is in `action_verbs`, and slot 4 does not contain `vague_phrases`. Slot 5 is one of the three severity tiers. Slot 2: more full stops than `multi_problem.max_sentences`, or a `conjunction_re` hit, counts as one comment asking several questions.
+- **严重度：** a missing slot, wrong order, a location that matches neither table, a revision that cannot be executed, or one comment asking several questions is `must_fix`; too coarse a location is `should_fix`.
 - **正例 / 反例：** 见下。
-- **豁免：** 引号内的补写文本不计句长。Word 作者字段由 `word_author_field` 固定，不属本条检测。来源标签剥掉后不参与切槽。
+- **豁免：** added text inside quotation marks does not count toward sentence length. The Word author field is fixed by `word_author_field` and is not part of this rule's check. After the source tag is stripped, it does not take part in slot splitting.
+
+**Positive example (kept in Chinese: it demonstrates the Chinese comment style):**
 
 **正例：**
 
@@ -309,109 +311,109 @@ Lab-STE 管**怎么写得可检测、可改、不改事实**。它不管统计�
 
 > 方法部分整体不够清晰，建议完善并提升规范性，同时注意语言润色。
 
-禁止：一条批注堆多个互不相关问题；建议不可执行（“酌情修改”“适当补充”）；用去 AI 套话写批注。
+Banned: piling several unrelated problems into one comment; a revision that cannot be executed ("酌情修改", "适当补充"); writing comments in de-AI formulaic phrases.
 
-与 06 审稿信封的关系：信封条目用英文 `Lines n–m: + defect + Please…`。中文五槽用于稿面批注。二者都遵守一句一事。
-
----
-
-## 8. 冲突优先级
-
-程序按此顺序裁决（配置键 `conflict_order`）：
-
-1. **术语锁定、数值、统计量、引文** — 不动。
-2. **事实准确性** — 改写不得改变含义，不得增删否定。
-3. **STE 可读性规则**
-4. **去 AI 规则**
-
-典型冲突：STE 要求重复固定名词，去 AI 要求避免重复。
-**裁决：** 名词重复豁免只对**已登记术语**生效。未登记名词仍鼓励变化，但不得换成未登录的多义词充数。
-
-与 05 去 AI 规范的已知分歧：05 要求 Methods 保持被动。本规范默认 `EN-V01` 主动优先。稿件若走 Ying Li 体例，把该档案 `methods_voice` 设为 `conventional_passive`，被动比例阈值会自动换键。不要改数字去“打平”两条规则。
+Relation to the 06 review envelope: envelope entries use English `Lines n–m: + defect + Please…`. The Chinese five slots are for comments on the manuscript. Both obey one sentence, one thing.
 
 ---
 
-## 9. 场景档案（Profile）
+## 8. Conflict priority
 
-同一规则集，强度按档案变。阈值只在 `config.yaml`。
+The program decides in this order (config key `conflict_order`):
 
-| 档案 | 语言 | STE | 去 AI | 备注 |
+1. **Term locks, numerics, statistics, quotations**: do not touch.
+2. **Factual accuracy**: a rewrite must not change the meaning and must not add or delete a negation.
+3. **STE readability rules**
+4. **De-AI rules**
+
+A typical conflict: STE requires a fixed noun to be repeated, while de-AI requires repetition to be avoided.
+**Ruling:** the noun-repetition exemption applies only to **registered terms**. Unregistered nouns may still vary, but do not pad the text with unregistered polysemes.
+
+Known divergence from the 05 de-AI spec: 05 requires Methods to stay passive. This spec makes `EN-V01` active by default. If a manuscript follows the Ying Li style, set that profile's `methods_voice` to `conventional_passive` and the passive-ratio threshold switches key automatically. Do not change numbers to "even out" the two rules.
+
+---
+
+## 9. Profiles
+
+One rule set; the strength changes with the profile. Thresholds live only in `config.yaml`.
+
+| Profile | Language | STE | De-AI | Notes |
 |---|---|---|---|---|
-| `llm-reply-zh` | 中文 | 中 | 高 | 格式层和套话 |
-| `review-comment-zh` | 中文 | 高 | 中 | 五槽批注 |
-| `manuscript-methods-en` | 英文 | 高 | 低 | 步骤句最严 |
-| `manuscript-id-en` | 英文 | 低（可读性子集） | 高 | 不强制批准词表 |
+| `llm-reply-zh` | Chinese | mid | high | Format layer and formulaic phrases |
+| `review-comment-zh` | Chinese | high | mid | Five-slot comments |
+| `manuscript-methods-en` | English | high | low | Step sentences are strictest |
+| `manuscript-id-en` | English | low (readability subset) | high | Does not force the approved word list |
 
-本版实施顺序：先 Methods 与中文批注，再扩展另外两个。
+Implementation order for this version: Methods and Chinese comments first, then extend to the other two.
 
 ---
 
-## 10. 批准词典（英文，948 词元）
+## 10. Approved dictionary (English, 948 lemmas)
 
-- 路径：`approved-en.tsv`（`lemma / pos / sense / note`）。
-- 词元列表：`approved-en.lemmas.txt`。
-- **收：** 功能词、普通操作动词、普通形容词/副词、文书与度量名词、数词、通用单位。
-- **不收：** 专业英语（病名、解剖、序列名、具名指标、设备、软件、指南）。
-- **文件规范：** UTF-8、LF 换行；每行 4 列；同一 `lemma + pos` 只许一行；`sense` 只写一个意思，用法提醒写进 `note`。
-- **词元数与条目数分开记：** 948 词元，1089 条目（多词性分行）。
-- **一词一行 POS。** 需要两种词性则两行，各锁一个意思。
-- **覆盖率：** 仅 `manuscript-methods-en` 默认计算。其他档案可关。
-- 未登录词的处理：改为登录词，或登记进术语锁定，禁止用专业近义堆砌充覆盖率。
+- Path: `approved-en.tsv` (`lemma / pos / sense / note`).
+- Lemma list: `approved-en.lemmas.txt`.
+- **Included:** function words, general operation verbs, general adjectives/adverbs, document and measurement nouns, numerals, general units.
+- **Not included:** specialty English (disease names, anatomy, sequence names, named metrics, devices, software, guidelines).
+- **File rules:** UTF-8, LF line endings; 4 columns per row; one row per `lemma + pos`; `sense` states one meaning only, and usage reminders go into `note`.
+- **Lemma count and entry count are recorded separately:** 948 lemmas, 1089 entries (separate rows for multiple parts of speech).
+- **One row per part of speech.** Two parts of speech need two rows, each locking one meaning.
+- **Coverage:** computed by default only for `manuscript-methods-en`. Other profiles can turn it off.
+- Handling an unregistered word: change it to a registered word, or register it in a term lock; padding coverage with specialty synonyms is banned.
 
-### 词汇三层
+### Three vocabulary layers
 
-| 层 | 文件 | 收什么 | 谁维护 |
+| Layer | File | What it takes | Who maintains it |
 |---|---|---|---|
-| 批准词典 | `approved-en.tsv` | 功能词、通用操作词、评审词 | 实验室，变更记 CHANGELOG |
-| 默认锁定模板 | `term-lock-default.tsv` | 领域通用名词；通用描述统计（mean、median） | 实验室 |
-| 课题锁定表 | 课题 `term_lock` | 病名、序列、具名指标（AUC、HR、OR）、软件、设备 | 各课题 |
+| Approved dictionary | `approved-en.tsv` | function words, general operation words, review words | the lab; changes are recorded in CHANGELOG |
+| Default lock template | `term-lock-default.tsv` | domain-general nouns; general descriptive statistics (mean, median) | the lab |
+| Project lock table | project `term_lock` | disease names, sequences, named metrics (AUC, HR, OR), software, devices | each project |
 
-**增词准入。** 只问一件事：这个词是否是任何领域都会用的操作词或评审词。是，进批准词典；否，进某一层锁定表。批准词典增词必须在 CHANGELOG 里写一句来源场景。
+**Admission of a new word.** Ask only one thing: is this word an operation word or a review word that every domain would use? If yes, it goes into the approved dictionary; if no, it goes into one layer of the lock tables. Adding a word to the approved dictionary must record the source context in one sentence in the CHANGELOG.
 
-词典不是 ASD-STE100 词表副本，也不从实验室稿件频率表直接倒专业词。实验室稿件只用来确认行文需要哪些**通用**操作（如 `report`、`compare`、`add`）。
+The dictionary is not a copy of the ASD-STE100 word list, and it does not take specialty words straight out of a lab manuscript frequency table. Lab manuscripts are used only to confirm which **general** operations the writing needs (such as `report`, `compare`, `add`).
 
 ---
 
-## 11. 验证指标
+## 11. Verification metrics
 
-没有指标就不能改阈值。每次抽检至少报告：
+Without metrics, thresholds cannot be changed. Every sampling check reports at least:
 
-| 指标 | 算法要点 |
+| Metric | Key points of the algorithm |
 |---|---|
-| 平均句长 | 词或字，按语言 |
-| 超长句比例 | 相对对应上限 |
-| 术语一致率 | 1 −（同概念写法数−1）/ 出现次数 |
-| 被动句比例 | be+V-ed 或“被”字句 / 句数 |
-| 名词化命中数 | 词表 |
-| 去 AI 命中 / 千词或千字 | 分层：词汇/句式/篇章/格式 |
-| 语义保持 | 改写前后数字、锁定术语、否定词集合不变 |
-| 词典覆盖率 | （批准词典 + 默认锁定 + 课题锁定命中词）/ 总词数，只在 `manuscript-methods-en` 计算 |
-| 例句自检 | 规范正例全部通过词典与锁定表（`tools/check_spec_examples.py`） |
-| 误报率 | 人工抽样；反向改配置，不改事实 |
+| Mean sentence length | words or characters, by language |
+| Share of over-long sentences | relative to the matching limit |
+| Term consistency rate | 1 − (number of ways one concept is written − 1) / number of occurrences |
+| Passive share | be+V-ed or `被` sentences / sentence count |
+| Nominalization hits | word list |
+| De-AI hits / per 1000 words or characters | by layer: vocabulary/sentence pattern/discourse/format |
+| Semantic preservation | the set of numbers, locked terms, and negations is unchanged before and after the rewrite |
+| Dictionary coverage | (approved dictionary + default lock + project lock hits) / total words, computed only for `manuscript-methods-en` |
+| Example self-check | every positive example in the spec passes the dictionary and the lock tables (`tools/check_spec_examples.py`) |
+| False-positive rate | manual sampling; change the config back, not the facts |
 
-语义保持失败视为冲突层 1–2 失败，不得用 STE 或去 AI 分数开脱。
+A semantic-preservation failure counts as a failure of conflict layers 1–2 and may not be excused by an STE or de-AI score.
 
 ---
 
-## 12. 与现有技能包的对齐
+## 12. Alignment with the existing skill package
 
-| 包 | 关系 |
+| Package | Relation |
 |---|---|
-| 旧 personal 去 AI 档案（已退役，不在本仓） | 去 AI 词与禁 em-dash 的入口。本规范把阈值外置，便于对版本。 |
-| 旧 stop-slop 档案（已退役） | 通用 hygiene；医学覆盖条款仍优先于其博客规则。 |
-| 旧 ai-writing-detector 档案（已退役） | 只在用户要检测报告时用。本规范的 AI-* 规则是可配置检查，不是检测器分数。 |
-| 旧 forbidden-phrases 档案（已退役） | 实验室硬禁词。阈值为 0 的去 AI 条目应与之同向，冲突时硬禁词优先。 |
-| 旧 06 批注作者档案（已退役，不在本仓） | 批注作者 A、来源前缀、一行一条。CM-01 补中文五槽，不取代信封。 |
+| legacy personal de-AI profile (retired, not in this repo) | the entry point for de-AI words and the em dash ban. This spec externalizes the thresholds so versions can be compared. |
+| legacy stop-slop profile (retired) | general hygiene; the medical coverage clauses still take precedence over its blog rules. |
+| legacy ai-writing-detector profile (retired) | used only when the user asks for a detection report. The AI-* rules in this spec are configurable checks, not a detector score. |
+| legacy forbidden-phrases profile (retired) | hard-banned lab words. De-AI entries with a threshold of 0 should point the same way; on conflict the hard-banned words win. |
+| legacy 06 comment-author profile (retired, not in this repo) | comment author A, source prefix, one line per item. CM-01 adds the Chinese five slots and does not replace the envelope. |
 
-版本号与 `config.yaml` 的 `version` 同步。变更记 `CHANGELOG.md`。
+The version number is synchronized with `version` in `config.yaml`. Changes are recorded in `CHANGELOG.md`.
 
 ---
 
-## 13. 实施建议（规范附属，非规则）
+## 13. Implementation advice (spec appendix, not rules)
 
-1. 先接两个档案的检查器：英文 Methods、中文批注。
-2. 阈值和词表只改配置与 TSV，不改规则 ID。
-3. 例句继续用本实验室场景自撰，避免版权与领域脱节。
-4. 专业词增长只加术语锁定，不加批准词典。
-5. 误报先降严重度或加豁免，再删规则。
-6. 改 TSV 后先跑 `tools/check_spec_examples.py`，再改版本号。
+1. Wire in the checkers for two profiles first: English Methods and Chinese comments.
+2. Change thresholds and word lists only in the config and the TSV files, never the rule IDs.
+3. Keep writing the examples for this lab's own contexts, to avoid copyright problems and detachment from the domain.
+4. Grow specialty words only in the term locks, never in the approved dictionary.
+5. For false positives, lower the severity or add an exemption first, and delete a rule only afterwards.
+6. After changing a TSV, run `tools/check_spec_examples.py` first, then change the version number.

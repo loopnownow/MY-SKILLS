@@ -10,8 +10,8 @@
 
 ## Load order
 
-1. `advanced/response.md` Part A -- letter voice / templates (standing opener: Thank you for your comments|suggestions|inquiry; §2 per-point thank-you openers (谢词))
-2. `advanced/response.md` Part B -- pointer to the resolution protocol in `07_response/base/revise/references/resolution-protocol.md` (disclaimer/未做-class → 批注 only + 建议修改后内容; see `07_response/qc/disclaimer-comment-only.md`)
+1. `advanced/response.md` Part A -- letter voice / templates (standing opener: Thank you for your comments|suggestions|inquiry; §2 per-point thank-you openers (thank-you wording))
+2. `advanced/response.md` Part B -- pointer to the resolution protocol in `07_response/base/revise/references/resolution-protocol.md` (disclaimer/未做-class → comments only + suggested replacement text; see `07_response/qc/disclaimer-comment-only.md`)
 3. Sibling handoffs via `handoff.md`
 
 ## Cooperation
