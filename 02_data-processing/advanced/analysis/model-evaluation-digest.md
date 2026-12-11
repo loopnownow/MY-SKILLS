@@ -3,7 +3,7 @@
 Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}\harvest-park\by-fine-id\`. Cap stays `base/model-evaluation` (covers former `model-validation`). Lab detail SSOT: `pipeline.md` (+ writer deltas in `methods.md`); generic evaluation knowledge in `02_data-processing/base/model-evaluation/references/`.
 
 ## elements
-- **Metric family:** AUC (+ paired DeLong **p**), calibration (curve / slope), NRI/IDI, DCA when decision-support is claimed.
+- **Metric family:** AUC (+ paired DeLong **p**), calibration (curve / slope), then one **clinical-utility tier** whose three members are peers: **DCA / NRI / IDI** (owner-stated). DCA is the standing member when decision support is claimed; **NRI and IDI are optional** — opt-in through `DO_NRI` (default False) — and once run, both the development and the validation set report them.
 - **Output set:** `ROC summary — train & test` (side-by-side + between-model p), reclassification table, DCA curves; mediation panel only when claimed (DAG + mediation results).
 - **Leakage gates (former model-validation):** patient-level split locked; feature selection / tuning on train only; refuse slice-level “external”; no test peeking before metrics.
 
