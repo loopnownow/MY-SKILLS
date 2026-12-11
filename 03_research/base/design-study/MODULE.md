@@ -38,13 +38,26 @@ Minimum: clinical question, modality, cohort sketch (n patients, centers, label 
 2. **Feasibility triage** → verdict: `Feasible as designed` / `Feasible with changes` / `Feasibility study only` / `Not yet — collect X first`. Detail: [references/feasibility-triage.md](references/feasibility-triage.md).
 3. **Define question and estimand** — question → population → primary endpoint → comparator → clinical-use scenario. Detail: [references/endpoints-and-estimands.md](references/endpoints-and-estimands.md); design contract / feasibility order: [references/study-design.md](references/study-design.md).
 4. **Pick the blueprint** — minimum-viable vs stronger, with cost; then fidelity check (one design name in four places, case-control's three parts, reporting guideline, sampling window, selection bias, ethics coverage). Skeletons: [references/study-blueprints.md](references/study-blueprints.md); house tiering: `03_research/advanced/design/study-blueprints.md`; fidelity detail: [references/design-fidelity.md](references/design-fidelity.md).
-5. **Design validation** — patient-level split, internal scheme, external/temporal/geographic/multi-center plan; define honestly what "external" means. Detail: [references/validation-strategy.md](references/validation-strategy.md).
+5. **Design validation** — patient-level split, internal scheme, external/temporal/geographic/multi-center plan; define honestly what "external" means. Detail: [references/validation-strategy.md](references/validation-strategy.md). When the claim reaches clinical utility, continue with § Clinical utility & translation.
 6. **Name the binding constraint** and hand n/EPV to `calc-sample-size`.
 7. **Write results** to `ref/design-study.md` (template: [references/design-study-result.md](references/design-study-result.md)) — never leave the blueprint only in chat.
 8. **Write the pre-stats lock** to `ref/design-lock.md` (template: [references/design-lock.md](references/design-lock.md)): keywords, gap pointing at `ref/refer`, testable hypothesis, three citation classes (gold standard / last-5-year work / latest guideline with body+year), **subject** inclusion-exclusion, statistical path. Mark unknowns; never invent n, ethics IDs, citations or results. **Formal statistics start only after the owner accepts this file (`done` is not `accepted`).** The template also has optional sections 7–8 (falsification; contribution comparison). Fill them when useful. They are **not** part of lock acceptance until the owner so decides.
 9. **Before `lit-search`**, fill the Pre-search literature plan in the same lock file (search question, literature inclusion/exclusion, evidence grade plan). That block is required before search and is **not** part of the six-section stats-lock acceptance. Literature I/E ≠ subject I/E.
 10. **After `lit-fulltext`**, you may return here to refresh the blueprint or lock. If the question or literature scope must change, stop and ask the owner; update only after a nod. Do not silently reframe during search.
-11. **Program-level plans** (12–24-month AI/radiogenomics route) follow the house roadmap in `03_research/advanced/design/ai-radiogenomics-12-24-roadmap.md`; do not copy a generic roadmap into base.
+11. **Program-level plans** (12–24-month AI/radiogenomics route): the dated roadmap snapshot lives outside the skill; open `03_research/advanced/design/ai-radiogenomics-12-24-roadmap.md` for the pointer and `as_of`. Do not copy a generic roadmap into base.
+
+## Clinical utility & translation (absorbed `clinical-translation`, 2026-12-11)
+
+Enter only when the claim moves from "the model discriminates" to "the model helps in practice". Plan only; statistics stay in `02_data-processing`. Six nodes, detail in [references/clinical-translation/](references/clinical-translation/):
+
+1. **Use scenario** — pathway position, decision-maker, output type, error costs → `use-scenario.md`.
+2. **Threshold-to-action map** — every operating point implies an action and a cost → `threshold-to-action.md`.
+3. **Reader study** (only when clinician impact is claimed) — MRMC, washout, randomised order, radiologist-alone vs radiologist+AI, reader experience reported → `reader-study.md`.
+4. **Regulatory / deployment framing** — intended use, locked vs adaptive, oversight, change control and revalidation, monitoring → `regulatory-and-deployment-readiness.md`.
+5. **Prospective / real-world plan** — design, PACS/RIS workflow position, drift monitoring, failure handling → `prospective-deployment.md`.
+6. **Claim ladder** — which evidence level licenses which sentence; mark the rung the current evidence honestly reaches.
+
+Pacing rule: a clinician-impact claim without node 3, or a deployment claim without node 5, fails design review regardless of discrimination.
 
 ## Constraints (never)
 
@@ -56,15 +69,20 @@ Minimum: clinical question, modality, cohort sketch (n patients, centers, label 
 - Never claim "first" or "fills a gap" solely because a search returned no exact match.
 - Never treat a modality difference or a classifier swap as sufficient evidence of scientific novelty.
 - If the honest answer is "not yet — do X first", say that instead of a design.
+- Never let a retrospective AUC masquerade as clinical readiness.
+- Never claim deployment readiness without prospective / real-world evidence.
+- Never compute MRMC, net-benefit or DCA statistics in this pack; hand them to `02_data-processing`.
+- Never invent a planned reader count, case count, or workflow metric.
+- Never give individual-patient clinical or diagnostic advice.
 
 ## Output contract
 
-1. Feasibility verdict + one-line reason. 2. Data read with the binding constraint surfaced. 3. Blueprint (question, population, endpoint/estimand, comparator, clinical-use scenario, design type). 4. Method options (minimum-viable vs stronger, trade-off, reporting guideline). 5. Validation plan with the honest "external" definition. 6. Roadmap when relevant. 7. Next actions in priority order. 8. `ref/design-study.md` written. 9. `ref/design-lock.md` with six sections complete or explicitly unknown, owner acceptance recorded.
+1. Feasibility verdict + one-line reason. 2. Data read with the binding constraint surfaced. 3. Blueprint (question, population, endpoint/estimand, comparator, clinical-use scenario, design type). 4. Method options (minimum-viable vs stronger, trade-off, reporting guideline). 5. Validation plan with the honest "external" definition. 6. Roadmap when relevant. 7. Next actions in priority order. 8. `ref/design-study.md` written. 9. `ref/design-lock.md` with six sections complete or explicitly unknown, owner acceptance recorded. 10. **`Claim ladder`** when translation is claimed — use scenario, threshold-to-action, reader-study design, deployment readiness, prospective plan, and the rung the evidence honestly reaches.
 
 ## Handoffs
 
 - Pre-stats lock → `stats-analysis` starts only after owner acceptance.
 - Sample size / EPV / Riley → `calc-sample-size`.
-- Deep-learning architecture → `03_research/advanced/`; clinical translation / reader study → `03_research/base/clinical-translation/`.
+- Deep-learning architecture → `03_research/advanced/`; clinical utility / reader study / prospective plan → § Clinical utility & translation in this file (absorbed fine id).
 - Ethics feasibility → `write-paper` radiology-ethics (placeholders only); reporting checklist → `05_manuscript/qc/check-reporting/`.
 - English peer review → `peer-review`. This skill plans research; it gives no clinical or diagnostic recommendations.

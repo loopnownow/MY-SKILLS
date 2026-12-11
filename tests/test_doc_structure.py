@@ -45,7 +45,10 @@ class ModuleHeaderTests(unittest.TestCase):
         # A stub removed 2026-10-17; body lives in B
         self.assertFalse((ROOT / "03_research" / "fill-protocol" / "SKILL.md").is_file())
         self.assertTrue((ROOT / "03_research" / "advanced" / "fill-protocol" / "README.md").is_file())
-        self.assertTrue((ROOT / "03_research" / "base" / "clinical-translation").is_dir())
+        self.assertFalse((ROOT / "03_research" / "base" / "clinical-translation").exists())
+        self.assertTrue(
+            (ROOT / "03_research" / "base" / "design-study" / "references" / "clinical-translation").is_dir()
+        )
         self.assertTrue((ROOT / "00_orchestrator" / "SKILL.md").is_file())
         self.assertTrue((ROOT / "00_orchestrator" / "registry.yaml").is_file())
         for banned in ("markitdown", "tool-environment-setup", "imaging-omics-ml"):

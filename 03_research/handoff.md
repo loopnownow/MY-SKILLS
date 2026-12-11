@@ -7,14 +7,14 @@
 - A keeps advanced route/handoff/authority; advanced pages keep only house method, not generic
   professional knowledge (that lives in a base reference).
 
-## Layout (2026-12-09)
+## Layout (2026-12-09; updated 2026-12-11)
 
 - Top of `03_research/`: `SKILL.md`, `route.md`, `handoff.md`, `base/`, `advanced/`, `qc/`.
-- `base/`: `design-study`, `clinical-translation`, `fill-protocol`, `find-journal`, `lit-fulltext`,
+- `base/`: `design-study`, `fill-protocol`, `find-journal`, `lit-fulltext`,
   `lit-search`, `verify-refs` + `lit-pipeline-router.md` + pack data.
 - `advanced/`: house method and dated snapshots only — evidence/literature, grants/intake,
   radiology design/frontier, journal selection, docs-db, verify-refs protocol, digests.
-  `clinical-translation/` is a base fine id, not an advanced folder.
+  Clinical translation / reader study is no longer a folder or fine id; it is the § Clinical utility section of `base/design-study/MODULE.md` + `references/clinical-translation/` (absorbed 2026-12-11).
 - Former `literature/`, `design/`, `frontier/` single files -> `advanced/`.
 - `fill-protocol/` body stays at `03_research/base/fill-protocol/` (Bai / ownership path stability).
 
@@ -32,4 +32,4 @@ Journal results / submitted lists live under **subproject folders** (`<project>/
 
 ## Fine ids
 
-Do not rename fine IDs. `verify-refs` / `lit-fulltext` use source my-skills under `03_research/base/`; 03 documents post-QC trigger only. `clinical-translation` is a base fine id (promoted 2026-12-09 from the advanced supplement).
+Do not rename fine IDs. `verify-refs` / `lit-fulltext` use source my-skills under `03_research/base/`; 03 documents post-QC trigger only. `clinical-translation` was promoted 2026-12-09 and absorbed back into `design-study` 2026-12-11 (zero use in the interim); do not recreate it as a fine id.

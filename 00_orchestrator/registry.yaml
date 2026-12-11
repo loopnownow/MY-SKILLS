@@ -3,6 +3,7 @@
 # Coarse id = execution seat (02-07). A fine_id carries no coarse field; its bucket is a_domain.
 # Session: ask-each-run multi-select fine IDs under the relevant seat. Empty pick -> notify-then-confirm.
 # Canonical ID Rule: 00_orchestrator/references/id-rules.md. id is the only runtime identifier.
+# Promotion / absorption thresholds and the five touchpoints: id-rules.md §10-13.
 # path labels / directory names must never be used to infer an id.
 # Retired fine ids, retired coarse buckets and the retired 01 seat are listed in tests/retired_ids.py (not a runtime alias table). 激发词 stay at entry only.
 # check-reporting is a non-routable qc body (routable: false) at 05_manuscript/qc/check-reporting/; it is not a session-pick id.
@@ -12,7 +13,7 @@
 
 meta:
   version: '5.10'
-  fine_id_count_canonical: 24
+  fine_id_count_canonical: 23
   coarse_id_count: 5
 
 empty_fine_ids: notify-then-research-confirm
@@ -81,13 +82,6 @@ fine_ids:
   path: 03_research/base/design-study/
   a_domain: 03_research
   status: LIVE
-- id: clinical-translation
-  label: Clinical translation and reader-study design
-  source: my-skills
-  path: 03_research/base/clinical-translation/
-  a_domain: 03_research
-  status: LIVE
-  note: 'Promoted 2026-12-09 from the advanced design supplement (generic translation design). Plan only; MRMC/net-benefit stats stay in 02_data-processing.'
 - id: fill-protocol
   label: IRB form fill
   source: my-skills

@@ -78,7 +78,7 @@ Grants (Voice A reviewing others' proposals / Voice B your own) is an advanced 0
 | Library lookup | **Victor** (`{doc_root}` / `{lib_root}` search and inventory; `03_research/advanced/docs-db.md`) |
 | Portal submit | **Bai** (routed off the 00 main loop) |
 | Clinical extraction (exported text) | `02_data-processing` → `02_data-processing/advanced/extract.md` |
-| Translational / reader study | `03_research` → `03_research/base/clinical-translation/` |
+| Translational / reader study | `03_research` → `03_research/base/design-study/` § Clinical utility & translation |
 | Journal-grade ROC/calibration/DCA figures | `02_data-processing` (`plot-figures`; palettes: `02_data-processing/base/plot-figures/references/lab-palettes.md`) |
 | STROBE / patient-flow / Figure 1 | `02_data-processing` (`draw-flowchart`) |
 

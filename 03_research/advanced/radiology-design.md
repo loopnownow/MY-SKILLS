@@ -47,7 +47,7 @@ Compact contract (details in that file):
 - ROI/mask annotation SOP → `02_data-processing` (live `preprocess-imaging`).
 - Which checklist the design must satisfy → `05_manuscript` (live `05_manuscript/qc/check-reporting/`).
 - Ethics/consent/data-sharing feasibility → `03_research/base/design-study/references/ethics.md`; 伦理期 window → `03_research/advanced/ethics.md`.
-- Clinical-use scenario, reader study, prospective plan → `03_research/base/clinical-translation/MODULE.md`.
+- Clinical-use scenario, reader study, prospective plan → `03_research/base/design-study/MODULE.md` § Clinical utility & translation.
 - Turning this design into **own** funding proposal (Voice B) → `intake.md` § Grant Voice B chapter skeleton + § Grant Voice B (sentence bank). Method upgrades into 立项 → `radiology-frontier`; `intake.md` § Grant Voice B method upgrade.
 - Reviewing **other people's** NSFC/general (Voice A) → `intake.md` § Grant Voice A. Never mix those tics into own text.
 - English journal peer review → `06_review`. Not this module.

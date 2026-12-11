@@ -22,6 +22,22 @@ Specialist roster is `specialist_hint` on each `coarse_ids` row in [`../registry
 
 Per-paper channel seats all six (max).
 
+## Seat by object, not by action
+
+Owner ruling 2026-12-11. A task goes to the seat that owns its **object**; the verb (write / review / reply) never moves it.
+
+| Object | Write | Review | Reply |
+|---|---|---|---|
+| manuscript | 05 | 06 | 07 |
+| grant / protocol (NSFC, 开题, IRB protocol) | 03 (Voice B) | 03 (Voice A) | 03 |
+| data / statistics / figures | 02 | 02 `qc/` | — |
+
+Consequences, so this is not re-litigated:
+
+- Writing your own grant stays in 03. 05 prose authority covers the English IMRAD manuscript only; VOCAB L1/L2 and de-AI are borrowed as a text layer, not as a venue for grant drafts.
+- Reviewing someone else's NSFC stays in 03. 06 criteria are journal / reporting-guideline based; the NSFC axes (科学问题属性, 立项依据 five steps, two innovation columns, three feasibility blocks) are a different checklist and must not be merged into 06.
+- Borrow the mechanism, never the body: 06 supplies blind isolation / per-item comments / severity / annotate-don't-edit; 05 supplies the text layer. 03 keeps the grant-specific axes and sentence banks.
+
 ## Dispatch
 
 - One task → one executor (this line is authoritative). Short tasks Aitor can finish locally: do not hand to local DSH / Cline.

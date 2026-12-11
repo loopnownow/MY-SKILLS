@@ -15,7 +15,7 @@ guideline (→ `05_manuscript/qc/check-reporting/`).
 
 - **MVP:** prospective or consecutive retrospective cohort, credible reference standard, CIs, real prevalence.
 - **Stronger:** multi-reader comparison (radiologist vs AI vs radiologist+AI), external cohort,
-  reader study (→ `03_research/base/clinical-translation/`).
+  reader study (→ `03_research/base/design-study/references/clinical-translation/`).
 
 ## 2. Prediction / prognosis model
 

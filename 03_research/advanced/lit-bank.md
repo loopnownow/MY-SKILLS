@@ -111,7 +111,7 @@ When drafting Introduction / Related Work / Discussion needs **group evidence**,
 
 ## Pointers
 
-- Script catalog + NET gate (26 one-shots, names only): `03_research/advanced/references/lit-bank-method-digest.md` § Script catalog detail (t2922u)
+- Script catalog + NET gate (26 one-shots, names only): `{lib_root}\lit-bank\method-digest.md` § Script catalog detail (t2922u; moved out of the skill 2026-12-11)
 
 - Verify body: `03_research/base/verify-refs/`
 - Advanced verify protocol: `03_research/advanced/verify-refs.md`
