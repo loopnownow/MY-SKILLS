@@ -18,8 +18,8 @@ Thin contract for clean-data `impute/` (nested under `clean-data`): when to impu
 **Prose SSOT — the analysis code lives in `stats-analysis`.** This pack says when to impute, which method, and what to check; `{CODES}` runs it:
 
 ```text
-{code_model_validation}\impute_excel.py   # CLI: backup, per-sheet run, impute_qc
-{code_model_validation}\mi_impute.py      # multiple imputation draw/pool
+{code_clean_data}\impute_excel.py         # CLI: backup, per-sheet run, impute_qc
+{code_clean_data}\mi_impute.py            # multiple imputation draw/pool
 {code_modules}\utils\u_impute.py          # z_impute core + decimal alignment
 {code_modules}\utils\u_outlier_detection.py
 ```
@@ -57,7 +57,7 @@ When statistical analysis (the modelling pipeline, Table 1, models, or any repor
 1. **Inspect**: shape, sheets, group levels and n, missingness pattern (block vs scattered), overwrite vs new file, backup. Apply the analysis-time policy above: if missingness is large-area, stop and ask; otherwise plan to impute and record. Detail: [`references/checklist.md`](references/checklist.md).
 2. **Decide single vs multiple** — this decides whether a CI is honest. Single fill for a completed table going into feature work; multiple imputation + Rubin pooling when a β/OR/HR/mean difference with CI is reported. `iterative` alone is single imputation; `mice` is its legacy alias and is **not** multiple imputation.
 3. **Pick the single-table method**: default `iterative`; `median` for fast / block-missing / interpretable; `missForest` only if the paper specified it; `mean` only for a symmetric near-normal univariate. Detail and knobs: [`references/methods.md`](references/methods.md).
-4. **Run** with an explicit group column (an explicitly named group always stratifies, whatever its name). CLI/Python entries: `{code_model_validation}\impute_excel.py`, `z_impute` in `{code_modules}\utils\u_impute.py`.
+4. **Run** with an explicit group column (an explicitly named group always stratifies, whatever its name). CLI/Python entries: `{code_clean_data}\impute_excel.py`, `z_impute` in `{code_modules}\utils\u_impute.py`.
 5. **Accept** only when the QC block passes: numeric missing cells → 0 (or residual low-information columns only), observed cells changed = 0, backup exists, `impute_qc` present.
 6. **Hand off** filled table + QC to `stats-analysis`; post-split imputation fits on training rows only.
 

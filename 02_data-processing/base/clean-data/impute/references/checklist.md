@@ -12,7 +12,7 @@
 
 ## During run
 
-- [ ] Run `{code_model_validation}\impute_excel.py`, or call `z_impute` from `{code_modules}\utils\u_impute.py`
+- [ ] Run `{code_clean_data}\impute_excel.py`, or call `z_impute` from `{code_modules}\utils\u_impute.py`
 - [ ] Log shows per-group n, filled cell count, method params
 
 ## After run
