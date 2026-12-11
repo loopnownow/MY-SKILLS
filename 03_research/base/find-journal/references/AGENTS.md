@@ -31,7 +31,7 @@ Owner: **Victor** - `03_research`. Bai owns the journal-selection advancement af
    - 层2补 - Q1 and 5 <= IF <= 10 - `layer=2补-Q1且IF5到10` (Challenge; opt-in only)
 3. Do **not** use layer 1 (IF>10) unless the user asks. Comprehensive / general medical journals OK when match is reasonable.
 4. Rank inside a layer by: 稿件匹配度 (MJF/MFI, highest) -> BMC/Medicine whitelist -> 投稿易投指数 (JESI/JEI) -> capacity signal (annual volume, weak tie-breaker). Use dynamic weights when user constraints differ (speed / Q1 / APC); no fixed weights as policy. Do not use a curated submission-ease index in ranking/JDI.
-   - Similar-article check, round 2: round 1 ranks first and does not search. In round 2, no similar article in the last 3-5 years -> lower it inside its layer; write 「近年未见类似文章，已降级」. Full rule: `SKILL.md` section Similar-article check.
+   - Similar-article check, round 2: round 1 ranks first and does not search. In round 2, no similar article in the last 3-5 years -> lower it inside its layer; write 「近年未见类似文章，已降级」. Full rule: `SKILL.md` step 4 "Similar-article round".
 5. Phase-1 columns: checkbox | journal full name | 2025 JIF | annual volume | acceptance rate | desk-reject rate | review rate | match reason | 稿件匹配度 | 投稿易投指数(may carry a missing marker)
    - No layer/strategy column (layer in section titles; keep data-layer/data-tier on checkboxes). Chinese score headers; always show rate columns (blank/`-` if unknown). Do **not** show confidence / ISO / JIF quartile / JCI quartile.
    - JESI: always from available A/R/P + MJF; partial scores marked in-cell (`*` + `缺:...`); never invent rates. See `jesi-model.md`.

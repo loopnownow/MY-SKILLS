@@ -33,7 +33,7 @@ Every check names its evidence: `style_lint.py --json` output, a paragraph map, 
 | QCV-STR-2 | Discussion shape | not the inverted funnel (findings without cites/numbers → contrast → hedged mechanism → clinical use → Limitations paragraph → Conclusion), or aims unanswered | paragraph map + aim table | FAIL-SOFT | `Aitor-format.md` § Discussion |
 | QCV-STR-3 | paragraph lock | one sentence per line / per paragraph in IMRAD body | layout excerpt | FAIL-SOFT | `05_manuscript/advanced/voice-portrait.md` § Paragraph lock |
 | QCV-LEN-1 | sentence band | more than 10% of sentences outside 10-30 words | sentence-length histogram | WARN | `voice-portrait.md` § Sentence habits |
-| QCV-FMT-1 | house format numbers | word bands, 10-15 refs, Table 1 shape, typography diverge from house defaults | side-by-side table | FAIL-SOFT | `Aitor-format.md` § Format / § Tables / § Figures |
+| QCV-FMT-1 | house format numbers | word bands, 10-15 refs, Table 1 shape, typography diverge from house defaults | side-by-side table | FAIL-SOFT | `Aitor-format.md` § DOCX typography / § Tables / § Figures |
 | QCV-HED-1 | calibrated hedging | unhedged mechanism claim in Discussion, or stacked empty hedges | sentence list | WARN | `voice-portrait.md` § Hedging; science side = QCS `no_causal_overclaim_observational` |
 | QCV-DEAI-1 | de-AI pass | de-AI procedure not run, or banned strings remain in body/legends | before/after table + lint | FAIL-SOFT | `05_manuscript/advanced/process/polisher-sections.md` § De-AI pass |
 | QCV-SCORE-1 | Introduction scorecard | score below PASS band | filled sheet (`scorecards.md` § Introduction) | FAIL-SOFT if < 45; WARN if 45-59 | `scorecards.md` |

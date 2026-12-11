@@ -1,6 +1,6 @@
 # Single-lab merge and core-6t structure (single-lab-db)
 
-Applies to: merging family libraries from 「一族一库」 into 1 laboratory library (core-6t). The prerequisite gate (four places changed in the same batch + owner sign-off) is in [MODULE.md](../MODULE.md) "Single-lab switch gate"; this file covers only structure, criteria, and implementation.
+Applies to: merging family libraries from the RULES 「1+N：一库一工程」 arrangement (one library per family) into 1 laboratory library (core-6t). The prerequisite gate (four places changed in the same batch + owner sign-off) is in [MODULE.md](../MODULE.md) "Single-lab switch gate"; this file covers only structure, criteria, and implementation.
 
 ## 1 Decision and baseline
 

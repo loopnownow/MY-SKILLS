@@ -49,7 +49,7 @@ Tier labels must be driven by **Journal Ease (JEI/JESI) × MJF × PAI × Practic
 
 Score inside a layer by **稿件匹配度** (MJF/MFI, highest) → **submitted / review-invite whitelist** (`whitelist-submitted.csv`) → **BMC/Medicine/MDPI pattern** (`whitelist-bmc-medicine.csv`) → **投稿易投指数** (JESI) → capacity signal. Prefer non-gray; skip Frontiers/graylist when better matches fill the layer. Do not use a curated submission-ease index. Use **dynamic weights** when the user states constraints (speed / Q1 / APC).
 
-**Similar-article check (2026-10-08), round 2:** round 1 ranks by the criteria above and does not search. Round 2 searches each candidate journal for similar articles from the last 3-5 years. No similar article → lower it inside its layer and write 「近年未见类似文章，已降级」 in the match reason column. Full rule: `SKILL.md` § Similar-article check.
+**Similar-article check (2026-10-08), round 2:** round 1 ranks by the criteria above and does not search. Round 2 searches each candidate journal for similar articles from the last 3-5 years. No similar article → lower it inside its layer and write 「近年未见类似文章，已降级」 in the match reason column. Full rule: `SKILL.md` step 4 "Similar-article round".
 
 ## Candidate shortlist (project-side, before formatting)
 

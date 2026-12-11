@@ -1,6 +1,6 @@
 # Report checks (science QC: QCS)
 
-**Class:** QCS (science). Style, typography and voice are **not** checked here; they belong to QCV (`05_manuscript/qc/style-qc/style-qc.md`) and house format (`05_manuscript/advanced/Aitor-format.md` § Format).
+**Class:** QCS (science). Style, typography and voice are **not** checked here; they belong to QCV (`05_manuscript/qc/style-qc/style-qc.md`) and house format (`05_manuscript/advanced/Aitor-format.md` § DOCX typography).
 
 **Evidence rule:** every check must name the artifact it is checked against (data table, model output, results table, source full text). Missing artifact = `UNVERIFIABLE`, never `PASS`. A check with no evidence requirement is not a check.
 
@@ -16,7 +16,7 @@ Use when checking reported Results and Methods against the underlying outputs. S
 
 #### General
 - [ ] All P values reported as exact values when ≤ 0.05 (e.g., P = 0.002), and as comparison when > 0.05 (e.g., P = 0.12 or P > 0.05)
-- [ ] CI dash/encoding and decimal places follow house format, not a science rule: `05_manuscript/advanced/Aitor-format.md` § Format (en dash allowed, U+2212 allowed for signed numbers, no spaces around the dash)
+- [ ] CI dash/encoding and decimal places follow house format, not a science rule: `05_manuscript/advanced/Aitor-format.md` § DOCX typography (en dash allowed, U+2212 allowed for signed numbers, no spaces around the dash)
 - [ ] All AUCs reported with 95% CI in parentheses
 - [ ] Sensitivity, specificity, NPV, PPV all reported as percentages with 1 decimal place
 - [ ] Effect sizes reported (OR, HR, RR) with 95% CI when applicable
