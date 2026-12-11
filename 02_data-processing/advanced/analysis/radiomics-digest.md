@@ -24,7 +24,7 @@ House deltas for the radiomics / clinical / Combined modeling funnels. Cap stays
 
 The ROC default pair used to contradict the lab policy. Fixed at the source (t20261211a, version SSOT
 `{code_modules}\__init__.py`): module defaults ship **`ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = true`**, matching
-`pipeline.md` §Formal ROC curves, and the module `getattr` fallbacks, console help text, and
+`pipeline.md` "Formal ROC curves (lab default)", and the module `getattr` fallbacks, console help text, and
 `test_console_ui_round2` assertions were flipped with it. New runs now draw score curves (Clinical /
 RadScore / block scores) and no per-feature curves by default.
 

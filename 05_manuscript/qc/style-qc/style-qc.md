@@ -31,10 +31,10 @@ Every check names its evidence: `style_lint.py --json` output, a paragraph map, 
 | QCV-VOC-2 | AI-pattern reading beyond the machine list | pattern from `05_manuscript/base/vocab/L1/patterns.md` Tier 1-3 still present after revision | annotated excerpt | WARN only (judgement call) | `patterns.md`; de-AI pass below |
 | QCV-STR-1 | Introduction map | not five body paragraphs / eight beats, or a beat is moved/missing | paragraph map (one line per paragraph) | FAIL-SOFT | `05_manuscript/advanced/Aitor-format.md` § Introduction |
 | QCV-STR-2 | Discussion shape | not the inverted funnel (findings without cites/numbers → contrast → hedged mechanism → clinical use → Limitations paragraph → Conclusion), or aims unanswered | paragraph map + aim table | FAIL-SOFT | `Aitor-format.md` § Discussion |
-| QCV-STR-3 | paragraph lock | one sentence per line / per paragraph in IMRAD body | layout excerpt | FAIL-SOFT | `05_manuscript/advanced/voice-portrait.md` § Paragraph lock |
-| QCV-LEN-1 | sentence band | more than 10% of sentences outside 10-30 words | sentence-length histogram | WARN | `voice-portrait.md` § Sentence habits |
+| QCV-STR-3 | paragraph lock | one sentence per line / per paragraph in IMRAD body | layout excerpt | FAIL-SOFT | `05_manuscript/advanced/voice-portrait.md` "Paragraph lock (2026-10-01)" |
+| QCV-LEN-1 | sentence band | more than 10% of sentences outside 10-30 words | sentence-length histogram | WARN | `05_manuscript/advanced/Aitor-format.md` § Introduction (≤800 words) |
 | QCV-FMT-1 | house format numbers | word bands, 10-15 refs, Table 1 shape, typography diverge from house defaults | side-by-side table | FAIL-SOFT | `Aitor-format.md` § DOCX typography / § Tables / § Figures |
-| QCV-HED-1 | calibrated hedging | unhedged mechanism claim in Discussion, or stacked empty hedges | sentence list | WARN | `voice-portrait.md` § Hedging; science side = QCS `no_causal_overclaim_observational` |
+| QCV-HED-1 | calibrated hedging | unhedged mechanism claim in Discussion, or stacked empty hedges | sentence list | WARN | `05_manuscript/advanced/references/style-guardrails.md` § Hedging calibration; science side = QCS `no_causal_overclaim_observational` |
 | QCV-DEAI-1 | de-AI pass | de-AI procedure not run, or banned strings remain in body/legends | before/after table + lint | FAIL-SOFT | `05_manuscript/advanced/process/polisher-sections.md` § De-AI pass |
 | QCV-SCORE-1 | Introduction scorecard | score below PASS band | filled sheet (`scorecards.md` § Introduction) | FAIL-SOFT if < 45; WARN if 45-59 | `scorecards.md` |
 | QCV-SCORE-2 | Discussion scorecard | score below PASS band | filled sheet (`scorecards.md` § Discussion) | FAIL-SOFT if < 45; WARN if 45-59 | `scorecards.md` |
