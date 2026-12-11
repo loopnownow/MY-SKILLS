@@ -20,6 +20,7 @@ Stats fine-IDs (norms / hard constraints / path pointers only; detail stays in m
 - `stats-analysis` → `stats-analysis-digest.md` (Table 1 / DeLong-as-p / type-inference)
 - `model-evaluation` → `model-evaluation-digest.md` (panel order / VIF scope / leakage)
 - `calc-sample-size` → `calc-sample-size-digest.md` (ban a-priori-not-performed / no derivation-as-results)
+- `radiomics` → `radiomics-digest.md` (ICC / redundancy filter / feature-source semantics / ROC drift)
 
 Figure digests (already wired from `figures.md`): `draw-flowchart-digest.md`, `plot-figures-digest.md`.
 

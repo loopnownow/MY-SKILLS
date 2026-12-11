@@ -13,6 +13,7 @@ Thin contracts for 02 (data processing + analysis). No domain-level SKILL.md. Th
 | `model-evaluation` | `model-evaluation/` | Calibration / DCA / external validation + leakage gates | `{code_model_validation}` |
 | `draw-flowchart` | `draw-flowchart/` | STROBE / patient-flow | in-pack `scripts/` |
 | `plot-figures` | `plot-figures/` | Statistical plots / imaging panels | `{code_modules}` |
+| `radiomics` | `radiomics/` | Radiomics/clinical/Combined modeling funnels → RadScore | `{code_modules}` |
 
 In-pack `scripts/` is reserved for code that is meaningful only as skill prose (a flowchart
 drawer, a citation validator). Anything that touches patient tables belongs in `stats-analysis`.

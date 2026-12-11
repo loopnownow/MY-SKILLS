@@ -64,6 +64,7 @@ Import the helper from `{CODES}\tools\stats-analysis\assumption_checks.py` (modu
 
 ## Handoffs
 
+- Radiomics / clinical / Combined modeling funnels - `radiomics`
 - n / power / Riley - `calc-sample-size`
 - Calibration / DCA / external validation - `model-evaluation`
 - Plots - `plot-figures`
