@@ -45,6 +45,7 @@ checkout can still opt out explicitly.
 | `test_vocab_harvest_sections.py` | paragraph-layer section rebuild and phrase counter |
 | `test_banned_words.py` | banned leftover tokens (retired seats, pack slugs, mount/PROPOSED, machine-path stems) stay out of the live tree |
 | `test_stub_policy.py` | pointer-only stubs must have a live consumer (else deleted) |
+| `test_section_refs.py` | every in-repo `§ Name` section citation resolves to a heading in the file it names (MY-RULES / `{doc_root}` anchors and numbered sections exempt) |
 
 Conventions: `unittest` only, `from __future__ import annotations`, constants at the
 top of each file, no network or LLM calls, failure lists truncated to 20-40 items.
