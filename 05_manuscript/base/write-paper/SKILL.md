@@ -7,15 +7,15 @@ owner: "05_manuscript/base/write-paper/MODULE.md"
 
 # write-paper
 
-**Hard rule (writing):** process 否定句 / 未做类 / 不能解释为 / CYA hedges → Word 批注 only + 建议修改后内容; never body. Actively scan; do not silently delete or rewrite. See MODULE Hard rules §8 / AL-5.
+**Hard rule (writing):** process negation sentences / 未做-class / 不能解释为 / CYA hedges → Word comments only + suggested replacement text; never the body. Actively scan; do not silently delete or rewrite. See MODULE Hard rules §8 / AL-5.
 
 **Hard rule (numbers):** take n, estimates, CI, and P only from the project's executed results HTML and its tables; do not recompute or invent missing fields. Do not describe an exploratory analysis as confirmatory. Canonical: `02_data-processing/base/stats-analysis/references/analysis-workflow.md`.
 
-**Hard rule (format):** do not change the source manuscript's layout when writing; new-draft body defaults live in Rules. SSOT → `{RULES}\projects\manuscript-docx.md` §1 版式（不改原稿版式 + 新写稿正文默认）. Practice stays in `05_manuscript/advanced/Aitor-format.md` and `journal-format-compliance/references/house-style-defaults.md`.
+**Hard rule (format):** do not change the source manuscript's layout when writing; new-draft body defaults live in Rules. SSOT → `{RULES}\projects\manuscript-docx.md` §1 版式 (do not change the source manuscript layout + new-draft body defaults). Practice stays in `05_manuscript/advanced/Aitor-format.md` and `journal-format-compliance/references/house-style-defaults.md`.
 
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
-Venue shape is in this pack (MODULE mode `venue-shape`): `05_manuscript/advanced/venue/journal-family-writing-style.md`, `05_manuscript/advanced/venue/nature-family-shape.md`, `radiology-polishing/`, `references/journal-patterns-2023-2026.md`. Not a handoff. Not 选刊.
+Venue shape is in this pack (MODULE mode `venue-shape`): `05_manuscript/advanced/venue/journal-family-writing-style.md`, `05_manuscript/advanced/venue/nature-family-shape.md`, `radiology-polishing/`, `references/journal-patterns-2023-2026.md`. Not a handoff. Not journal selection.
 
 | Introduction | [radiology-writing/introduction.md](radiology-writing/introduction.md) |
 
@@ -37,7 +37,7 @@ Before `draft-section` / `full-imrad`, build or refresh the claim-evidence plan:
 
 ## Evidence and manuscript SSOT
 
-Write from the verified Evidence Pack and this study's results HTML. Missing support → Evidence Request comment and Accept / Weaken / Delete (`05_manuscript/base/write-paper/references/evidence.md`); never invent citations or numbers. The manuscript SSOT is the Word `.docx` 通稿 — do not migrate the draft to a Markdown manuscript file as SSOT. `[EVIDENCE NEEDED]` is an optional shorthand for an Evidence Request, not a required body marker. `owner_verified` on a pack row records the owner's nod; it does not by itself block Accept or drafting.
+Write from the verified Evidence Pack and this study's results HTML. Missing support → Evidence Request comment and Accept / Weaken / Delete (`05_manuscript/base/write-paper/references/evidence.md`); never invent citations or numbers. The manuscript SSOT is the Word `.docx` master manuscript — do not migrate the draft to a Markdown manuscript file as SSOT. `[EVIDENCE NEEDED]` is an optional shorthand for an Evidence Request, not a required body marker. `owner_verified` on a pack row records the owner's nod; it does not by itself block Accept or drafting.
 
 ## Figure and table plan
 
@@ -47,23 +47,23 @@ After the Claim Map, plan which main-text displays are needed and why: `05_manus
 
 When drafting or revising Methods, Results, or Discussion, run the two-way trace: `05_manuscript/base/write-paper/references/method-experiment-align.md`. It is not a QC gate.
 
-## 伦理采集窗口核对
+## Ethics collection-window check
 
-起草、改稿或核对写有数据采集时段的稿件（方法、伦理声明或流程图）时必须做本核对。设计阶段的说明仍见 `03_research/advanced/ethics.md` § Ethics validity period / 伦理期；**稿面窗口核对以本节为主条**。本条与伦理批件归位的日期门槛（≥2023-11-10）不是同一件事，不要写混。
+Run this check whenever you draft, revise, or verify a manuscript that states a data-collection window (Methods, ethics statement, or flowchart). Design-stage notes remain in `03_research/advanced/ethics.md` § Ethics validity period; **this section is the master rule for the manuscript-face window check**. This item and the date threshold for ethics-approval placement (≥2023-11-10) are not the same thing; do not conflate them.
 
-先对出三件事，缺则报缺、不编造：
+Reconcile three items first; report what is missing, never invent:
 
-1. **批准日**
-2. **批件载明的采集起止**（批件另写了采集窗口用该窗口；若只印了有效期 / 伦理期、没有另写采集窗口，则以该有效期作为批件窗口；不得把有效期起算日回填成批准日，也不得把稿面采集期回填成批件日期）
-3. **稿面采集起止**（含流程图）
+1. **Approval date**
+2. **Collection start and end stated on the approval** (if the approval states its own collection window, use that window; if it prints only a validity period, with no separate collection window, use that validity period as the approval window; never back-fill the validity-period start date as the approval date, and never back-fill the manuscript collection period as the approval date)
+3. **Manuscript-face collection start and end** (including the flowchart)
 
-区间按闭区间：批准日当日计入，除非批件写明次日生效；结束日当日也计入。
+Treat intervals as closed: the approval date itself counts, unless the approval states that it takes effect the next day; the end date itself also counts.
 
-| 设计 | 规则 |
+| Design | Rule |
 |---|---|
-| 前瞻性 | 稿面起点不早于批准日；若批件另有起始日，则取较晚者。终点不晚于批件载明的结束日。 |
-| 回顾性 | 终点不晚于批件载明的结束日。若批件写了回顾起点，稿面起点也不早于该日。起点可以早于批准日，不要求批准之后才开始采集。 |
+| Prospective | The manuscript start is not earlier than the approval date; if the approval states another start date, take the later one. The end is not later than the end date stated on the approval. |
+| Retrospective | The end is not later than the end date stated on the approval. If the approval states a retrospective start, the manuscript start is not earlier than that date either. The start may precede the approval date; collection need not begin after approval. |
 
-前瞻加回顾的研究按段分别套。有修正或延期批件时，以当前有效窗口为准。
+Apply the rules per segment when a study is both prospective and retrospective. When an amended or extended approval exists, the currently effective window governs.
 
-对不上只向城城报（写出稿面窗口、批准日、批件窗口和差在哪一端），不擅自改稿面时间，也不在聊天、备忘录或记忆里写批件号。城城当轮裁定后按其书写。
+When they do not reconcile, report to CC only (state the manuscript-face window, the approval date, the approval window, and which end differs); do not change the manuscript-face dates on your own, and do not write the approval number in chat, memos, or memory. Once CC rules in that turn, write what was ruled.

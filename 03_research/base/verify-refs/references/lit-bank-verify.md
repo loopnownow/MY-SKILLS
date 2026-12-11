@@ -1,23 +1,23 @@
-# 书目核验（lit-bank / 全文索引）
+# Bibliography verification (lit-bank / full-text index)
 
-## 主键与字段
+## Primary key and fields
 
-- 书目主键：规范化小写 `doi`；同一 DOI 只允许一行。无 DOI 的全文实体用 sha256 去重（见 `lit-fulltext`），不要编造 DOI。
-- 库内引用字段 `citation_nlm`（NLM 单字符串，末尾附 `doi: 10.…`）；`doi` 列另存规范值。写稿或回复用 Vancouver 时以该字段为底稿，不另存第二份字符串。
-- `base` 行必填 `verified_at`（最近一次元数据核验日期）。
-- `notes` 中与核验有关的 token：`metadata=crossref-title-match` / `pubmed-metadata-verified` / `crossref-doi-resolved` / `crossref-conflict`。有刊名全称但无权威缩写时标 `journal-fullname`，不自行缩写。
-- `kind=guideline` 或 `standard` 时 `edition` 必填；只留现行版。
+- Bibliography primary key: normalized lowercase `doi`; one row per DOI. A full-text entity without a DOI is deduped by sha256 (see `lit-fulltext`); never fabricate a DOI.
+- The in-library citation field `citation_nlm` (one NLM string, with `doi: 10.…` appended at the end); the `doi` column holds the normalized value separately. When drafting or replying in Vancouver style, use that field as the base text and do not keep a second string.
+- A `base` row must carry `verified_at` (the date of the most recent metadata check).
+- Verification-related tokens in `notes`: `metadata=crossref-title-match` / `pubmed-metadata-verified` / `crossref-doi-resolved` / `crossref-conflict`. When there is a full journal title but no authoritative abbreviation, mark `journal-fullname`; do not abbreviate on your own.
+- When `kind=guideline` or `standard`, `edition` is mandatory; keep the current version only.
 
-## 过程
+## Procedure
 
-1. 外源引文入库前须 DOI 可解析；解析失败（不存在、截断、非目标领域、预印本 DOI 等）不写入 live 索引，清单留在库外 leftover。
-2. 用权威书目源核标题、作者、年份、期刊后再写 `citation_nlm`；不编造卷期页。无摘要时仍须按规程写成 `result_conclusion`，不能照抄空值或编造。
-3. 与 `layer=personal` 同 DOI 的外源行跳过，不重复登记。
-4. 定期汇总项目 `ref\citation\` 账本时，更新中央 `lit-bank\index.csv` 的 `verified_at` 与 `source_project`。中央 SSOT 仍是 lit-bank，不是项目账本。
-5. 全文侧：有 DOI 才作为 `references\index.csv` 的正规名；PDF 内查不到 DOI 且无 PMID 的批次按主人裁定移出，不擅自编目。
+1. An external citation must resolve its DOI before intake; a failed resolution (nonexistent, truncated, out of the target field, preprint DOI, and so on) is not written into the live index, and the list stays off-library in leftover.
+2. Check title, authors, year and journal against authoritative bibliographic sources before writing `citation_nlm`; do not fabricate volume, issue or pages. With no abstract, still write `result_conclusion` per the procedure; do not copy an empty value or fabricate one.
+3. An external row whose DOI matches a `layer=personal` row is skipped and not registered twice.
+4. When periodically consolidating the project `ref\citation\` ledger, update `verified_at` and `source_project` in the central `lit-bank\index.csv`. The central SSOT remains lit-bank, not the project ledger.
+5. Full-text side: only a DOI qualifies an item for the formal name in `references\index.csv`; a batch whose PDF yields no DOI and that has no PMID is moved out on the owner's decision and is not catalogued on your own initiative.
 
-## 注意事项
+## Cautions
 
-- 禁止编造 DOI、卷期页、结论或期刊缩写。
-- 链接或文本相似候选不是已核验真理：技能消费只信人工标记为已核验的行。
-- 不要把 leftover 候选表或待核短表里的题名、文献号抄进技能。
+- Fabricating a DOI, volume, issue, pages, a conclusion or a journal abbreviation is forbidden.
+- A link-similar or text-similar candidate is not verified truth: skill consumption trusts only rows that a human marked as verified.
+- Do not copy titles or document numbers from the leftover candidate table or the pending-verification short table into the skill.

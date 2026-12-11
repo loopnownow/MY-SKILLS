@@ -7,9 +7,9 @@ agreements, or the ethics statement a protocol/manuscript must carry.
 Goal: help authors state existing approvals and limits accurately. This does not replace an
 IRB/ethics-committee opinion and must not invent approvals that do not exist.
 
-**伦理期 (approval validity window) is not general knowledge.** The design/fill-stage check
-lives in `03_research/advanced/ethics.md` § Ethics validity period / 伦理期; the manuscript
-window check's main clause is `05_manuscript/base/write-paper/SKILL.md` § 伦理采集窗口核对.
+**The ethics validity period (approval validity window) is not general knowledge.** The design/fill-stage check
+lives in `03_research/advanced/ethics.md` § Ethics validity period; the manuscript
+window check's main clause is `05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check.
 
 ## First questions
 

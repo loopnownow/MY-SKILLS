@@ -7,67 +7,67 @@
 ## Pattern pages
 
 ### `article-prep`
-- blurb: **何时用**：只改冠词/介词/单复数/标点等功能词（语言层打磨）
+- blurb: **When to use:** function words only (article, preposition, singular/plural, punctuation; language-layer polish)
 
 ### `citation-format`
-- blurb: **何时用**：引文编号/格式统一（[1]、上标、作者-年制）
+- blurb: **When to use:** citation number / style unified ([1], superscript, author-year)
 
 ### `claim-down`
-- blurb: **何时用**：把过强结论降级（may→might、significant→potential、证明→提示）
+- blurb: **When to use:** downgrade an overstrong claim (may→might, significant→potential, prove→suggest)
 
 ### `concision`
-- blurb: **何时用**：删冗/压缩（去掉重复限定、口头语、重复主语）
+- blurb: **When to use:** cut redundancy / compress (drop repeated qualifiers, oral filler, repeated subject)
 
 ### `doi-fix`
-- blurb: **何时用**：修参考文献标识（DOI/年卷期/作者顺序/期刊名）
+- blurb: **When to use:** fix reference identifiers (DOI / year-vol-issue / author order / journal name)
 
 ### `ethics-approval`
-- blurb: **何时用**：伦理/知情同意/注册号
+- blurb: **When to use:** ethics / consent / registration ID
 
 ### `hedge`
-- blurb: **何时用**：加限定词（appear、tend to、it is unclear、尚需）
+- blurb: **When to use:** add a hedge (appear, tend to, it is unclear, 尚需)
 
 ### `limitation`
-- blurb: **何时用**：补/改局限性表述（limitation、small sample、single-center）
+- blurb: **When to use:** add / edit limitation wording (limitation, small sample, single-center)
 
 ### `marker-reinterpret`
-- blurb: **何时用**：同一指标改解释（阳性/阴性、阈值方向、指标改名）
+- blurb: **When to use:** same marker, new interpretation (positive/negative, threshold direction, marker rename)
 
 ### `methods-clarify`
-- blurb: **何时用**：方法与统计说清（软件、检验、模型、流程）
+- blurb: **When to use:** make methods and statistics explicit (software, test, model, pipeline)
 
 ### `n-definition`
-- blurb: **何时用**：把数字/口径说清（n=、占比、单位、cutoff）
+- blurb: **When to use:** make numbers / definitions explicit (n=, percentage, units, cutoff)
 
 ### `sample-size`
-- blurb: **何时用**：病例数/分组数变动
+- blurb: **When to use:** case-count / group-count changes
 
 ### `sentence-polish`
-- blurb: **何时用**：整句改写/重组：切句、合并、调整语序
+- blurb: **When to use:** rewrite / restructure a whole sentence: split, merge, reorder
 
 ### `tense-voice`
-- blurb: **何时用**：时态/语态/人称调整（被动改主动、过去时）
+- blurb: **When to use:** tense / voice / person adjustment (passive to active, past tense)
 
 ### `terminology`
-- blurb: **何时用**：术语统一（同义改一词、缩写首次定义、拼写变体统一）
+- blurb: **When to use:** term consistency (one term for synonyms, expand an abbreviation at first use, unify spelling variants)
 
 ### `wording`
-- blurb: **何时用**：词级替换：同义改写、术语选词
+- blurb: **When to use:** word-level replacement: synonym rewrite, term choice
 
 ## Hit counts (bank-wide)
-| `ethics-approval` | 13 | 伦理/知情同意/注册号 |
-| `doi-fix` | 63 | 修参考文献标识（DOI/年卷期/作者顺序/期刊名） |
-| `citation-format` | 256 | 引文编号/格式统一（[1]、上标、作者-年制） |
-| `n-definition` | 175 | 把数字/口径说清（n=、占比、单位、cutoff） |
-| `sample-size` | 87 | 病例数/分组数变动 |
-| `methods-clarify` | 285 | 方法与统计说清（软件、检验、模型、流程） |
-| `limitation` | 87 | 补/改局限性表述（limitation、small sample、single-center） |
-| `claim-down` | 447 | 把过强结论降级（may→might、significant→potential、证明→提示） |
-| `hedge` | 25 | 加限定词（appear、tend to、it is unclear、尚需） |
-| `marker-reinterpret` | 379 | 同一指标改解释（阳性/阴性、阈值方向、指标改名） |
-| `terminology` | 47 | 术语统一（同义改一词、缩写首次定义、拼写变体统一） |
-| `tense-voice` | 1516 | 时态/语态/人称调整（被动改主动、过去时） |
-| `concision` | 511 | 删冗/压缩（去掉重复限定、口头语、重复主语） |
-| `article-prep` | 567 | 只改冠词/介词/单复数/标点等功能词（语言层打磨） |
-| `wording` | 2403 | 词级替换：同义改写、术语选词 |
-| `sentence-polish` | 1265 | 整句改写/重组：切句、合并、调整语序 |
+| `ethics-approval` | 13 | ethics / consent / registration ID |
+| `doi-fix` | 63 | fix reference identifiers (DOI / year-vol-issue / author order / journal name) |
+| `citation-format` | 256 | citation number / style unified ([1], superscript, author-year) |
+| `n-definition` | 175 | make numbers / definitions explicit (n=, percentage, units, cutoff) |
+| `sample-size` | 87 | case-count / group-count changes |
+| `methods-clarify` | 285 | make methods and statistics explicit (software, test, model, pipeline) |
+| `limitation` | 87 | add / edit limitation wording (limitation, small sample, single-center) |
+| `claim-down` | 447 | downgrade an overstrong claim (may→might, significant→potential, prove→suggest) |
+| `hedge` | 25 | add a hedge (appear, tend to, it is unclear, 尚需) |
+| `marker-reinterpret` | 379 | same marker, new interpretation (positive/negative, threshold direction, marker rename) |
+| `terminology` | 47 | term consistency (one term for synonyms, expand an abbreviation at first use, unify spelling variants) |
+| `tense-voice` | 1516 | tense / voice / person adjustment (passive to active, past tense) |
+| `concision` | 511 | cut redundancy / compress (drop repeated qualifiers, oral filler, repeated subject) |
+| `article-prep` | 567 | function words only (article, preposition, singular/plural, punctuation; language-layer polish) |
+| `wording` | 2403 | word-level replacement: synonym rewrite, term choice |
+| `sentence-polish` | 1265 | rewrite / restructure a whole sentence: split, merge, reorder |

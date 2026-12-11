@@ -1,59 +1,59 @@
-# 库内修库（db-fix）
+# In-library repair (db-fix)
 
-适用：已入库的家族库做缺陷整改——entity 键不可用、结果表被拆、PHI 明文、整表该出库。铁律与修法来自一次 21 库整改批次；单库化按 [single-lab-db.md](single-lab-db.md)。
+Applies to: remediating defects in a family library already loaded into the DB: unusable entity keys, a split result table, plaintext PHI, a whole table that needs de-ingesting. The hard rules and repair methods come from one 21-library remediation batch; for the single-lab merge see [single-lab-db.md](single-lab-db.md).
 
-## 1 铁律
+## 1 Hard rules
 
-- 只动分到的那几个库；不碰 `verify_db` / `structure_check` / DB-QC 标准 / 别的库。
-- 写库前先 `copy` 备份（`backup\<FAM>db.before-fix2-<YYYYMMDD>`），记 sha256 + 字节数。
-- 修库脚本默认 **dry-run**：打印每一步与前后计数；`--apply` 才写。
-- 写库用 `BEGIN IMMEDIATE … COMMIT`，异常回滚；不用裸 `executescript` 一次跑完。
-- 修完必过 §3 自检 + `verify_db --quiet`，结果记进 `目录说明.md` 的 QC 段。
+- Touch only the libraries assigned to you; do not touch `verify_db` / `structure_check` / DB-QC standards / other libraries.
+- Before writing to a library, `copy` a backup (`backup\<FAM>db.before-fix2-<YYYYMMDD>`) and record sha256 + byte count.
+- A repair script is **dry-run** by default: it prints every step and the before/after counts; only `--apply` writes.
+- Write with `BEGIN IMMEDIATE … COMMIT` and roll back on error; do not run a bare `executescript` in one pass.
+- After a repair, always pass the §3 self-check plus `verify_db --quiet`, and record the result in the QC section of `目录说明.md`.
 
-## 2 四类修法
+## 2 Four repair classes
 
-### A 整表出库（表不该在库里）
+### A Whole-table de-ingest (the table does not belong in the library)
 
-1. `sheet.blob` zlib 解成 TSV → `zstd -19` 压到 `__zip\<叶>\<源件名>__<sheet名>.tsv.zst`（`zstd` CLI 或 python `zstandard`）。
-2. 回读解压件，与原文逐字节 + sha256 比对。
-3. 删 `fact` 行、`sheet_dup` 边、`sheet` 行，`doc.n_sheets` 递减。
-4. `meta.external` 记一行（列见 [merge-tables.md](merge-tables.md) §6 台账三式）。
+1. Decompress `sheet.blob` from zlib to TSV → compress with `zstd -19` into `__zip\<叶>\<源件名>__<sheet名>.tsv.zst` (`zstd` CLI or python `zstandard`).
+2. Read the compressed file back and compare byte by byte + sha256 against the original.
+3. Delete `fact` rows, `sheet_dup` edges, and `sheet` rows, and decrement `doc.n_sheets`.
+4. Record one row in `meta.external` (columns in [merge-tables.md](merge-tables.md) §6, ledger in three forms).
 
-### B 结果表只删 fact、留 blob
+### B Result table: delete fact rows only, keep the blob
 
-成品表判据：表名含 `pic/tab/figure/exam/结果`，或含 `±` 的均值汇总表（实测 34 张成品表 25,642 fact + 16 张 ± 汇总 4,885 fact）。处置：`DELETE FROM fact`，保留 blob，`meta.note.sheet_role.<sid>='derived'`。
+Finished-table criterion: the table name contains `pic/tab/figure/exam/结果`, or it is a mean summary table containing `±` (measured: 25,642 fact rows across 34 finished tables + 4,885 fact rows across 16 ± summary tables). Disposition: `DELETE FROM fact`, keep the blob, `meta.note.sheet_role.<sid>='derived'`.
 
-### C entity 重建或拆除
+### C Rebuild or drop entity
 
-- 有可靠个体键 → 按行解析 + `emap` 重映射，脏行置 NULL。
-- 无可靠键（只是分级标签 / 特征名 / 组号，且无第二列可组合）→ `DELETE FROM entity`；`UPDATE fact SET entity_id=NULL`；`meta.entity.dropped = 理由`。**宁可不建，不留错的。**
+- With a reliable individual key → parse by row + remap with `emap`; set dirty rows to NULL.
+- With no reliable key (only a grade label / feature name / group number, and no second column to combine) → `DELETE FROM entity`; `UPDATE fact SET entity_id=NULL`; `meta.entity.dropped = 理由`. **Better to build nothing than to keep something wrong.**
 
-### D PHI 假名
+### D PHI pseudonymisation
 
-- 只覆盖手机 / 电话 / 身份证 / 邮箱 / 地址 / 姓名；其余列不动。
-- 值 = `"P" + sha256(salt + 原值)[:12]`；salt 用统一文件生成，单独保管，不进库、不进报告。
-- 空值 / `无` / `-` 保持原样，不改写。
-- blob 保留原始（仅本机）；外发前对 blob 再脱敏。
+- Cover only 手机 / 电话 / 身份证 / 邮箱 / 地址 / 姓名; leave other columns untouched.
+- Value = `"P" + sha256(salt + 原值)[:12]`; the salt comes from one shared file, kept separately, never in a library and never in a report.
+- Empty values / `无` / `-` stay as they are, not rewritten.
+- The blob keeps the original (on this machine only); de-identify the blob again before any outward transfer.
 
-## 3 修后自检
+## 3 Post-repair self-check
 
-1. `PRAGMA integrity_check` = ok。
-2. `Σdoc.n_sheets == COUNT(sheet)`。
-3. dup + subset 行数 == `COUNT(sheet_dup)`。
-4. 五组孤儿 = 0。
-5. `dup_groups = 0`。
-6. `fact.entity_id` 键 100% 存在。
+1. `PRAGMA integrity_check` = ok.
+2. `Σdoc.n_sheets == COUNT(sheet)`.
+3. dup + subset row count == `COUNT(sheet_dup)`.
+4. Five orphan groups = 0.
+5. `dup_groups = 0`.
+6. `fact.entity_id` keys exist 100%.
 
-再与备份对一遍：表集合相同、逐表行内容摘要一致、`meta` 只新增预期键。最后 `verify_db --quiet`，记 exit / P0 / P1 / P2。
+Then compare once more against the backup: same table set, matching per-table row-content digest, and `meta` gained only the expected keys. Finally `verify_db --quiet`, recording exit / P0 / P1 / P2.
 
-## 4 机器门挡不住语义
+## 4 Machine gates cannot stop semantic faults
 
-21 库跑 `verify_db` 全 `P0=0 / exit 0`，人工 QC 仍查出 26 个 P0（entity 键不可用、结果表被拆、PHI 明文）。机器门只覆盖完整性 / 孤儿 / 计数 / 伦理（D1–D9、D19），D10–D18 全靠人；修库报告须写「人工核过哪些语义项」。
+All 21 libraries ran `verify_db` at `P0=0 / exit 0`, yet manual QC still found 26 P0s (unusable entity keys, a split result table, plaintext PHI). The machine gate covers only integrity / orphans / counts / ethics (D1–D9, D19); D10–D18 rest entirely on a person. A repair report must state 「人工核过哪些语义项」.
 
-## 5 假名 ≠ 已脱敏
+## 5 Pseudonymised ≠ de-identified
 
-3 个库 `meta.rule` 自称已假名，实测与宣称矛盾——比不做更危险。以实测为准，不信 `meta.rule` 自述；PHI 列关键词已提为机器门 D21（fact 层明文 PHI）。
+In 3 libraries `meta.rule` claims pseudonymisation, and measurement contradicts the claim, which is more dangerous than doing nothing. Trust measurement, not what `meta.rule` says about itself; the PHI column keywords are now machine gate D21 (plaintext PHI at the fact layer).
 
-## 6 建库门（写 entity 前）
+## 6 Build gate (before writing entity)
 
-键可用性预检：重复率 >5%，或键值非个体号 → 拒绝建 entity 并报 P0，防止「先建错再修」。
+Key-usability pre-check: a duplication rate >5%, or key values that are not individual ids → refuse to build entity and raise P0, preventing 「先建错再修」.

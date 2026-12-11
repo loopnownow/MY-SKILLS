@@ -18,6 +18,6 @@ The executed results artifact landed by MY-CODES in this run and its tables are 
 - Results produced by agents / MY-CODES default to **PDF**. When a human runs statistics from the HTML UI, results still default to **HTML**.
 - Formal numbers still come from the MY-CODES result artifacts landed in this run. The default delivery form is PDF; HTML remains the UI / human-run product and a check draft. Do not treat HTML as the only number source by format.
 - Until the MY-CODES results PDF exists, the checklist above is run on the landed HTML. Once agents / MY-CODES land a results PDF, the same checklist items apply to that PDF.
-- Automatic PDF export of the results report is not yet in `{code_modules}`; until that is named and added, the landed HTML stays the check draft. Adding it to the pipeline is a separately named `{code_modules}` item and needs 城城's personal approval with a detailed item list first.
+- Automatic PDF export of the results report is not yet in `{code_modules}`; until that is named and added, the landed HTML stays the check draft. Adding it to the pipeline is a separately named `{code_modules}` item and needs CC's personal approval with a detailed item list first.
 
 On fail: 02 Loopnow (local rework; max 3 recoveries). Stats definitions / reported-consistency detail: `report-checks.md` in this folder.

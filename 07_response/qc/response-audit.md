@@ -15,8 +15,8 @@
 - [ ] Edits via Track Changes; word/sentence units; no large-block overwrite
 - [ ] Uniform typography: TNR 12 / 1.5 / spacing 0 / justify / LTR / no special format
 - [ ] Response **bodies blue**, reviewer/editor quoted comments **black** (color overlay only; layout unchanged)
-- [ ] Every reply point tagged with purpose (REVISE/DISCUSS/SUPPLEMENT·3a/3b/PROVIDE) and landing (改稿/只回信) → `comment-purpose.md`; declined-experiment items meet four-beat + verbatim limitation → `no-new-experiment.md`
+- [ ] Every reply point tagged with purpose (REVISE/DISCUSS/SUPPLEMENT·3a/3b/PROVIDE) and landing (manuscript revision + TC / letter only) → `comment-purpose.md`; declined-experiment items meet four-beat + verbatim limitation → `no-new-experiment.md`
 
 ## Disclaimer / incompleteness (owner 2026-10-21)
 
-- [ ] Response-letter **正文** and revised manuscript body have **no** disclaimer/CYA/未做-class hedges → see `disclaimer-comment-only.md` (compose AL-5). Comments only + 建议修改后内容.
+- [ ] Response-letter **body** and revised manuscript body have **no** disclaimer/CYA/未做-class hedges → see `disclaimer-comment-only.md` (compose AL-5). Comments only + suggested replacement text.

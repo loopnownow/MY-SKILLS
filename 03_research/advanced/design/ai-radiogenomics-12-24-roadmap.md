@@ -1,6 +1,6 @@
 # 12-24 month AI/radiogenomics study roadmap
 
-> **Snapshot note:** 文件名标注的是规划窗口 / 证据采集期，不是「当期实证」。具体数字在引用前须重新核验作者说明与最新期刊信息。主题模板（disease → endpoint 配对）是市场快照，已移出技能：`{doc_root}\templates\design\ai-radiogenomics-topic-templates.md`（`as_of` 2026-10）。
+> **Snapshot note:** the filename marks the planning window / evidence-collection period, not 「当期实证」. Re-verify the specific numbers against the authors' statements and the latest journal information before citing them. The topic templates (disease → endpoint pairings) are a market snapshot and have been moved out of the skill: `{doc_root}\templates\design\ai-radiogenomics-topic-templates.md` (`as_of` 2026-10).
 
 Use this reference when a team wants a realistic publication plan for radiology AI, deep radiomics, or radiogenomics rather than a one-off model. It is best for teams with access to clinical imaging and at least some labels, clinical variables, molecular data, or external collaborators.
 

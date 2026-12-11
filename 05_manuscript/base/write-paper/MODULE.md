@@ -23,18 +23,18 @@ Discussion), plus venue house style and article shape once a journal family is k
 - de-AI forbidden lists and detectors
 - Lab ethics IRB wording and author-line defaults
 - Language polish / De-AI → `05_manuscript/advanced/process/polisher-sections.md` section De-AI pass
-- 选刊 / where to submit → `03_research` (journal-selection) / `lit-search`. Do not add `journal-selection.md` here.
+- Journal selection / where to submit → `03_research` (journal-selection) / `lit-search`. Do not add `journal-selection.md` here.
 - TRIPOD / CLAIM / CLEAR checklists → `05_manuscript/qc/check-reporting/` (qc-only; absorbed retired fine id check-reporting)
 - Self-audit → `self-review`; other-paper review → `peer-review`; response → `revise`
 
 ## When to use
 
 - Draft or rewrite IMRAD sections from supplied facts
-- Shape a draft to a named venue family (article shape / house voice — not 选刊)
+- Shape a draft to a named venue family (article shape / house voice — not journal selection)
 - Keep observational language (`associated with`) unless the design supports causation
 - Export a Methods skeleton from `methods_template_export.md`
 
-**Do not use this module** for polish-only passes, 选刊, or 回复审稿人.
+**Do not use this module** for polish-only passes, journal selection, or reviewer response.
 
 **Before drafting:** first gather the writing-entry summary in `05_manuscript/base/write-paper/references/intake-brief.md` (not a QC gate or a new form). Then load `05_manuscript/base/write-paper/references/study-type.md` (coarse study-type constraints on the existing 05 route, not a second router). Then build or refresh the claim-evidence map in `05_manuscript/base/write-paper/references/claim-map.md`. Then plan main-text figures and tables in `05_manuscript/base/write-paper/references/figure-table-plan.md` (why a display is needed; 02 generates it). When drafting Methods, Results, or Discussion, run the two-way alignment in `05_manuscript/base/write-paper/references/method-experiment-align.md` (not a QC gate). Literature gaps go through `05_manuscript/base/write-paper/references/evidence.md`. Claim QC stays in `05_manuscript/qc/` (`result-to-claim.md`, `paper-claim-audit-gate.md`, `claim-number-align.md`).
 
@@ -47,7 +47,7 @@ Discussion), plus venue house style and article shape once a journal family is k
 5. Sentence length and rhythm live in `05_manuscript/advanced/Aitor-format.md` § Introduction (sentence length) and `05_manuscript/advanced/voice-portrait.md` § 3
 6. Do not invent results, citations, ethics numbers, or unrun experiments
 7. Missing facts → comments / open questions, never fabricated body text
-8. **Negation / incompleteness (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class interpretation hedges, and CYA stacks (e.g. 「没有执行」「不能解释为」; *we did not* / *not performed* / *should not be interpreted as* / *is not a replacement for*) **must not appear in 正文** (manuscript, revised manuscript, or response letter). Put them **only** in Word 批注 (author = executing seat name), and every such 批注 **must** include **建议修改后内容**. Actively scan; report the suggestion to 城城; do not silently delete or rewrite. Bare flags fail. Does **not** ban empirical negative findings that are study results (e.g. *no significant difference*, *X was not associated with Y*). 03 must not write this class. Canonical: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
+8. **Negation / incompleteness (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class interpretation hedges, and CYA stacks (e.g. 「没有执行」「不能解释为」; *we did not* / *not performed* / *should not be interpreted as* / *is not a replacement for*) **must not appear in the body** (manuscript, revised manuscript, or response letter). Put them **only** in Word comments (author = executing seat name), and every such comment **must** include **suggested replacement text**. Actively scan; report the suggestion to CC; do not silently delete or rewrite. Bare flags fail. Does **not** ban empirical negative findings that are study results (e.g. *no significant difference*, *X was not associated with Y*). 03 must not write this class. Canonical: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
 9. Patient-level split language when the study is predictive
 10. Dual-set reporting when the user supplied both training and test metrics
 11. Reporting guidelines (TRIPOD, CLAIM, CLEAR) are not named in the Introduction; route to `05_manuscript/qc/check-reporting/` (qc-only)
@@ -86,7 +86,7 @@ Files under `radiology-writing/`, `radiology-polishing/`, `radiology-citation/`,
 
 ## Venue shape (in-skill)
 
-Use after the target journal family is known (Radiology-family vs Nature-family article shape, house voice, word and figure budgets). House authority: `05_manuscript/advanced/Aitor-format.md`; the pack files below are its data set. This is not journal selection / 选刊. Journal lists (blacklist / graylist / whitelist) stay in `03_research/base/find-journal/`.
+Use after the target journal family is known (Radiology-family vs Nature-family article shape, house voice, word and figure budgets). House authority: `05_manuscript/advanced/Aitor-format.md`; the pack files below are its data set. This is not journal selection. Journal lists (blacklist / graylist / whitelist) stay in `03_research/base/find-journal/`.
 
 | File | Open when |
 |---|---|

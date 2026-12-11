@@ -29,7 +29,7 @@ Advanced search logs and the lit bank stay in `03_research/advanced/`.
 - Read full text / verify a DOI → `verify-refs`
 - Retraction status of a cited paper → `verify-refs` (integrity stage)
 - Full text / OA PDF batch → `lit-fulltext`
-- 选刊 → `find-journal` (not this pack)
+- journal selection → `find-journal` (not this pack)
 - Advanced lit bank and intake → `03_research/advanced/lit-bank.md`, `03_research/advanced/intake.md`
 
 Bibliographic intake in `{lib_root}\lit-bank`: [references/lit-bank-index.md](references/lit-bank-index.md).

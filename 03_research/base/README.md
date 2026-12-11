@@ -10,7 +10,7 @@ Thin contracts in this repo (scope, bans, phase names, pointers). The recipe and
 - verify-refs (protocol: `03_research/advanced/verify-refs.md`)
 - lit-fulltext
 
-勿新建这些目录名（退休名不是运行时 id，见 `tests/retired_ids.py`；live 正文不留归档标签）:
+Do not create these directory names (retired names are not runtime ids; see `tests/retired_ids.py`; live prose carries no archive labels):
 lit-review, lit-cite, frontier-ideate, frontier-hypothesize.
 
 Thin routers (capability, not full products):

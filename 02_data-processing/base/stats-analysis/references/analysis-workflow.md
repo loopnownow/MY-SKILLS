@@ -8,7 +8,7 @@ Merge into existing design-lock, `settings.ini`, results HTML, pre-stats hygiene
 
 Pre-stats lock stays in `03_research/base/design-study/references/design-lock.md` (`ref/design-lock.md`, owner-accepted). 00 already stops the statistics SOP when the lock is missing.
 
-02 must not change a locked primary outcome, inclusion/exclusion, analysis population, pre-specified covariates, missing-data strategy, or primary model because a model failed, a P value was large, or the sample was thin. Propose an alternative only with the reason, the statistical consequence, and whether the research question would change; wait for 城城 to confirm. Record deviations (what changed, why, impact, approval).
+02 must not change a locked primary outcome, inclusion/exclusion, analysis population, pre-specified covariates, missing-data strategy, or primary model because a model failed, a P value was large, or the sample was thin. Propose an alternative only with the reason, the statistical consequence, and whether the research question would change; wait for CC to confirm. Record deviations (what changed, why, impact, approval).
 
 Mark every analysis as one of:
 
@@ -27,13 +27,13 @@ Use the existing project-root workbook and that project's `ref/settings.ini`. Se
 - Record derived variables, recodes, unit conversions, and missingness handling (where, how, n affected).
 - If the analysis data version changes, mark affected analyses as needing a rerun; do not leave 05 consuming stale HTML.
 
-Official data version is the release date of the root `{短码}.xlsx` (see `02_data-processing/base/clean-data/references/main-workbook-format.md`, 发布与快照). Keep the official filename stable; store dated snapshots under `ref/data/`; record the release and component as-of dates on a non-stat `changelog` sheet. Do not give clinical, multimodal, and QC separate version numbers, and do not put the date in the official root filename.
+Official data version is the release date of the root `{短码}.xlsx` (see `02_data-processing/base/clean-data/references/main-workbook-format.md`, release and snapshots). Keep the official filename stable; store dated snapshots under `ref/data/`; record the release and component as-of dates on a non-stat `changelog` sheet. Do not give clinical, multimodal, and QC separate version numbers, and do not put the date in the official root filename.
 
 - Do not invent a second directory tree or a standalone dataset-manifest database.
 
 ## 3. Statistical result contract
 
-The project's executed results artifact landed by MY-CODES in this run (and the tables it emits), plus `settings.ini` for `VAL_MODE` and column keys, are the single source of numbers for 05, figure captions, and QC. Results produced by agents / MY-CODES default to PDF; when a human runs statistics from the HTML UI, results still default to HTML. HTML remains the UI / human-run product and a check draft; the number source is the landed MY-CODES artifact, not the HTML format as such. 05 does not recompute or transcribe a second set of numbers from raw software output. 00 G-STATS already forbids inventing n or AUC when the landed results artifact is missing. Agents / LLM doing subproject / project statistics, when main data exists, and for 02 QC / advance, must use MY-CODES: that project's `ref/settings.ini`, the project-root workbook, and `{code_modules}`. Do not substitute LLM / agent hand calculation, hand assembly, or project-local throwaway-script numbers for the official landing. Review, checking, QC articles, 07 response, and 02 base may hand-calculate according to the relevant `{SKILLS}` base, only for checking and critique; they must compare against the formal results, must not change official numbers, and must not write them into the manuscript as new results. Hard rule: `{RULES}/zones/zone-projects.md` (现行分析数字). Additions, changes, or moves under `{code_modules}` need 城城's personal approval, with a detailed item list first.
+The project's executed results artifact landed by MY-CODES in this run (and the tables it emits), plus `settings.ini` for `VAL_MODE` and column keys, are the single source of numbers for 05, figure captions, and QC. Results produced by agents / MY-CODES default to PDF; when a human runs statistics from the HTML UI, results still default to HTML. HTML remains the UI / human-run product and a check draft; the number source is the landed MY-CODES artifact, not the HTML format as such. 05 does not recompute or transcribe a second set of numbers from raw software output. 00 G-STATS already forbids inventing n or AUC when the landed results artifact is missing. Agents / LLM doing subproject / project statistics, when main data exists, and for 02 QC / advance, must use MY-CODES: that project's `ref/settings.ini`, the project-root workbook, and `{code_modules}`. Do not substitute LLM / agent hand calculation, hand assembly, or project-local throwaway-script numbers for the official landing. Review, checking, QC articles, 07 response, and 02 base may hand-calculate according to the relevant `{SKILLS}` base, only for checking and critique; they must compare against the formal results, must not change official numbers, and must not write them into the manuscript as new results. Hard rule: `{RULES}/zones/zone-projects.md` (现行分析数字). Additions, changes, or moves under `{code_modules}` need CC's personal approval, with a detailed item list first.
 
 Each formal analysis should state, in or next to that landed results artifact: analysis mode; analysis population and n (included / excluded with reasons when exclusions occurred); method and model specification; software and version when known; effect measure with estimate, 95% CI, and P when that model reports them. Leave inapplicable fields empty or `not_applicable`; never fill a missing field by guessing.
 
@@ -45,7 +45,7 @@ Model-specific fields must not be flattened to a generic estimate and P only. Wh
 - DCA: threshold range, net benefit, and the comparison strategies.
 - Validation: internal vs external, resampling or split rule, training / test n. `validation` remains an external set only.
 - Radiomics / ML: feature-selection steps, split, leakage check, and (when reported) stability or tuning range.
-- Seed: write `SEED` in that project's `ref/settings.ini` `[repro]` and record it in the run receipt; official numbers must come from a run that used that ini seed (hard rule: `{RULES}/zones/zone-projects.md` 控制台与 `ref\settings.ini`).
+- Seed: write `SEED` in that project's `ref/settings.ini` `[repro]` and record it in the run receipt; official numbers must come from a run that used that ini seed (hard rule: `{RULES}/zones/zone-projects.md` console and `ref\settings.ini`).
 
 Lab pipeline hard rules and `VAL_MODE` stay in `02_data-processing/advanced/analysis/pipeline.md`. Reporting checklist: `02_data-processing/qc/report-checks.md`. 00 HTML gate: `02_data-processing/qc/html-results.md`.
 
@@ -55,7 +55,7 @@ Before or during formal tests, 02 judges whether the data, design, assumptions, 
 
 - **PASS:** proceed as locked.
 - **PASS_WITH_LIMITATION:** proceed, and record the limitation in the HTML / QC note.
-- **REVISE_REQUIRED:** stop and ask 城城; the plan must change.
+- **REVISE_REQUIRED:** stop and ask CC; the plan must change.
 - **BLOCKED:** do not run this analysis under the current data or design.
 
 Do not treat “the model converged” as sufficient evidence it is appropriate. Do not auto-drop a variable only because it has many missings. Distinguish association, prediction, and causal claims. A prediction model that claims clinical use needs more than AUC (calibration and, when relevant, DCA).

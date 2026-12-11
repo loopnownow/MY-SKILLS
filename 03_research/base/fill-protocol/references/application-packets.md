@@ -1,56 +1,56 @@
-# 申请包与收件归档
+# Application packets and intake archiving
 
-伦理申请与基金申请共用的打包口径：一个资助方一套文件、申请包按审查顺序编号、收件原样归档、附件成套性可计数。
+Packaging policy shared by ethics applications and grant applications: one file set per funder, packet numbering in review order, received files archived as received, attachment completeness countable.
 
-## 一申请包一资助方
+## One application packet per funder
 
-不同资助方的模板字段不同，不能合并成一份再拆：市卫健委经费编制版（docm）、院青年启动基金（doc）、同名研究（ppT）是三套字段，混填即字段错位。按资助方各建一份，公共内容（研究方案、ICF）引用同一份，不复制。
+Template fields differ between funders, so packets cannot be merged into one and split again: the municipal health commission funding-establishment version (docm), the hospital youth startup fund (doc), and the same-title study (ppT) are three field sets, and mixed filling misaligns fields. Create one file set per funder; share common content (protocol, ICF) by pointing at the same file, not by copying it.
 
-跨级申报同一课题时，先写区/市级（立论依据最全），再压缩成院级版本；400 字摘要、病例数与经费数字两边必须一致，起止日期按各基金年度改。不要把同一份 PDF 投给两家资助方。
+When applying for the same project at two levels, write the district or municipal version first (the fullest rationale), then compress it into the hospital-level version; the 400-character abstract, case count and funding figures must agree on both sides, and the start and end dates change with each fund's year. Do not submit the same PDF to two funders.
 
-## 伦理申请包编号
+## Ethics application packet numbering
 
-编号即审查流程顺序，收件方按号判断完整性：
+The number is the review sequence, and the receiving office judges completeness by number:
 
-| 序号 | 文件 |
+| No. | File |
 |---|---|
-| `0-立项申请表.doc` | 立项 |
-| `1-初始审查申请表.docx` | 初始审查 |
-| `人员信息汇总.xlsx` | 人员 |
-| ICF | 知情同意书 |
-| 研究方案 | 方案正文 |
+| `0-立项申请表.doc` | project initiation |
+| `1-初始审查申请表.docx` | initial review |
+| `人员信息汇总.xlsx` | staff |
+| ICF | informed consent |
+| 研究方案 | protocol body |
 
-编号只表达顺序，不是版本号；改稿按日期戳目录另存，不覆盖原号。
+The number expresses order only, not a version; save revisions in a date-stamped directory instead of overwriting the original number.
 
-## 收件归档
+## Intake archiving
 
-- 收件落 `ref\refer\incoming-YYYYMMDD\_root\`：原样收件，同名不同版并存不覆盖。
-- 改稿与收件分目录，避免"最新版"被收件件混掉。
-- 简历与 GCP 证书单独子夹、按人编号：`1-姓名/`、`2-姓名/`。
+- Received files land in `ref\refer\incoming-YYYYMMDD\_root\`: archive as received; same-name different versions coexist and are not overwritten.
+- Keep revisions and received files in separate directories, so a received file cannot swamp the "latest version".
+- CVs and GCP certificates go in separate subfolders numbered per person: `1-姓名/`, `2-姓名/`.
 
-## 批件可引用性按日期切点判
+## Approval citable is judged by date cut-off
 
-- 批件日期在现行切点之后（含切点）→ 可挂新申请。
-- 更早的批件移出申请包，不删。
-- 日期读不出或编号未知 → 标 `待判`，不按文件名里的年份猜（例：`SCCIRB2004216` 按编号读作 2020 是猜测，不是证据）。
+- An approval letter dated at or after the current cut-off (cut-off included) may be attached to a new application.
+- Earlier approval letters move out of the application packet; do not delete them.
+- Date unreadable or number unknown → mark `待判`; never guess from the year in the file name (example: reading `SCCIRB2004216` as 2020 from the number is a guess, not evidence).
 
-## 附件成套性核对
+## Attachment completeness check
 
-按四类计数核对：批件、方案、ICF、其他。缺类即补；缺项在清单里标 `待补`，不留空。完成形式写可计数指标（如"附件 6 件、四类齐"），不写"已完成"。
+Count and check four classes: approval letter, protocol, ICF, other. Fill any missing class; mark a missing item `待补` in the list rather than leaving it blank. State completion as a countable indicator (for example "6 attachments, all four classes present"), not as "completed".
 
-## 过程
+## Procedure
 
-1. 列资助方清单，一资助方一份文件，记下各自模板字段。
-2. 先填简表，再填正文；摘要固定 400 字，结构为 目的 → 人群/干预 → 主要结局 → 预期交付。
-3. 四个 slot 固定写：3–4 条研究目标、3 条创新点、编号研究内容、技术难点与研究内容一一对应；立题依据按 现状 → gap → why now 写。
-4. 附件成套性检查，缺项标 `待补`。
-5. 伦理包按 `0-` / `1-` 编号排，人员材料按人编号。
-6. 收件与改稿分目录；完成形式写可计数指标。
+1. List the funders, one file set per funder, and record each one's template fields.
+2. Fill the short form first, then the body; the abstract is fixed at 400 characters and follows: objective → population/intervention → primary outcome → expected deliverables.
+3. Four slots are always written: 3–4 study objectives, 3 innovation points, numbered study content, and technical difficulties mapped one to one with the study content; write the rationale as current state → gap → why now.
+4. Run the attachment completeness check and mark missing items `待补`.
+5. Order the ethics packet by `0-` / `1-` numbering, and number staff material per person.
+6. Keep received files and revisions in separate directories; state completion as a countable indicator.
 
-## 注意事项
+## Cautions
 
-- 混两个资助方的口径等于字段错位，宁肯多一份文件。
-- 旧批件不挂新申请；日期读不出标 `待判`，不按文件名年份猜。
-- 伦理材料含 PHI 时只列文件名与路径，不摘 ICF 正文；`raw-*/**/*.txt` 可能是 OCR 侧车，不当原件归档。
-- 不编基金号、伦理号、批准日期；没有就留空并标待补。
-- 完成形式写可计数指标，不写形容词。
+- Mixing the field sets of two funders misaligns fields; an extra file is preferable.
+- An old approval letter cannot be attached to a new application; an unreadable date is marked `待判` and never guessed from the file-name year.
+- When ethics material contains PHI, list file names and paths only, never ICF body text; `raw-*/**/*.txt` may be an OCR sidecar and is not archived as an original.
+- Do not invent grant numbers, ethics numbers, or approval dates; when they are absent, leave the field blank and mark it `待补`.
+- State completion as a countable indicator, not as an adjective.

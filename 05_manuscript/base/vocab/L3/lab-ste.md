@@ -18,9 +18,9 @@ Do **not** dump specialty nouns into L2 `approved-en.tsv`.
 **Skill SSOT (method):** this file + `lab-ste-spec-digest.md` + `lexicons/` + `term-lock-default.tsv`.
 **Approved EN lexicon:** `../L2/approved-en.tsv` (+ lemmas; hash-matched at absorb).
 **Live method SSOT:** this folder (`lab-ste.md` + `lab-ste-spec-digest.md` + lexicons).
-**Full SPEC / config / lexicons / tools / HTML**（`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`，16 个文件；2026-11-14 由 park 吸收进技能仓）。
+**Full SPEC / config / lexicons / tools / HTML** (`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`, 16 files; absorbed into the skill repo from park on 2026-11-14).
 **Spec version at absorb:** 0.2.1.
-**Not a Gate:** Lab-STE does not enter `00_orchestrator/gates.md`. Open it only when polishing Methods English, writing Chinese manuscript comments (稿面批注), or tuning controllable-language checks.
+**Not a Gate:** Lab-STE does not enter `00_orchestrator/gates.md`. Open it only when polishing Methods English, writing Chinese manuscript comments (manuscript-face comment), or tuning controllable-language checks.
 
 ### What lives where (after absorb)
 
@@ -31,8 +31,8 @@ Do **not** dump specialty nouns into L2 `approved-en.tsv`.
 | `lexicons/*.tsv` | `L3/lexicons/` (vendored — small) |
 | `term-lock-default.tsv` | `L3/term-lock-default.tsv` |
 | `approved-en.tsv` | `L2/approved-en.tsv` (already mirrored) |
-| Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}`（=`05_manuscript\advanced\lab-ste`；16 件全本，2026-11-14 吸收） |
-| `tools/` + `spec.html` | 同目录 `{doc_lab_ste}\tools\`、`{doc_lab_ste}\spec.html`（随技能仓走，勿复制） |
+| Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`; all 16 files, absorbed 2026-11-14) |
+| `tools/` + `spec.html` | Same directory: `{doc_lab_ste}\tools\`, `{doc_lab_ste}\spec.html` (travels with the skill repo, do not copy) |
 
 Project term-lock tables stay with each study folder. Per-project specialty nouns never enter L2.
 
@@ -76,7 +76,7 @@ Use with the standing Methods-passive override above.
 
 Numeric caps (words/sentence, passive ratio, etc.) live in parked `config.yaml` (see `lab-ste-spec-digest.md`) — do not hard-code a second copy here.
 
-#### Chinese habits (批注 / LLM reply)
+#### Chinese habits (comments / LLM reply)
 
 - One fact per sentence; avoid long comma chains.
 - Prefer verbs: `提取特征` not `进行特征提取` (and similar `进行/开展/实施/做出 + verbal noun`).
@@ -84,7 +84,7 @@ Numeric caps (words/sentence, passive ratio, etc.) live in parked `config.yaml` 
 - Cut empty four-character / stock phrases in comments (`至关重要`, `应运而生`, `综上所述` as empty openers, …). Full tables: `lexicons/hedge-zh.tsv`, `idiom-zh.tsv`, `nominalization-zh.tsv`, `de-ai-zh.tsv` (this folder).
 - Bare `该/其/此/这` need a unique antecedent; otherwise repeat the noun.
 
-#### Chinese manuscript-comment (稿面批注) five slots
+#### Chinese manuscript-comment (manuscript-face comment) five slots
 
 Moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author is the executing seat name (**A** is the owner only).
 
@@ -93,7 +93,7 @@ Moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author is the e
 | Profile | Use |
 |---|---|
 | `manuscript-methods-en` | English Methods controllable language (with passive override) |
-| `review-comment-zh` | Chinese manuscript-comment (稿面批注) five slots |
+| `review-comment-zh` | Chinese manuscript-comment (manuscript-face comment) five slots |
 | `llm-reply-zh` | Chinese LLM replies — format / stock phrases first (on disk; optional) |
 | `manuscript-id-en` | I/D readability + de-AI; no approved-lexicon coverage force |
 

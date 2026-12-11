@@ -1,35 +1,35 @@
-# Harvest digest — DSH dotdir unify (DSH dotdir 并轨)
+# Harvest digest — DSH dotdir unify (DSH dotdir merge)
 
-- harvest: t2901u round `{DEL}\harvest-park\rounds\20261208a-del-floor\HARVEST-destination-class-dsh-unify.md`; 「进skills」by 城城 t2903u
+- harvest: t2901u round `{DEL}\harvest-park\rounds\20261208a-del-floor\HARVEST-destination-class-dsh-unify.md`; 「进skills」 by the owner t2903u
 - track: destination class (rules / codes disk-alias policy)
-- evidence_type: 成功案例 + 失败返工（坑已修）
-- 归属: R / Cap
-- disposition: 已进skills 提案（t2903u PR）
+- evidence_type: successful case + failed rework (the trap is fixed)
+- ownership: R / Cap
+- disposition: promoted into skills, proposal (t2903u PR)
 - sources (now under harvested): `{DEL}\harvested\_by-function\ds-unify-20261204\README.md`, `{DEL}\harvested\_by-function\ds-unify-20261204\unify-dsh-dotdirs.bat`
 
 Thin how-to digest. No library content from old `.dsh` trees.
 
-## 语料库要素
+## Corpus elements
 
-- `DSH_HOME` 可在 `D:\DS\.dsh`，但 mneme / office-kit 常按 `HOME` → `%USERPROFILE%\.dsh`，造成 memory / office 与 profiles 劈盘。
-- 劈盘时的并轨动作：把 C 侧 `memory` / `office` **复制**到 D 侧 `DSH_HOME`，校验大小；C 侧改名 `*.old-unified`；再在原路径建 **junction** 指回 D 侧。
-- 判 junction：用 PowerShell `(Get-Item -Force -LiteralPath '...').LinkType`，**不要**用 `fsutil reparsepoint query`（本机对非重解析点也常 errorlevel 0）。
-- 批处理文件保持 **全 ASCII**；中文说明只放 README。
+- `DSH_HOME` may sit at `D:\DS\.dsh`, but mneme / office-kit often follow `HOME` → `%USERPROFILE%\.dsh`, splitting memory / office away from profiles across drives.
+- The unify move when drives are split: **copy** the C-side `memory` / `office` to the D-side `DSH_HOME`, verify the sizes; rename the C side to `*.old-unified`; then create a **junction** at the original path pointing back to the D side.
+- Identify a junction with PowerShell `(Get-Item -Force -LiteralPath '...').LinkType`; do **not** use `fsutil reparsepoint query` (on this machine it often returns errorlevel 0 even for a non-reparse point).
+- Keep batch files **all ASCII**; Chinese explanations go in the README only.
 
-## 过程
+## Procedure
 
-1. **完全退出 DSH** 后再动（托盘退出；确认相关端口无监听）。
-2. 运行并轨脚本（先干跑 / 沙箱验证）。
-3. 校验：复制完整、`LinkType=Junction`、经 junction 读写透传、幂等复跑 skip。
-4. 回滚顺序（不能反）：
-   1. 先删 junction：`Remove-Item -Force -LiteralPath 'C:\Users\loopn\.dsh\memory'`（**禁止 `-Recurse`**，否则可能删到 D 侧内容）。
-   2. 把 `memory.old-unified` 改回 `memory`（office 同理）。
-   3. D 侧副本保留作备份，不随回滚删。
+1. **Fully exit DSH** before touching anything (quit from the tray; confirm nothing is listening on the relevant ports).
+2. Run the unify script (dry-run / sandbox verification first).
+3. Verify: the copy is complete, `LinkType=Junction`, reads and writes pass through the junction, and a repeat run is idempotent and skips.
+4. Rollback order (must not be reversed):
+   1. Remove the junction first: `Remove-Item -Force -LiteralPath 'C:\Users\loopn\.dsh\memory'` (**`-Recurse` forbidden**, or it may delete D-side content).
+   2. Rename `memory.old-unified` back to `memory` (the same for office).
+   3. Keep the D-side copy as a backup; rollback does not delete it.
 
-## 注意事项
+## Cautions
 
-- `chcp 65001` + 非 ASCII 批处理会切错行（`xecutionPolicy` 类错）。
-- `:Verify` 段的 PowerShell 单行命令旁不要插 `rem`（cmd 会把下一行拼进命令）。
-- 勿用 `rmdir` / Git-Bash 通配删 junction。
-- `{DEL}` 里 stale 旧 `memory.db` 可能比现用库大；缺早期记忆时作对照，勿急清。
-- 只抽 how-to；`.dsh` 旧树按 H2 归 `harvested`，不抽库内容。
+- `chcp 65001` plus a non-ASCII batch file splits lines wrongly (`xecutionPolicy`-class errors).
+- Do not insert `rem` next to the PowerShell one-liners in the `:Verify` block (cmd joins the next line into the command).
+- Do not delete a junction with `rmdir` / a Git-Bash wildcard.
+- A stale old `memory.db` in `{DEL}` may be larger than the live database; when early memories are missing, use it for comparison and do not purge it in a hurry.
+- Extract the how-to only; the old `.dsh` tree is classed H2 and goes to `harvested`, with no library content extracted.

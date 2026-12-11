@@ -11,8 +11,8 @@ Clinical translation / reader studies → `base/design-study/` § Clinical utili
 
 | Mode | Use when | Default next module |
 |---|---|---|
-| `project-start-lit` | New project or unsettled endpoint / grouping: run full pre-analysis literature pipeline before stats / writing / deep analysis | `design-study` → `lit-search` → `verify-refs` (see `route.md` 项目启动前置); NLM + abstracts → `ref/refer/`; persist `ref/design-study.md` and `ref/design-lock.md`; owner must accept the lock before formal stats |
-| `guideline-first` | Endpoint / grouping needs a named guideline definition; usually the first step inside `project-start-lit` / `design-study` | Prefer `project-start-lit` for full chain; else 项目启动前置 → `route.md` then study card |
+| `project-start-lit` | New project or unsettled endpoint / grouping: run full pre-analysis literature pipeline before stats / writing / deep analysis | `design-study` → `lit-search` → `verify-refs` (see `route.md` Project-start pre-work); NLM + abstracts → `ref/refer/`; persist `ref/design-study.md` and `ref/design-lock.md`; owner must accept the lock before formal stats |
+| `guideline-first` | Endpoint / grouping needs a named guideline definition; usually the first step inside `project-start-lit` / `design-study` | Prefer `project-start-lit` for full chain; else Project-start pre-work → `route.md` then study card |
 | `frontier` | User wants new research directions, hotspots, or innovation points | Frontier |
 | `literature` | User wants recent papers, evidence maps, or search terms | Literature |
 | `evidence` | User wants 2023-2026 high-impact literature patterns, representative PMID/DOI seed papers, or journal publication patterns behind topic selection | Evidence |
@@ -34,7 +34,7 @@ Clinical translation / reader studies → `base/design-study/` § Clinical utili
 | `writing` | User asks for Methods, Results, Discussion, abstract, title, or translation | Writing |
 | `figures` | User asks about figures, tables, graphical abstracts, figure legends, workflows, ROC/calibration/DCA/KM plots, or mechanism diagrams | Figures |
 | `pre-submission` | User asks for pre-submission audit, simulated reviewer critique, manuscript risk review, or top-journal readiness | Pre-submission |
-| `journal-selection` | User has a draft/manuscript and asks where to submit, whether a journal fits, or how to choose target journals | Journal selection (选刊) → `journal-selection.md` + `find-journal/` |
+| `journal-selection` | User has a draft/manuscript and asks where to submit, whether a journal fits, or how to choose target journals | Journal selection → `journal-selection.md` + `find-journal/` |
 | `clinical-translation` (mode) | User asks about clinical utility, reader study, prospective validation, workflow integration, PACS/RIS, deployment, or real-world evaluation | `design-study` § Clinical utility & translation |
 | `response` | User gives reviewer comments or revision notes | Response |
 
@@ -119,7 +119,7 @@ Ask before final wording when missing facts would otherwise fabricate:
 - "想用 TCIA/TCGA/GEO 做验证或机制解释" -> Public datasets + literature + mechanism + data
 - "伦理、知情同意豁免和数据共享怎么写" -> Ethics + data + reproducibility
 - "这个模型怎么做读者研究和临床转化" -> Translation + validation + statistics
-- "文章写好了，帮我选刊" -> Journal selection (选刊) + literature + checklists + validation
+- "文章写好了，帮我选刊" -> Journal selection + literature + checklists + validation
 - "结合近三年类似文章发表情况判断能不能投 Nature Medicine" -> Evidence + journal selection + literature + pre-submission
 - "新课题启动，先做文献和指南" -> `project-start-lit` (`design-study` → `lit-search` → `verify-refs`; NLM+abstracts → `ref/refer/`)
 - "审稿人说没有外部验证怎么回复" -> Response + validation
@@ -135,7 +135,7 @@ Standalone `grant-*` pointer stubs were removed on 2026-11-14; the full bodies l
 **This is for reviewing someone else's NSFC / general / youth / cross / original / goal-oriented proposal. Not for writing your own.**
 
 - Writing your own justification / defense / protocol / abstract → § Grant Voice B (§ Grant Voice B) + `radiology-design.md` + `radiology-frontier.md` (Voice B).
-- English journal peer review / pre-submission / 回复审稿人 → `06_review`. Do not fill NSFC form fields with English imperatives like “Please clarify”.
+- English journal peer review / pre-submission → `06_review`; reviewer response → `07_response`. Do not fill NSFC form fields with English imperatives like “Please clarify”.
 - Do **not** mix the two voice habits: 「创新性有限」「可行性欠佳」 here must never enter your own proposal.
 
 Placeholders only: `[Title]` `[疾病]` `[技术]` `[n]` `[PI]`. Do not put the applicant's hypothesis, pathways, unpublished patient tables, ethics scans, or phone numbers into the skill or output library.
@@ -158,7 +158,7 @@ Bands:
 - Funding: A 优先资助 / B 可资助 / C 不予资助
 - Familiarity: 熟悉 / 较熟悉 / 不熟悉
 
-Rules: overall A/B → funding only 优先 or 可资助; C → 可资助 or 不予; D → only 不予.
+Rules: overall A and B → funding only 优先 or 可资助; C → 可资助 or 不予; D → only 不予.
 
 ## Goal-oriented / cross / original variants (recent forms)
 
@@ -235,7 +235,7 @@ Tone may be more direct than English peer review, but still about the work not t
 - Don't: put pathway figures, unpublished patient tables, name/unit, phones, or ethics scans into the skill or a public repo.
 - Don't: fill NSFC fields with `06_review` English peer-review boilerplate.
 - Don't: write Voice B “确定 / 阐明 / 探讨” goal tiers or ZH/EN abstract skeletons as critique.
-- Don't: invent scoring reasons to force A/B. If one axis is weak (innovation / value / basis / feasibility), write to that weakness.
+- Don't: invent scoring reasons to force A or B. If one axis is weak (innovation / value / basis / feasibility), write to that weakness.
 
 ### Grant Voice B (write your own)
 
@@ -248,8 +248,8 @@ Chinese/English abstracts, hypotheses, and inclusion/exclusion phrasing use **on
 
 Use this file when the user asks to write, polish, restructure, or strengthen a
 grant/funding proposal for radiomics, medical imaging deep learning, or imaging AI
-projects, including 国家自然科学基金 / 国自然, provincial NSFC, university/hospital schemes,
-青年基金, 面上项目, 重点项目, and similar. For international schemes such as NIH R01,
+projects, including the National Natural Science Foundation of China (NSFC, 国自然), provincial NSFC (省自然), regional schemes (地区), university/hospital schemes (院校课题),
+the Young Scientists Fund (青年基金), the General Program (面上项目), the Key Program (重点项目), and similar. For international schemes such as NIH R01,
 ERC, or Wellcome, verify applicant and host-institution eligibility before drafting
 (no separate radiology-grant bundle; when international eligibility is unclear, do not promise “ready to submit”).
 
@@ -394,7 +394,7 @@ Author must confirm
 
 ## Sentence bank (ZH/EN abstract / hypothesis / inclusion) — Voice B only
 
-占位：`[Title]` `[疾病]` `[表型]` `[技术]` `[n]` `[PI]` `[假说]` `[动物模型]` `[平台]`。人名、电话、伦理号不要写进句中。
+Placeholders: `[Title]` `[疾病]` `[表型]` `[技术]` `[n]` `[PI]` `[假说]` `[动物模型]` `[平台]`. Do not write personal names, phone numbers, or ethics numbers into the sentences.
 
 ### Chinese abstract skeleton (keep ZH templates)
 
@@ -406,7 +406,7 @@ Author must confirm
 期望完善[疾病]的发病机制，为[诊断/分级/治疗]提供新的思路。
 ```
 
-区科委 / 影像组学变体（把「机制」换成「客观筛查」）：
+District science and technology commission / radiomics variant (replace「机制」with「客观筛查」):
 
 ```
 目前[表型]的诊断缺乏客观评估手段，容易受主观因素影响。
@@ -415,7 +415,7 @@ Author must confirm
 建立[表型]预测模型，期望为早期筛查提供新的思路与方法。
 ```
 
-国自摘要栏很短，2022 起可各用一句钉死创新：
+The NSFC abstract box is short; from 2022 you can nail the novelty with one sentence each:
 
 ```
 技术上拟创新性使用[技术]对[分子/表型]进行定量。
@@ -424,7 +424,7 @@ Author must confirm
 
 ### English abstract skeleton
 
-早期（青年）：
+Early career (youth):
 
 ```
 [Disease] is a common but covert complication of [population]. Conventional [theory] fails to explain [gap].
@@ -433,7 +433,7 @@ In this study, [models] will be used. [Readouts] will be investigated by [techni
 The study aims at clarifying the role of [factor] in [phenotype], and to explore the feasibility of using [marker] to diagnose [phenotype].
 ```
 
-技术 / 理论双创新（面上）：
+Technical / theoretical dual novelty (General Program):
 
 ```
 Technically, [technique] combined with [enhancement] could be used to quantify [analyte].
@@ -442,7 +442,7 @@ We plan to establish [animal] and [cell] models; [analyte] would be quantified b
 Through systematic research, we hope to clarify the mechanism of [A] in regulating [B] in [phenotype].
 ```
 
-关键词中英各 4-5 个，顺序：疾病、机制词、方法、表型。不要把医院名和基金类型写进关键词。
+Keywords: 4-5 each in Chinese and English, in this order: disease, mechanism term, method, phenotype. Do not put the hospital name or the funding type into the keywords.
 
 ### Hypothesis (ZH templates)
 
@@ -450,7 +450,7 @@ Through systematic research, we hope to clarify the mechanism of [A] in regulati
 - `基于前期研究提出如下假说：[表型]是由[因素A]与[因素B]共同驱动的[下游事件]所致。`
 - `我们假设：有[表型]时[底物]主要经[通路1]代谢，而无[表型]时主要经[通路2]代谢。`
 
-立项开场（定义句，一句话把对象关死）：
+Justification opening (definition sentence; pin the object down in one sentence):
 
 - `[疾病]是由[原发]引起的、以代谢紊乱为基础的中枢神经系统功能失调综合征。`
 - `[表型]指没有典型临床表现及体征，但在某些认知领域已经发生异常的一种[疾病]亚型。`
@@ -463,7 +463,7 @@ Through systematic research, we hope to clarify the mechanism of [A] in regulati
 排除：（1）临床诊断为[需排除的鉴别]；（2）[MRI禁忌/严重并发症]；（3）无法完成[量表/随访]。
 ```
 
-例数写在设计句：`收集[疾病]患者[n]例。` 不要把入排写成长段落。
+Write the case count in the design sentence: `收集[疾病]患者[n]例。` Do not write inclusion/exclusion as long paragraphs.
 
 ### Two innovation columns / three feasibility blocks (phrasing; chapter rhythm in design skeleton)
 

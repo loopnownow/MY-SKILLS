@@ -11,7 +11,7 @@ Executable format remains `Aitor-format.md`. This file keeps the **overall portr
 
 ---
 
-**Bank harvest (2026-10-23):** additive notes in `05_manuscript/advanced/references/bank-voice.md` (quote habits). Do not wipe this portrait; process 否定句 stay in Word 批注 only.
+**Bank harvest (2026-10-23):** additive notes in `05_manuscript/advanced/references/bank-voice.md` (quote habits). Do not wipe this portrait; process-negation sentences stay in Word comments only.
 **Advanced L2 (2026-10-27; bank moved 2026-11-14):** the frequency bank lives in `05_manuscript/advanced/vocab/L2/preferred-bank.md`; recurring wording with counts in `05_manuscript/advanced/vocab/L2/preferred-advanced.md`. Base keeps the machine lists and the canonical bans.
 
 ## 1. Overall portrait
@@ -113,5 +113,5 @@ This file is the **L2 writing slice** only (how paragraphs and set wording are p
 
 ### Punctuation that affect wording
 - **Hard ban:** em-dash (— / spaced `--`) — replace with **parentheses**; `≈` — write `about` / exact. En-dash (U+2013) is **allowed** for ranges, CIs and page spans (`5–10 mm`, `0.80–0.93`); ASCII hyphen stays fine (owner t1683u, 2026-11-06). Unicode minus (U+2212) is **allowed** for signed numbers / difference spans (`−0.32`, `Q3−Q1`) (owner t1761u, 2026-11-07). See `Aitor-format.md` and `05_manuscript/base/vocab/L1/ban-phrases.md`.
-- **Discourage (不推荐):** colon and semicolon in running prose (label colons such as `Objective:` / `95% CI:` stay).
+- **Discourage (not recommended):** colon and semicolon in running prose (label colons such as `Objective:` / `95% CI:` stay).
 

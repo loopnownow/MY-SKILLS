@@ -1,5 +1,5 @@
 <!-- Engine: 03_research/base/find-journal/; this advanced file is a Victor pointer only. -->
-# Journal selection (选刊)
+# Journal selection
 
 Use this file when a manuscript, abstract, or near-complete study is available and
 the user asks where to submit, which journal fits, how to rank target journals, or
@@ -66,11 +66,11 @@ Give three tiers by evidence strength:
 
 Imaging-AI candidate pools often start from these classes, then verify per manuscript:
 
-- General medicine and digital medicine: Nature Medicine、The Lancet Digital Health、npj Digital Medicine、JAMA Network Open、eClinicalMedicine、EBioMedicine。
-- Oncology and precision medicine: The Lancet Oncology、Cell Reports Medicine、npj Precision Oncology、Clinical Cancer Research、European Journal of Cancer。
-- Imaging and radiology: Radiology、Radiology: Artificial Intelligence、European Radiology、Investigative Radiology、American Journal of Roentgenology、Academic Radiology。
+- General medicine and digital medicine: Nature Medicine, The Lancet Digital Health, npj Digital Medicine, JAMA Network Open, eClinicalMedicine, EBioMedicine.
+- Oncology and precision medicine: The Lancet Oncology, Cell Reports Medicine, npj Precision Oncology, Clinical Cancer Research, European Journal of Cancer.
+- Imaging and radiology: Radiology, Radiology: Artificial Intelligence, European Radiology, Investigative Radiology, American Journal of Roentgenology, Academic Radiology.
 - Disease specialty: pick hepatobiliary, lung, breast, neuro-oncology, urology, GI, nuclear medicine, or ultrasound journals by disease.
-- Methods and engineering: Medical Image Analysis、IEEE Transactions on Medical Imaging、IEEE Journal of Biomedical and Health Informatics、Computerized Medical Imaging and Graphics。
+- Methods and engineering: Medical Image Analysis, IEEE Transactions on Medical Imaging, IEEE Journal of Biomedical and Health Informatics, Computerized Medical Imaging and Graphics.
 
 Do not treat these as a fixed recommendation list. Re-filter by topic, recent publications, section type, length, OA, APC, and submit policy.
 
@@ -136,9 +136,9 @@ When the user wants “recommend journals / JCR·JCI tiered selection / ease-of-
 - Indices and modules: `03_research/base/find-journal/rules/jesi-model.md` (JESI/JEI / JDI / JCI-C / **MJF=MFI** / PAI), `modules.md`, `query-sources.md`
 - Persistence: `03_research/base/find-journal/rules/persistence.md` — **absorb / query / delete** table; submission URLs and advanced priors may be stored; annual IF/quartile/volume/APC etc. **QUERY ONLY** (do not write journal-pool CSVs); **Unknown ≠ Low Risk**; no fixed-weight policy (dynamic weighting)
 
-This file still owns evidence-strength vs journal-preference, stretch/solid/safety narrative, and §「2023-2026 journal patterns」 below / live `meta-analysis` contrast. Tier-table output follows the advanced pack (default **tier2→tier3→tier4, 10 journals each**; tier2≈primary/Target, tier3≈solid/Safety-upper, tier4≈Q3; **tier2 stretch-supplement** is off by default — ask before each use; three blacklist journals never recommended; submitted/选刊/审稿 whitelist (`whitelist-submitted.csv`) prioritised within tier; graylist (incl. Frontiers series) skipped when a better match exists (`graylist.csv`)). Within-tier sort: manuscript match → ease-of-submit index → annual volume (weak). Medicine titles demoted within tier; do not mark “suspicious” in the table; yellow highlight only for JESI≥80. External journal-recommenders are query/candidate pools only — not top-level decisions. Phase-2 user short table (per paper): full journal name | JCR quartile | IF | annual volume | submit URL / author instructions (full URL); no ISO/OA/confidence/APC/split-journal detail; details in `03_research/base/find-journal/`.
+This file still owns evidence-strength vs journal-preference, stretch/solid/safety narrative, and §「2023-2026 journal patterns」 below / live `meta-analysis` contrast. Tier-table output follows the advanced pack (default **tier2→tier3→tier4, 10 journals each**; tier2≈primary/Target, tier3≈solid/Safety-upper, tier4≈Q3; **tier2 stretch-supplement** is off by default (ask before each use); three blacklist journals never recommended; submitted / journal-selection / review whitelist (`whitelist-submitted.csv`) prioritised within tier; graylist (incl. Frontiers series) skipped when a better match exists (`graylist.csv`)). Within-tier sort: manuscript match → ease-of-submit index → annual volume (weak). Medicine titles demoted within tier; do not mark “suspicious” in the table; yellow highlight only for JESI≥80. External journal-recommenders are query/candidate pools only, not top-level decisions. Phase-2 user short table (per paper): full journal name | JCR quartile | IF | annual volume | submit URL / author instructions (full URL); no ISO/OA/confidence/APC/split-journal detail; details in `03_research/base/find-journal/`.
 
-Journal selection (选刊) routes through 03 `find-journal`; formatting through `05_manuscript/base/write-paper/`.
+Journal selection routes through 03 `find-journal`; formatting through `05_manuscript/base/write-paper/`.
 
 ---
 

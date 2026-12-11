@@ -1,24 +1,24 @@
-# 全文编目补遗
+# Full-text cataloguing addendum
 
-全文实体唯一存放处：`references\<L1>\<L2>\<file>`。书目仍在 `lit-bank\index.csv`。L1/L2 与三库分工见 `{RULES}\library\library-taxonomy.md`。不要把 PDF 全文抽进技能。其它落点与指针约定见 [library-landing.md](library-landing.md)。
+The only storage place for full-text entities: `references\<L1>\<L2>\<file>`. Bibliography stays in `lit-bank\index.csv`. For L1/L2 and the three-library division of labour, see `{RULES}\library\library-taxonomy.md`. Do not extract PDF full text into the skill. Other landing destinations and pointer conventions: [library-landing.md](library-landing.md).
 
-## 命名与索引
+## Naming and index
 
-- 有 DOI 时把 `/` 换成 `_`，其余小写，扩展名保持 `.pdf` / `.html`。无 DOI：`NOID_<sha8>_<slug>.pdf`（slug 只用 ASCII）。中文原文件名不作正式名，写入 `notes`。
-- `references\index.csv` 列：`doi, pmid, l1, l2, rel_path, sha256, source_project, fetched_at, notes`。`rel_path` 相对 `references\`，用反斜杠。去重键：DOI（无 DOI 时 sha256）。
-- `notes` 记 `original_name=` / `moved_from=` / `doi_source=` / `doi_confirmed=` / `needs_owner=`。
-- 子工程 `ref\refer\` 每篇一个指针文件，不存全文副本。
+- With a DOI, replace `/` with `_`, lowercase the rest, and keep the `.pdf` / `.html` extension. Without a DOI: `NOID_<sha8>_<slug>.pdf` (the slug is ASCII only). A Chinese original file name is not the formal name; write it into `notes`.
+- `references\index.csv` columns: `doi, pmid, l1, l2, rel_path, sha256, source_project, fetched_at, notes`. `rel_path` is relative to `references\` and uses backslashes. Dedupe key: DOI (sha256 when there is no DOI).
+- `notes` records `original_name=` / `moved_from=` / `doi_source=` / `doi_confirmed=` / `needs_owner=`.
+- Subproject `ref\refer\` holds one pointer file per paper and no full-text copy.
 
-## 过程
+## Procedure
 
-1. 入库一律**复制不移动**源下载件（除非主人另点名）；写 `index.csv` 一行并在子工程写指针。
-2. 先抽 DOI 证据（PDF 文本层或元数据），再编目。查不到 DOI 且无 PMID 的，不要擅自进库，按主人裁定整批移 `{DEL}` 并留迁移台账。
-3. L1/L2 按主专科归一类，不按影像方法；次主题只写 `notes`。
-4. 不属于文献全文的对象不要进本库：自有图、旧版稿与查重、学位论文或申请书、他人未发表稿、投稿附件、无文本层扫描件，应分流到子工程相应夹或拒绝席。
-5. 移出进 `{DEL}` 并保留相对名；不静默删除。
+1. Intake always **copies, never moves** the downloaded source file (unless the owner names otherwise); write one `index.csv` row and a pointer in the subproject.
+2. Extract the DOI evidence first (PDF text layer or metadata), then catalogue. When the DOI cannot be found and there is no PMID, do not take intake into your own hands: move the whole batch to `{DEL}` on the owner's decision and keep a migration ledger.
+3. L1/L2 classifies by primary specialty, not by imaging method; a secondary topic goes into `notes` only.
+4. Objects that are not literature full text must not enter this library: own figures, old manuscript versions and plagiarism checks, theses or grant applications, other people's unpublished manuscripts, submission attachments, and scans with no text layer belong in the matching subproject folder or the reject seat.
+5. Moves go to `{DEL}` with the relative name preserved; never delete silently.
 
-## 注意事项
+## Cautions
 
-- 不在此库存书目卡片、伦理批件、稿件或投稿件。
-- README 内 L2 枚举可能滞后；以 `{RULES}\library\library-taxonomy.md` 与主人点名的新 L2 为准。L2 判不出时目录落 `<L1>\_unmapped\`，索引标 `needs_owner=l2_unmapped`，不要硬编进 index。
-- 中文期刊无 DOI 等「整批不入库」是主人裁定，不要用自动规则覆盖。
+- This library stores no bibliography cards, ethics approval letters, manuscripts, or submission files.
+- The L2 enumeration in README may lag; `{RULES}\library\library-taxonomy.md` and a new L2 named by the owner are authoritative. When L2 cannot be judged, land the directory under `<L1>\_unmapped\` and mark the index `needs_owner=l2_unmapped`; do not force it into the index.
+- The owner's decision that Chinese-language journals without a DOI and the like are 「整批不入库」 must not be overridden by an automatic rule.

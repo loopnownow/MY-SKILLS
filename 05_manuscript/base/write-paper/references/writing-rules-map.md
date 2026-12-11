@@ -20,5 +20,5 @@ See `writing-rules-hard.md` (same absorb).
 
 ## Park provenance
 
-- Durable copy: `writing-rules-hard.md`（本目录；原件已随 park 退役，2026-11-14）
-- HISTORIC parks (cleared; do not resolve): ~~`{DEL}\_by-project\03-07-seats-20261023\…\writing-rules\`~~；bulk cards under cleared historic role parks parks（t1490u）
+- Durable copy: `writing-rules-hard.md` (this directory; the original was retired with park on 2026-11-14)
+- HISTORIC parks (cleared; do not resolve): ~~`{DEL}\_by-project\03-07-seats-20261023\…\writing-rules\`~~; bulk cards under cleared historic role parks parks (t1490u)

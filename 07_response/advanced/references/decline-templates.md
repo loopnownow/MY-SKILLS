@@ -1,4 +1,4 @@
-# Decline-experiment templates (我的使用习惯)
+# Decline-experiment templates (my usage habits)
 
 > Advanced layer — wording only. The decision gate and four-beat framework live
 > in `07_response/base/revise/references/no-new-experiment.md`; this file is the
@@ -6,13 +6,13 @@
 > standing voice in `../response.md`; do not invent a fourth constraint phrasing
 > without the owner.
 
-## 使用前提
+## Preconditions for use
 
 Only after the four-beat framework says the item is a decline (major/minor, not
 blocking). Never reuse a template verbatim across two points — adapt the opener
 and the substitute evidence to the actual point.
 
-## A. 动物伦理批件周期 (animal ethics approval cycle)
+## A. Animal ethics approval cycle
 
 Use when the reviewer asks for in-vivo validation or a new animal model that the
 current ethics approval does not cover.
@@ -28,13 +28,13 @@ necessary condition for the claim. We have therefore revised [location] to
 state that [降级后的句子], and we now note this as a limitation.
 ```
 
-要点：
+Key points:
 
-- 锚到 claim 边界（"额外验证而非结论成立的必要条件"），不要只讲周期。
-- 把 "therapeutic potential / translational promise" 降级为 "mechanistic basis warranting future in vivo validation"。
-- 若批件号不便于公开，写 "our current ethics approval" 即可，不要编批件号。
+- Anchor to the claim boundary ("额外验证而非结论成立的必要条件"); do not discuss only the cycle.
+- Downgrade "therapeutic potential / translational promise" to "mechanistic basis warranting future in vivo validation".
+- If the approval number cannot be made public, write "our current ethics approval"; do not invent an approval number.
 
-## B. 原代细胞获取困难 (primary-cell acquisition)
+## B. Primary-cell acquisition
 
 Use when the reviewer asks to confirm in primary cells rather than cell lines.
 
@@ -48,13 +48,13 @@ to state that the observation is based on [N] cell lines and to acknowledge
 that confirmation in primary cells is warranted.
 ```
 
-要点：
+Key points:
 
-- 兜底 = 多株细胞系一致性（给 N 和定位）。
-- 显式限定 "based on N cell lines"。
-- 若已有类器官/iPSC/离体组织，优先作为"折中证据"替代原代。
+- The fallback = consistency across multiple cell lines (give N and the locus).
+- State "based on N cell lines" explicitly.
+- If organoids / iPSC / ex vivo tissue are already available, prefer them as "折中证据" in place of primary cells.
 
-## C. 抗体特异性 (antibody specificity)
+## C. Antibody specificity
 
 Use when the reviewer questions a WB/IF/IHC antibody (no KO control, cross-reactivity).
 
@@ -69,26 +69,26 @@ and, given the absence of a genetic control, have tempered our interpretation of
 the band-based quantification in [location].
 ```
 
-要点：
+Key points:
 
-- 至少补全 catalog#/lot#/稀释比/种属反应性 + 分子量 + 正负对照。
-- 能做的正交验证（IP-MS / ELISA / 多抗体一致）优先列，别先降级。
-- 实在无法验证才降级定量结论，且限定到具体图/位置。
+- At minimum, complete catalog#/lot#/dilution/species reactivity + molecular weight + positive and negative controls.
+- List the orthogonal validation you can do (IP-MS / ELISA / multi-antibody agreement) first; do not downgrade first.
+- Downgrade the quantitative conclusion only when verification is truly impossible, and limit it to the specific figure/locus.
 
-## 替代证据句骨架 (substitute-evidence stems)
+## Substitute-evidence stems
 
-- 文中已有未引用证据: "Although not highlighted in the original text, we did observe [X] in [Fig/Table]."
-- 现有数据补分析: "From the existing dataset we additionally [re-analysed X]; this shows [结果], now reported in [location]." (3a, 归 ADD_RESULT/ACCEPT_ANALYSIS)
-- 公共库/文献: "This is consistent with [独立研究/公共数据集], which reported [结果]."（真实引用，禁编）
-- 文献机制保守: "The mechanism has been independently observed in [species/system] ([ref])."
+- Evidence already in the text but uncited: "Although not highlighted in the original text, we did observe [X] in [Fig/Table]."
+- Additional analysis of existing data: "From the existing dataset we additionally [re-analysed X]; this shows [结果], now reported in [location]." (3a, maps to ADD_RESULT/ACCEPT_ANALYSIS)
+- Public repository / literature: "This is consistent with [独立研究/公共数据集], which reported [结果]." (real citation; invention forbidden)
+- Conservative literature mechanism: "The mechanism has been independently observed in [species/system] ([ref])."
 
-## 降级动词 (claim-strength verbs)
+## Claim-strength verbs
 
 Strong → moderate → associative: demonstrate/show/establish → indicate/suggest/support → are consistent with/may reflect/raise the possibility.
 (Same scale as `07_response/base/tighten-response/references/tone-and-stance.md` §Claim-strength verbs — do not fork.)
 
-## 关系
+## Relations
 
-- 框架/决策闸/禁令: `07_response/base/revise/references/no-new-experiment.md`
+- Framework / decision gate / bans: `07_response/base/revise/references/no-new-experiment.md`
 - Voice SSOT + micro-habits: `../response.md`
-- 开场语频率库: `bank-reply-skeletons.md`, `reply-cards.md`
+- Opening-phrase frequency bank: `bank-reply-skeletons.md`, `reply-cards.md`

@@ -96,7 +96,7 @@ Scan by chapter when writing; write what applies, skip the rest. English = polit
 
 #### 4.7 References
 **Focus:** representative; key literature from last 2-3 years; format; no duplicate entries.
-- Major: 同一 DOI / same title twice → Major: merge numbers or swap the reference; when swapping, **do not** copy numbers unique to the old paper (case counts, AUC, …) onto the new one.
+- Major: same DOI / same title twice → Major: merge numbers or swap the reference; when swapping, **do not** copy numbers unique to the old paper (case counts, AUC, …) onto the new one.
 - Major: citation verify failed → comment with the **dual-track plan** (below); 00 QC decides whether to call `03_research`; do not invent PMIDs.
 - Minor: format, missing DOI.
 - Major: author list, DOI, year, or volume copied from another manuscript, or year/volume changed without checking the source. Verify against the source. Do not fill “correct” years from memory. See `06_review/advanced/review.md` §4.9.

@@ -171,7 +171,7 @@ Validate BibTeX entries for accuracy, completeness, citation count standard comp
 # Basic validation
 python {CODES}\tools\verify-refs\validate_citations.py references.bib
 
-示例调用见 [`core_workflow.md`](core_workflow.md)（同一组命令，不在本文件重复）。
+Example calls: see [`core_workflow.md`](core_workflow.md) (the same command set, not repeated in this file).
 
 # Validate with custom minimum citation count
 python {CODES}\tools\verify-refs\validate_citations.py references.bib --min-count 40

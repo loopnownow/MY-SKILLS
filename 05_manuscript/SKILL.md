@@ -45,12 +45,12 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 
 **This-run pick:** do not load any live id until the 00 session-fine-id pick is confirmed for this run. Registry `LIVE` = available, not attached.
 
-- `write-paper` — manuscript/report draft and journal templates / house style while writing (`05_manuscript/base/write-paper/`). Not journal selection / 选刊. Not Aitor-format. `clinical-reports` is not this id.
-- `journal-format-compliance` — format the manuscript against one journal's author guidelines (`05_manuscript/base/journal-format-compliance/`). 选刊 stays 03 `find-journal`. 05 applies the guideline Track Changes.
+- `write-paper` — manuscript/report draft and journal templates / house style while writing (`05_manuscript/base/write-paper/`). Not journal selection. Not Aitor-format. `clinical-reports` is not this id.
+- `journal-format-compliance` — format the manuscript against one journal's author guidelines (`05_manuscript/base/journal-format-compliance/`). Journal selection stays in 03 `find-journal`. 05 applies the guideline Track Changes.
 - Reporting checks (retired fine id `check-reporting`; non-routable body): `05_manuscript/qc/check-reporting/` (TRIPOD / CLAIM / CLEAR). Not session-picked; Gate G-05 loads via `qc/`.
 - De-AI / language lint: `05_manuscript/advanced/process/polisher-sections.md` section De-AI pass. Report-only Intro/Discussion lint, then the de-AI pass. Not venue house style (that is `write-paper`); does **not** replace `route.md` + `05_manuscript/base/vocab/L1/ban-phrases.md`. Not a registry fine id.
 
-选刊 → 03 `find-journal`; format after the journal is chosen → `journal-format-compliance`; house style → `05_manuscript/base/write-paper/`. Advanced de-AI stays in A (`advanced/`).
+Journal selection → 03 `find-journal`; format after the journal is chosen → `journal-format-compliance`; house style → `05_manuscript/base/write-paper/`. Advanced de-AI stays in A (`advanced/`).
 
 ## Figures
 
@@ -58,7 +58,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 
 ## Literature
 
-Literature search/evidence retrieval for Introduction/Discussion is executed through `03_research`. 05 consumes verified evidence (`advanced/process/evidence.md`) and applies Aitor quotas. Live packs may only raise an Evidence Request card (`base/write-paper/references/evidence.md`); they do not choose the final citation. A 05 advanced owns Accept / Weaken / Delete after 03 returns candidates. Before the deliverable is done, call/require 03 citation-verify — do not self-certify lit (`03_research/advanced/verify-refs.md`). 选题 stays in 03 (`find-journal` / `design-study` for question framing). 选刊 / where to submit → `03_research` (`03_research/advanced/journal-selection.md`); not this skill.
+Literature search/evidence retrieval for Introduction/Discussion is executed through `03_research`. 05 consumes verified evidence (`advanced/process/evidence.md`) and applies Aitor quotas. Live packs may only raise an Evidence Request card (`base/write-paper/references/evidence.md`); they do not choose the final citation. A 05 advanced owns Accept / Weaken / Delete after 03 returns candidates. Before the deliverable is done, call/require 03 citation-verify — do not self-certify lit (`03_research/advanced/verify-refs.md`). 选题 stays in 03 (`find-journal` / `design-study` for question framing). Journal selection / where to submit → `03_research` (`03_research/advanced/journal-selection.md`); not this skill.
 
 **Introduction handoff.** For each endpoint 05 raises the four Introduction cards (`guideline_definition`, `missing_prior_result`, `related_work_appraisal`, `scarcity_check`). 03 answers with an Evidence Pack (`03_research/advanced/intro-evidence-pack.md`). 05 drafts elements 2-5 only after every card has an exit. Reporting guidelines (TRIPOD and others) are writing standards and stay out of the Introduction. Independent scoring uses `05_manuscript/qc/manuscript-local-qc.md`.
 
@@ -67,7 +67,7 @@ Literature search/evidence retrieval for Introduction/Discussion is executed thr
 
 Write from evidence and supplied results. Missing info → Word comment (author = executing seat name); never yellow fill; never invent. Consume the project's executed `*-results.html` and its tables as the only number source; do not recompute or fill missing fields (`02_data-processing/base/stats-analysis/references/analysis-workflow.md`). Keep exploratory results labeled exploratory, not confirmatory.
 
-When writing or polishing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark each hit as a Word 批注 that includes 建议修改后内容, and give the suggestion to 城城; do not silently delete or rewrite.
+When writing or polishing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark each hit as a Word comment that includes suggested replacement text, and give the suggestion to CC; do not silently delete or rewrite.
 
 ## Lab voice (Aitor) — summary
 
@@ -92,17 +92,17 @@ Route / load order: `route.md`. Do not harvest or move rule bodies into the glos
 
 ## Not this skill
 
-- Pre-submission / 模拟审稿 / 评阅 → `06_review` (response -> `07_response`)
-- Response letter / 回复审稿人 → `07_response`
+- Pre-submission / simulated review / peer review → `06_review` (response -> `07_response`)
+- Response letter / reviewer response → `07_response`
 - Statistics / figures → `02_data-processing`
-- Literature landscape / 选刊 / where to submit → `03_research` (`03_research/advanced/journal-selection.md`)
+- Literature landscape / journal selection / where to submit → `03_research` (`03_research/advanced/journal-selection.md`)
 
 
 ## Internal calls (not entry points)
 
 05 advanced may request siblings via `00_orchestrator/templates/handoff.yaml`. Do not silently edit other skills' files.
 
-- Literature / 选刊 / evidence → `03_research`
+- Literature / journal selection / evidence → `03_research`
 - Numbers / figures → `02_data-processing`
 - Tables / imaging prep → `02_data-processing`
 - Pre-review / response entry → `06_review` (response -> `07_response`)
@@ -114,7 +114,7 @@ Route / load order: `route.md`. Do not harvest or move rule bodies into the glos
 - Revise at **word or sentence** unit. Never rewrite a whole paragraph to satisfy one comment.
 - Do **not** change Word format on an existing `.docx`. If a sentence differs from the last agent wording, ask the user; do not restore the old sentence. HTML / PDF / scripts are out of scope (`06_review/base/word-edit.md`).
 - After a 05/06 Word pass, append the project `ref/manuscript-revision.md`. Do not re-polish logged sections.
-- After comment-based revisions are finished, mark each addressed comment with Word's Resolve / 解决 mark; do not delete the comment. Unaddressed or pending (`待裁断`) comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/base/word-edit.md`).
+- After comment-based revisions are finished, mark each addressed comment with Word's Resolve mark; do not delete the comment. Unaddressed or pending (`待裁断`) comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/base/word-edit.md`).
 - Project `ref/` subfolders: follow `{RULES}\projects\project-ref-layout.md` (keep manuscript-revision + settings.ini at root).
 - Word comments: author = executing seat name, never yellow. Tag source (`[advanced]`, `[advanced:de-AI]`, …). Author **A** is the owner only.
 - Fine id advice vs lab rules: put conflict + before/after sentence in the comment; **user decides** before applying.

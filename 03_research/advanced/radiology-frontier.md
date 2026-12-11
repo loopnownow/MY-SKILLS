@@ -73,7 +73,7 @@ worth doing and likely to be accepted at a high-impact venue*.
    (handed to live `lit-search`); nothing here is presented as already-verified.
 
 
-## Method upgrades into justification (立项) (Voice B only)
+## Method upgrades into the justification (Voice B only)
 
 When the user is writing **their own** justification and the method is moving along
 **MRS → hyperpolarized 13C / metabolic flux → multimodal + interpretable ML**,
@@ -100,5 +100,5 @@ that are fashionable but wrong for them, and never invents a citation to sound c
 - The direction fits **own** funding proposal (Voice B) → `intake.md` § Grant Voice B method upgrade, then
   `radiology-design`; `intake.md` § Grant Voice B chapter skeleton + phrase bank.
 - Reviewing **other people's** NSFC (Voice A) → `intake.md` § Grant Voice A.
-  Never mix review tics (评议口癖) into the justification.
+  Never mix review tics into the justification.
 - This skill advises on research strategy; specific recent claims must be verified live.

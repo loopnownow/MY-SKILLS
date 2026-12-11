@@ -1,371 +1,371 @@
-# db5t 建库流水线（load-pipeline）
+# db5t build pipeline (load-pipeline)
 
-> 适用：从零建一个标准子库（`{RAW}\Family\<FAM>\<slug>\<slug>db`），或把一批源表规整进新库。
-> 硬约束在 `{RULES}\database\db-build-contract.md`（契 1–10、律 1–5）；判据见 `{RULES}\database\db-gates.md` D93–D99（尚未机器化 / report-only，不在此复述判据文字）。
-> 本文件只讲**怎么做**，不重述禁令。全部实测数字来自 2026-11-28 的 `{RAW}`（28 家族 / 80 子库 / 43,290 行）。
+> Applies to: building one standard sub-library from zero (`{RAW}\Family\<FAM>\<slug>\<slug>db`), or tidying a batch of source tables into a new library.
+> Hard constraints are in `{RULES}\database\db-build-contract.md` (contracts 1–10, laws 1–5); criteria are in `{RULES}\database\db-gates.md` D93–D99 (not yet mechanized / report-only, and their wording is not repeated here).
+> This file gives **how to do it** only and does not restate the bans. All measured numbers come from `{RAW}` on 2026-11-28 (28 families / 80 sub-libraries / 43,290 rows).
 
-## 0 七条铁律
+## 0 The seven hard rules
 
-1. **契约先于数据**：`map.csv` + `qc_codes.tsv` + `schema.sql` 三份没齐，不建表、不导数据。
-2. **空库由 `schema.sql` 生成**，不从现有库 `COPY`。抄来的库会连旧债一起抄进来（现状：79 个库有 15 个空 `path_*` 占位列，就是「先建表后补契约」的后果）。
-3. **`dict` 是真源，不是产物**：目标列先有 dict 行，再 ALTER 建列。
-4. **身份先于值**：先发 `family_uid`，再填任何业务列。
-5. **一个格一来源**：每个值写 `src_id` + `src_row`，指不到就不许填。
-6. **不确定就停**：六类停列情形见契 2 / 律 5，写 `qc(PENDING_REVIEW)` + `REVIEW-QUEUE.csv` + 当轮问人。
-7. **收口即对账**：`Σ clin.merged_n = Σ src.rows`，不等不算完成。
+1. **Contracts before data**: with the three files `map.csv` + `qc_codes.tsv` + `schema.sql` incomplete, build no table and load no data.
+2. **An empty library is generated from `schema.sql`**, never `COPY`-ed from an existing library. A copied library brings the old debt with it (current state: 15 of 79 libraries carry an empty `path_*` placeholder column, the consequence of 「先建表后补契约」).
+3. **`dict` is the source of truth, not an artifact**: a target column gets its dict row first, and only then does ALTER create the column.
+4. **Identity before values**: issue `family_uid` first, then fill any business column.
+5. **One cell, one source**: every value writes `src_id` + `src_row`; if it cannot be pointed at, it must not be filled.
+6. **When unsure, stop**: the six halt-the-column situations are in contract 2 / law 5; write `qc(PENDING_REVIEW)` + `REVIEW-QUEUE.csv` and ask the owner in the current round.
+7. **Closeout is reconciliation**: `Σ clin.merged_n = Σ src.rows`; unequal means unfinished.
 
-## 1 阶段 0：立契约（不产库，只产三份文件）
+## 1 Stage 0: establish the contract (no library, just the three files)
 
-### 1.1 `map.csv`（13 列固定）
+### 1.1 `map.csv` (13 fixed columns)
 
-列定义见 `{RULES}\database\db-build-contract.md` 契 1。文件名即 `map.csv`（目录名已含 slug）；开工落 `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`，收口后随库（见 `{RULES}\database\db-library-layout.md` §8）。写法要点：
+Column definitions are in contract 1 of `{RULES}\database\db-build-contract.md`. The filename is exactly `map.csv` (the directory name already holds the slug); at startup it lands in `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`, and at closeout it follows the library (see §8 of `{RULES}\database\db-library-layout.md`). Writing points:
 
-- `src_header` 写**源文件里的原文**（可以是中文，这是唯一允许中文的位置）；`target_column` 写英文。
-- 多行表头：`src_header_row` 写起始行，`src_column` 写拼接后的子列（`行1|行2`）。
-- 数值列：`dtype` 只用 `REAL` / `INTEGER`；能算的列不许写 `TEXT`（现状 1,037 列把纯数字存成 TEXT）。
-- 单位：`unit` 写外置代码，**不许写进列名**（现状 194 列名内嵌单位）。
-- 枚举：`enum_values` 写英文（`M|F|U`）；中文映射写在 `transform`，例如 `enum(male:男/男性/M;female:女/女性/F;unknown:其它,U,-)`。
-- `expect_rows` 是收口对账用，不许估——从源文件数出来。
+- `src_header` holds the **verbatim text in the source file** (it may be Chinese; this is the only place Chinese is allowed); `target_column` holds English.
+- Multi-row header: `src_header_row` holds the starting row, `src_column` holds the concatenated sub-column (`行1|行2`).
+- Numeric column: `dtype` uses only `REAL` / `INTEGER`; a computable column must not be `TEXT` (current state: 1,037 columns store pure numbers as TEXT).
+- Unit: `unit` holds an externalized code and **must not be written into the column name** (current state: 194 column names embed a unit).
+- Enum: `enum_values` holds English (`M|F|U`); the Chinese mapping goes into `transform`, for example `enum(male:男/男性/M;female:女/女性/F;unknown:其它,U,-)`.
+- `expect_rows` is for closeout reconciliation and must not be estimated: count it from the source file.
 
-### 1.2 `qc_codes.tsv`（家族级，落 `{RAW}\_lab\db-runtime\db5t\_work\<family>\`）
+### 1.2 `qc_codes.tsv` (family level, lands in `{RAW}\_lab\db-runtime\db5t\_work\<family>\`)
 
-| 列 | 说明 |
+| Column | Meaning |
 |---|---|
-| `code` | ASCII 大写，`[A-Z][A-Z0-9_]*` |
+| `code` | ASCII uppercase, `[A-Z][A-Z0-9_]*` |
 | `level` | P0 / P1 / P2 |
-| `means` | 一句话判据 |
+| `means` | a one-sentence criterion |
 | `auto` | `clean` / `fill` / `manual` |
-| `superseded_by` | 旧码归一目标（空=保留） |
+| `superseded_by` | normalization target of the old code (empty = keep) |
 
-初始词表 16 码（从现有 190 个 code 里归一得来）：
+The initial word list of 16 codes (normalized from the 190 existing codes):
 
 ```
-VALUE_NORMALIZED  P2  clean  值域归一（男→M）
-VALUE_DIRTY       P2  clean  单元格含占位/公式/句（0、#VALUE!、见备注）
-VALUE_CONFLICT    P1  manual 同人同变量两值不等（停列）
-DATE_INVALID      P1  clean  日期不可解析（停列）
-DATE_CONFLICT     P1  manual 两源日期不等（停列）
-UNIT_CONVERTED    P2  clean  按声明系数换算（记系数）
-UNIT_UNCERTAIN    P1  manual 单位不可换算（停列）
-ENUM_UNMAPPED     P1  manual 枚举无英文对应（停列）
-NAME_SEMANTIC     P1  manual 列名与值语义不符（停列）
-PENDING_REVIEW    P1  manual 停列待审（与 REVIEW-QUEUE 互指）
-SUPERSEDED        P2  fill   人工勘误：取最后修订版
-MULTI_ROW_MERGED  P2  fill   同人多行合并（记 merged_n）
-NO_SOURCE         P1  manual 有值无来源（停列）
-SRC_EXCLUDED      P2  fill   源已排除（只存档）
-HEADER_LOST       P2  clean  表头行丢失（列名不作列）
-PHI_EXCLUDED      P2  clean  列含 PHI，移入 `_PHI` 后删列
+VALUE_NORMALIZED  P2  clean  value-domain normalization (male→M)
+VALUE_DIRTY       P2  clean  cell holds a placeholder / formula / sentence (0, #VALUE!, see note)
+VALUE_CONFLICT    P1  manual two values differ for one variable in one person (halt the column)
+DATE_INVALID      P1  clean  date unparsable (halt the column)
+DATE_CONFLICT     P1  manual two sources give different dates (halt the column)
+UNIT_CONVERTED    P2  clean  converted by the declared factor (record the factor)
+UNIT_UNCERTAIN    P1  manual unit not convertible (halt the column)
+ENUM_UNMAPPED     P1  manual enum has no English counterpart (halt the column)
+NAME_SEMANTIC     P1  manual column name contradicts value semantics (halt the column)
+PENDING_REVIEW    P1  manual column halted for review (cross-referenced with REVIEW-QUEUE)
+SUPERSEDED        P2  fill   manual erratum: take the last revision
+MULTI_ROW_MERGED  P2  fill   several rows for one person merged (record merged_n)
+NO_SOURCE         P1  manual a value with no source (halt the column)
+SRC_EXCLUDED      P2  fill   source excluded (archived only)
+HEADER_LOST       P2  clean  header row lost (the name becomes no column)
+PHI_EXCLUDED      P2  clean  the column holds PHI, deleted after moving into `_PHI`
 ```
 
-旧码保留但按 `superseded_by` 归一（例：`GRADE_CODE_REMAP` → `VALUE_NORMALIZED`，`SOURCE_SNAPSHOT_ONLY` → `SRC_EXCLUDED`，`CROSSWALK_CONFLICT` → `VALUE_CONFLICT`）。
+Old codes are kept but normalized through `superseded_by` (for example: `GRADE_CODE_REMAP` → `VALUE_NORMALIZED`, `SOURCE_SNAPSHOT_ONLY` → `SRC_EXCLUDED`, `CROSSWALK_CONFLICT` → `VALUE_CONFLICT`).
 
 ### 1.3 `schema.sql`
 
-由 `{CODES}\tools\db-library\db5t\schema-v1.md` 反编译生成，**不由现有库 dump**。产物是
-`{CODES}\tools\db-library\db5t\schema.sql`（已生成，随代码仓提交；`mkschema.py --check` 校验是否与
-schema-v1.md 同步）。内容：
+Generated by decompiling `{CODES}\tools\db-library\db5t\schema-v1.md`, **not dumped from an existing library**. The artifact is
+`{CODES}\tools\db-library\db5t\schema.sql` (already generated, committed with the code repo; `mkschema.py --check` verifies it is in sync with
+schema-v1.md). Content:
 
-- 家族库段（`@section family`）：`meta` / `id` / `id_number` / `ref_project` / `ref_study` / `ref_batch`，
-  **不含 `dict`**（契 3：目标态家族库不留 dict，词典读 `{RAW}\Family\dict.db`）；
-- 子库段（`@section project`）：`meta` / `src` / `person` / `clin` / `qc` + 7 组 `_modules_<mod>` 与 `<mod>_value`
-  （`<mod>` ∈ radiomics|us|mri|ct|pet|path|report，占位符已展开成 7 份）；
-- `clin` 的 11 个骨架列 + 15 个 `path_*`（`stage` 级 dict 行对应）；
-- 索引：`ux_clin_month` / `ix_clin_month` / `ix_modal_<mod>_month`（按模态各一条，名字须带模态，否则 7 份展开时撞名）。
+- family-library section (`@section family`): `meta` / `id` / `id_number` / `ref_project` / `ref_study` / `ref_batch`,
+  **without `dict`** (contract 3: the target-state family library keeps no dict, the dictionary is read from `{RAW}\Family\dict.db`);
+- sub-library section (`@section project`): `meta` / `src` / `person` / `clin` / `qc` + 7 pairs of `_modules_<mod>` and `<mod>_value`
+  (`<mod>` ∈ radiomics|us|mri|ct|pet|path|report, the placeholder already expanded into 7 copies);
+- 11 skeleton columns of `clin` + 15 `path_*` (corresponding to `stage`-level dict rows);
+- indexes: `ux_clin_month` / `ix_clin_month` / `ix_modal_<mod>_month` (one per modality; the name must carry the modality, otherwise the 7 expansions collide).
 
-### 1.4 dict 行（全局 `{RAW}\Family\dict.db`）
+### 1.4 dict rows (global `{RAW}\Family\dict.db`)
 
-建库前先把目标列的 dict 行写进去（`scope='proj:<slug>'`），再建表。骨架列走 `scope='stage'`，一次登记全库共用。
-2026-11-28 已用 `mkdict.py` 把这批旧 11 列 dict 归并成全局库（24,329 行，含 116 行 stage 骨架行），
-旧家族库里的 `dict` 表仍在（批 C 才删）。
+Before building a library, write the target columns' dict rows in first (`scope='proj:<slug>'`), then build tables. Skeleton columns use `scope='stage'`, registered once and shared by the whole library.
+On 2026-11-28 `mkdict.py` merged this batch's old 11-column dict into the global library (24,329 rows, including 116 stage skeleton rows);
+the `dict` tables in the old family libraries are still there (deleted only in batch C).
 
-## 2 阶段 1：建空库
+## 2 Stage 1: build the empty library
 
 ```
-# 0) 先确认 schema.sql 与 schema-v1.md 同步（过期 rc=1）
+# 0) first confirm schema.sql is in sync with schema-v1.md (rc=1 when stale)
 python -B tools/db-library/db5t/mkschema.py --check
 
-# 1) 看要建什么，不写盘
+# 1) see what would be built, without writing to disk
 python -B tools/db-library/db5t/newdb.py --family <FAM> --slug <slug> --dry-run
 
-# 2) 建空库（默认写 DB5T_ROOT = 批次 stage，不直接写真库）
+# 2) build the empty library (by default writes DB5T_ROOT = the batch stage, not the real library directly)
 python -B tools/db-library/db5t/newdb.py --family <FAM> --slug <slug> --period-unit singleton
 ```
 
-`newdb.py` 建出的东西：家族库（6 表）+ 子库（19 表，7 组模态各一对）+ `meta` 六键 + `目录说明.md`；
-目标已存在就跳过、绝不覆盖。`--map` 不在本脚本里做（map.csv 是契约，阶段 2 才读它登 src）。
+What `newdb.py` builds: the family library (6 tables) + the sub-library (19 tables, one pair per modality in 7 groups) + six `meta` keys + `目录说明.md`;
+an existing target is skipped, never overwritten. `--map` is not done in this script (map.csv is the contract, read only at stage 2 to register src).
 
-建出来的目录（契 10）：
+The directory it builds (contract 10):
 
 ```
 {RAW}\Family\<FAM>\
-├─ _PHI\<FAM>db          ← 已存在则复用，不重建（身份是家族级资产）
-├─ <slug>\<slug>db       ← 新建，空表
-└─ <slug>\map.csv        ← 契约随库走
+├─ _PHI\<FAM>db          ← reused if it exists, not rebuilt (identity is a family-level asset)
+├─ <slug>\<slug>db       ← newly created, empty tables
+└─ <slug>\map.csv        ← the contract follows the library
 ```
 
-`meta` 必填项：`schema_version`（`5t/1.1`）、`kind`（`project`）、`family`、`project`=slug、`subject_type`、`built_at`、`period_unit`、`period_unit_reason`、`clin_cols_n`、`outcome_status`。
+Required `meta` keys: `schema_version` (`5t/1.1`), `kind` (`project`), `family`, `project`=slug, `subject_type`, `built_at`, `period_unit`, `period_unit_reason`, `clin_cols_n`, `outcome_status`.
 
-空库自检：`gates.py <FAM>` 应只有「无数据」类提示，不许出现结构类 FAIL。
+Empty-library self-check: `gates.py <FAM>` should show only 「无数据」-type notices, with no structural FAIL.
 
-## 3 阶段 2：源登记
+## 3 Stage 2: source registration
 
-`src` 七列：`src_id, kind, status, rel_path, sha256, rows, note`。
+`src` seven columns: `src_id, kind, status, rel_path, sha256, rows, note`.
 
-- `kind` ∈ `curated` / `old_db` / `old_db_blob` / `original_zip_member` / `original_7z_member`（现状 526 行里 85% 是 `old_db_blob`，属历史债，新库不许再走 blob）。
-- `status` ∈ `active` / `excluded`；`excluded` 必须写 `note` 说明为什么（表头丢失 / 列名即人名 / 非患者×变量表）。
-- `sha256` 记源文件字节指纹；`rows` 记源记录数（收口对账用）。
-- 源文件本体放 `__zip\<leaf>\`，不复制到子工程目录。
+- `kind` ∈ `curated` / `old_db` / `old_db_blob` / `original_zip_member` / `original_7z_member` (85% of the current 526 rows are `old_db_blob`, historical debt; a new library must not go through blob again).
+- `status` ∈ `active` / `excluded`; `excluded` must write a `note` explaining why (header lost / the column name is a personal name / not a patient×variable table).
+- `sha256` records the source file's byte fingerprint; `rows` records the source record count (for closeout reconciliation).
+- The source file itself goes to `__zip\<leaf>\`, not copied into the sub-project directory.
 
-## 4 阶段 3：身份聚类
+## 4 Stage 3: identity clustering
 
-顺序：`id` 建人 → `id_number` 挂号 → 归一 `sex` / `birth_date`。
+Order: `id` builds people → `id_number` registers numbers → normalize `sex` / `birth_date`.
 
 ```
 python -B tools/db-library/db5t/mkid.py --from-family-db <退役家族库> \
     --root <stage> --family <FAM> --slug <slug> [--identity-grain person]
 ```
 
-`mkid.py` 只做「搬身份 + 登记」：`id` / `id_number` 从退役家族库整表抄（已有键跳过），
-按子库现算 `longitudinal_n` / `multi_record_n` 写进 `ref_project` 一行，
-两库 `meta` 写 `subject_types` 与 `identity_grain`。**sha256 在 commit + `wal_checkpoint` 之后算**，
-否则镜像门永远差一版（踩过）。
+`mkid.py` does only 「搬身份 + 登记」: `id` / `id_number` are copied whole from the retired family library (existing keys skipped),
+`longitudinal_n` / `multi_record_n` are computed live from the sub-library and written into one `ref_project` row,
+and both libraries' `meta` get `subject_types` and `identity_grain`. **sha256 is computed after commit + `wal_checkpoint`**,
+otherwise the mirror gate is forever one version behind (hit before).
 
-没有退役家族库可搬（根数据独有、旧库漏建）时，身份号从子库 `person` 发：
+When there is no retired family library to copy from (root data unique to this case, missing in the old library), issue identity numbers from the sub-library's `person`:
 
 ```
 python -B tools/db-library/db5t/mkid.py --from-person --root <stage> \
     --family <FAM> --slug <slug> --id-status label_only
 ```
 
-`--from-person` 只写 `id`（`family_uid` = 回填时 `transform=mint:` 发出的号，`source='person:root-xlsx'`），
-`id_number` 留空；`period_unit` 未显式传就读子库 `meta.period_unit`（否则镜像门报 None ≠ '1'）。
+`--from-person` writes `id` only (`family_uid` = the number issued by `transform=mint:` at backfill, `source='person:root-xlsx'`),
+leaving `id_number` empty; if `period_unit` is not passed explicitly it is read from the sub-library's `meta.period_unit` (otherwise the mirror gate reports None ≠ '1').
 
-- `kind` 白名单：`inpatient` / `outpatient` / `mrn` / `imaging` / `pathology` / `sample` / `study` / `other`。
-- 段位：`0xxxxx` 人（真身份）/ `8xxxxx` 动物 / `9xxxxx` 占位（label_only）。9 段可多人共用同一号码，不判冲突。
-- 姓名只进 `id.name`，不参与判重（D41）；`id.name_pinyin` 可写，但不作键。
-- `sex` 归一 `M` / `F` / `U`（现状 8 种写法混装、41,060 个 NULL；NULL 允许，混写不允许）；`birth_date` 只 ISO，允许 `YYYY-MM`。
-- **PHI 边界**：子库零 PHI。`clin` / `qc` 里已有的 `姓名` / `电话` / `身份证` / `地址` 列，入库时进 `id` 后删列，记 `qc(PHI_EXCLUDED)`。
-- 姓名与号码从清洗副本导入（`person.csv` 只有 `family_uid`，不含 PHI）：
+- `kind` whitelist: `inpatient` / `outpatient` / `mrn` / `imaging` / `pathology` / `sample` / `study` / `other`.
+- Segment: `0xxxxx` person (real identity) / `8xxxxx` animal / `9xxxxx` placeholder (label_only). The 9 segment may share one number across several people and raises no conflict.
+- 姓名 enters `id.name` only and takes no part in dedupe (D41); `id.name_pinyin` may be written but is not a key.
+- `sex` normalizes to `M` / `F` / `U` (current state: 8 spellings mixed, 41,060 NULLs; NULL is allowed, mixed spelling is not); `birth_date` is ISO only, `YYYY-MM` allowed.
+- **PHI boundary**: zero PHI in a sub-library. The existing `姓名` / `电话` / `身份证` / `地址` columns in `clin` / `qc` enter `id` at load time and are then dropped, recorded as `qc(PHI_EXCLUDED)`.
+- Names and numbers are imported from the cleaned copy (`person.csv` holds only `family_uid`, no PHI):
 
 ```
 python -B tools/db-library/db5t/mkphi.py --root <stage> --family <FAM> --slug <slug> \
     --phi <批次>\_work\<slug>\phi.csv
 ```
 
-  `mkphi.py` 把 `name` / `pinyin` / `id_card` / `phone` / `address` 写进家族库 `id`，
-  号码按 `kind` 写 `id_number`；身份证、电话、地址默认脱敏（前 3 + `*` + 后 4，地址截到第 3 级行政区，
-  如 `北京市东城区某街道`）；脱敏后撞唯一索引只丢该字段、**不并身份**并记冲突；
-  写 `meta.phi_source` / `phi_sha256` / `phi_imported_at`；退出码 1 = 有 `family_uid` 缺号或不在册。
+  `mkphi.py` writes `name` / `pinyin` / `id_card` / `phone` / `address` into the family library's `id`,
+  and numbers into `id_number` by `kind`; ID card, phone, and address are de-identified by default (first 3 + `*` + last 4; the address is truncated to the third-level administrative region,
+  for example `北京市东城区某街道`); after de-identification, a unique-index collision drops that field only, **does not merge identities**, and records a conflict;
+  it writes `meta.phi_source` / `phi_sha256` / `phi_imported_at`; exit code 1 = a `family_uid` has a missing number or is not on the roster.
 
-## 5 阶段 4：清洗（三级阶梯，不改语义）
+## 5 Stage 4: cleaning (three-level ladder, no semantic change)
 
-### L0 结构对齐
-列名转 ASCII snake_case；多行表头拼成 `行1|行2` 并记 `src_header_row`；数值矩阵/非患者×变量表排除（记 `SRC_EXCLUDED`）。
+### L0 Structural alignment
+Column names become ASCII snake_case; a multi-row header is concatenated into `行1|行2` with `src_header_row` recorded; numeric matrices and non-patient×variable tables are excluded (recorded as `SRC_EXCLUDED`).
 
-### L1 命名
-按 `alias-map` + 列名单位后缀归一：`cr` / `crea` / `scr` → `creatinine`；`alt` / `gpt` → `alt`。名字对上但值形态不符 → 记 `NAME_SEMANTIC` 停列（现状 14 列此情形，如 `EC/ybc_EC_clin.tp` 是病理类型文本、`LC/qrx_LUNG_his.tnm` 是分期文本）。
+### L1 Naming
+Normalize by `alias-map` + the unit suffix in the column name: `cr` / `crea` / `scr` → `creatinine`; `alt` / `gpt` → `alt`. A name that matches but a value shape that does not → record `NAME_SEMANTIC` and halt the column (current state: 14 columns in this situation, for example `EC/ybc_EC_clin.tp` is pathology-type text and `LC/qrx_LUNG_his.tnm` is staging text).
 
-### L2 单位与值域
-- 单位三级来源：列名后缀 → dict `unit` → 组内双峰检测（两侧各 ≥15%、断层 ≥8 倍，且两模之比等于已知因子）。
-- 换算必须声明：`unit-rules.tsv` 的系数（creatinine mg/dL×88.4、tbil mg/dL×17.1、hgb/alb/tp g/dL×10、ua mg/dL×59.48 …）。
-- **不可换算的停列**：DDimer `mg/L DDU`（随试剂 1:2 上下浮动）、HE4 `pmol/L`。
-- 值形态六条：仅英文（原文靠 `src_row` 回指）、数值化（能算的存 REAL/INTEGER）、单一域（numeric/text/date/enum）、截尾拆三列（`x` + `x_flag`(lt/gt) + `x_raw`）、单位外置、日期 ISO。
-- 每条清洗必落 `qc`：`VALUE_NORMALIZED` / `UNIT_CONVERTED` / `DATE_INVALID` / `HEADER_LOST`。
+### L2 Units and value domains
+- Unit has three sources in order: the column-name suffix → the dict `unit` → within-group bimodal detection (each side ≥15%, a gap ≥8-fold, and the ratio of the two modes equal to a known factor).
+- A conversion must be declared: the factors in `unit-rules.tsv` (creatinine mg/dL×88.4, tbil mg/dL×17.1, hgb/alb/tp g/dL×10, ua mg/dL×59.48 …).
+- **Unconvertible, halt the column**: DDimer `mg/L DDU` (floats around 1:2 depending on reagent), HE4 `pmol/L`.
+- Six value-shape rules: English only (the original text is reached back through `src_row`), numeric (computable values stored as REAL/INTEGER), a single domain (numeric/text/date/enum), censoring split into three columns (`x` + `x_flag`(lt/gt) + `x_raw`), units externalized, dates ISO.
+- Every cleaning action must land in `qc`: `VALUE_NORMALIZED` / `UNIT_CONVERTED` / `DATE_INVALID` / `HEADER_LOST`.
 
-## 6 阶段 5：按列组回填
+## 6 Stage 5: backfill by column group
 
-八组顺序（前一组没清完不进下一组）：
+Eight groups, in order (a group does not start until the previous one is fully cleaned):
 
-1. 键与时点（`family_uid` / `observed_on` / `period_month` / `period_source` / `visit_kind` / `visit_no`）
-2. 队列与分组（`cohort` / `group_v` / `subgroup`）
-3. 人口学（`age` / `sex`；`sex` 以 `_PHI` 为准，子库不重复存 PHI）
-4. 诊断与分期（`diagnosis` / `stage` / `grade` / `path_*`）
-5. 治疗（手术/药物/放疗列）
-6. 结局（`outcome_status` 可为 `pending`，此时该组留空）
-7. 病理与 ihc
-8. 派生与模块（`_modules_*` + `*_value`）
+1. keys and timepoints (`family_uid` / `observed_on` / `period_month` / `period_source` / `visit_kind` / `visit_no`)
+2. cohort and grouping (`cohort` / `group_v` / `subgroup`)
+3. demographics (`age` / `sex`; `sex` follows `_PHI`, and the sub-library does not store PHI again)
+4. diagnosis and staging (`diagnosis` / `stage` / `grade` / `path_*`)
+5. treatment (surgery / drug / radiotherapy columns)
+6. outcome (`outcome_status` may be `pending`, in which case this group stays empty)
+7. pathology and ihc
+8. derived and modules (`_modules_*` + `*_value`)
 
 ```
 python -B tools/db-library/db5t/fill.py --map <批次>\_work\<slug>\map.csv \
     --root <stage> --family <FAM> --slug <slug> --src-root <批次父目录> [--dry-run]
 ```
 
-`fill.py` 的硬约束：按物理依赖序 src→person→clin→`_modules_*`→`*_value` 落库；
-源可以是 `.xlsx/.xls`（按 `src_sheet` + `src_header_row`）或 `.db`（按表名）；
-`transform` 两档：`const:<值>` 写常量（如 `period_month=UNK`）、`mint:<茎>` 发顺序号
-（`mint:MCI-900000` → `MCI-900001`，同一源值跨 sheet 复用，person 先发、clin 拿同一个）；
-`missing_rule` 按源侧标记判缺：写 `NA|NR|.` 就把这些字面值转 `NULL`，`keep` 原样照写，`stop` 空就停（契 6）；
-目标列不在库里且 dict 无行 → 直接停（契 2），不偷偷 ALTER；
-`src.rows` 记**并入 `clin` 的行数**（不是整份源的文件行数，否则 D96 立刻红）；
-重跑先删本 `src_id` 的旧行，幂等；结尾写 `meta.src_records_n` 与 `meta.excluded_columns`。
+Hard constraints of `fill.py`: load in physical dependency order src→person→clin→`_modules_*`→`*_value`;
+the source may be `.xlsx/.xls` (by `src_sheet` + `src_header_row`) or `.db` (by table name);
+`transform` has two forms: `const:<值>` writes a constant (for example `period_month=UNK`) and `mint:<茎>` issues sequential numbers
+(`mint:MCI-900000` → `MCI-900001`, reused for one source value across sheets, issued by person first and taken by clin);
+`missing_rule` judges missingness from markers on the source side: writing `NA|NR|.` turns those literal values into `NULL`, `keep` writes them as they are, and `stop` halts on an empty (contract 6);
+a target column absent from the library with no dict row → stop outright (contract 2), no sneaky ALTER;
+`src.rows` records **the number of rows merged into `clin`** (not the file row count of the whole source, otherwise D96 goes red immediately);
+a re-run deletes this `src_id`'s old rows first and is idempotent; the end writes `meta.src_records_n` and `meta.excluded_columns`.
 
-两个必踩的坑：源列名里有逗号（`Sex (1=M, 0=F)`）时 `map.csv` 要用 `csv.writer` 写，手写会被切成两列；
-源里用 `NA` 表示缺失时必须在 `missing_rule` 声明，否则文本落进 `REAL` 列，D97 立刻判「真混合」。
+Two pitfalls that always come up: when a source column name contains a comma (`Sex (1=M, 0=F)`), write `map.csv` with `csv.writer`, since a hand-written line splits into two columns;
+when the source uses `NA` for missingness, it must be declared in `missing_rule`, otherwise text lands in a `REAL` column and D97 immediately judges 「真混合」.
 
-规则：
+Rules:
 
-- 每组先 dry-run：输出「目标列 × 源列 × 命中行数 × 失败行数」，人工看过再 `--apply`。
-- 每格写 `src_id` + `src_row`；拼行写 `merged_n`。
-- 多时点：只有 `period_unit` ∈ `followup_6m` / `peri_op` 才允许多行；`singleton` 库一人一行，出现第二行即停列。
-- 同人同变量两值不等 → 停列（契 7），不许先到者胜。
+- Dry-run every group first: output 「目标列 × 源列 × 命中行数 × 失败行数」, and only `--apply` after a person has looked at it.
+- Every cell writes `src_id` + `src_row`; a merged row writes `merged_n`.
+- Multiple timepoints: several rows are allowed only when `period_unit` ∈ `followup_6m` / `peri_op`; a `singleton` library is one row per person, and a second row halts the column.
+- Two unequal values for one variable in one person → halt the column (contract 7); first come, first served is not allowed.
 
-## 7 阶段 6：收口
+## 7 Stage 6: closeout
 
 ```
-python -B tools/db-library/db5t/fix_sha.py <FAM>     # 写库后必跑，否则 P0 镜像门
+python -B tools/db-library/db5t/fix_sha.py <FAM>     # mandatory after any library write, otherwise the P0 mirror gate
 DB5T_ROOT={RAW}/Family DB5T_DICT={RAW}/Family/dict.db \
   python -B tools/db-library/db5t/gates.py <FAM>
 ```
 
-收口三查：`Σ merged_n = Σ src.rows`（D96）、dict 覆盖（D95）、qc 码受控（D94）。全绿才算完，不许「先把 P2 放着」。
+Three closeout checks: `Σ merged_n = Σ src.rows` (D96), dict coverage (D95), controlled qc codes (D94). All green counts as done; 「先把 P2 放着」 is not allowed.
 
-## 7b 阶段 7：建完先出预览（给人看，再往下走）
+## 7b Stage 7: ship a preview first after building (let a person look before moving on)
 
-每建完一个库，先出一张只读 HTML 放根目录（`D:\MyProjects\<slug>-库预览.html`），人看过再继续下一家：
+After each library is built, ship a read-only HTML page into the root directory first (`D:\MyProjects\<slug>-库预览.html`); continue to the next one only after a person has looked:
 
 ```
 python -B tools/db-library/db5t/preview.py --root {RAW}/Family --family <FAM> --slug <slug> [--gates]
-# --out 可省：缺省落 <root>/<FAM>/<slug>/<slug>-库预览.html（叶内可重建预览页）
-# 临时放到 {lab_root} 的旧预览已按新口径移走；页面随库改必重生成
+# --out may be omitted: it defaults to <root>/<FAM>/<slug>/<slug>-库预览.html (the rebuildable preview page in the leaf)
+# old previews parked temporarily in {lab_root} have been moved under the new convention; the page must be regenerated whenever the library changes
 ```
 
-页面固定回答七件事：person / clin / id 行数与列数、`identity_grain` 与 `period_unit`、
-`src` 登记（kind / sha256 / rows）、两库表清单、clin 逐列 dict role/dtype/unit + NULL 行数 + 样例值、
-clin 抽样、门禁摘要。`--gates` 才就地跑门禁（默认不跑，避免每张预览拖 10 秒）。
-预览是只读产物，不进库、不改 meta；它不是验收门禁的替代品——门禁仍以 `gates.py` 全绿为准。
+The page always answers seven things: row and column counts of person / clin / id, `identity_grain` and `period_unit`,
+`src` registration (kind / sha256 / rows), the table list of both libraries, per-column clin dict role/dtype/unit + NULL row count + sample values,
+a clin sample, and the gate summary. Only `--gates` runs the gate in place (not by default, to avoid dragging 10 seconds behind every preview).
+The preview is a read-only artifact: it enters no library and changes no meta. It is not a substitute for the acceptance gate; the gate still stands on `gates.py` all green.
 
-## 8 冲突处置
+## 8 Conflict handling
 
-| 冲突类型 | 处置 | 台账 |
+| Conflict type | Handling | Ledger |
 |---|---|---|
-| 同人同变量两值不等 | 停列 + 问人 | `qc(PENDING_REVIEW)` + REVIEW-QUEUE 一行 |
-| 两源日期不等 | 停列 + 问人 | 同上 |
-| 单位不可换算 | 停列 + 问人 | `qc(UNIT_UNCERTAIN)` |
-| 枚举无英文对应 | 停列 + 问人 | `qc(ENUM_UNMAPPED)` |
-| 列名与值语义不符 | 停列 + 问人 | `qc(NAME_SEMANTIC)` |
-| 时点不明 | 停列 + 问人 | `qc(PENDING_REVIEW)` |
+| two unequal values for one variable in one person | halt the column + ask | `qc(PENDING_REVIEW)` + one REVIEW-QUEUE row |
+| two sources give different dates | halt the column + ask | same as above |
+| unit not convertible | halt the column + ask | `qc(UNIT_UNCERTAIN)` |
+| enum has no English counterpart | halt the column + ask | `qc(ENUM_UNMAPPED)` |
+| column name contradicts value semantics | halt the column + ask | `qc(NAME_SEMANTIC)` |
+| unclear timepoint | halt the column + ask | `qc(PENDING_REVIEW)` |
 
-`REVIEW-QUEUE.csv` 列：`review_id, family, slug, uid, column, src_a_src_id, src_a_row, src_a_value, src_b_src_id, src_b_row, src_b_value, rule, raised_at, resolution`。
+`REVIEW-QUEUE.csv` columns: `review_id, family, slug, uid, column, src_a_src_id, src_a_row, src_a_value, src_b_src_id, src_b_row, src_b_value, rule, raised_at, resolution`.
 
-## 9 试点（验收用）
+## 9 Pilots (for acceptance)
 
-按本轮决策，试点两处的操作口径是**直接重建现库 + 开工前备份**（不用影子库）。
-现行库根以 `{RAW}\Family` 为准；`DB5T_ROOT` 默认在 `{RAW}\Family` 存在时指向那里，不再把 `{DEL}`（含旧 `_by-function` 或已迁 keep 路径）写成默认活路径。
-史证：2026-11-28 已完成第一处——28 个旧家族库整体退役（28/28 sha256 复核一致；退役树现已不作为默认活路径），
-`MM/zy_MM` 当时重建为 person 250 / clin 185 / `_modules_us` 370 / us_value 5,832，
-与退役库逐格比对键差 0、仅 TEXT→REAL 类型升级，gates `CHECK 全库汇总：全部通过`（D98 1,775 项与 D97 1 列为 report-only）。现行验收以 `{RAW}\Family` 上的库为准。
+By this round's decision, the operating convention for both pilots is **rebuild the live library directly + back up before starting** (no shadow library).
+The live library root is `{RAW}\Family`; by default `DB5T_ROOT` points there when `{RAW}\Family` exists, and `{DEL}` (including the old `_by-function` or an already-migrated keep path) is no longer written as a default live path.
+Historical record: the first pilot was completed on 2026-11-28: 28 old family libraries retired as a whole (28/28 sha256 re-checks identical; the retired tree is no longer a default live path),
+and `MM/zy_MM` was then rebuilt to person 250 / clin 185 / `_modules_us` 370 / us_value 5,832,
+compared cell by cell with the retired library at 0 key differences and only TEXT→REAL type upgrades, with gates `CHECK 全库汇总：全部通过` (D98's 1,775 items and D97's 1 column are report-only). Current acceptance follows the libraries on `{RAW}\Family`.
 
-2026-11-28 另加一处「根数据从零建」：`MCI/sw_CI`（无退役库，根 `archived/MCI/sw_CI/FinalData_sw_CI.xlsx` 98 行×11 列）
-用 `newdb --period-unit 1` → `fill`（`mint:MCI-900000` 发 `MCI-900001…900098`、`const:` 写 `period_month=UNK` /
-`id_status=label_only`、`missing_rule=NA` 把 31 个 `NA` 转 NULL）→ `mkid --from-person`，
-终态 person 98 / clin 98 / 38 列 / id 98 / id_number 0，gates 全绿（D97 已清、D98 1 项是 schema 自带列名）。
-预览：`D:\MyProjects\sw_CI-库预览.html`。
+On 2026-11-28 a second pilot 「根数据从零建」 was added: `MCI/sw_CI` (no retired library, the root `archived/MCI/sw_CI/FinalData_sw_CI.xlsx` is 98 rows×11 columns)
+used `newdb --period-unit 1` → `fill` (`mint:MCI-900000` issued `MCI-900001…900098`, `const:` wrote `period_month=UNK` /
+`id_status=label_only`, `missing_rule=NA` turned 31 `NA` values into NULL) → `mkid --from-person`,
+final state person 98 / clin 98 / 38 columns / id 98 / id_number 0, gates all green (D97 cleared, D98's 1 item is a schema-native column name).
+Preview: `D:\MyProjects\sw_CI-库预览.html`.
 
-- **B：从零建 `MM/zy_MM`**（最小：185 行 / 47 列 / 1 子库 / `_modules_lesion` 370 exam + 5,832 val）。跑通全流程，验收「空库 → 契约 → 回填 → 全绿」。
-- **A：重放 `EC/ybc_EC_clin`**（226 列 / 1,064 行）。与现库逐格 diff，允许差异只有两处：D92 已登记 1,291 格脏值、D93 已登记 71 个越界值。未登记差异必须为 0。
+- **B: build `MM/zy_MM` from zero** (minimal: 185 rows / 47 columns / 1 sub-library / `_modules_lesion` 370 exam + 5,832 val). Run the whole flow through, accepting 「空库 → 契约 → 回填 → 全绿」.
+- **A: replay `EC/ybc_EC_clin`** (226 columns / 1,064 rows). Diff cell by cell against the live library; only two differences are allowed: D92's 1,291 registered dirty cells and D93's 71 registered out-of-range values. Unregistered differences must be 0.
 
-多时点白名单写死：仅 `SCH/js_SCH`、`PAH/lxf_PAH`（`period_unit=followup_6m`）允许多行随访；`zjl_RDL` 数据不动，只加 meta 例外位（只报数）。其它库不得自行写 `multi_visit_exempt=1`。
+The multiple-timepoint whitelist is hard-coded: only `SCH/js_SCH` and `PAH/lxf_PAH` (`period_unit=followup_6m`) allow multiple follow-up rows; `zjl_RDL` data is untouched, only a meta exception flag is added (reported as a count only). No other library may write `multi_visit_exempt=1` on its own.
 
-## 10 命令速查
+## 10 Command quick reference
 
 ```
-# 门禁（必须传家族名，传路径 rc=2）
+# gate (must pass the family name; passing a path gives rc=2)
 DB5T_ROOT={RAW}/Family python -B tools/db-library/db5t/gates.py <FAM>
 
-# sha 回填
+# sha backfill
 python -B tools/db-library/db5t/fix_sha.py <FAM|all>
 
-# 全库概览
+# whole-library overview
 python -B {doc_root}/test/db_overview.py --all --meta-only
 
-# 结构自检（37 项）
+# structural self-check (37 items)
 python -B {doc_root}/test/structure_check.py
 
-# 契约：SCHEMA 副本
+# contract: SCHEMA copy
 cp tools/db-library/db5t/schema-v1.md <批次目录>/SCHEMA-v1.md
 
-# 代码清单（须 git add 之后）
+# code manifest (only after git add)
 python -B tools/sync/gen_code_manifest.py
 ```
 
-## 11 踩坑（实测，别重犯）
+## 11 Pitfalls (measured; do not repeat)
 
-| 坑 | 症状 | 正解 |
+| Pitfall | Symptom | Fix |
 |---|---|---|
-| 以「p50 比健康参考区间」判单位 | 59 个 `UNIT_MIXED` 全假阳性（透析病人肌酐 p50=738 μmol/L） | 用组内双峰 + 已知因子双条件；超出健康区间 ≠ 单位错 |
-| 单侧区间判单位 | 任何缩小因子都能「落回」 | 单位嫌疑限双侧区间 + ≥20% 且 ≥3 值 |
-| 名字对上就用 | `EC/ybc_EC_clin.tp` 被当总蛋白，实为病理类型文本 | 先看值形态（0% 数值 → 停） |
-| `typeof` 四类判混合 | 误报 32 列（`INTEGER`+`REAL` 合规） | 按域判 + 排除 NULL |
-| openpyxl 读数是字符串 | `TypeError: can't multiply sequence by non-int` | 算术前 `float(str(x).strip())` |
-| Windows glob 反斜杠 | `p.split('/')[-3]` 得到 `D:` / `MyProjects` | 先 `p.replace('\\','/')` |
-| 忘跑 `fix_sha` | P0 镜像门恒红 | 每次写库后立刻跑 |
-| `gates.py` 传路径 | rc=2（不是数据错） | 只传家族名 |
-| 一律 `TEXT` 存值 | 1,037 列数值存成文本 | 按值域定 dtype，能算的 REAL/INTEGER |
-| 空库抄现有库 | 79 库的 15 个空 `path_*` 占位列 | 由 `schema.sql` 生成 |
-| `_thesis` 新建目录 | 勿再新建 | 论文目标落点 `__zip\thesis\<slug>\`；实体改挂待另点名 |
+| judging a unit with 「p50 比健康参考区间」 | all 59 `UNIT_MIXED` were false positives (creatinine p50=738 μmol/L in dialysis patients) | require both within-group bimodality + a known factor; outside the healthy interval ≠ wrong unit |
+| judging a unit from a one-sided interval | any shrink factor can 「落回」 | restrict unit suspicion to two-sided intervals + ≥20% and ≥3 values |
+| using a name as soon as it matches | `EC/ybc_EC_clin.tp` was taken for total protein but is pathology-type text | look at value shape first (0% numeric → stop) |
+| judging a mix by `typeof`'s four classes | 32 false positives (`INTEGER`+`REAL` is compliant) | judge by domain + exclude NULL |
+| openpyxl reads values as strings | `TypeError: can't multiply sequence by non-int` | `float(str(x).strip())` before arithmetic |
+| Windows backslashes with glob | `p.split('/')[-3]` yields `D:` / `MyProjects` | `p.replace('\\','/')` first |
+| forgetting to run `fix_sha` | the P0 mirror gate is always red | run it right after every library write |
+| passing a path to `gates.py` | rc=2 (not a data error) | pass the family name only |
+| storing every value as `TEXT` | 1,037 numeric columns stored as text | set dtype by value domain; computable ones REAL/INTEGER |
+| an empty library copied from an existing one | 15 empty `path_*` placeholder columns across 79 libraries | generate from `schema.sql` |
+| creating a new `_thesis` directory | do not create it again | the thesis target landing is `__zip\thesis\<slug>\`; physical re-attachment awaits a separate explicit naming |
 
-## 12 旧库回放（一次性迁移，不适用于新源建库）
+## 12 Old-library replay (one-off migration, not used when building from new sources)
 
-把 `retired-<日期>\<fam>\<slug>\<slug>db` 整套搬进新 schema 时，`newdb → map → fill → mkid` 仍是主链，但要额外记住这几条（2026-11-28 全库 26 家族实跑）：
+When moving a whole `retired-<日期>\<fam>\<slug>\<slug>db` into the new schema, `newdb → map → fill → mkid` is still the main chain, but also remember these points (measured on 2026-11-28 across 26 families in the whole library):
 
-| 环节 | 做法 | 为什么 |
+| Step | Method | Why |
 |---|---|---|
-| 模态列 | 旧库有 `_modules_nmr`、`_modules_qpcr`、`_modules_plate` 等非 7 模态表 | 用 `sqlite_master.sql` 克隆 `_modules_radiomics` 表与索引，只换表名与模态后缀；同一模态的两张表（如 `nmr`/`nmr2`）都映射到 `_modules_mri` |
-| 同源多表 | 一个源文件的多张表并进同一目标表 | `fill.py` 的「按 src_id 清表」只做一次（`cleaned` 集合），否则第二遍把第一遍删掉 |
-| 空表/空列 | map 里有、目标表没有该列，或源 sheet 只有表头 | `fill.py` 打印跳过提示并继续；不要让 `executemany([])` 抛 `near ")": syntax error` |
-| 旧值表 `feature IS NULL` | 新表 `feature` NOT NULL | 复制一份旧库到 `{RAW}\_lab\db-runtime\replay\<fam>\<slug>\src\` 再删这些行（不就地改退役库），删掉的值行记 `qc(ROWS_DROPPED)` |
-| 旧模块行挂在占位身份上 | 旧库把检查挂在 9 段占位 uid 上，`person` 里没有 | 在副本里补 `person` 行（`id_status='label_only'`、note `repaired: module owner missing from person`），保住检查与值 |
-| 家族级 `subject_types` | `mkid` 按 slug 写，后一个覆盖前一个 | 已改成并集合并；回放后再按每库 person 的 `id_status` 多数派复核一遍 |
-| 段位 | 0 段 = 有人身份键，8 段 = 动物，9 段 = 仅标签 | 旧库常见「0 段 label_only」「9 段却有号码」；用重编号脚本一次性对齐，再跑 gates |
-| 家族类型 | 一个子库里人/动物混放（BMP6 的 54 个动物占位在 0 段） | 动物占位一律进 9 段；`meta.subject_types[slug]='animal'` |
-| 号码重复 | 旧库同一人多个号（身份证 + 门诊号 + 病理号） | 保留首条、其余删并记 `qc(IDNUM_DUP_CONFLICT)` |
-| 时间列语义 | `followup_month`/`relative_day` 旧库没有 `time_origin` | dict 补 `unit` 与 `time_origin:<基准>`，否则 D55 报 |
-| 收尾顺序 | `fill` → `mkid` → 写 qc → `fix_sha` → `gates` | 写 qc 会改库，sha 必须最后算 |
+| Modality columns | the old library has non-7-modality tables such as `_modules_nmr`, `_modules_qpcr`, `_modules_plate` | clone the `_modules_radiomics` table and indexes via `sqlite_master.sql`, changing only the table name and modality suffix; two tables of one modality (for example `nmr`/`nmr2`) both map to `_modules_mri` |
+| Several tables from one source | several tables of one source file merge into the same target table | `fill.py`'s 「按 src_id 清表」 runs only once (a `cleaned` set), otherwise the second pass deletes the first |
+| Empty table / empty column | the map has it but the target table lacks the column, or the source sheet has a header only | `fill.py` prints a skip notice and continues; do not let `executemany([])` raise `near ")": syntax error` |
+| Old value table with `feature IS NULL` | the new table has `feature` NOT NULL | copy the old library to `{RAW}\_lab\db-runtime\replay\<fam>\<slug>\src\` and delete those rows there (do not change the retired library in place); the deleted value rows are recorded as `qc(ROWS_DROPPED)` |
+| Old module rows hanging on placeholder identities | the old library hung examinations on a 9-segment placeholder uid absent from `person` | add the `person` row in the copy (`id_status='label_only'`, note `repaired: module owner missing from person`) and keep the examination and values |
+| Family-level `subject_types` | `mkid` wrote per slug, so a later one overwrote an earlier one | changed to a union merge; after replay, re-check once more against the majority `id_status` of each library's person |
+| Segment | the 0 segment = a person identity key exists, the 8 segment = animal, the 9 segment = label only | the old library often shows 「0 段 label_only」 and 「9 段却有号码」; align once with the renumbering script, then run gates |
+| Family type | people and animals mixed in one sub-library (BMP6's 54 animal placeholders sat in the 0 segment) | move every animal placeholder to the 9 segment; `meta.subject_types[slug]='animal'` |
+| Duplicate numbers | the old library gave one person several numbers (身份证 + 门诊号 + 病理号) | keep the first, delete the rest and record `qc(IDNUM_DUP_CONFLICT)` |
+| Time-column semantics | `followup_month`/`relative_day` had no `time_origin` in the old library | add `unit` and `time_origin:<基准>` to the dict, otherwise D55 reports |
+| Closeout order | `fill` → `mkid` → write qc → `fix_sha` → `gates` | writing qc changes the library, so sha must be computed last |
 
-回放脚本与修复脚本按批次放在 `{RAW}\_lab\db-runtime\replay\`（`replay_all.py` / `renumber.py` / `fixmeta.py` / `repair.py` / `add_qc.py`），**不入三仓**；它们依赖 `RETIRED` 与 `STAGE` 两个常数，换批次时改常量。
+Replay and repair scripts live per batch in `{RAW}\_lab\db-runtime\replay\` (`replay_all.py` / `renumber.py` / `fixmeta.py` / `repair.py` / `add_qc.py`) and **do not enter the three repos**; they depend on the two constants `RETIRED` and `STAGE`, which change with a new batch.
 
-## 13 清洗裁定手册（2026-11-28 实测，照此办）
+## 13 Cleaning adjudication handbook (measured 2026-11-28; follow it)
 
-依据：`{RULES}\database\db-build-contract.md` 契 11。这里只写**动手步骤**与**判据**，遇到与契 11 冲突以契 11 为准。
+Basis: contract 11 of `{RULES}\database\db-build-contract.md`. This page gives only the **hands-on steps** and **criteria**; where it conflicts with contract 11, contract 11 wins.
 
-### 13.1 先分四类，再动手
+### 13.1 Sort into four classes first, then act
 
-| 情形 | 判据 | 动作 |
+| Situation | Criterion | Action |
 |---|---|---|
-| 统计量进库 | 值是「均值±SD」「p」「r」「n」这类对一组病人的汇总 | 整列删（`qc(COLS_DROPPED)`）；混进个别格 → 置 NULL（`qc(STAT_NULLED)`） |
-| PHI 进业务表 | 姓名 / 院号 / 身份证 / 电话 / 地址出现在 `clin`、`person.subject_label`、注释列 | 脱敏写 `id.*` + `id_number`，原列改名 `*_masked` 或移走（`qc(PHI_RELOCATED)`，detail 只写条数） |
-| 同指标双列 | 两列语义相同、行上互斥（无一行同时有值） | `coalesce` 合并、删另一列、旧名进 `dict.aliases`（`qc(COLS_MERGED)`） |
-| 一列两种语义 | 同格有时是数值有时是文本/整段叙述 | 拆到各自语义列、原列删（`qc(COLS_SPLIT)` / `qc(CELL_MOVED)`） |
+| Statistics entering the library | the values are 「均值±SD」「p」「r」「n」-type summaries over a group of patients | drop the whole column (`qc(COLS_DROPPED)`); a few stray cells → set NULL (`qc(STAT_NULLED)`) |
+| PHI entering a business table | 姓名 / 院号 / 身份证 / 电话 / 地址 appear in `clin`, `person.subject_label`, or a comment column | de-identify into `id.*` + `id_number`, rename the original column to `*_masked` or move it away (`qc(PHI_RELOCATED)`, detail holds the count only) |
+| Two columns for one analyte | the two columns share semantics and are mutually exclusive per row (no row holds both) | merge with `coalesce`, drop the other column, put the old name into `dict.aliases` (`qc(COLS_MERGED)`) |
+| One column, two semantics | a cell is sometimes numeric and sometimes text or a whole narrative | split into their own semantic columns and drop the original (`qc(COLS_SPLIT)` / `qc(CELL_MOVED)`) |
 
-### 13.2 常见六种再分类
+### 13.2 Six common reclassifications
 
-1. **列名与内容不符** → 按内容改名，原名进 `aliases`，单位进 `dict.unit`（`qc(COLS_RENAMED)`）。例：`hist_text`（装「4天」）→ `disease_course_days`（列类型改 INTEGER）。
-2. **元组/列表串**（`[('', '80'), ('80', '')]`） → 取首个非空值；年龄取数字、日期取最早、诊断取最长文本（`qc(TUPLE_PARSED)`）。
-3. **编码混编**（`1/male`、`0/female`、`0`=WBC） → 按论文口径归一，映射写 `dict.enum_values`（`qc(ENUM_MAPPED)`）；拿不准留 `unknown`。
-4. **字面 `0`** → 可能是真实取值（0 期），保留并记 `qc` 待作者确认；`#N/A` / `#VALUE!` 才置 NULL。
-5. **结局列错位**（`survival_months` 装死亡说明、`died` 装日期） → 改名 + 按日期重算真实生存时间（月精度取 15 日），`qc(DATE_SEMANTICS)` / `qc(SURVIVAL_RECOMPUTED)`。
-6. **重复读片**（`*_read_first` / `*_read_second`） → 保留、`role='aux'`，description 写「第 N 位阅片者」，不合并。
+1. **Column name does not match the content** → rename by content, put the original name into `aliases` and the unit into `dict.unit` (`qc(COLS_RENAMED)`). Example: `hist_text` (holding 「4天」) → `disease_course_days` (column type changed to INTEGER).
+2. **Tuple / list strings** (`[('', '80'), ('80', '')]`) → take the first non-empty value; for age take the number, for dates the earliest, for diagnosis the longest text (`qc(TUPLE_PARSED)`).
+3. **Mixed coding** (`1/male`, `0/female`, `0`=WBC) → normalize per the paper convention and write the mapping into `dict.enum_values` (`qc(ENUM_MAPPED)`); when unsure, leave `unknown`.
+4. **Literal `0`** → it may be a real value (stage 0); keep it and record `qc` pending author confirmation; set NULL only for `#N/A` / `#VALUE!`.
+5. **Outcome column misplaced** (`survival_months` holds a death note, `died` holds a date) → rename + recompute the real survival time from dates (at month precision take the 15th), `qc(DATE_SEMANTICS)` / `qc(SURVIVAL_RECOMPUTED)`.
+6. **Repeated reads** (`*_read_first` / `*_read_second`) → keep, `role='aux'`, write 「第 N 位阅片者」 in the description, do not merge.
 
-### 13.3 动手的最小步骤（每列改写都照这个序）
+### 13.3 The minimum hands-on steps (every column rewrite follows this order)
 
 ```bash
-# 1) 改结构（SQLite 3.35+；一次只改一列，先备份 dict 行）
+# 1) change the structure (SQLite 3.35+; one column at a time, back up the dict rows first)
 sqlite3 "<proj>" "ALTER TABLE clin RENAME COLUMN old_name TO new_name;"
 sqlite3 "<proj>" "ALTER TABLE clin DROP COLUMN bad_col;"
-# 2) 改 dict（全局，不写子库）
-#    scope='proj:<slug>'，columns: table_name/column_name/role/dtype/unit/aliases/description
-# 3) 记 qc 一行（先确认 code 已在 db5t/qc_codes.tsv；detail 全 ASCII，中文进 目录说明.md）
-# 4) 收尾（顺序不能反）
+# 2) change the dict (global, not the sub-library)
+#    scope='proj:<slug>', columns: table_name/column_name/role/dtype/unit/aliases/description
+# 3) record one qc row (first confirm the code is already in db5t/qc_codes.tsv; detail is all ASCII, Chinese goes into 目录说明.md)
+# 4) closeout (the order cannot be reversed)
 python -B tools/db-library/db5t/fix_sha.py <FAM>
 python -B tools/db-library/db5t/preview.py --family <FAM> --slug <slug> --gates
-DB5T_ROOT="<root>" python -B tools/db-library/db5t/gates.py <FAM>   # 必须 0 违规
+DB5T_ROOT="<root>" python -B tools/db-library/db5t/gates.py <FAM>   # must be 0 violations
 ```
 
-### 13.4 新 qc.code 先入词表
+### 13.4 A new qc.code enters the word list first
 
-新增任何 `qc.code` 之前，先加到 `{CODES}\tools\db-library\db5t\qc_codes.tsv`（列：`code` / `severity` / `meaning` / `since`），否则 D94 报「未登记码」。词表是给人看的判据字典，不是自由文本：meaning 写清「什么情况下写这一行」，severity 用 P0/P1/P2。
+Before adding any `qc.code`, first add it to `{CODES}\tools\db-library\db5t\qc_codes.tsv` (columns: `code` / `severity` / `meaning` / `since`), otherwise D94 reports 「未登记码」. The word list is a human-facing criterion dictionary, not free text: `meaning` must state 「什么情况下写这一行」, and `severity` uses P0/P1/P2.
 
-### 13.5 不许自行决定的四类（记 qc + 交付时回告作者）
+### 13.5 Four classes you may not decide on your own (record qc + report back to the author at delivery)
 
-标签方向与稿件相反、相邻完全复制行、同一概念两列键（两列病理号）、字面 `0` 的真实含义。
+A label direction opposite to the manuscript, adjacent fully copied rows, two column keys for one concept (two 病理号 columns), and the real meaning of a literal `0`.

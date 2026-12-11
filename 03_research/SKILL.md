@@ -33,7 +33,7 @@ See `route.md` for the full pointer table.
 |---|---|
 | Evidence & literature | citation-verify, intro-evidence-pack, journal-selection SOP, lit-search (`base/`) |
 | Design & exploration | radiology-design/frontier, ethics, intake, grants, study blueprints/design; clinical utility / reader study (`base/design-study/` § Clinical utility); ethics forms -> `03_research/base/fill-protocol/` (Bai) |
-| Journal selection | 选刊走 03 `find-journal` — Victor seats `03_research/base/find-journal/` (list gates in base/; runtime pools in `{doc_root}`) |
+| Journal selection | Journal selection routes through 03 `find-journal`; Victor seats `03_research/base/find-journal/` (list gates in base/; runtime pools in `{doc_root}`) |
 
 ## Literature rule
 

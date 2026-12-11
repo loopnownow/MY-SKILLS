@@ -1,65 +1,65 @@
-# 设计一致性与报告规范对齐
+# Design consistency and reporting-standard alignment
 
-设计定稿前用本文件核三件事：同一个设计在各处说法一致；设计与报告规范、伦理批件绑定；取样时窗与选择偏倚已写进设计层。设计缺陷不能靠统计补救，这一段在写方案时补，不在返修时补。
+Check three things in this file before the design is final: the same design is described consistently everywhere; the design is bound to the reporting standard and the ethics approval; the sampling window and the selection bias are already written into the design layer. A design flaw cannot be rescued by statistics, so fix this section while drafting the protocol, not during revision.
 
-## 设计名四处一致
+## One design name, consistent in four places
 
-同一个设计名必须同时出现在四处，且时间方向一致：
+The same design name must appear in all four places, with the same time direction:
 
-1. 伦理声明里的设计描述。
-2. Methods 的 study design 句。
-3. 患者流程图。
-4. Discussion 首句的设计复述。
+1. The design description in the ethics statement.
+2. The study design sentence in Methods.
+3. The patient flow diagram.
+4. The design restatement in the first sentence of Discussion.
 
-时间方向（prospective / retrospective）四处必须同一个词。实测踩坑：伦理声明沿用旧模板写 prospective collection，正文实际写 retrospectively enrolled，审稿人第一轮就质疑数据来源。
+The time direction (prospective / retrospective) must be the same word in all four. Observed pitfall: the ethics statement kept the old template and said prospective collection while the body actually said retrospectively enrolled, and the reviewer questioned the data source in round one.
 
-## case-control 落地的三件
+## The three parts of a landed case-control design
 
-case-control 只写一个设计名不成立，必须同时给出：
+A case-control design does not stand on the design name alone; it must state all three:
 
-| 项 | 要写清的内容 |
+| Item | What to state |
 |---|---|
-| case 定义 | 纳入条件、金标准、时间范围 |
-| control 定义与来源 | 对照从哪个库/队列出（control database 是哪一个），不是"同期健康体检"这类含糊表述 |
-| 匹配变量 | 按哪些变量匹配（常用 sex、age）；未匹配须说明理由 |
+| case definition | inclusion criteria, gold standard, time range |
+| control definition and source | which database or cohort the controls come from (which control database), not vague wording such as "contemporaneous healthy checkup" |
+| matching variables | which variables are matched (commonly sex, age); if unmatched, state the reason |
 
-三件缺一即"设计描述不成立"，匹配、加权、回归都救不回来。
+Missing any one of the three means the design description does not stand; matching, weighting and regression cannot rescue it.
 
-## 设计与报告规范对齐
+## Design and reporting-standard alignment
 
-| 设计 | 报告规范 | 审稿落点 |
+| Design | Reporting standard | Review destination |
 |---|---|---|
-| case-control | STROBE | 审稿人会点名 checklist，方案阶段就按条目留位 |
-| 预测模型（诊断或预后） | TRIPOD | 同上；条目对应的数据字段须在 `ref/design-lock.md` 留位 |
+| case-control | STROBE | the reviewer will name the checklist; reserve the slots item by item at protocol stage |
+| prediction model (diagnostic or prognostic) | TRIPOD | same; the data fields for those items must be reserved in `ref/design-lock.md` |
 
-规范名称写发行机构与年份（见 SKILL.md Hard constraints），不写"按国际规范"这类空话。
+Write the issuing body and year for the standard name (see SKILL.md Hard constraints); do not write empty phrases such as "per international standards".
 
-## 取样时窗是设计要素
+## The sampling window is a design element
 
-取样时窗（术前/术后、距手术多少天）写进设计，不留在数据说明里。可接受写法示例如 `collected within one week prior to surgery`。窗口不写死，他人无法复现，也无法判断标签与影像的时序是否成立。
+Write the sampling window (preoperative or postoperative, days from surgery) into the design, not into the data notes. An acceptable phrasing example is `collected within one week prior to surgery`. An open window cannot be reproduced by others, and it leaves the timing between label and image unjudgeable.
 
-## 选择偏倚写进设计层
+## Write selection bias into the design layer
 
-只纳入做过某检查（如 CT）的人群，等于让"被扫的人"代表目标人群：重症优先被扫，偏倚方向可预测。这类取样方式必须在 Limitations 明写，不能只在 Methods 一句带过。
+Including only people who underwent a given test (CT, for example) lets the scanned stand in for the target population: severe cases are scanned first, so the bias direction is predictable. State this sampling mode explicitly in Limitations; do not cover it with one sentence in Methods.
 
-## 伦理批件与设计绑定
+## Bind the ethics approval to the design
 
-批件日期与方案版本须与本次设计一致：早于现行切点的旧批件不能挂新设计；prospective 采集必须落在批件有效期内，回顾性调取至少要在有效期结束前完成。批件起止日期读不出 → 问作者，不按文件名年份推断（日期切点判定见 fill-protocol 的申请包规则）。
+The approval date and protocol version must match this design: an old approval earlier than the current cut-off cannot be attached to a new design; prospective collection must fall inside the approval validity window, and retrospective retrieval must finish at least before that window ends. If the approval start and end dates cannot be read, ask the author; do not infer them from the year in the file name (date cut-off judgement is in the fill-protocol application-packet rules).
 
-## 过程
+## Procedure
 
-1. 定死设计名与时间方向，四处逐一对齐。
-2. 流程图前核数字三处一致：纳入、排除、分析集。
-3. 纳排写成可执行条件（字段 + 阈值 + 来源），不写"资料完整者"。
-4. 写清取样时窗与数据来源，与批件有效期对照。
-5. 核伦理批件日期与方案版本是否覆盖本次设计。
-6. 偏倚段按设计逐类落到本设计，选择偏倚必写（含只纳入做过某检查者的后果）。
-7. 验证命名只核一致，不借验证另起新立论。
+1. Fix the design name and the time direction, then align all four places one by one.
+2. Before the flow diagram, check that the three counts agree: included, excluded, analysis set.
+3. Write inclusion and exclusion as executable conditions (field + threshold + source); do not write "patients with complete data".
+4. State the sampling window and the data source, and check them against the approval validity window.
+5. Check whether the ethics approval date and protocol version cover this design.
+6. Take the bias paragraph through each design class down to this design; selection bias is mandatory (including the consequence of including only those who had a given test).
+7. Check validation naming for consistency only; do not start a new argument from validation.
 
-## 注意事项
+## Cautions
 
-- 回顾性写成 prospective 是硬伤，四处任一漏改都会被抓。
-- case-control 不等于 cohort；cohort 不写随机分组。
-- 只纳入做过某检查的人群，必须在 Limitations 明写。
-- 设计缺陷不能靠统计补救；匹配与加权只缓解已写出的偏倚。
-- 本文件不抽病例数据与影像数值，只定设计口径；数字一律回项目数据核。
+- Writing a retrospective study as prospective is a hard flaw; missing any one of the four places will be caught.
+- case-control is not cohort; a cohort does not write random group allocation.
+- Including only people who had a given test must be stated explicitly in Limitations.
+- A design flaw cannot be rescued by statistics; matching and weighting only mitigate bias already written out.
+- This file extracts no case data and no imaging values; it fixes design wording only. Verify every number against the project data.

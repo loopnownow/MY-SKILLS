@@ -1,24 +1,24 @@
-# 审稿评论：参考区间与单位钩子
+# Peer-review comments: reference-interval and unit hooks
 
-本车道只收「审稿评论怎么出」，不重复 `self-review` 的工作簿列契约（见该技能 `lab-ref-audit.md`）。本库只服务「文中声称的参考区间 / 单位 / 截断是否可压」，输出是评论，不是诊断建议。不要把知识库数字插入正文。
+This lane takes only 「审稿评论怎么出」 and does not restate the workbook column contract of `self-review` (see that skill's `lab-ref-audit.md`). This library serves only 「文中声称的参考区间 / 单位 / 截断是否可压」; the output is a comment, not diagnostic advice. Do not insert knowledge-base numbers into the body.
 
-## 用语与可用行
+## Wording and usable rows
 
-- 适用语言线索：「normal range」、参考区间 / 参考范围 / 正常值，或指标单位声明。
-- 置信可用行：`context=ri_normal` 且 `confidence` 为已引用或已填文献；仅有 `gap` 行则为不适用。
-- 评论应引用 `record_id`、声明人群与检测方法限制，并引用稿件原句。
+- Applicable language clues: 「normal range」, 参考区间 / 参考范围 / 正常值, or a stated unit for the indicator.
+- Rows usable with confidence: `context=ri_normal` and `confidence` quoted or lit_filled; with only a `gap` row, `NOT_APPLICABLE`.
+- The comment should cite the `record_id`, state the population and assay-method caveats, and quote the manuscript sentence.
 
-## 过程
+## Process
 
-1. 先用别名表解析，再匹配查询表。
-2. Hook A（完整性 / 事实预审）：声称区间或单位与知识库同单位参考上下限一致，或稿件给出可核对的指南 / 规程出处 → 过；否则评论 `LAB-RI-MISMATCH` 或 `LAB-UNIT-MISMATCH`。
-3. Hook B（声明–数字对齐）：「正常为 X–Y」须有知识库 `record_id` 或外部出处；「截断为 X」须匹配 `study_cutoff` 行的方向 + 数值 + 单位。否则评论 `CN-R-UNPROVENANCED`，请作者补出处或标明这是研究二分而非机构参考区间。
-4. Table-1 的均数±SD / 中位数[IQR] 只按队列描述看待，不要求参考区间。病理分级标签按 `path_category`，仅展示。
-5. 检测后只点名节点并留评论，由人改稿。
+1. Resolve with the alias table first, then match against the query table.
+2. Hook A (integrity / fact pre-check): the claimed interval or unit agrees with the same-unit reference limits in the knowledge base, or the manuscript gives a checkable guideline / protocol source → pass; otherwise comment `LAB-RI-MISMATCH` or `LAB-UNIT-MISMATCH`.
+3. Hook B (claim-number alignment): 「正常为 X–Y」 must have a knowledge-base `record_id` or an external source; 「截断为 X」 must match the direction + value + unit of the `study_cutoff` row. Otherwise comment `CN-R-UNPROVENANCED` and ask the author to supply the source, or to state that this is a study dichotomy and not an institutional reference interval.
+4. A Table-1 mean±SD / median [IQR] counts as a cohort description only and needs no reference interval. A pathology grade label follows `path_category` and is display-only.
+5. After detection, only name the locus and leave a comment; a human makes the manuscript edit.
 
-## 注意事项
+## Cautions
 
-- 不是临床决策支持；不要把审稿评论写成诊疗建议或造假指控（生理软上限只是审计提示）。
-- 方法不明且行依赖方法分层时标不适用，不要硬判。
-- 影像替代指标被误标成实验室指标时同样不适用。
-- 不要在本车道重复粘贴 self-review 的整张 schema。
+- Not clinical decision support; do not write a review comment as treatment advice or a fraud allegation (a physiological soft ceiling is an audit hint only).
+- When the method is unknown and the rows depend on a method stratum, mark it `NOT_APPLICABLE`; do not force a verdict.
+- The same `NOT_APPLICABLE` rule holds when an imaging surrogate is mislabelled as a laboratory indicator.
+- Do not paste the whole self-review schema again in this lane.

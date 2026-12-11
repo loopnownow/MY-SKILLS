@@ -14,7 +14,7 @@ trigger is documentation only; not independently discoverable.
 # Word Track Changes: unpack, edit, verify, pack
 
 Mechanical tooling for the rule in MY-RULES `My rule.md` §3 交付落点,
-`{RULES}\projects\manuscript-docx.md` (稿件硬闸), and
+`{RULES}\projects\manuscript-docx.md` (manuscript hard gate), and
 `06_review/base/word-edit.md`: **every `.docx` edit lands under Track Changes with the executing seat's
 author name; word/sentence grain; never a silent overwrite.** This pack proves that rule was followed. Author `A` is the owner only.
 Contract only: the invariant plus the unpack / validate / pack commands; every text decision belongs to `05_manuscript/advanced/`, `06_review/advanced/`, or `07_response/advanced/`.

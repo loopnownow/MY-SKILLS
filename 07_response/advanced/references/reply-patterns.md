@@ -1,4 +1,4 @@
-# Reply patterns (我的使用习惯 · 迁自 base)
+# Reply patterns (my usage habits; moved from base)
 
 > Advanced layer — English sentence/template prose migrated from the base stance and
 > difficult-cases files on 2026-12-09, so base keeps framework only. Stance SSOT (core posture,
@@ -57,7 +57,7 @@ conclusion of the present study is based on [existing evidence], and [requested 
 we have revised [location] to acknowledge this limitation and now state that [text or placeholder].
 ```
 
-## 关系
+## Relations
 
 - Stance SSOT (posture / forbidden / claim-strength verbs): `07_response/base/tighten-response/references/tone-and-stance.md`
 - Decline-specific 3-constraint wording: `decline-templates.md`

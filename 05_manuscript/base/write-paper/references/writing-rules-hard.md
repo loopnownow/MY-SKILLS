@@ -1,7 +1,7 @@
 # Writing / revision hard constraints (former _Docs base absorb)
 
 > Digested 2026-10-23 from park `03-07-seats-20261023/05-manuscript/base/writing-rules/README.md`.
-> Provenance（原件公园 2026-11-14 退役并迁入 `{DEL}`；本文件才是耐久摘要，不再引用原件路径）。
+> Provenance (the original was retired from park on 2026-11-14 and moved into `{DEL}`; this file is the durable summary and no longer cites the original path).
 > Lab standing next to Aitor advanced authority — not a second copy of `Aitor-format.md`.
 
 ## Three hard constraints
@@ -19,7 +19,7 @@
 
 ## Ask before overwrite (global; 2026-10-24)
 
-If Word/manuscript body **differs from text 城城 already edited** (tracked changes / known owner edits), **ask before overwriting**. Do not silently restore prior agent wording.
+If Word/manuscript body **differs from text CC already edited** (tracked changes / known owner edits), **ask before overwriting**. Do not silently restore prior agent wording.
 
-- Authority: `{RULES}` `My rule.md` §3 交付与清理（if 城城 already edited, ask first）.
+- Authority: `{RULES}` `My rule.md` §3 交付与清理 (if CC already edited, ask first).
 - Also: `05_manuscript/advanced/Aitor-format.md`; `06_review/base/word-edit.md`; revise skill must point here — do not bury only in revise.

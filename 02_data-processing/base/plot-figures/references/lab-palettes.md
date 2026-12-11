@@ -42,23 +42,23 @@ Palettes: **20**
 
 ## Notes (from `style.py`)
 
-- **npg** (NPG 现行): 保留当前 Combined / RadScore / Clinical。改稿、返修、补图用这个，颜色不会跳。
-- **okabe** (Okabe–Ito): Nature Methods 常用。红绿色盲可分，屏幕和印刷都稳。新开课题优先。
-- **tol** (Paul Tol): Paul Tol muted。饱和度低，CMYK 印刷不容易糊。适合 Radiology / Eur Radiol 大图。
-- **radiology** (青橙): 深青 + 砖红 + 陶土橙，和 console 同一套。组会幻灯、系列论文统一视觉用。
-- **ibm** (IBM): IBM color-blind safe。对比强，投大屏清楚。网页结果 HTML 也好认。
-- **aaas** (AAAS / Science): Science / AAAS 常用离散色。主色偏蓝红绿，适合多曲线对照。
-- **nejm** (NEJM): NEJM 系列色。对比清晰，适合临床结局曲线。
-- **lancet** (Lancet): Lancet 风格。红橙青绿，印刷与屏幕都清楚。
-- **jama** (JAMA): JAMA 网络期刊常用色。偏深蓝与暖橙。
-- **jco** (JCO): Journal of Clinical Oncology 系列色。蓝紫绿对比稳。
-- **d3** (D3 Category10): D3 / matplotlib 默认 10 色。辨识度高，模型多时不撞色。
-- **tableau** (Tableau 10): Tableau 10 新版。饱和度适中，屏幕和投影都耐看。
-- **set1** (Brewer Set1): ColorBrewer Set1。红蓝绿紫橙对比强，适合 3–5 条主曲线。
-- **dark2** (Brewer Dark2): ColorBrewer Dark2。偏深，白底印刷不发虚，细线也清楚。
-- **paired** (Brewer Paired): ColorBrewer Paired。主色深、辅色为同色系浅色，适合训练/验证成对曲线。
-- **tolbright** (Tol Bright): Paul Tol bright + dark。色盲可分，比 muted 更亮，适合屏幕阅读。
-- **frontiers** (Frontiers): Frontiers 系列期刊常用色。红橙绿蓝紫跨度大。
-- **bmj** (BMJ): BMJ 系列色。蓝金品红对比清楚，适合临床对照曲线。
-- **uchicago** (UChicago): UChicago 学术配色。栗红、灰、金为主，低饱和，正式场合用。
-- **gray** (灰度): 纯灰阶。黑白印刷或复印不丢信息，配合线型区分曲线。
+- **npg** (NPG 现行): keeps the current Combined / RadScore / Clinical. Use it for revisions, resubmissions, and added figures; the colours will not jump.
+- **okabe** (Okabe–Ito): common in Nature Methods. Red-green colour-blind separable, stable on screen and in print. Preferred for a new project.
+- **tol** (Paul Tol): Paul Tol muted. Low saturation, so CMYK print rarely muddies. Suits large Radiology / Eur Radiol figures.
+- **radiology** (青橙): deep teal + brick red + terracotta orange, the same set as the console. Use it for group-meeting slides and one consistent look across a paper series.
+- **ibm** (IBM): IBM colour-blind safe. Strong contrast, clear on a large screen. Also easy to read in the results HTML.
+- **aaas** (AAAS / Science): the discrete colours common in Science / AAAS. The main colours lean blue, red, and green; suits many-curve comparison.
+- **nejm** (NEJM): the NEJM family colours. Clear contrast; suits clinical-outcome curves.
+- **lancet** (Lancet): Lancet style. Red, orange, teal, and green; clear in print and on screen.
+- **jama** (JAMA): colours common in JAMA network journals. Leans deep blue and warm orange.
+- **jco** (JCO): the Journal of Clinical Oncology family colours. Blue, purple, and green contrast reliably.
+- **d3** (D3 Category10): the D3 / matplotlib default 10 colours. High recognisability; models do not collide when there are many.
+- **tableau** (Tableau 10): the newer Tableau 10. Moderate saturation; holds up on screen and on a projector.
+- **set1** (Brewer Set1): ColorBrewer Set1. Strong red-blue-green-purple-orange contrast; suits 3–5 main curves.
+- **dark2** (Brewer Dark2): ColorBrewer Dark2. Deep tones; crisp on a white printed page, clear even in thin lines.
+- **paired** (Brewer Paired): ColorBrewer Paired. Deep main colours with lighter aux shades of the same hue; suits paired training/validation curves.
+- **tolbright** (Tol Bright): Paul Tol bright + dark. Colour-blind separable and brighter than muted; suits on-screen reading.
+- **frontiers** (Frontiers): colours common in Frontiers journals. A wide red-orange-green-blue-purple span.
+- **bmj** (BMJ): the BMJ family colours. Blue, gold, and magenta contrast clearly; suits clinical comparison curves.
+- **uchicago** (UChicago): the UChicago academic palette. Mostly maroon, grey, and gold; low saturation, for formal settings.
+- **gray** (灰度): pure grayscale. No information lost in black-and-white print or photocopy; pair it with line styles to separate curves.

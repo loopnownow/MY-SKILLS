@@ -10,7 +10,7 @@
 3. **Keep list** — Sequence/gene/anatomy terms, reporting-guideline language (STROBE/TRIPOD/CLAIM), and calibrated Discussion hedges (*may* / *might* / *could* / *suggest*) stay; see **Keep (discipline-specific)** below.
 
 
-**Machine source = `ban-terms.yaml`; edit the yaml first, then regenerate/sync tables and linters.** This file is for humans. Machine enforcement of hard-ban terms follows `05_manuscript/base/vocab/L1/ban-terms.yaml` (advanced/vocab is pointer-only) as authority（`{CODES}\tools\orchestrator\style_lint.py` 运行时读取，需 `SKILLS_ROOT` 指向本仓）。
+**Machine source = `ban-terms.yaml`; edit the yaml first, then regenerate/sync tables and linters.** This file is for humans. Machine enforcement of hard-ban terms follows `05_manuscript/base/vocab/L1/ban-terms.yaml` (advanced/vocab is pointer-only) as authority (`{CODES}\tools\orchestrator\style_lint.py` reads it at runtime, and `SKILLS_ROOT` must point at this repo).
 
 ## Hard ban (unless literally quoted from a source)
 
@@ -113,7 +113,7 @@ See `05_manuscript/advanced/vocab/L2/preferred-bank.md` §1c (the former `senten
 - Symmetrical three-item lists used as style filler
 - Pull-quote one-liners ending every paragraph
 
-## Discourage (不推荐; not hard-ban)
+## Discourage (not recommended; not hard-ban)
 
 Prefer rewrite; do not fail a style gate on a single hit. Owner 2026-10-28.
 

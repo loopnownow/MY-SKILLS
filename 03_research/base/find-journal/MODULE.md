@@ -12,9 +12,9 @@ Contract only for find-journal engine: scope, bans, phase names, and pointers. T
 
 Capability body: [SKILL.md](SKILL.md). Rules under `rules/`; list gates under `data/2026/`; post-choice format under `05_manuscript/base/journal-format-compliance/`.
 
-Victor seat routing lives in this pack; advanced submission priors live in `{find_journal_submission}`. Do not vendor PHI / 投过 priors here.
+Victor seat routing lives in this pack; advanced submission priors live in `{find_journal_submission}`. Do not vendor PHI / already-submitted priors here.
 
-Companion house-style templates: `05_manuscript/base/write-paper/` (not the 选刊 engine).
+Companion house-style templates: `05_manuscript/base/write-paper/` (not the journal-selection engine).
 
 ## Venue compliance (P1 absorb)
 

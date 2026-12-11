@@ -2,10 +2,10 @@
 
 **Runnable scripts moved out of this repo (2026-11-01, t1521u P3).** No second copy lives here.
 
-| 原脚本 | 现位置 | 跑法 |
+| Original script | Current location | How to run |
 |---|---|---|
-| `style_lint.py`（G-05 子检查） | `{CODES}\tools\orchestrator\style_lint.py` | `SKILLS_ROOT=<本仓> python {CODES}\tools\orchestrator\style_lint.py <manuscript.md> --json` |
+| `style_lint.py` (G-05 sub-check) | `{CODES}\tools\orchestrator\style_lint.py` | `SKILLS_ROOT=<this repo> python {CODES}\tools\orchestrator\style_lint.py <manuscript.md> --json` |
 
-它**运行时读本仓** `05_manuscript/base/vocab/L1/ban-terms.yaml`，所以必须先设 `SKILLS_ROOT`（或 `MY_SKILLS`）
-指向本仓；缺变量即 exit 非零，不猜路径、不回退缓存。规则正文仍在 `00_orchestrator/references/style-tells.md`
-与 `00_orchestrator/gates.md` 的 G-05 段。
+It **reads this repo at run time** (`05_manuscript/base/vocab/L1/ban-terms.yaml`), so `SKILLS_ROOT` (or `MY_SKILLS`)
+must point at this repo first; a missing variable exits non-zero, with no path guessing and no cache fallback. The rule bodies stay in `00_orchestrator/references/style-tells.md`
+and the G-05 section of `00_orchestrator/gates.md`.

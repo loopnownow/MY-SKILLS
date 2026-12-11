@@ -5,7 +5,7 @@ Journals the lab does **not recommend** for new submissions when better options 
 - Files (SSOT): `data/2026/graylist.csv` / `data/2026/graylist-names.csv`
 - Tier order: **blacklist** (never) → **graylist** (prefer alternatives) → normal pool → **whitelist-submitted** boost → **BMC/Medicine** pattern boost
 
-## Pattern: Frontiers 系列 (always gray)
+## Pattern: Frontiers family (always gray)
 
 Treat as graylist when any of:
 - Publisher / publisher group is Frontiers Media (SA) / Frontiers

@@ -1,18 +1,18 @@
-# Ethics — 伦理期 (approval validity window), design / form stage
+# Ethics: the ethics validity window, design / form stage
 
 Lab hard gate. This page exists for **design and form-filling reference**; it does not own a
 second copy of the window-check body.
 
-- **Main clause (稿面或方案采集窗口核对):** `05_manuscript/base/write-paper/SKILL.md`
-  § 伦理采集窗口核对. Same rule; use that body when checking dates.
+- **Main clause (manuscript or protocol collection-window check):** `05_manuscript/base/write-paper/SKILL.md`
+  § Ethics collection-window check. Same rule; use that body when checking dates.
 - **General ethics framing** (statement elements, skeletons, consent/privacy, data sharing):
   `03_research/base/design-study/references/ethics.md`.
 
-## Ethics validity period / 伦理期
+## Ethics validity period (ethics validity window)
 
-What it means:「伦理期」 is the **validity period of the ethics approval**（伦理批件/审批的**有效期**）: the start
+What it means:「伦理期」 is the **validity period of the ethics approval** (the **validity period** of the ethics approval letter or the approval): the start
 and end dates printed on the approval. It is not a loose label for "the ethics stage"
-（不是笼统的「伦理阶段」）. Ask for the printed dates; never infer them from the study period.
+(not a loose「伦理阶段」). Ask for the printed dates; never infer them from the study period.
 
 Three facts must line up before any design or form is fixed — approval date; the collection
 window stated on the approval (if the approval prints only a validity period, that period is
@@ -24,7 +24,7 @@ of approval and the letter's own start); a retrospective end is not later than t
 
 ## Red lines
 
-- Do not invent or infer the approval validity period (伦理期) start or end; ask for the批件起止.
+- Do not invent or infer the approval validity period (ethics validity window) start or end; ask for the approval letter's start and end dates.
 - Do not back-fill dates from the study period, the submission date, or another project's approval.
 - Do not describe a prospective collection window that extends past the approval end date as covered.
 - If the window does not fit, report the manuscript window, the approval date, the letter window,

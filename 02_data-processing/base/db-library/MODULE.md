@@ -4,7 +4,7 @@ domain: "02_data-processing"
 trigger: ["散表", "合并", "去重", "_PHI", "SQLite", "入库", "台账", "REVOKED", "压缩档", "__zip", "解档", "家族库", "叶说明", "单库", "6t", "修库", "verify_db"]
 inputs: ["loose_tables", "family_tree", "share_archives"]
 outputs: ["merged_workbook", "family_db", "move_ledger", "archive_map"]
-quality_control: "三层去重; sha256 台账; 行数守恒; 叶内现行五件套; __zip 层级 ≤2; structure_check 全门 PASS; verify_db P0=0"
+quality_control: "three-layer dedupe; sha256 ledger; row conservation; live leaf five-file set; __zip hierarchy ≤2; structure_check all gates PASS; verify_db P0=0"
 owner: "02_data-processing/base/db-library/MODULE.md"
 ---
 
@@ -13,134 +13,134 @@ trigger is documentation only; not independently discoverable.
 # Loose tables → merged workbook / family SQLite library
 
 Contract only for db-library: scope, phases, bans, verification, and pointers. Recipes live in
-[references/merge-tables.md](references/merge-tables.md)（散表归并）、[references/build-db.md](references/build-db.md)（建库）、
-[references/single-lab-db.md](references/single-lab-db.md)（单库化与 core-6t）、[references/db-fix.md](references/db-fix.md)（库内修库）、[references/load-pipeline.md](references/load-pipeline.md)（契约驱动建库）、[references/precheck.md](references/precheck.md)（建库前自查）、[references/leaf-and-align.md](references/leaf-and-align.md)（叶内五件套与化验对齐）。
-Path / ledger / gate rules live in `{RULES}\database\db-library-layout.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）；build contract in `{RULES}\database\db-build-contract.md` — do not restate them here.
+[references/merge-tables.md](references/merge-tables.md) (loose-table merge), [references/build-db.md](references/build-db.md) (building a library),
+[references/single-lab-db.md](references/single-lab-db.md) (single-lab merge and core-6t), [references/db-fix.md](references/db-fix.md) (in-library repair), [references/load-pipeline.md](references/load-pipeline.md) (contract-driven build), [references/precheck.md](references/precheck.md) (pre-build self-check), [references/leaf-and-align.md](references/leaf-and-align.md) (leaf five-file set and lab alignment).
+Path / ledger / gate rules live in `{RULES}\database\db-library-layout.md` (「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」); the build contract lives in `{RULES}\database\db-build-contract.md`. Do not restate them here.
 
 ## Scope
 
 | In | Out |
 |---|---|
-| 家族根 / 叶根散表盘点（文件数、行、列、sha256、版本簇） | 临床底表清洗标准（表头规范、缺失值策略）→ `clean-data` |
-| 三类型判定：同构纵并 / 一簿多 sheet / 单件只改名 | 统计分析、建模、图 → `stats-analysis` / `model-evaluation` / `plot-figures` |
-| 去重三层（文件 sha → 整表重复/子集 → 行/实体） | 影像 DICOM / NIfTI 处理 → `preprocess-imaging` |
-| 合并成 `<项目名>_merged_YYYYMMDD.xlsx`（默认入库中间件 / 点名交付，不落叶根） | 压缩档原档入库（`_PHI` 放库 + 说明 + 可重建预览；档一律 `__zip`） |
-| 建 `Family\<family>\_PHI\<family>db` + `目录说明.md`；叶内现行五件套（`<slug>db` / 现行工作簿 / 预览 / `map.csv` / `目录说明.md`） | 档内**非表格**件入库（随档留 `__zip`） |
-| 单库化（多家族库 → 1 库，core-6t 结构）与库内修库（entity / 结果表 / PHI 整改）；单库切换门同批改 | 先切库后补门（绕过门禁）；库内语义级判断代替人工 QC |
-| 压缩档归档 `Family\<family>\__zip\<leaf>\`；档内表格解出入库；解包树校验后移 `{DEL}` | 改 `_diseases.csv` / `_index.csv` 的**语义**（只按既有格式登记事实） |
-| 叶内非表格 raw 按单元压档上收 `__zip\<leaf>\` | 删除原件（禁删；只移 `{DEL}`） |
-| 原件 → `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` + `*-MOVED-*.tsv` |  |
+| family-root / leaf-root loose-table inventory (file count, rows, columns, sha256, version cluster) | clinical base-table cleaning standards (header conventions, missing-value policy) → `clean-data` |
+| three-type decision: isomorphic vertical union / one workbook, many sheets / one file, rename only | statistics, modeling, figures → `stats-analysis` / `model-evaluation` / `plot-figures` |
+| three-layer dedupe (file sha → whole-table duplicate or subset → row / entity) | imaging DICOM / NIfTI handling → `preprocess-imaging` |
+| merge into `<项目名>_merged_YYYYMMDD.xlsx` (load middleware by default / named delivery, not landing in the leaf root) | loading an original archive (`_PHI` holds the library + readme + rebuildable preview; archives always go to `__zip`) |
+| create `Family\<family>\_PHI\<family>db` + `目录说明.md`; the leaf's live five-file set (`<slug>db` / live workbook / preview / `map.csv` / `目录说明.md`) | loading in-archive **non-table** items (they stay with the archive in `__zip`) |
+| single-lab merge (multiple family libraries → 1 library, core-6t structure) and in-library repair (entity / result tables / PHI remediation); the single-lab switch gate changed in the same batch | switching the library first and adding the gate later (bypassing the gate); semantic judgement inside a library replacing manual QC |
+| archive into `Family\<family>\__zip\<leaf>\`; in-archive tables unpacked and loaded; the unpack tree checked then moved to `{DEL}` | changing the **semantics** of `_diseases.csv` / `_index.csv` (register facts only, in the existing format) |
+| in-leaf non-table raw packed per unit and collected into `__zip\<leaf>\` | deleting originals (deletion is banned; move to `{DEL}` only) |
+| originals → `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` + `*-MOVED-*.tsv` |  |
 
 ## Phases
 
-1. **P0 盘点** — 只读扫描目标叶 / 家族根：表格清单（xlsx/xls/csv）、字节、每 sheet 行列、sha256、名称版本簇、mtime 桶。
-2. **P1 判定** — 逐项目定处理类型；三层去重预判；列出「需开表核对」清单（版本簇、可疑重复）。
-3. **P2 构建（dry-run）** — 只写 `out/`，不动 `_DataBase`；先给用户看清单 / 抽样。
-4. **P3 校验** — 行数守恒、键唯一、缺失盘点、sha256 100%、`PRAGMA integrity_check`、抽样查询；档内表另核「档名 + 成员」映射可回溯。
-5. **P4 落盘** — 库落 `Family\<family>\_PHI\<family>db`；压缩档移 `__zip\<leaf>\`（原档不进 `_PHI`、不留叶）；解包树校验后移 `{DEL}`；原件移 `{DEL}\...\originals\<code>\<family>\<leaf>\` + 台账；叶内收口为五件套并在 `目录说明.md` 记档→表映射；`_index.csv` note。
-6. **P5 收口** — `cd {doc_root} && python -B test/structure_check.py` 全门 PASS；批次报告 `<batch>-REPORT.md`。
+1. **P0 inventory**: read-only scan of the target leaf / family root: table listing (xlsx/xls/csv), bytes, rows and columns per sheet, sha256, name version cluster, mtime bucket.
+2. **P1 decision**: set the handling type per project; pre-judge the three-layer dedupe; list the 「需开表核对」 items (version clusters, suspected duplicates).
+3. **P2 build (dry-run)**: write `out/` only, do not touch `_DataBase`; show the user the listing / sample first.
+4. **P3 verify**: row conservation, unique keys, missingness inventory, sha256 at 100%, `PRAGMA integrity_check`, sampled queries; for in-archive tables additionally check that the 「档名 + 成员」 mapping is traceable.
+5. **P4 write**: the library lands in `Family\<family>\_PHI\<family>db`; archives move to `__zip\<leaf>\` (the original archive does not enter `_PHI` and does not stay in the leaf); the unpack tree is checked and then moved to `{DEL}`; originals move to `{DEL}\...\originals\<code>\<family>\<leaf>\` + ledger; the leaf closes out to the five-file set and `目录说明.md` records the archive→table mapping; `_index.csv` note.
+6. **P5 closeout**: `cd {doc_root} && python -B test/structure_check.py` all gates PASS; batch report `<batch>-REPORT.md`.
 
-## 契约驱动建库（与 P0–P5 并列）
+## Contract-driven build (parallel to P0–P5)
 
-与上面「P0–P5 批量合并」并列，不合并：那是一批表进一个库，这是从零建标准库。硬约束只在 `{RULES}\database\db-build-contract.md`，判据见 `{RULES}\database\db-gates.md` D93–D99（尚未机器化 / report-only）。
+This runs parallel to the "P0–P5 batch merge" above and is not merged with it: that flow loads a batch of tables into one library, this one builds a standard library from zero. Hard constraints live only in `{RULES}\database\db-build-contract.md`; criteria are in `{RULES}\database\db-gates.md` D93–D99 (not yet mechanized / report-only).
 
-| 阶段 | 产物 | 卡口 |
+| Stage | Artifact | Checkpoint |
 |---|---|---|
-| 0 契约 | `map.csv`（13 列）、`qc_codes.tsv`、`schema.sql` | 三份齐了才许建表 |
-| 1 空库 | `newdb.py` 由 `schema.sql` 生成，不抄现有库 | 空库 `gates` 只允许「无数据」类提示 |
-| 2 源登记 | `src` 一行一源 + sha256 | Σ`src.rows` 与源文件行数一致 |
-| 3 身份 | `id` / `id_number`，姓名只进 `id.name` | 9 段占位不判冲突 |
-| 4 清洗 | 列名归一、表头拼接、单位外置、枚举英文化 | 全部进 `map.csv`，不改语义 |
-| 5 回填 | 按列组八组顺序，每格写 `src_id` + `src_row` | dry-run 计数 → 审 → apply |
-| 6 收口 | `fix_sha` + `gates` 全绿 | D96 计数守恒（尚未机器化） |
+| 0 contract | `map.csv` (13 columns), `qc_codes.tsv`, `schema.sql` | all three present before any table may be built |
+| 1 empty library | `newdb.py` generates from `schema.sql`, does not copy an existing library | an empty library's `gates` may show only 「无数据」-type notices |
+| 2 source registration | one `src` row per source + sha256 | Σ`src.rows` matches the source file row count |
+| 3 identity | `id` / `id_number`, 姓名 enters only `id.name` | 9-segment placeholders are not judged as conflicts |
+| 4 cleaning | column-name normalization, header concatenation, units externalized, enums in English | everything goes into `map.csv`, semantics unchanged |
+| 5 backfill | column-group order in eight groups, every cell writes `src_id` + `src_row` | dry-run counts → review → apply |
+| 6 closeout | `fix_sha` + `gates` all green | D96 count conservation (not yet mechanized) |
 
-详细步骤见 `references/load-pipeline.md`。目录契约见 `{RULES}\database\db-build-contract.md` 契 10。
+Detailed steps in `references/load-pipeline.md`. The directory contract is contract 10 of `{RULES}\database\db-build-contract.md`.
 
-## 门禁（verify_db / 单库化 / 目录说明 QC）
+## Gates (verify_db / single-lab merge / 目录说明 QC)
 
-**verify_db 判级**：输出 `[P<级>][FAIL|WARN|INFO][D<号>] msg`，汇总行 `== 结果 == P0=.. P1=.. P2=..`，`exit 1` 仅当 `P0 > 0`。级别映射：D1/D2/D3/D5 → P0，D4/D6/D7 → P1，D8/D9 → P2；伦理进库（D19）→ P0；D20 表头一致性、D21 fact 层明文 PHI、D22 role 为新增门。D10–D18 属语义项（entity 键是否可用、结果表是否被拆、PHI 是否真脱敏），机器门判不了，必须人工过并留证据。
+**verify_db severity grading**: output `[P<级>][FAIL|WARN|INFO][D<号>] msg`, summary line `== 结果 == P0=.. P1=.. P2=..`, `exit 1` only when `P0 > 0`. Severity mapping: D1/D2/D3/D5 → P0, D4/D6/D7 → P1, D8/D9 → P2; ethics entering the DB (D19) → P0; D20 header consistency, D21 plaintext PHI at the fact layer, and D22 role are newly added gates. D10–D18 are semantic items (whether an entity key is usable, whether a result table was split, whether PHI is really de-identified); machine gates cannot judge them, so a person must pass them and leave evidence.
 
-**目录说明 QC 段**：每库 `_PHI` 根 `目录说明.md` 固定含 `## QC`：日期 / 标准 / 结论 / 未过项 / `- PHI：` / 影响 / 下次检查日期 / 明细报告路径；`- PHI：` 单独成行，便于机器扫。
+**目录说明 QC section**: every library's `_PHI` root `目录说明.md` always contains `## QC`: date / standard / conclusion / not-passed items / `- PHI：` / impact / next check date / detail report path; `- PHI：` sits on its own line, which makes machine scanning easy.
 
-**单库化切换门**：多家族库并成 1 库（core-6t）前，四处必须同一批改——① RULES「一族一库」条款；② `structure_check.py` S25–S27；③ 本技能 build-db 契约；④ `verify_db.py` D1–D22 + core-6t 布局识别。四处不同批改就切库 = 绕过门禁。方案与 7 步见 [references/single-lab-db.md](references/single-lab-db.md)。
+**Single-lab switch gate**: before merging multiple family libraries into 1 library (core-6t), four places must change in the same batch: (1) the RULES 「一族一库」 clause; (2) `structure_check.py` S25–S27; (3) this skill's build-db contract; (4) `verify_db.py` D1–D22 + core-6t layout recognition. Switching the library without changing all four in the same batch = bypassing the gate. The plan and 7 steps are in [references/single-lab-db.md](references/single-lab-db.md).
 
-**建库门**：写 `entity` 前做键可用性预检——键重复率 >5%，或键值只是分级标签 / 特征名 / 组号而非个体号 → 拒绝建 entity 并报 P0，避免「先建错再修」。
+**Build gate**: run the key-usability pre-check before writing `entity`. A key duplication rate >5%, or key values that are only grade labels / feature names / group numbers rather than individual ids → refuse to build entity and raise P0, avoiding 「先建错再修」.
 
-## 解档 → 入库 → 档移 `__zip` → 解包树移 `{DEL}` → 记档 → 表映射
+## Unpack → load → move the archive to `__zip` → move the unpack tree to `{DEL}` → record the archive → table mapping
 
-压缩档是**数据来源**，不是库内对象：原档只留 `__zip`，档内表格才入库，解包树不留在 `_DataBase`。
+A compressed archive is a **data source**, not an object inside the library: the original archive stays only in `__zip`, only in-archive tables are loaded, and the unpack tree is not kept in `_DataBase`.
 
-1. **解档** — 归档解到 `{DEL}\_by-function\<batch>\staging\_unpack\<leaf>\`（不就地解压、不解到 `_DataBase`）。
-2. **入库** — 档内表格按与散表相同的三层去重入库；`doc.rel_path` = 档在 `_DataBase` 下的相对路径 + `/<成员>`（例 `PHT/__zip/lmd_PHT.7z/PHT-data.xlsx`；论文档目标落点 `__zip/thesis/<slug>/...`（现行盘面在改挂前仍可能见 `_thesis`，实体未搬））；档内**非表格**件不入库。
-3. **档移 `__zip`** — 原档 → `Family\<family>\__zip\<leaf>\`（自 `__zip` 起普通叶 ≤2 层）；学位论文 / 博士后 / 汇报稿原档目标落点 `Family\<family>\__zip\thesis\<slug>\<文件>`（学位支为层级例外；勿再新建 `_thesis`；实体改挂待另点名）；伦理材料不进 `_DataBase`（见禁忌）。
-4. **解包树移 `{DEL}`** — 解包树逐件 sha256 与档内成员清单核对 100% 后，整树移 `{DEL}\_by-function\<batch>\unpack\`；不得在 `_DataBase` 任何层留解包副本。
-5. **记档** — 台账分行分记：`kind=archive`（档 → `__zip`）、`kind=table`（档内表 → `originals\<code>\<family>\__zip\<档相对路径>\`）；跳过件（库内同 sha / 两档互重）单列 skip 清单；readme 记「档 → 表」映射与跳过原因。
-6. **表映射** — 用 `doc.rel_path` 反查档名 + 成员；`__zip` 根 `目录说明.md` 记档清单（子层 / 件数 / MiB），叶 readme 记未入库例外。
+1. **Unpack**: extract the archive into `{DEL}\_by-function\<batch>\staging\_unpack\<leaf>\` (no in-place unpacking, no unpacking into `_DataBase`).
+2. **Load**: in-archive tables load under the same three-layer dedupe as loose tables; `doc.rel_path` = the archive's relative path under `_DataBase` + `/<成员>` (for example `PHT/__zip/lmd_PHT.7z/PHT-data.xlsx`; a thesis archive's target landing is `__zip/thesis/<slug>/...` (the live layout may still show `_thesis` before re-attachment, the entities not yet moved)); in-archive **non-table** items are not loaded.
+3. **Move the archive to `__zip`**: the original archive → `Family\<family>\__zip\<leaf>\` (ordinary leaves are ≤2 levels from `__zip`); the target landing for a thesis / postdoc / report-deck original is `Family\<family>\__zip\thesis\<slug>\<文件>` (the thesis branch is the hierarchy exception; do not create `_thesis` again; physical re-attachment awaits a separate explicit naming); ethics material does not enter `_DataBase` (see Bans).
+4. **Move the unpack tree to `{DEL}`**: after every file in the unpack tree is checked by sha256 against the in-archive member listing at 100%, move the whole tree to `{DEL}\_by-function\<batch>\unpack\`; no unpacked copy may stay at any level of `_DataBase`.
+5. **Record the archive**: the ledger records rows separately by kind: `kind=archive` (archive → `__zip`), `kind=table` (in-archive table → `originals\<code>\<family>\__zip\<档相对路径>\`); skipped items (same sha inside the library / two archives duplicating each other) go into a separate skip listing; the readme records the 「档 → 表」 mapping and the skip reasons.
+6. **Table mapping**: use `doc.rel_path` to look back up the archive name + member; the `__zip` root `目录说明.md` records the archive listing (sublevel / item count / MiB), and the leaf readme records not-loaded exceptions.
 
-叶内非表格 raw（图片 / 文档 / 原始记录）按**单元**压档上收：`<PREFIX>__<leaf>__<unit>-raw-<YYYY-MM-DD>.tar.zst` → `__zip\<leaf>\`（不整叶 mega 档）；逐件 sha256 校验后原件移 `{DEL}`，readme 记「raw → 档」。
+Non-table raw files inside a leaf (images / documents / original records) are packed per **unit** and collected: `<PREFIX>__<leaf>__<unit>-raw-<YYYY-MM-DD>.tar.zst` → `__zip\<leaf>\` (no whole-leaf mega archive); after a per-file sha256 check the originals move to `{DEL}`, and the readme records 「raw → 档」.
 
-## 5t 口径下的 skipped、归档退役与内容去重
+## skipped, archive retirement, and content dedupe under the 5t convention
 
-下列做法按现行 db5t 书写（家族库不留 dict；子库 `clin` / `_modules_<mod>` / `qc` 等，空席不垫）。不得用精简登记册或 blob 库骨架替换现行骨架；冻结旧库 core-6t 只读对账，不按旧骨架新建。
+The following practices are written for the live db5t (the family library keeps no dict; sub-libraries use `clin` / `_modules_<mod>` / `qc` and so on, with no padding for empty slots). A slim register or a blob-library skeleton must not replace the live skeleton; freeze an old library for core-6t read-only reconciliation, and do not build anew on the old skeleton.
 
-- **`skipped` 只用于体积闸或空表**：入库状态（5t 记在 `src` 或入库台账；冻结旧库若仍见 `doc.status` 同此执行）标 `skipped`，仅当该表因体积闸（例如 >2 MiB）或空表不入 blob，且必须在 note 写明判据与回溯口径。不得当作「暂不处理」的停放位（与 `{RULES}\core\skills.md` §6：skip 不是绕过）。
-- **可追溯**：原件进归档后，路径不一定还能直接打开；要能落到「哪只档 + 档内哪个成员」。用归档旁路清单（`.files.txt`）的成员名与 `src.rel_path`（旧库兼容视图则对 `doc.rel_path`）的 basename 匹配率衡量。归档校验三态：成员逐字节与记录的 sha256 相等 / 大档不解码 / 同名歧义未指派则留空。成员名按「全名 → 后缀 → 唯一 basename」三级解析；同名多成员必判歧义并留空，不可猜。
-- **归档退役顺序固定**：先标依赖 → 再搬字节 → 同批改台账。反过来会留 dangling 指针，且「sha256 ok」会变成假绿。搬档前先按 archive 分组计数谁还指着它；有引用就先改状态，再搬。退役不是删除：整档进 `{DEL}`，保相对路径 + sha256 台账；内容指纹仍可证明「曾是什么」，只是字节不在 `__zip`。
-- **`archive-moved` 是状态不是新路径**：不要把 archive 字段改写成 `{DEL}` 绝对路径（违反「禁活指针指 `{DEL}`」）。体积账要写进说明与索引 note，否则下次巡检会把「缺档」当事故。退役前确认该档没有被库内 blob 依赖；清单文件必须跟档一起搬。同一批若既改索引又搬档，先把索引原件备份到批次夹并记 sha256。
-- **L2 内容去重**：文件级 sha256 只能抓同一字节，抓不到「同一张表存了两个文件」。内容级必须比表头归一 + 行哈希多重集。去重标记的空串按空值处理；`status='new'` 且尚未入库，不等于重复，也不等于已入库。同名不同 sha 可能是不同版本（保留），只有整表全等或真子集才记边。先用便宜签名（维度，不读单元格）分组，只在「签名相同且 sha 不同」的组里做完整 L2。名字信号（`copy/`、`old/`、副本后缀）只作候选，不是结论。`--apply` 只写去重边 + 说明，台账只追加不覆盖。去重是否做完，看指纹分组与重算的表级签名，不看库内自述字段。
-- **改库后必须重生成说明与预览**，否则页面数字是旧账。预览页口径与 `{RULES}\database\db-library-layout.md`「家族库 `_PHI`」一致。删行后必须 `VACUUM`，否则空闲页让库虚涨。空库不建假库：记一句后把空壳移 `{DEL}`，说明里留指针。
-- schema 门若是子集判据：必须先加允许的 schema 集合再删表，顺序反了整批红。改 schema 必须与门同批改。
+- **`skipped` is only for the size gate or an empty table**: the load status (5t records it in `src` or the load ledger; a frozen old library that still shows `doc.status` behaves the same) is marked `skipped` only when that table enters no blob because of the size gate (for example >2 MiB) or because it is empty, and the note must state the criterion and the traceback convention. It must not be a parking spot for 「暂不处理」 (with `{RULES}\core\skills.md` §6: a skip is not a bypass).
+- **Traceable**: once an original enters an archive, its path may no longer open directly; it must resolve to 「哪只档 + 档内哪个成员」. Measure this by the basename match rate between member names in the archive sidecar listing (`.files.txt`) and `src.rel_path` (or `doc.rel_path` for an old-library compatibility view). Archive verification has three states: member bytes equal the recorded sha256 / a large archive is not decoded / a same-name ambiguity left unassigned stays blank. Member names resolve through three levels: 「全名 → 后缀 → 唯一 basename」; several same-name members must be judged ambiguous and left blank, never guessed.
+- **Archive retirement order is fixed**: mark dependencies first → then move bytes → then update the ledger in the same batch. The reverse order leaves dangling pointers, and 「sha256 ok」 becomes a false green. Before moving an archive, count by archive group who still points at it; if there are references, change the status first, then move. Retirement is not deletion: the whole archive goes to `{DEL}`, keeping the relative path + sha256 ledger; the content fingerprint still proves 「曾是什么」, only the bytes are no longer in `__zip`.
+- **`archive-moved` is a status, not a new path**: do not rewrite the archive field into a `{DEL}` absolute path (this violates 「禁活指针指 `{DEL}`」). Size accounting must go into the readme and the index note, otherwise the next sweep treats 「缺档」 as an incident. Before retiring, confirm no in-library blob depends on that archive; the listing file must move together with the archive. If one batch changes both the index and moves archives, back up the index original into the batch folder first and record its sha256.
+- **L2 content dedupe**: file-level sha256 catches only the same bytes, not 「同一张表存了两个文件」. Content level must compare normalized headers + row-hash multisets. Empty strings in a dedupe marker count as null; `status='new'` and not yet loaded is neither a duplicate nor a load. Same-name files with different sha may be different versions (keep them); record an edge only for a fully identical table or a proper subset. Group first by a cheap signature (dimensions, without reading cells), and run full L2 only inside groups where 「签名相同且 sha 不同」. Name signals (`copy/`, `old/`, a copy suffix) are candidates only, not a conclusion. `--apply` writes dedupe edges + notes only, and the ledger is append-only. Whether dedupe is finished is judged from fingerprint grouping and a recomputed table-level signature, not from self-reported fields inside the library.
+- **After changing a library, regenerate the readme and preview**, otherwise the page numbers are old accounts. The preview page convention matches `{RULES}\database\db-library-layout.md`「家族库 `_PHI`」. After deleting rows, `VACUUM` is mandatory, otherwise free pages inflate the library. For an empty library, do not build a fake one: record one line, move the empty shell to `{DEL}`, and leave a pointer in the readme.
+- If the schema gate is a subset criterion: add the allowed schema set before dropping a table; the reverse order makes the whole batch red. Changing the schema must happen in the same batch as the gate change.
 
 ## Bans
 
-- 不得跳过去重直接拼；不得以 mtime 当新旧或去重依据（迁移刷新 mtime）。
-- 不得覆盖 / 删除源文件；原件只移 `{DEL}` 并留 sha256 台账。
-- 不得把压缩档原档入库；归档不进 `_PHI`、不留叶，一律 `Family\<family>\__zip\<leaf>\`。
-- 不得就地解压：解包只到 `{DEL}` staging，校验后整树移 `{DEL}`，`_DataBase` 不留解包副本。
-- 叶内不得留散表 / 压缩档：入库后叶内现行五件套为 `<slug>db`、`<slug>.xlsx`、`<slug>-库预览.html`、`map.csv`、`目录说明.md`；未入库例外（PHI 花名册、模板、解析失败件）留叶并在 readme 写明原因，不另存副本。
-- `__zip` 普通叶层级 ≤2：`__zip\<leaf>\<文件>`；一级只 `<leaf>/` 与 `目录说明.md`（无叶家族可 `__zip\<family>/`，须登记例外）。学位支例外为 `__zip\thesis\<slug>\<文件>`；勿再新建 `_thesis`。伦理材料不落 `_DataBase`。
-- 不得把 `_DataBase` 的件回流项目树（用户口径：不回流）。
-- 未获当轮点名不得写 `_DataBase`（写盘总闸）；不确定即停、先问。
-- 不得先切库、后补门：单库化 / 6t 结构切换的四处门禁须同批改（见「单库化切换门」）。
-- 不得把 `ANALYZE` 生成的 `sqlite_stat1` 留在库内（`verify_db` D2 会判 schema 额外表）；确需统计信息时用完即 `DROP` 并 `VACUUM`。
-- 不得为「每行都有唯一标识」硬塞 `person_id` / `entity`：无可靠个体键时宁可不建（置 NULL + 记理由）。
-- 出库归档原件须两份异盘；库内 blob 保留的明文 PHI 外发前必须再脱敏（假名 ≠ 已脱敏）。
-- 手工发现「台账 dst 不存在」时：先取证（回收站 → 本机冻结快照 → 全盘落点），问过主人再动；确认清除才写 `REVOKED-*.tsv`，不得静默恢复或删除。
-- 契约未齐不得建表、dict 无行不得 ALTER：见 `{RULES}\database\db-build-contract.md` 契 1、律 4。
-- 中文映射与换算系数不进 `dict` / `qc`：见 `{RULES}\database\db-build-contract.md` 律 1。
+- Never concatenate while skipping dedupe; never use mtime as the newness or dedupe criterion (migration refreshes mtime).
+- Never overwrite / delete a source file; originals only move to `{DEL}` with an sha256 ledger.
+- Never load an original archive into the DB; an archive does not enter `_PHI` and does not stay in the leaf, it always goes to `Family\<family>\__zip\<leaf>\`.
+- Never unpack in place: unpack only into `{DEL}` staging, then move the whole tree to `{DEL}` after the check, leaving no unpacked copy in `_DataBase`.
+- No loose table / archive may stay in a leaf: after loading, the leaf's live five-file set is `<slug>db`, `<slug>.xlsx`, `<slug>-库预览.html`, `map.csv`, `目录说明.md`; a not-loaded exception (PHI roster, template, unparsable item) stays in the leaf with the reason stated in the readme, and no extra copy is kept.
+- Ordinary leaf hierarchy under `__zip` is ≤2: `__zip\<leaf>\<文件>`; level 1 holds only `<leaf>/` and `目录说明.md` (a family with no leaf may use `__zip\<family>/`, which must be registered as an exception). The thesis branch is the exception at `__zip\thesis\<slug>\<文件>`; do not create `_thesis` again. Ethics material does not land in `_DataBase`.
+- Never flow items from `_DataBase` back into the project tree (the user convention: no backflow).
+- Without an explicit naming in the current round, never write to `_DataBase` (the master write gate); when unsure, stop and ask first.
+- Never switch the library first and add the gate later: the four gates of a single-lab merge / 6t structure switch must change in the same batch (see "Single-lab switch gate").
+- Never leave the `sqlite_stat1` generated by `ANALYZE` inside a library (`verify_db` D2 judges it an extra schema table); if statistics are really needed, `DROP` and `VACUUM` right after use.
+- Never force `person_id` / `entity` in just so that 「每行都有唯一标识」: with no reliable individual key, build nothing (set NULL + record the reason).
+- Originals de-ingested and archived need two copies on separate disks; plaintext PHI kept in an in-library blob must be de-identified again before any outward transfer (pseudonymised ≠ de-identified).
+- When a manual check finds 「台账 dst 不存在」: gather evidence first (recycle bin → local frozen snapshot → whole-disk landing), ask the owner before acting; write `REVOKED-*.tsv` only after confirming the purge, and never restore or delete silently.
+- No table may be built before the contracts are complete, and no ALTER may run without a dict row: see `{RULES}\database\db-build-contract.md` contract 1, law 4.
+- Chinese mappings and conversion factors do not enter `dict` / `qc`: see `{RULES}\database\db-build-contract.md` law 1.
 
-## Failure modes（本轮实测）
+## Failure modes (measured this round)
 
-| 症状 | 原因 | 处理 |
+| Symptom | Cause | Handling |
 |---|---|---|
-| 源文件「漏读」 | 文件名含 U+00A0 等不可见字符 | `norm()` 归一化后再匹配 |
-| 合并后行数偏多 / 表头当数据 | 一张表多段拼接、重复表头行 | 表头驱动分段；遇表头建映射，重复表头行丢弃 |
-| 年龄 / 性别错列 | 段 2、3 两列与表头互换 | 逐段检测互换并统一到 `COLS` |
-| 表头落在第 3 行、留空行 | 有说明行时行号偏移 | `write_sheet` 用 `r0=1` |
-| xlrd 报错但文件只有几十字节 | 伪装 `.xls` 的 TSV | 文本回退（按 tab 解析） |
-| 年份表读成乱码 | GBK 编码的 `.XLS` | 显式编码回退 |
-| 宽表把 fact 撑爆 | 表头数字占比 > 0.6（谱图 / 矩阵） | 只存 sheet blob，不入 fact |
-| 同一 sheet 在多文件重复 | 版本簇另存 | L2 只记 `sheet_dup` 边，不存第二份 blob |
-| D2 报「schema 额外表」 | 手跑 `ANALYZE` 生成 `sqlite_stat1` | `DROP TABLE sqlite_stat1` 后二次 `VACUUM` |
-| `cannot modify doc because it is a view` | 6t 库里 `doc` / `sheet` 是只读兼容视图 | 按 `db_core._ingest_sheet` 语义直写 `src/item/val/person/person_key` |
-| `UNIQUE constraint failed`（person_key 主键） | `(id_type, id_value)` 跨 project 全局唯一，按 project 作用域查 | 缓存建成全局 `_pk_cache[(kind, kn)]` |
-| 仪器表被判出库、其中含 PHI 临床表 | 仪器签名收了 `#1..#8` 占位列 | 签名只取仪器专有列；去占位列后命中 123 张 / 误判 0 |
-| 仪器表行数对账对不上 | blob 前有 30–88 行元数据，`nrow + 1` 不等于 TSV 行数 | 只按 sha256 对账，不按行数反推 |
-| 空目录被当库重建 | 从未有过 sqlite 的占位说明 | 不建假库；占位说明移 `{DEL}`，不搬进家族 `_PHI` |
+| a source file 「漏读」 | the filename contains invisible characters such as U+00A0 | normalize with `norm()` before matching |
+| too many rows after merging / a header treated as data | one table concatenates several segments, repeated header rows | header-driven segmentation; build a mapping on a header row, drop repeated header rows |
+| 年龄 / 性别 in the wrong column | segments 2 and 3 have two columns swapped against the header | detect the swap per segment and unify to `COLS` |
+| the header sits on row 3, leaving an empty row | a note row shifts the row number | `write_sheet` uses `r0=1` |
+| xlrd errors but the file is only a few dozen bytes | a TSV disguised as `.xls` | text fallback (parse by tab) |
+| a year table reads as garbage | a GBK-encoded `.XLS` | explicit encoding fallback |
+| a wide table blows up fact | numeric share of header cells > 0.6 (spectra / matrices) | store the sheet blob only, not into fact |
+| the same sheet repeated across several files | a version cluster saved separately | L2 records a `sheet_dup` edge only, without a second blob |
+| D2 reports 「schema 额外表」 | a manual `ANALYZE` generated `sqlite_stat1` | `DROP TABLE sqlite_stat1`, then a second `VACUUM` |
+| `cannot modify doc because it is a view` | in a 6t library `doc` / `sheet` are read-only compatibility views | write `src/item/val/person/person_key` directly, following the `db_core._ingest_sheet` semantics |
+| `UNIQUE constraint failed` (person_key primary key) | `(id_type, id_value)` is globally unique across projects, but the lookup was per project scope | build the cache as a global `_pk_cache[(kind, kn)]` |
+| instrument tables judged for de-ingest, including PHI clinical tables | the instrument signature included `#1..#8` placeholder columns | the signature takes instrument-specific columns only; after dropping the placeholder columns, 123 hits / 0 false positives |
+| an instrument table's row count will not reconcile | 30–88 metadata rows precede the blob, so `nrow + 1` is not the TSV row count | reconcile by sha256 only, never infer from row count |
+| an empty directory rebuilt as a library | a placeholder note where sqlite never existed | do not build a fake library; move the placeholder note to `{DEL}`, do not carry it into the family `_PHI` |
 
 ## Verification checklist
 
-- [ ] 行数守恒：源行（去重后）= 合并行；差异有逐条理由
-- [ ] 键唯一 / 缺失盘点有数（姓名、性别、年龄、部位…）
-- [ ] 原件 sha256 全部核验通过，台账行数 = 移动件数
-- [ ] 库：`PRAGMA integrity_check` ok；表数 / fact / entity 与报告一致；抽样查询能复现已知值
-- [ ] 单库化迁移四验：`src` 与 `sheet` 1:1；blob SHA1 全等；每表 `(row_ix, item, num, text)` 多重集 0 差异；兼容视图计数与旧表一致
-- [ ] 修库后 6 项自检：`integrity_check` ok、`Σdoc.n_sheets == COUNT(sheet)`、dup+subset 行数 = `COUNT(sheet_dup)`、五组孤儿 = 0、`dup_groups = 0`、`fact.entity_id` 键 100% 存在
-- [ ] 库内无 `sqlite_stat1`、无伦理表（D19）；`verify_db --quiet` 的 exit / P0 / P1 / P2 记进 `目录说明.md` 的 QC 段
-- [ ] 叶内现行五件套（库 / 工作簿 / 预览 / `map.csv` / `目录说明.md`）；未入库例外在 readme 固定段写明（可机器判定）
-- [ ] 归档不在叶内：家族桶 depth≥2 无压缩档，压缩档只在 `__zip`
-- [ ] `__zip` 普通叶层级 ≤2（`__zip\<leaf>\<文件>`）；学位支允许 `__zip\thesis\<slug>\<文件>`；一级无 `ethics` / `raw` 子夹，勿再新建 `_thesis`
-- [ ] 台账号对齐：`doc.rel_path` ↔ 台账逐条对齐，档内表带档名 + 成员；`__zip` 根 `目录说明.md` 件数 / MiB 与实盘一致
-- [ ] `目录说明.md` 追加段含口径、重算文件数 / 大小、库路径、台账指针
-- [ ] `_index.csv` note 追加日期 + 落点，不留悬空 `→` 路径
-- [ ] `structure_check.py` 全门 PASS
+- [ ] row conservation: source rows (after dedupe) = merged rows; every difference has a per-row reason
+- [ ] keys unique / missingness inventory has numbers (姓名, 性别, 年龄, 部位…)
+- [ ] all original sha256 checks pass, ledger row count = number of items moved
+- [ ] library: `PRAGMA integrity_check` ok; table count / fact / entity match the report; sampled queries reproduce known values
+- [ ] four single-lab migration verifications: `src` and `sheet` 1:1; blob SHA1 identical; every table's `(row_ix, item, num, text)` multiset differs by 0; compatibility-view counts match the old tables
+- [ ] 6 self-checks after a repair: `integrity_check` ok, `Σdoc.n_sheets == COUNT(sheet)`, dup + subset row count = `COUNT(sheet_dup)`, five orphan groups = 0, `dup_groups = 0`, `fact.entity_id` keys 100%
+- [ ] no `sqlite_stat1` and no ethics table in the library (D19); the exit / P0 / P1 / P2 of `verify_db --quiet` are recorded in the QC section of `目录说明.md`
+- [ ] the leaf's live five-file set (library / workbook / preview / `map.csv` / `目录说明.md`); not-loaded exceptions are stated in a fixed readme section (machine-decidable)
+- [ ] no archive in the leaf: no compressed archive at depth≥2 in the family bucket, compressed archives only in `__zip`
+- [ ] ordinary leaf hierarchy under `__zip` is ≤2 (`__zip\<leaf>\<文件>`); the thesis branch allows `__zip\thesis\<slug>\<文件>`; level 1 has no `ethics` / `raw` subfolder, and `_thesis` is not created again
+- [ ] ledger numbers align: `doc.rel_path` ↔ the ledger aligned row by row, an in-archive table carries the archive name + member; the `__zip` root `目录说明.md` item counts / MiB match the actual disk
+- [ ] the appended `目录说明.md` section holds the convention, recomputed file count / size, library path, ledger pointer
+- [ ] the `_index.csv` note appends date + landing, leaving no dangling `→` path
+- [ ] `structure_check.py` all gates PASS

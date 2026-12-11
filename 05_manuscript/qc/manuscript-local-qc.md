@@ -154,7 +154,7 @@ Layout order: the user's instruction this run, then the target journal guide, th
 
 #### repeated_disclaimer
 
-The same disclaimer or limitation sentence appears once. A second copy in the body or a legend is a fail. Collapse to one locus. Prefer **no** disclaimer/CYA/未做-class language in 正文 at all (AL-5 / `agent_disclaimer_and_incomplete_claims_banned`): if it must be recorded, one Word 批注 with suggested rewrite—not repeated body hedges.
+The same disclaimer or limitation sentence appears once. A second copy in the body or a legend is a fail. Collapse to one locus. Prefer **no** disclaimer/CYA/未做-class language in the body at all (AL-5 / `agent_disclaimer_and_incomplete_claims_banned`): if it must be recorded, one Word comment with suggested rewrite—not repeated body hedges.
 
 #### empty_retrieval_and_scan_placeholders
 

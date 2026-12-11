@@ -21,6 +21,6 @@
 **PASS:** VC-1-10 clean or Word-commented.
 **FAIL:** missing currency note or identity-leak risk → rollback **05** (and/or 03 find-journal re-check).
 
-Find-journal pointer: `03_research/base/find-journal/` (选刊); house style: `05_manuscript/base/write-paper/`.
+Find-journal pointer: `03_research/base/find-journal/` (journal selection); house style: `05_manuscript/base/write-paper/`.
 
 *Attribution: distilled from K-Dense-AI/scientific-agent-skills `venue-templates` (MIT).*

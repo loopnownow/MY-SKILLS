@@ -1,71 +1,71 @@
-# House 版式默认与套刊对照
+# House layout defaults and journal-override comparison
 
-本组稿件的版式基线，用作「期刊值 vs house 默认」两列对照的左列。套刊时期刊明写的覆盖 house，未写的保留 house，冲突交作者裁决。
+The layout baseline for this group's manuscripts, used as the left column of the two-column "期刊值 vs house 默认" comparison. When applying a journal, what the journal states explicitly overrides house, what it does not state keeps house, and conflicts go to the author for a decision.
 
-硬闸 SSOT 在 `{RULES}\projects\manuscript-docx.md` §1 版式（不改原稿版式 + 新写稿正文默认）。套刊须当轮点名，且另存「目标刊格式版」，不得就地改母本。本页只提供 house 对照默认，不另立硬闸条文。
+The hard-gate SSOT is `{RULES}\projects\manuscript-docx.md` §1 版式 (do not change the source manuscript layout + new-draft body defaults). Applying a journal must be named in that turn, and the result is saved as a separate 「目标刊格式版」; never change the master copy in place. This page supplies the house comparison defaults only; it does not create hard-gate clauses of its own.
 
-## 页面与段落默认
+## Page and paragraph defaults
 
-- 页面：A4 `21.00×29.70cm`，四边 `2.54cm`。
-- 每一段（不只正文）：`style='Normal'`、`align=JUSTIFY (3)`、`before=0 after=0 line=360 rule=auto jc=both`、`12.0pt Times New Roman #000000`。line=360 即 1.5 倍行距。
+- Page: A4 `21.00×29.70cm`, `2.54cm` on all four sides.
+- Every paragraph (not just body text): `style='Normal'`, `align=JUSTIFY (3)`, `before=0 after=0 line=360 rule=auto jc=both`, `12.0pt Times New Roman #000000`. line=360 means 1.5 line spacing.
 
-## 样式表（粗/斜）
+## Style table (bold / italic)
 
-| 位置 | 形态 |
+| Position | Form |
 |---|---|
-| Title | 粗 + 斜 |
-| Authors / Affiliation | 斜 |
-| `Corresponding author:`、`Funding:`、`Ethics:`、`Acknowledgments:`、`Author contributions:`、`Data availability:` | 粗体标签 + 斜体占位（如 `[name, email, address]`、`[IRB Date/NO / empty]`） |
-| `Highlights`、`Abbreviations`、`Abstract` | 粗标签，其下内容斜 |
-| Abstract 内 `Objective:` 等标签 | 标签 run 粗、正文斜，只加粗到冒号 |
-| `Table 1.`、`Figure 1.` | 标签粗 + caption/legend 斜 |
+| Title | Bold + italic |
+| Authors / Affiliation | Italic |
+| `Corresponding author:`, `Funding:`, `Ethics:`, `Acknowledgments:`, `Author contributions:`, `Data availability:` | Bold label + italic placeholder (e.g. `[name, email, address]`, `[IRB Date/NO / empty]`) |
+| `Highlights`, `Abbreviations`, `Abstract` | Bold label, italic content below it |
+| Labels such as `Objective:` inside the Abstract | Bold label run, italic body text, bold only up to the colon |
+| `Table 1.`, `Figure 1.` | Bold label + italic caption/legend |
 
-## 结构默认值
+## Structural defaults
 
-| 项 | house 默认 |
+| Item | house default |
 |---|---|
-| Running title | ≤50 字符、无缩写、无冒号 |
-| Title | 无冒号、无缩写 |
-| Keywords | 5–8 个，非专有名词小写 |
-| Abbreviations | 字母序，只收正文出现 ≥2 次的词 |
-| Highlights | 3 条，各一句；分别为主发现、增量价值、更远终点；可含终点名，禁数字 |
-| Abstract | 六个标签；其 Methods 句须镜像正文 Methods 小节名（单向可追） |
-| Methods | 14 节固定顺序，不带引用 |
-| Results | 小节名与顺序同 Methods，一一对应 |
-| References | Vancouver，按首现编号，每条带 DOI；flush left 无悬挂缩进，不聚簇引用（不写 range） |
+| Running title | ≤50 characters, no abbreviation, no colon |
+| Title | No colon, no abbreviation |
+| Keywords | 5–8, lowercase unless a proper noun |
+| Abbreviations | Alphabetical, only terms used ≥2 times in the body |
+| Highlights | 3 items, one sentence each; main finding, incremental value, and a further endpoint respectively; endpoint names allowed, numbers banned |
+| Abstract | Six labels; its Methods sentence must mirror the body Methods subsection names (traceable in one direction) |
+| Methods | Fixed order of 14 sections, no citations |
+| Results | Subsection names and order match Methods, one to one |
+| References | Vancouver, numbered by first appearance, every entry with a DOI; flush left with no hanging indent, no clustered citations (no ranges) |
 
-## 冲突处置枚举
+## Conflict resolution choices
 
-三选一，不静默改内容：
+Choose one of three; never change content silently:
 
-1. 替换为期刊值（instructions 明写时）。
-2. 保留 house 默认并标注未覆盖项。
-3. 交作者裁决（涉及内容取舍时；不自行删句、不改结论数字）。
+1. Replace with the journal value (when the instructions state it explicitly).
+2. Keep the house default and mark the item as not overridden.
+3. Hand to the author for a decision (when content trade-offs are involved; do not delete sentences or change conclusion numbers on your own).
 
-## 版式改动的验收形态
+## Acceptance evidence for a layout change
 
-- 修订计数：`w:ins` / `w:del` 数量与段落、表格数一起记（实测样例：`w:ins=11`、`w:del=12`、194 段、2 表）。
-- 逐段读回 `accepted` 全文抽查，确认无残留占位。
-- 再渲染一次比对版式；纯文本观感不能当证据。
+- Revision counts: record the `w:ins` / `w:del` counts together with the paragraph and table counts (measured example: `w:ins=11`, `w:del=12`, 194 paragraphs, 2 tables).
+- Read the `accepted` full text back paragraph by paragraph as a spot-check, confirming no placeholder remains.
+- Render once more and compare the layout; how the plain text looks is not evidence.
 
-## 过程
+## Procedure
 
-1. 取目标刊 author instructions，建「期刊值 vs house 默认」两列差异表：字数、摘要结构、关键词数、图表数、参考文献风格、字体/行距、盲审要求。
-2. 逐项裁决（替换 / 保留 / 交裁决）。
-3. 套版：按上表改段落样式、字体、行距、标签粗斜；不改结论与数字。
-4. 全部改动走 Word Track Changes，每处可在修订层定位。
-5. 验收：读回段落/表格数 + 修订计数 + 逐段 `accepted` 抽查 + 再渲染比对。
-6. 交付三件：tracked 版 + clean 版 + 变更清单（改哪项、依据哪条 instructions）。
+1. Take the target journal's author instructions and build a two-column "期刊值 vs house 默认" difference table: word count, abstract structure, keyword count, figure and table counts, reference style, font and line spacing, blinding requirements.
+2. Decide item by item (replace / keep / hand to the author).
+3. Apply the layout: change paragraph style, font, line spacing, and label bold/italic per the table above; do not change conclusions or numbers.
+4. Put every change through Word Track Changes, so each one is locatable in the revision layer.
+5. Acceptance: read paragraph and table counts back + revision counts + a per-paragraph `accepted` spot-check + one more render-and-compare.
+6. Deliver three items: the tracked version + the clean version + a change list (which item changed, and which instruction it follows).
 
-## 注意事项
+## Cautions
 
-- house 默认不等于期刊值：本组 Keywords 默认 5–8，既有记录里 Acta Radiologica 要求 ≤6；套该刊须按期刊覆盖，不能拿 house 值当合规标准。
-- `[PLACEHOLDER]` 与方括号写作指令是排版期脚手架，投稿前必须删净。
-- 版式只能在 docx 的 paragraph / section 层验证：before/after 成对 dump 才可复算 line=360 与四边 2.54cm。
-- 格式与内容分开改：格式修订批不夹带数字或结论改动。
-- 中英图题、关键词分隔符、摘要字数属期刊特例，不能由 house 默认外推。
+- A house default is not a journal value: this group's Keywords default is 5–8, while existing records show Acta Radiologica requiring ≤6; when applying that journal, the journal value overrides, and the house value must not be treated as the compliance standard.
+- `[PLACEHOLDER]` and bracketed writing instructions are typesetting-stage scaffolding and must be fully removed before submission.
+- Layout can be verified only at the docx paragraph / section level: only a paired before/after dump lets you recompute line=360 and the 2.54cm margins.
+- Change format and content separately: a format revision batch must not carry number or conclusion changes.
+- Chinese versus English figure titles, keyword separators, and abstract word counts are journal special cases and cannot be extrapolated from the house default.
 
-## 已知边界
+## Known limits
 
-- house 默认由本组 5 篇稿件提炼，未与任何特定期刊的 instructions 逐条映射。
-- 「Methods 14 节顺序」是否被目标刊接受，尚未验证；套刊时以期刊要求为准，必要时重排并记入变更清单。
+- The house default was distilled from this group's 5 manuscripts and is not mapped item by item to any specific journal's instructions.
+- Whether the 「Methods 14 节顺序」 is accepted by a target journal is not yet verified; when applying a journal, its requirements govern, and reorder if needed and record it in the change list.

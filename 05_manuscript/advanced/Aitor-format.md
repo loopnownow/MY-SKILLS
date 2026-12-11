@@ -7,15 +7,15 @@ Formerly `house-format.md`.
 **Writing-prep pointers only (not a second format):** before drafting, load `05_manuscript/base/write-paper/references/intake-brief.md`, `05_manuscript/base/write-paper/references/study-type.md`, and `05_manuscript/base/write-paper/references/claim-map.md`, then `05_manuscript/base/write-paper/references/figure-table-plan.md` and `05_manuscript/base/write-paper/references/method-experiment-align.md`, as already routed in `05_manuscript/route.md` and `write-paper`. Style metrics stay in `05_manuscript/qc/style-qc/`. This file remains the house-shape SSOT; do not copy those rule bodies here.
 
 **Blank manuscript template (new SCI paper: copy, then fill):**
-`{doc_root}\templates\SCI-manuscript-scaffold.docx`（**空白 SCI 稿件骨架**，2026-11-04 建于 `{doc_root}\templates`；A4 + 2.54 cm、TNR 12 / 1.5、comments in the existing scaffold may still show author **A** and must not be rewritten; new comments use the executing seat name、无 Heading 1/2/3、无黄底。新稿起手只用这一份）
+`{doc_root}\templates\SCI-manuscript-scaffold.docx` (**blank SCI manuscript skeleton**, created 2026-11-04 in `{doc_root}\templates`; A4 + 2.54 cm, TNR 12 / 1.5, comments in the existing scaffold may still show author **A** and must not be rewritten, new comments use the executing seat name, no Heading 1/2/3, no yellow fill. Start a new paper from this one only)
 
 Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy named `SCI-manuscript-blank.docx` may also sit in `{doc_root}\templates` after the local rewrite; it is the same file, not a second template. Point every fill at **scaffold** and do not edit the two apart.
 
 **Gold reference (reply letter: Word typography and page geometry):**
-`{doc_root}\templates\Aitor-format-gold-response.docx`（**回复信 / 字体版式金样**；不是新稿起手模板，字号、页边距、批注作者以它为准。原 `_templates\02-layout-template.docx` 已退休，勿再引用）
+`{doc_root}\templates\Aitor-format-gold-response.docx` (**reply letter / typography gold reference**; not a new-paper starter template: it governs font size, margins and comment author. The former `_templates\02-layout-template.docx` is retired; do not reference it again)
 
 **Gold reference (reply-letter template, Markdown):**
-`07_response/advanced/references/response-letter-template-digest.md`（markdown 范本摘要；原件已随 2026-11-14 park 退役，以此 digest 为准）
+`07_response/advanced/references/response-letter-template-digest.md` (Markdown template digest; the original was retired with the 2026-11-14 park, so this digest is authoritative)
 （digest: `07_response/advanced/references/response-letter-template-digest.md`）
 
 **Voice and revision marks (same Aitor-format, do not fork):**
@@ -40,7 +40,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 ## How to use
 
 - Write or revise an SCI paper → follow this file.
-- **Hard gate (Rules SSOT):** 不改原稿版式 + 新写稿正文默认 → `{RULES}\projects\manuscript-docx.md` §1 版式. Detailed typography practice stays in this file and `05_manuscript/base/journal-format-compliance/references/house-style-defaults.md`.
+- **Hard gate (Rules SSOT):** do not change the original manuscript layout + new-draft body defaults → `{RULES}\projects\manuscript-docx.md` §1 版式. Detailed typography practice stays in this file and `05_manuscript/base/journal-format-compliance/references/house-style-defaults.md`.
 - **New blank paper** → copy `{doc_root}\templates\SCI-manuscript-scaffold.docx` into the outcome folder as `Manuscript_<slug>_V1.1.docx`, then fill it. Do not invent numbers or ethics Date/NO to fill the skeleton. Fill slots and their order: § Blank SCI manuscript skeleton (below).
 - Numbers only from the latest `*-results.html` / fixed tables. **Never invent** *n*, AUC, CI, *P*, ethics Date/NO, DOI, or unmade experiments. Never change an AUC/CI/*P* without re-reading that file. For ROC rows, take the **nomogram** (Combined) line, not a leftover pipeline `Combined` figure label that disagrees with Results.
 - Canonical filename (standing, Rules SSOT): `Manuscript_<project-slug>_V<major>.<minor>.docx` (e.g. `Manuscript_lxf_PP_V1.1.docx` pre-submit) or `Manuscript_<project-slug>_R<round>.<minor>.docx` (e.g. `Manuscript_lxf_PP_R1.1.docx` after comments), plus same-token `Comments_` / `Response_` / `Supplementary_` for that R (or P) round. Prefer `.docx`; md/pdf companions share the stem. **Root holds exactly two manuscript files:** `Manuscript_<slug>_clean.docx` (latest, all revisions accepted, no marks, no version number) and the latest versioned `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` = marks kept); edit the versioned file in place and regenerate the clean view after accepting. Older versioned copies, older tracked copies and root PDFs → `ref/tmp/` (kept, not deleted, not `{DEL}`). Authoritative → `{RULES}\projects\project-ref-layout.md` (SCI 稿件文件名). Legacy house-copy or polished stems are retired for new files.
@@ -48,7 +48,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 - **No yellow fills.** Do not yellow-highlight empty slots (ethics Date/NO, author `[]`, missing *n*/AUC/DOI, unfinished phrases, placeholder cells). Missing method or product facts go in **Word comments only**, never in the body, never as yellow placeholders. Do not fabricate those facts. Same rule for **new writing and revision**.
 - Word **Track Changes** and **comments** author: **A**. Never `Grok`.
 - Ownership: see `00_orchestrator/references/ownership-contract.md`.
-- **Do not change Word format** on an existing `.docx`: any writing, including Track Changes increments, must keep the original typography and page layout. Journal-format or layout changes require a same-turn named request and a separately saved 目标刊格式版; never apply them in-place on the 母本. If a sentence differs from text 城城 already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/base/word-edit.md`; `05_manuscript/base/write-paper/references/writing-rules-hard.md`.
+- **Do not change Word format** on an existing `.docx`: any writing, including Track Changes increments, must keep the original typography and page layout. Journal-format or layout changes require a same-turn named request and a separately saved target-journal format copy; never apply them in-place on the master copy. If a sentence differs from text CC already edited (tracked changes / known owner edits), treat it as the owner’s edit: **ask before overwriting**; do not restore the old sentence. Global stop → `{RULES}` `My rule.md` §3 交付与清理. HTML / PDF / scripts are out of scope. See `06_review/base/word-edit.md`; `05_manuscript/base/write-paper/references/writing-rules-hard.md`.
 - **Do not overwrite existing front-matter:** if the manuscript already states corresponding author, funding, ethics (Date/NO), or affiliations, keep that text. Never replace it with lab defaults/templates unless the user explicitly asks. Missing items → Word comment / ask; do not fill placeholders with defaults.
 
 ---
@@ -68,7 +68,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 
 **Dual track (2026-10-24):** body / legends shell = Times New Roman; **in-figure text (axes, panel labels, flowchart boxes) = Arial**. Do not mix the two inside one surface.
 
-When **revising an existing `.docx`**: writing must not change the original format. Wording only via **Track Changes**, at **word- or sentence-level** (no large-block overwrite). Layout or journal-format changes, if named this turn, go to a separately saved 目标刊格式版, never in-place on the 母本 (see the hard gate above). See `06_review/base/word-edit.md`.
+When **revising an existing `.docx`**: writing must not change the original format. Wording only via **Track Changes**, at **word- or sentence-level** (no large-block overwrite). Layout or journal-format changes, if named this turn, go to a separately saved target-journal format copy, never in-place on the master copy (see the hard gate above). See `06_review/base/word-edit.md`.
 
 Bold is a content mark, not a restyle pass:
 
@@ -87,9 +87,9 @@ Bold is a content mark, not a restyle pass:
 
 There is **no 16 pt title** and **no 14 pt section title**. Do not restyle table cells on revision.
 
-- *P* italic. `n = N`. `95% CI: X–X` or `95% CI: X-X` (no spaces). Not `X to X`. **Hard ban** em-dash (U+2014 / spaced `--`); replace with **parentheses**. **En dash allowed** (U+2013): numeric ranges, CIs and page spans may use it (`0.80–0.93`, `5–10 mm`, `123–145`); ASCII hyphen `-` stays fine where already used (owner t1683u, 2026-11-06; reverses the 2026-10-30 en-dash ban). **Unicode minus allowed** (U+2212): signed numbers and difference spans may use it (`−0.32`, `Q3−Q1`); ASCII `-` stays fine (owner t1761u, 2026-11-07). **Hard ban** `≈` (write `about` / exact). Colon and semicolon are **discourage** (不推荐) in running prose — keep label colons (`Objective:` `95% CI:`).
+- *P* italic. `n = N`. `95% CI: X–X` or `95% CI: X-X` (no spaces). Not `X to X`. **Hard ban** em-dash (U+2014 / spaced `--`); replace with **parentheses**. **En dash allowed** (U+2013): numeric ranges, CIs and page spans may use it (`0.80–0.93`, `5–10 mm`, `123–145`); ASCII hyphen `-` stays fine where already used (owner t1683u, 2026-11-06; reverses the 2026-10-30 en-dash ban). **Unicode minus allowed** (U+2212): signed numbers and difference spans may use it (`−0.32`, `Q3−Q1`); ASCII `-` stays fine (owner t1761u, 2026-11-07). **Hard ban** `≈` (write `about` / exact). Colon and semicolon are **discourage** (not recommended) in running prose; keep label colons (`Objective:` `95% CI:`).
 - **English punctuation only.**
-- English sentence ≤55 words. **One fact per sentence.** Do not merge adjacent sentences with semicolons (不推荐) or stacked *and*; prefer a period. Related short sentences still belong in the **same paragraph** (as paragraphs); do not lay out one sentence per line or one sentence per paragraph — see `voice-portrait.md` Paragraph lock.
+- English sentence ≤55 words. **One fact per sentence.** Do not merge adjacent sentences with semicolons (not recommended) or stacked *and*; prefer a period. Related short sentences still belong in the **same paragraph** (as paragraphs); do not lay out one sentence per line or one sentence per paragraph (see `voice-portrait.md` Paragraph lock).
 - Software: `Analyses were performed in Python 3.13.` (version after Python; no parentheses unless the user adds a build, e.g. 3.13.9).
 - Split names (full paper), three words only:
   - **training set** — internal fitting (never `development set` / `Dev`)
@@ -131,7 +131,7 @@ Flush left, no indent. Objective → Methods (*n*) → Results (AUC, CI) → hed
 
 Lead Results with **test-set** AUC (training in parentheses if needed). If a nomogram, calibration, NRI, or RadScore was not exported, put that fact in a **Word comment** (author = executing seat name); do not write it in Methods, Results, or Highlights. Do not invent those numbers.
 
-Keep the abstract ≤300 words (中文摘要 ≤300 字), and negative or non-significant findings may be omitted from Abstract `Results:` (they remain in the body Results).
+Keep the abstract ≤300 words (Chinese abstract ≤300 characters), and negative or non-significant findings may be omitted from Abstract `Results:` (they remain in the body Results).
 
 ---
 
@@ -149,8 +149,8 @@ Methods still opens with Ethics even if ethics is on the title page.
 - Do not cite every sentence. Shared source on neighbouring sentences: cite once.
 - Do not reuse an earlier number after a later number has entered.
 - No `[1-3]` clusters.
-- Introduction ≤800 words (中文前言 ≤800 字), 10-15 refs. **Last paragraph (aim / hypothesis): no citations.**
-- Discussion ≤800 words (中文讨论 ≤800 字), 10-15 **new** refs (no overlap with Introduction). **First paragraph: no citations.**
+- Introduction ≤800 words (Chinese Introduction ≤800 characters), 10-15 refs. **Last paragraph (aim / hypothesis): no citations.**
+- Discussion ≤800 words (Chinese Discussion ≤800 characters), 10-15 **new** refs (no overlap with Introduction). **First paragraph: no citations.**
 - Those 10-15 / 10-15-new quotas apply when **writing new** Introduction / Discussion. When **checking an already-written** manuscript, do **not** delete genuine references to hit the quota; note over-quota only.
 - When **revising an existing** manuscript, reorder in-text Vancouver numbers to appearance order against the reference list. If the reference list contains a duplicate entry, replace that duplicate with an already-verified substitute (author = executing seat name). This duplicate-list exception only.
 - **Methods: no citations.**
@@ -326,7 +326,7 @@ Beat labels only; the shape is § Introduction above (five paragraphs, eight bea
 
 ### Methods fill slots
 
-1. **Ethics.** Committee full name; approval number; approval date; approval coverage time range (伦理期 = the approval's validity start–end; see `03_research/advanced/ethics.md` § Ethics validity period / 伦理期); consent or waiver; Helsinki statement; optional registry ID. Missing values → **Word comment**, never a yellow fill.
+1. **Ethics.** Committee full name; approval number; approval date; approval coverage time range (伦理期 = the approval's validity start–end; see `03_research/advanced/ethics.md` § Ethics validity period); consent or waiver; Helsinki statement; optional registry ID. Missing values → **Word comment**, never a yellow fill.
 2. **Study design.** Collection window; retrospective or prospective; single or multicenter; study type; primary objective plus optional secondary objective; split (e.g. `7:3`); independent validation set yes or no; optional stratification note. A seed policy may be logged in the working file, but the seed itself never enters manuscript prose (**no random seed**, ban above).
 3. **Patients.** Consecutive or not; department; disease; clinical features list (age, sex, and the rest of the Table 1 baseline set); pointers to the flowchart (`Figure 1`) and `Table 1`.
 4. **Inclusion and exclusion.** One paragraph each, inline numbering. Add the **time-alignment rule** for imaging, labs, and outcome versus enrollment.
@@ -398,9 +398,9 @@ When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized s
 
 ## No disclaimers, no repetition
 
-**Process negation / not-done class (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as* / *is not a replacement for*) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **批注** (author = executing seat name), and every comment must include **建议修改后内容**; bare flags forbidden. This is a pattern, not a closed list (AL-5). Empirical negative findings of the study itself (e.g. *no significant difference*、*was not associated with*）not banned by this rule。QC：`05_manuscript/qc/anti-leak-placeholders.md` AL-5；`07_response/qc/disclaimer-comment-only.md`。
+**Process negation / not-done class (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as* / *is not a replacement for*) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **comments** (author = executing seat name), and every comment must include **suggested replacement text**; bare flags forbidden. This is a pattern, not a closed list (AL-5). Empirical negative findings of the study itself (e.g. *no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
 
-SCI full papers have **no disclaimer**. Ban (owner 2026-10-21 / 2026-10-23: process-negation / disclaimer/CYA/未做-class → Word 批注 only, with 建议修改后内容 — never body; see `05_manuscript/qc/anti-leak-placeholders.md` AL-5):
+SCI full papers have **no disclaimer**. Ban (owner 2026-10-21 / 2026-10-23: process-negation / disclaimer / CYA / 未做-class → Word comments only, with suggested replacement text, never body; see `05_manuscript/qc/anti-leak-placeholders.md` AL-5):
 
 - *for research use only* / *not medical advice* / *the authors disclaim*
 - *not a ready clinical tool*

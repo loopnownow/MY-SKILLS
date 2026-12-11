@@ -22,24 +22,24 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
 Recipes:
 
-- [references/merge-tables.md](references/merge-tables.md) — 散表归并（三类型、表头驱动、坑位、合并簿约定＝入库中间件 / 点名交付、版本仲裁、台账三式）
-- [references/build-db.md](references/build-db.md) — 家族库（schema、三层去重、宽表规则、解档入库、QA、重建）
-- [references/single-lab-db.md](references/single-lab-db.md) — 单库化与 core-6t（结构、身份键 PRIO、分流、拼接四档、7 步、迁移四验）
-- [references/db-fix.md](references/db-fix.md) — 库内修库（铁律、四类修法、修后自检、假名纪律）
-- [references/load-pipeline.md](references/load-pipeline.md) — 新建库（契约驱动）：先冻结 `map.csv` / `qc_codes.tsv` / `schema.sql`，再建空库、登记源、建身份、清洗、回填、收口。硬约束见 `{RULES}\database\db-build-contract.md`，判据见 `{RULES}\database\db-gates.md` D93–D99（尚未机器化 / report-only）
-- [references/precheck.md](references/precheck.md) — 建库前 15 条自查（列名与队列、合并守恒、PHI 双判据、生成说明）
-- [references/leaf-and-align.md](references/leaf-and-align.md) — 叶内现行五件套、官方模态空桩与自定义对、只读化验对齐脚本
-- [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md) — DB 伦理材料移出（不再收纳；只动索引行，不删批件实体；t2922u）
-- [references/leaf-dir-readme-skeleton.md](references/leaf-dir-readme-skeleton.md) — 叶 `目录说明.md` 开工契约骨架（YAML 头 + 来源/例外/待定）
+- [references/merge-tables.md](references/merge-tables.md): loose-table merge (three types, header-driven, pitfalls, merged-workbook convention = load middleware or named delivery, version arbitration, ledger in three forms)
+- [references/build-db.md](references/build-db.md): family library (schema, three-layer dedupe, wide-table rules, unpack and load archives, QA, rebuild)
+- [references/single-lab-db.md](references/single-lab-db.md): single-lab merge and core-6t (structure, identity-key PRIO, routing, four concatenation tiers, 7 steps, four migration verifications)
+- [references/db-fix.md](references/db-fix.md): in-library repair (hard rules, four repair classes, post-repair self-check, pseudonymisation discipline)
+- [references/load-pipeline.md](references/load-pipeline.md): new library (contract-driven): freeze `map.csv` / `qc_codes.tsv` / `schema.sql` first, then build the empty library, register sources, build identity, clean, backfill, close out. Hard constraints in `{RULES}\database\db-build-contract.md`, criteria in `{RULES}\database\db-gates.md` D93–D99 (not yet mechanized / report-only)
+- [references/precheck.md](references/precheck.md): 15 pre-build self-checks (column names and cohorts, merge conservation, PHI dual criterion, generated readme)
+- [references/leaf-and-align.md](references/leaf-and-align.md): the live five-file set inside a leaf, official-modality empty stubs and custom pairs, read-only lab-alignment scripts
+- [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md): moving ethics material out of a DB (no longer ingested; only index rows are touched, approval-letter entities are not deleted; t2922u)
+- [references/leaf-dir-readme-skeleton.md](references/leaf-dir-readme-skeleton.md): leaf `目录说明.md` startup-contract skeleton (YAML head + sources/exceptions/pending)
 
 Hard pointers:
 
-- 路径 / 留痕 / 门禁契约 → `{RULES}\database\db-library-layout.md`（「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」）
-- 建库硬约束 → `{RULES}\database\db-build-contract.md`（契 1–10、律 1–5）；本技能不重述禁令，只给步骤
-- 临床底表清洗、缺失值、ID 完整性 → `clean-data`（本技能只做库化与归并）
+- Path / audit trail / gate contracts → `{RULES}\database\db-library-layout.md` (「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」)
+- Build hard constraints → `{RULES}\database\db-build-contract.md` (contracts 1–10, laws 1–5); this skill does not restate the bans, only the steps
+- Clinical base-table cleaning, missing values, ID integrity → `clean-data` (this skill only builds libraries and merges)
 
-## 家族库两类
+## Two kinds of family library
 
-- **有 PHI 的家族：** 一 family 一 `Family\<family>\_PHI\<family>db`，身份只落 `id` / `id_number`；PHI 永不下沉子库 `Family\<family>\<slug>\<slug>db`。活路径只认 `{RAW}\Family\<family>\`；无 Family 层的旧根不是活布局。家族库不留 `dict` 表，格式真源为 `{RAW}\Family\dict.db`。
-- **无 PHI 的家族：** 不建 `id` / `id_number` 身份表，家族库只留 `meta` / `ref_project`（不留 `dict`）；家族级登记用**家族编码**（family code）+ `ref_project` 映射，子库在 `meta.family_code` 记录所属家族编码，跨库引用用家族编码而非 `family_uid`；`id` / `id_number` / `family_uid` 及依赖它们的 D24 / D27 / D54 / D63 / D75 只约束有 PHI 家族。
-- **`OTHERS` 按有 PHI 家族对待**（与 `{RULES}\database\db-library-layout.md` 一致）：`_PHI\OTHERSdb` 保留 `id` / `id_number`，PHI 不拆进子库；身份不合并到家族级。落点 / 库文件命名 / 门禁 → `{RULES}\database\db-library-layout.md`（「家族桶落点」「家族库 `_PHI`」）。
+- **Families with PHI:** one family, one `Family\<family>\_PHI\<family>db`; identity lands only in `id` / `id_number`; PHI never sinks into a sub-library `Family\<family>\<slug>\<slug>db`. Only `{RAW}\Family\<family>\` counts as a live path; an old root without a Family layer is not a live layout. A family library keeps no `dict` table; the format source of truth is `{RAW}\Family\dict.db`.
+- **Families without PHI:** do not create `id` / `id_number` identity tables; the family library keeps only `meta` / `ref_project` (no `dict`). Family-level registration uses a **family code** plus a `ref_project` mapping; a sub-library records the family code it belongs to in `meta.family_code`; cross-library references use the family code, not `family_uid`. `id` / `id_number` / `family_uid` and the D24 / D27 / D54 / D63 / D75 rules that depend on them constrain families with PHI only.
+- **`OTHERS` is treated as a family with PHI** (consistent with `{RULES}\database\db-library-layout.md`): `_PHI\OTHERSdb` keeps `id` / `id_number`, and PHI is not split into a sub-library; identity is not merged up to family level. Landing paths / library file naming / gates → `{RULES}\database\db-library-layout.md` (「家族桶落点」「家族库 `_PHI`」).

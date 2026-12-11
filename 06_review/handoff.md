@@ -17,7 +17,7 @@ Lee (06) annotates by default; does not own manuscript body TC (`base/word-edit.
 
 - **Re-review = verification only** (frozen Round-1 items). Do not open a new full pre-review.
 - Traceability table: `00_orchestrator/templates/rr-traceability.md` (item_id | reviewer_finding | author_claim | verified | residual).
-- Topology: `00_orchestrator/runtime-flow.mmd` (`P06r` → `I45`). Response stays in `07_response` (Aitee); do not route 回复 to 06.
+- Topology: `00_orchestrator/runtime-flow.mmd` (`P06r` → `I45`). Response stays in `07_response` (Aitee); do not route replies to 06.
 
 ## Filename stems (standing)
 

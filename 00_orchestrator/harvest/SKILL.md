@@ -33,7 +33,7 @@ stage never triggers harvest by itself. Source and stage authority: `{RULES}\zon
 
 ## 2 Triage before extracting (H1-H4)
 
-Owner rule: `{RULES}\zones\zone-docs.md` §1（H1–H4）. Classify the batch first; only H1 reaches extraction.
+Owner rule: `{RULES}\zones\zone-docs.md` §1 (H1–H4). Classify the batch first; only H1 reaches extraction.
 
 | Class | Test | Action |
 |---|---|---|
@@ -76,7 +76,7 @@ Live `{doc_root}` destination folders (do not invent a fine id to match them):
 
 A draft may go to both a fine id (the method) and a library folder (the durable entry). Writing into `{doc_root}` or live skills still requires the owner to say 「进库」 / 「放 _Library」 or 「进skills」.
 
-When an authorized harvest round includes a manuscript title page, upsert author fields （中文名、英文名、单位、地址（省/市/国家/邮编）、以及首页上的邮箱和 ORCID）into `{lib_root}\authors\authors.xlsx` sheet `authors`. Match on 姓名, or 英文名 if there is no Chinese name. Do not overwrite a non-empty cell with a blank; if two non-empty values conflict, keep the existing cell and report it to the owner. Do not write 账号、密码 or 证件号. Do not put roster rows into skills or rules. Do not backfill historical manuscripts unless the owner names those sources. This upsert is the standing absorb for destination class `authors` once the harvest round and source are named; it does not write manuscript body into the library or into skills.
+When an authorized harvest round includes a manuscript title page, upsert author fields (Chinese name, English name, affiliation, address (province/city/country/postcode), plus the email and ORCID on the title page) into `{lib_root}\authors\authors.xlsx` sheet `authors`. Match on name, or the English name if there is no Chinese name. Do not overwrite a non-empty cell with a blank; if two non-empty values conflict, keep the existing cell and report it to the owner. Do not write account, password or ID number. Do not put roster rows into skills or rules. Do not backfill historical manuscripts unless the owner names those sources. This upsert is the standing absorb for destination class `authors` once the harvest round and source are named; it does not write manuscript body into the library or into skills.
 
 One source may feed many tracks: split by track, never paste the whole text into every track. Cross-cutting
 house rules that belong to a fine-id seat go to that seat's `advanced/`; pure policy goes to `{RULES}`.
@@ -90,9 +90,9 @@ Per claimed track (a live fine id, a destination class, or 待定), extract exac
 
 | Bucket | What goes in |
 |---|---|
-| 语料库要素 (bank elements) | reusable facts, schemas, field lists, enums, named constraints, short quotable patterns |
-| 过程 (process) | ordered how-to: gates, checklists, rebuild order, inputs to outputs, path pointers |
-| 注意事项 (cautions) | hard bans, failure modes, PHI and ethics walls, look-alike traps |
+| bank elements | reusable facts, schemas, field lists, enums, named constraints, short quotable patterns |
+| process | ordered how-to: gates, checklists, rebuild order, inputs to outputs, path pointers |
+| cautions | hard bans, failure modes, PHI and ethics walls, look-alike traps |
 
 A sentence that fits no bucket for a claimed track is dropped, or parked as owner-triage notes. Do not open a
 fourth bucket. Reusable how-to with no live fine id is not dropped for that reason: it stays 待定 and still
@@ -102,10 +102,10 @@ gets three buckets.
 
 - Every round carries `evidence/` next to the body. A number or claim in a draft must be recomputable from that
   round's evidence (aggregate, delta, moves plan, gate log).
-- Evidence types: 用户纠正 / 失败返工 / 成功案例 / AI假设. Success cases default into the bank; corrections and
+- Evidence types: user correction / failed rework / successful case / AI hypothesis. Success cases default into the bank; corrections and
   rework become candidates; AI hypotheses are recorded and never auto-promote.
-- Word comments and Track Changes by author **A** are the owner's marks and first-class harvest sources (用户纠正 / 成功案例). Extract the marks only, never the full manuscript body. Do not harvest bot-named comments or Track Changes (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`, `DSH`, `Cline`) as owner corrections. Do not newly write **Adm**. Do not rewrite existing `w:author` values.
-- LLM-sourced lanes mark `evidence_type: AI假设` and `归属: Cap`, keep only what the rule is and when it breaks,
+- Word comments and Track Changes by author **A** are the owner's marks and first-class harvest sources (user correction / successful case). Extract the marks only, never the full manuscript body. Do not harvest bot-named comments or Track Changes (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`, `DSH`, `Cline`) as owner corrections. Do not newly write **Adm**. Do not rewrite existing `w:author` values.
+- LLM-sourced lanes mark `evidence_type: AI hypothesis` and `ownership: Cap`, keep only what the rule is and when it breaks,
   and never invent numbers, cutoffs, citations or DOIs. Figure-derived lanes record layout parameters and criteria
   only, never the image, and cite the source DOI.
 - Minimal candidate fields: evidence type / ownership (R, S, Reg, Cap, Bank) / strength (qualitative, not a score) /
@@ -263,4 +263,4 @@ These are cleanup methods, not a reason to empty `{DEL}`, and not a substitute f
 - 1.8 (2026-12-01, t2479u): owner harvest mark is **A** only. Drop live **Adm** harvest wording; do not newly write **Adm**; do not rewrite existing `w:author` values. The owner confirmed previously processed **A** marks are the owner, so the 1.7 helper-trace caveat is withdrawn. 抽完即搬: after extraction is complete, move the round folder to `{DEL}\harvested\rounds\`; this overrides 1.6 “promote ≠ closeout / do not auto-move the folder”. Promote still updates the ledger and destinations only, and still needs 「进skills」. Do not empty `{DEL}` or move other trees.
 - 1.9 (2026-12-01, t2487u): destination classes align with live `{doc_root}` folders (ethics, glossary, graduate, journals, lab-ref-ranges, lit-bank, references, scanner-registry, templates). `test` takes QC rules and checks only; `harvest` is ledger and standard only, not an extract drop. Do not invent a fine id. Glossary may dest to `glossary` (no `vocab` fine id). A draft may go to both a fine id and a library folder. Writing still needs 「进skills」 or 「进库」 / 「放 _Library」. 抽完即搬 is refined: absorb first, then move the round folder; this overrides 1.8 “move after extraction and intake QC”. 待定 stays in harvest-park until dest and absorb. Items already in `{DEL}\harvested` that were not absorbed should still be absorbed (no auto-ingest of H2 / PHI / data tables / pictures / database dumps; `_keep-do-not-purge` is not a harvest drop). Do not empty `{DEL}` or move other trees.
 - 1.10 (2026-12-03, t2681u): add zone cleanup how-to for Desktop/Downloads leftovers (confirm sha256, copy-then-remove, ethics/grant leftovers are not new library intake) and for archived-project `ref\tmp` only (do not touch live-stage tmp; do not empty `{DEL}`).
-- 1.11 (2026-12-05, t2724u): destination class `graduate` is retired. Live folder is `authors` (`{lib_root}\authors\authors.xlsx`, sheet `authors`). Harvest of a named manuscript title page upserts English name, affiliation, and address (plus email/ORCID when present on the title page). Match on 姓名, or 英文名 if there is no Chinese name; do not overwrite non-empty cells with blanks; conflicts keep the existing value and are reported to the owner. Do not backfill unnamed historical manuscripts. Do not write 账号/密码/证件号 or roster rows into skills or rules.
+- 1.11 (2026-12-05, t2724u): destination class `graduate` is retired. Live folder is `authors` (`{lib_root}\authors\authors.xlsx`, sheet `authors`). Harvest of a named manuscript title page upserts English name, affiliation, and address (plus email/ORCID when present on the title page). Match on name, or the English name if there is no Chinese name; do not overwrite non-empty cells with blanks; conflicts keep the existing value and are reported to the owner. Do not backfill unnamed historical manuscripts. Do not write account/password/ID number or roster rows into skills or rules.

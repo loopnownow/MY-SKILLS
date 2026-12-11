@@ -20,7 +20,7 @@ Primary composite (three-index form — default):
 JESI = 0.50 × (100 − JDI) + 0.20 × JCI-C + 0.30 × MJF
 ```
 
-(`MJF` interchangeable with `MFI`.) All component scores on a 0-100 scale unless noted. When rates are missing, Phase-1 still approximates from available metrics and **marks** incompleteness in-cell (no separate 置信度 column). Attach Evidence/Confidence (`value | source | date | confidence`) to inputs when available.
+(`MJF` interchangeable with `MFI`.) All component scores on a 0-100 scale unless noted. When rates are missing, Phase-1 still approximates from available metrics and **marks** incompleteness in-cell (no separate confidence column). Attach Evidence/Confidence (`value | source | date | confidence`) to inputs when available.
 
 ## Three indices
 
@@ -81,7 +81,7 @@ Rough acceptance bands (context only; cohort bias possible): ~5% very hard; ~10%
 
 ## Phase-1 approximation (rates often missing)
 
-**Removed:** do **not** use curated **易投指数**, and do **not** use `JDI ≈ 100 − 易投指数×20`.
+**Removed:** do **not** use a curated **submission-ease index**, and do **not** use `JDI ≈ 100 − submission-ease index × 20`.
 
 When acceptance/review rates exist, prefer the **A / R / P** path (build JDI from acceptance and desk/review rates; capacity from log volume) then:
 
@@ -91,13 +91,13 @@ JESI = 0.50 × (100 − JDI) + 0.20 × JCI-C + 0.30 × 稿件匹配度
 
 (or the transparent `35A + 20R + 20P + 15Q + 10C` components form when enough inputs are present).
 
-When some rate inputs are missing (**v1.11 display policy**): **still compute** 投稿易投指数 from available components (skip missing A/R and renormalize; if both A and R absent, use **capacity P + 稿件匹配度** fallback). **Mark** incompleteness in the JESI cell itself (e.g. `62.4*` plus short `缺:接收率,初筛拒稿率`, or a title tooltip listing missing inputs). Persist `jesi_missing: [...]` alongside `投稿易投指数` in Phase-1 JSON. Do **not** invent rates; rate columns stay blank/`—` when unknown. Do not use quartile-only / curated 易投指数 as the primary displayed JESI.
+When some rate inputs are missing (**v1.11 display policy**): **still compute** 投稿易投指数 from available components (skip missing A/R and renormalize; if both A and R absent, use **capacity P + 稿件匹配度** fallback). **Mark** incompleteness in the JESI cell itself (e.g. `62.4*` plus short `缺:接收率,初筛拒稿率`, or a title tooltip listing missing inputs). Persist `jesi_missing: [...]` alongside `投稿易投指数` in Phase-1 JSON. Do **not** invent rates; rate columns stay blank/`—` when unknown. Do not use quartile-only / a curated submission-ease index as the primary displayed JESI.
 
-**Formulas (persist here; HTML 显示规则 mirrors in Chinese):**
-- Full (A and R available): `JESI = 0.50×(100−JDI) + 0.20×JCI-C + 0.30×稿件匹配度` with A←接收率, R←送审率 or (1−初筛拒稿率), P/JCI-C←log(年发文量) normalized.
+**Formulas (persist here; HTML display rules mirror this in Chinese):**
+- Full (A and R available): `JESI = 0.50×(100−JDI) + 0.20×JCI-C + 0.30×稿件匹配度` with A←acceptance rate, R←review rate or (1−desk-reject rate), P/JCI-C←log(annual volume) normalized.
 - Partial: same family with missing A/R skipped; or capacity+MJF fallback when no rates.
 
-Display Chinese labels: **稿件匹配度** (MJF/MFI), **投稿易投指数** (JESI). Always show 接收率 / 初筛拒稿率 / 送审率 columns (blank/`—` if unknown). Phase-1 tables do **not** show 分层/策略 / 置信度 / ISO / JIF分区 / JCI分区. Never write approximated JIF/quartile/volume/rates into durable CSV/DB files — show them only in HTML/Markdown at generation time (see `persistence.md`). Do not estimate missing risk as “low.”
+Display Chinese labels: **稿件匹配度** (MJF/MFI), **投稿易投指数** (JESI). Always show acceptance rate / desk-reject rate / review rate columns (blank/`—` if unknown). Phase-1 tables do **not** show layer/strategy / confidence / ISO / JIF quartile / JCI quartile. Never write approximated JIF/quartile/volume/rates into durable CSV/DB files: show them only in HTML/Markdown at generation time (see `persistence.md`). Do not estimate missing risk as “low.”
 
 ## Advanced prior / PAI (later)
 
