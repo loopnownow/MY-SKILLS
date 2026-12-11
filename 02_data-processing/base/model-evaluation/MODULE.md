@@ -25,7 +25,7 @@ Lab pipeline / DeLong / Cox policy stays in `02_data-processing/advanced/analysi
    confirm feature selection / tuning used train only; flag any test-set peeking before metrics.
 3. **Discrimination** — AUC (or C-index) with 95% CI on each named set. Do not invent CIs.
 4. **Calibration** — plot + slope/intercept or a named calibration metric when supplied.
-5. **Clinical utility** — decision-curve analysis **only** if the paper claims decision support.
+5. **Clinical utility** — one tier, three peers: **DCA / NRI / IDI**. DCA **only** if the paper claims decision support; **NRI / IDI are optional** — run on request, then reported for every named set.
 6. **External / temporal / geographic** validation when generalisability is claimed; otherwise bound the claim.
 7. **Plots** — `plot-figures`. Reporting checklists — `05_manuscript/qc/check-reporting/`.
 

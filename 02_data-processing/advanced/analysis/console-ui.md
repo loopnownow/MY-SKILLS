@@ -32,6 +32,7 @@ Acceptance (inspectable): first viewport of console / proposal HTML does not sta
 ## 5 Figure and report switches (P-08)
 
 - DCA / SHAP / NRI / IDI / tiff / pdf / survival curves (and any similar optional figure) appear **only when the corresponding switch is on**.
+- Inside that group, **DCA / NRI / IDI are peers** of one clinical-utility tier (`02_data-processing/advanced/analysis/model-evaluation-digest.md` § elements): DCA is the standing member when decision support is claimed, while **NRI / IDI are the optional members** (`DO_NRI`, default False).
 - Switch off → that artifact must not be written to disk and must not appear in the results HTML.
 - Acceptance: with all optional switches off, only always-on core outputs remain; turning one switch on adds exactly that family of outputs.
 
