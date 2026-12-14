@@ -746,6 +746,7 @@ class PreSubmitWiring(unittest.TestCase):
             "cutoff_vs_included_distribution",
             "iqr_scale_sanity",
             "sister_paper_p_reconciliation",
+            "or_unit_extrapolation",
         ):
             self.assertIn(token, stats, token)
             self.assertIn(token, checklist, token)
