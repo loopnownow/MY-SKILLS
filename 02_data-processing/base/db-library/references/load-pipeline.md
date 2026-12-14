@@ -194,7 +194,7 @@ python -B tools/db-library/db5t/fill.py --map <批次>\_work\<slug>\map.csv \
 Hard constraints of `fill.py`: load in physical dependency order src→person→clin→`_modules_*`→`*_value`;
 the source may be `.xlsx/.xls` (by `src_sheet` + `src_header_row`) or `.db` (by table name);
 `transform` has two forms: `const:<值>` writes a constant (for example `period_month=UNK`) and `mint:<茎>` issues sequential numbers
-(`mint:MCI-900000` → `MCI-900001`, reused for one source value across sheets, issued by person first and taken by clin);
+(`mint:MCI-900000` → `MCI-900001`, reused for one source value across sheets, issued by person first and taken by clin). On this machine, a newly issued `family_uid` uses the stem `AITOR_<FAM>-`, for example `mint:AITOR_MCI-900000` → `AITOR_MCI-900001` (MY-RULES D24). Do not write `Aitor-`. Already issued `<FAM>-<6 digits>` values stay unchanged. A family number imported from remote Aitee keeps its original value and records its source; do not rewrite it to `AITOR_` and do not merge it with a local number unless the owner names the match;
 `missing_rule` judges missingness from markers on the source side: writing `NA|NR|.` turns those literal values into `NULL`, `keep` writes them as they are, and `stop` halts on an empty (contract 6);
 a target column absent from the library with no dict row → stop outright (contract 2), no sneaky ALTER;
 `src.rows` records **the number of rows merged into `clin`** (not the file row count of the whole source, otherwise D96 goes red immediately);
