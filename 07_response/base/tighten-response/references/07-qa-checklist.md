@@ -20,7 +20,9 @@ Use this checklist before finalizing a response package or when auditing an exis
 
 - Every reviewer comment has a stable ID.
 - Every ID has a response or an explicit unresolved flag.
-- No reviewer comment is paraphrased in a way that changes meaning.
+- Every reviewer/editor comment of the round appears in the response letter set with its full original text; a summary or "see other Response file" pointer does not replace that text.
+- No reviewer comment is paraphrased, rewritten, translated, or silently fixed.
+- Author reply text under each response to an editor or reviewer comment is **blue** (standard Word blue, RGB 0,0,255 or theme `Blue`); quoted comments stay black. Reaffirmed 2026-12-14 t3152u.
 - Repeated concerns are answered fully in every relevant reviewer-specific response rather than cross-referenced across reviewers.
 - No major concern is answered only with thanks.
 - Editor-specific instructions are addressed before reviewer comments when supplied.
