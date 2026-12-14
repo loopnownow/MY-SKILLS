@@ -15,7 +15,7 @@
 - [ ] No invented letter format (shell/template only)
 - [ ] Edits via Track Changes; word/sentence units; no large-block overwrite
 - [ ] Uniform typography: TNR 12 / 1.5 / spacing 0 / justify / LTR / no special format
-- [ ] Response **bodies blue**, reviewer/editor quoted comments **black** (color overlay only; layout unchanged)
+- [ ] Response **bodies blue**, reviewer/editor quoted comments **black** (color overlay only; layout unchanged). Reaffirmed 2026-12-14 t3152u: every author reply to an editor or reviewer comment is blue; a reply left in default black fails this check.
 - [ ] Every reply point tagged with purpose (REVISE/DISCUSS/SUPPLEMENT·3a/3b/PROVIDE) and landing (manuscript revision + TC / letter only) → `comment-purpose.md`; declined-experiment items meet four-beat + verbatim limitation → `no-new-experiment.md`
 
 ## Disclaimer / incompleteness (owner 2026-10-21)

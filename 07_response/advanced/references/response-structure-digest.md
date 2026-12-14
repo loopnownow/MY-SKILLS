@@ -26,7 +26,7 @@ Editor comments (if any) go **first** (`To the Editor` / `Additional Editor Comm
 
 ## Unique bans (vs tighten-response package anatomy)
 
-Already covered in `../response.md` Hard rules — **do not fork:** no invent format; carry every comment; comments verbatim and unedited; no invented subheadings; Track Changes; typography locked to gold.
+Already covered in `../response.md` Hard rules — **do not fork:** no invent format; carry every comment; comments verbatim and unedited; author replies blue and quoted comments black; no invented subheadings; Track Changes; typography locked to gold.
 
 **Also enforce (from former _Docs structure):**
 
