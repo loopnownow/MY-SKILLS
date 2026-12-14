@@ -80,6 +80,7 @@ Use when checking reported Results and Methods against the underlying outputs. S
 | "AUC=0.86" (one set only) | "AUC of X (95% CI: X-X)" in training **and** test |
 | Missing normality justification | Add Shapiro-Wilk result or note |
 | HR/OR without CI | Always add "(95% CI: X-X)" |
+| Per-unit OR on a proportion-scale predictor (0-1) whose observed range is far below 1 | Report the OR per a stated increment the data supports ("per 10% increase" / "per 1 SD"); a "per 1.0" OR is a 0-to-100% extrapolation, not a clinical effect |
 | SD vs SEM confusion in figure legends | Clarify: "error bars represent SD" or "error bars represent SEM" |
 | "Significant difference" without test | Name the test and report statistic |
 | p value without effect size | Add Cohen's d / AUC / OR depending on context |
@@ -115,6 +116,7 @@ Use when checking reported Results and Methods against the underlying outputs. S
 - [ ] **cutoff_vs_included_distribution** — included-group median, Q1, and minimum sit on the included side of the cutoff
 - [ ] **iqr_scale_sanity** — IQR lies inside the instrument range
 - [ ] **sister_paper_p_reconciliation** — conflicting *P* on the same biomarker across sister papers is flagged, not averaged
+- [ ] **or_unit_extrapolation** — a per-unit OR sits inside the predictor's observed range; otherwise a rescaled OR for the reported increment is stated
 
 
 ---
@@ -154,6 +156,13 @@ Raw measurement tables → `02_data-processing/advanced/table-signals.md`.
 - Log-scale SE ≈ (ln U − ln L) / (2×1.96); Z ≈ ln(effect)/SE
 - Signal if CI crosses null while p is called significant (or magnitude mismatch)
 - Rounding / one-sided / adjusted p can explain mild gaps
+
+#### Effect-scale extrapolation (`or_unit_extrapolation`)
+- `ln OR` is linear in the increment, so `OR(Δ) = OR(1)^Δ` and both CI endpoints take the same power; state the rescaled value for an increment the data supports.
+- Flag when: the predictor is a proportion or fraction (0-1), the printed unit is 1.0, and the observed range is far smaller (worked case: KI67 stored 0.00-0.40); the CI spans two or more orders of magnitude; the same predictor's estimate moves by 2x or more between the univariable and the adjusted table; or that slope's SE is several times the SE of the other terms in the same table.
+- Meaning: a sparse or near-monotone upper tail, or a unit the data cannot support. The raw per-unit number is not reportable as an effect size.
+- Evidence: the landed results artifact table (number SSOT) plus the predictor's raw range and level count.
+- Convention and fix live in `02_data-processing/advanced/analysis/pipeline.md` § Effect scale; sparse-events alternative in `02_data-processing/base/stats-analysis/references/test_selection_guide.md` (rare events: exact logistic or Firth).
 
 #### Optional batch p-curve
 - Pile-up of significant p near 0.04-0.05 is a selective-reporting **risk signal** in a batch

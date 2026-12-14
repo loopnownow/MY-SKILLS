@@ -134,6 +134,12 @@ One `Results{subproject}.html` per subproject. Numbers in the manuscript come on
 
 - Multivariate Logistic tables (candidate-pool and Selected) use the **same column order** as Univariate: Variable, OR, 95% CI, P value, VIF, Significance (`***` p<0.001, `**` p<0.01, `*` p<0.05).
 
+## Effect scale (continuous clinical predictors)
+
+- A logistic OR is per **one unit of the modelled predictor**. Report it per an increment the data supports and state that increment in the table and in Methods: proportion or fraction markers → **per +0.10 (10 percentage points)**; otherwise **per 1 SD**. A "per 1.0" OR on a 0-1 column is a 0-to-100% extrapolation and must not be written as a clinical effect.
+- Rescaling is exact and needs no refit: `OR(Δ) = OR(1)^Δ`, both CI endpoints to the same power. Worked case (yt_RDL_DD train, 2026-12-14 run): KI67 stored 0.00-0.40, univariable OR 260.99 per 1.0 (2.098-32468.761) becomes **1.74 (1.08-2.83) per +0.10**. A rescaled figure is the landed model restated, not a new model, and the landed artifact keeps its per-1.0 row; making the rescaled number the landed result needs the modelled scale changed and a re-run (`{code_modules}` item, owner-approved), never a hand-edited results table.
+- Sparse or near-monotone tails (few patients at the top, all in one outcome group; the slope's SE several times the other terms) inflate the per-unit OR and its CI. Use Firth (`DO_FIRTH`; radiomics `DO_RAD_FIRTH`) or exact logistic (`02_data-processing/base/stats-analysis/references/test_selection_guide.md`, rare events), and report the wide interval as a limitation. Do not dichotomise the predictor at a data-driven cut-point; a pre-specified clinical cut must be declared in the design, not chosen from this table.
+
 ## Figures (panels)
 
 - **Survival:** horizontally combine `km_overall` and `km_by_combined_risk` into `panel_survival.png` (A = overall cohort | B = Combined high/low risk). Panel letters follow `FIGURE_PANEL_LABEL_POS` (lab default: lower-left). The results-page Survival section embeds **only** this panel — do not place two single KMs side by side.
