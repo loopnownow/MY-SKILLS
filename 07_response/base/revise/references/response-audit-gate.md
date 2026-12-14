@@ -103,6 +103,7 @@ When reviewers ask for incompatible changes:
 | Commitment gate | yes/no | ... |
 | Coverage gate | yes/no | ... |
 | Every comment has a stable ID | yes/no | ... |
+| Every comment of the round appears verbatim and complete in the letter set | yes/no | ... |
 | Every response has action + location | yes/no | ... |
 | All claimed new analyses verified | yes/no | ... |
 | Numbers match revised manuscript | yes/no | ... |

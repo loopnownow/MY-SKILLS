@@ -18,13 +18,15 @@ Salutation (venue / portal; do not invent)
 └─ Optional change checklist (1:1 with manuscript edits)
 ```
 
-**Per-point trio:** verbatim comment → response → change location. Declined items need **reason + basis** (literature, data, journal policy) — no bare refusal.
+**Per-point trio:** verbatim full comment → response → change location. Declined items need **reason + basis** (literature, data, journal policy) — no bare refusal.
 
 Editor comments (if any) go **first** (`To the Editor` / `Additional Editor Comments`).
 
+**All-comments rule (owner 2026-12-14 t3151u):** every editor checklist item and every reviewer comment of this round must appear with its **full original comment text** in the response letter set. Partial excerpts, paraphrases, rewritten comments, and reply-only rows that drop the comment are forbidden. Splitting into per-reviewer files is allowed; omitting a comment from every letter because another file already answered it is not.
+
 ## Unique bans (vs tighten-response package anatomy)
 
-Already covered in `../response.md` Hard rules — **do not fork:** no invent format; comments verbatim; no invented subheadings; Track Changes; typography locked to gold.
+Already covered in `../response.md` Hard rules — **do not fork:** no invent format; carry every comment; comments verbatim and unedited; no invented subheadings; Track Changes; typography locked to gold.
 
 **Also enforce (from former _Docs structure):**
 

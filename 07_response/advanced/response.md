@@ -9,10 +9,11 @@ Letter skeleton + unique bans: `references/response-structure-digest.md`. Type s
 
 If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or tightening a response letter. Follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: one semantic item stays one ledger row; do not re-open `不改` unless re-named or data changed; contradictions stay pending with the owner; map reply points to ledger status rather than inventing a parallel tracker.
 
-## Hard rules (owner 2026-10-19)
+## Hard rules (owner 2026-10-19; all-comments rule owner 2026-12-14 t3151u)
 
 - **Do not invent** response-letter format. Follow the existing comment shell / venue template / gold layout only.
-- Keep each reviewer/editor comment **verbatim and complete**. Do not simplify, paraphrase, shorten, or drop clauses.
+- **Carry every reviewer/editor comment into the response letter(s).** The letter set for that round must include the full comment text for every editor checklist item and every reviewer comment of that round, including points already answered in an earlier letter. Do not omit a comment because another file already answered it, and do not replace the comment with a summary, file pointer, or "see Response_..." cross-reference.
+- Keep each reviewer/editor comment **verbatim and complete**. Do not simplify, paraphrase, shorten, drop clauses, reorder clauses, or rewrite the comment in any way. **Forbidden:** editing, polishing, translating, or silently fixing the quoted comment text.
 - **Do not** add invented subheadings (no extra `Editor comment N` / thematic mini-titles unless already in the shell).
 - Editing an existing `.docx` response or comments shell: use **Track Changes**; word- or sentence-level inserts only—**no** large-block overwrite.
 - Typography (manuscript = comments = response): Times New Roman, 12 pt, 1.5 line spacing, paragraph before/after 0, text before/after 0, justify, LTR, **no special paragraph format**. Do not change fonts/layout unless the owner asks this turn.
@@ -26,7 +27,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or
 ## Package and wording hard rules
 
 - Deliver as `.docx` named `Response_<project-slug>_R<round>.<minor>.docx` (same token as that round’s manuscript; Rules SSOT → `{RULES}\projects\project-ref-layout.md`). Requirements read `Please …`, never `Please fix:`.
-- Quote the reviewer comment in full; use past tense for changes already made.
+- Quote the reviewer/editor comment in full under that reply point. An already-answered item still keeps its full comment text beside its response. Use past tense for changes already made.
 - Do not open a resolved item with `We agree that…`. Do not write `we will…` for a change already claimed.
 - `ACCEPT-*.html` only when the user names it this run. Delivery goes to the folder the user already used for the project (e.g. `{lab_root}\reviewing\<project>`).
 - Each point maps to one reply row and names its location; after revision re-check page, number, sample size, and citation.

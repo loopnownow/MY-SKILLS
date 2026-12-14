@@ -20,7 +20,8 @@ Use this checklist before finalizing a response package or when auditing an exis
 
 - Every reviewer comment has a stable ID.
 - Every ID has a response or an explicit unresolved flag.
-- No reviewer comment is paraphrased in a way that changes meaning.
+- Every reviewer/editor comment of the round appears in the response letter set with its full original text; a summary or "see other Response file" pointer does not replace that text.
+- No reviewer comment is paraphrased, rewritten, translated, or silently fixed.
 - Repeated concerns are answered fully in every relevant reviewer-specific response rather than cross-referenced across reviewers.
 - No major concern is answered only with thanks.
 - Editor-specific instructions are addressed before reviewer comments when supplied.

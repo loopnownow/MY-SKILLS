@@ -7,9 +7,10 @@
 
 07 first-pass must not self-certify via `qc/`. 00 may load this standard when auditing a drafted point-by-point response.
 
-## Owner standing checks (2026-10-19)
+## Owner standing checks (2026-10-19; all-comments rule 2026-12-14 t3151u)
 
-- [ ] Original reviewer/editor comments kept **complete and verbatim** (no simplify / no paraphrase)
+- [ ] Response letter set carries **every** reviewer/editor comment of the round (no omitted item, no file-pointer substitute for the comment body)
+- [ ] Original reviewer/editor comments kept **complete and verbatim** (no simplify / no paraphrase / no rewrite / no silent fix)
 - [ ] No invented subheadings
 - [ ] No invented letter format (shell/template only)
 - [ ] Edits via Track Changes; word/sentence units; no large-block overwrite
