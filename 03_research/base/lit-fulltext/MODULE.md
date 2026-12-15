@@ -71,8 +71,7 @@ tried. Full landing recipe and naming rules: [references/library-landing.md](ref
 |---|---|
 | `{CODES}\tools\lit-fulltext\fetch.py` | **Required.** OA resolvers only (Unpaywall / PMC / EuropePMC / OpenAlex / Crossref / arXiv; optional DOAJ / medRxiv / bioRxiv). Paywalled -> `manual_needed.txt`. |
 
-Moved out of this pack on 2026-11-01 (t1521u P3-B) with its `LICENSE_NOTE.txt`; this pack keeps
-the pointer `scripts/README.md`. **Network gate:** the script refuses to run by default
+The script and its `LICENSE_NOTE.txt` live in `{CODES}\tools\lit-fulltext\`. **Network gate:** the script refuses to run by default
 (`network disabled`, exit 1) — add `--allow-network` per call or set `SKILLS_ALLOW_NETWORK=1`.
 
 Contact email for Unpaywall ToS: read from **Vault** (owner contact / corresponding). Never hard-code an address in this pack.

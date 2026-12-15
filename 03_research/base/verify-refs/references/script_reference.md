@@ -1,7 +1,6 @@
 # Bundled Script Reference
 
-Purpose, arguments, and usage examples for each script in `{CODES}\tools\verify-refs\`
-(moved out of this pack on 2026-11-01; `scripts/README.md` keeps the pointer):
+Purpose, arguments, and usage examples for each script in `{CODES}\tools\verify-refs\`:
 `search_openalex.py`, `search_pubmed.py`, `search_google_scholar.py`,
 `extract_metadata.py`, `validate_citations.py`, `format_bibtex.py`, and
 `doi_to_bibtex.py`.

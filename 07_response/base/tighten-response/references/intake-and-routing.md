@@ -53,7 +53,7 @@ already established in the task without asking again.
 | `revision-package` | User asks for a complete revision package or pastes a decision email and wants the agent to begin | Decision email or reviewer/editor comments plus available author actions | Internal/editor master, reviewer-separated response files, cover letter when useful, change checklist, and placeholders |
 | `latex-template` | User asks for LaTeX templates or filled `.tex` files | Desired output type; manuscript metadata if filling templates | Template paths or filled `.tex` content |
 | `appeal-like` | User wants to challenge rejection or process rather than revise | Decision letter and disputed points | Route out of default workflow and explain separate appeal handling |
-| `tone-polish` | User wants only defensive, confrontational, or harsh phrasing softened. Scientific position and point-by-point structure stay | Existing draft; reviewer comment when available | Polished passage plus the phrases that changed. Do not rebuild the letter. Structure stays `revise`. Stance conflicts defer to `tone-and-stance.md`. Assets: `tone_patterns.md`, `polite_expressions.json`, `scripts/tone_polish_main.py` |
+| `tone-polish` | User wants only defensive, confrontational, or harsh phrasing softened. Scientific position and point-by-point structure stay | Existing draft; reviewer comment when available | Polished passage plus the phrases that changed. Do not rebuild the letter. Structure stays `revise`. Stance conflicts defer to `tone-and-stance.md`. Assets: `tone_patterns.md`, `polite_expressions.json`, `{CODES}\tools\response-qc\tone_polish_main.py` |
 
 If the mode is unclear, infer the safest useful mode. Prefer `triage-only` when drafting would
 require many unsupported facts.

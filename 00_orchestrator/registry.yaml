@@ -12,7 +12,7 @@
 # Specialist roster is specialist_hint on each coarse_ids row. The only executor exception is fill-protocol -> Bai (body stays under 03). Do not maintain a separate bot-name table.
 
 meta:
-  version: '5.10'
+  version: '5.11'
   fine_id_count_canonical: 23
   coarse_id_count: 5
 
@@ -74,6 +74,8 @@ fine_ids:
   source: my-skills
   path: 03_research/base/lit-fulltext/
   a_domain: 03_research
+  code:
+  - '{CODES}\tools\lit-fulltext'
   status: LIVE
   note: 'Absorbed Aperivue fulltext-retrieval 2026-10-30. Project-start gate after verify-refs.'
 - id: design-study
@@ -87,6 +89,8 @@ fine_ids:
   source: my-skills
   path: 03_research/base/fill-protocol/
   a_domain: 03_research
+  code:
+  - '{CODES}\tools\fill-protocol'
   status: LIVE
   note: 'a_domain 03_research. Body: 03_research/base/fill-protocol/ (Bai seat).'
 - id: write-paper
@@ -94,6 +98,8 @@ fine_ids:
   source: my-skills
   path: 05_manuscript/base/write-paper/
   a_domain: 05_manuscript
+  code:
+  - '{CODES}\tools\write-paper'
   status: LIVE
 - id: find-journal
   label: Journal recommendation
@@ -244,6 +250,8 @@ fine_ids:
   source: my-skills
   path: 07_response/base/revise/
   a_domain: 07_response
+  code:
+  - '{CODES}\tools\revise'
   status: LIVE
 - id: simulate-reviewers
   label: Multi-reviewer isolation principle

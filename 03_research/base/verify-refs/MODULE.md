@@ -10,7 +10,7 @@ owner: "03_research/base/verify-refs/MODULE.md"
 
 Citation authenticity check + BibTeX format/write.
 
-Thin contract for verify-refs (DOI-first integrity): scope, bans, phase names, and pointers. The house working method and the revision authority live in `03_research/advanced/`; this file does not restate a procedure. Pack data (`references/`, `scripts/`) stays beside it as data. Absorbed from Scientific `skills/citation-management/` (MIT, 2026-10-17); source line: `references/api_contracts.md`.
+Thin contract for verify-refs (DOI-first integrity): scope, bans, phase names, and pointers. The house working method and the revision authority live in `03_research/advanced/`; this file does not restate a procedure. Pack data (`references/`) stays beside it as data. Absorbed from Scientific `skills/citation-management/` (MIT, 2026-10-17); source line: `references/api_contracts.md`.
 
 ## Mission
 

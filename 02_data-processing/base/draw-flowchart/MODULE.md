@@ -10,7 +10,7 @@ trigger is documentation only; not independently discoverable.
 
 # Study / patient flow figures
 
-Contract only for draw-flowchart: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/draw-flowchart-digest.md`; pack data (`references/`, `scripts/`) stays beside it as data. Runtime scripts resolve via `{code_figures}` (= this skill dir) until P3 moves them to MY-CODES/tools; do not recreate `_code\02-data-processing\draw-flowchart`.
+Contract only for draw-flowchart: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/draw-flowchart-digest.md`; pack data (`references/`) stays beside it as data. Runtime scripts live in `{code_figures}` (= `{CODES}\tools\draw-flowchart`); do not recreate `_code\02-data-processing\draw-flowchart`.
 
 STROBE-style enrolment flow, study-workflow diagrams, and methods-pipeline cartoons.
 Statistical plots live in `plot-figures`.
@@ -18,7 +18,7 @@ Statistical plots live in `plot-figures`.
 `{CODES}\tools\draw-flowchart\draw_strobe_flow.py` draws **type A only**; `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py`
 draws **type A′ only** (pre-split arms + downsample). Neither invents n.
 
-Both generators live in `{CODES}\tools\draw-flowchart\`; this pack keeps the pointer `scripts/README.md` (moved 2026-11-01, t1521u P3-A).
+Both generators live in `{CODES}\tools\draw-flowchart\`.
 
 ## Figure 1 types (do not mix)
 

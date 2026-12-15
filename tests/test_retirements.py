@@ -327,9 +327,6 @@ class Absorbed03Packs(unittest.TestCase):
         module = ROOT / "03_research/base/lit-fulltext/MODULE.md"
         self.assertTrue(module.is_file())
         self.assertNotIn("fetch_oa.py", module.read_text(encoding="utf-8"))
-        pointer = ROOT / "03_research/base/lit-fulltext/scripts/README.md"
-        self.assertTrue(pointer.is_file(), "t1521u P3-B: scripts/ keeps a pointer README")
-        self.assertIn("{CODES}", pointer.read_text(encoding="utf-8"))
         self.assertNotIn("03-lit-fulltext", RETIRED_FINE_IDS)
         self.assertIn("03-lit-fulltext", BANNED_UNALIASED_IDS)
 
@@ -353,8 +350,6 @@ class HumanizeRetired(unittest.TestCase):
     def test_advanced_owns_assets(self) -> None:
         self.assertTrue((ROOT / "05_manuscript/advanced/references/ai_patterns.md").is_file())
         for pointer in (
-            "05_manuscript/advanced/process/scripts/README.md",
-            "05_manuscript/advanced/vocab/scripts/README.md",
             "05_manuscript/advanced/process/polisher-sections.md",
         ):
             self.assertTrue((ROOT / pointer).is_file(), pointer)

@@ -1,6 +1,6 @@
 # 02_data-processing/base
 
-Thin contracts for 02 (data processing + analysis). No domain-level SKILL.md. The advanced revision authority and house habits live in `02_data-processing/advanced/` (per-pack digest or the analysis pipeline files); each pack keeps its prose data (`references/`, `scripts/`) beside it. Generic protocol belongs in base references or MY-CODES docs.
+Thin contracts for 02 (data processing + analysis). No domain-level SKILL.md. The advanced revision authority and house habits live in `02_data-processing/advanced/` (per-pack digest or the analysis pipeline files); each pack keeps its prose data (`references/`) beside it. Generic protocol belongs in base references or MY-CODES docs.
 
 **Two sub-domains, one base layer.** The 9 packs split into a preprocessing half and an analysis half.
 The split is a tag on the pack, not a second directory tree: physical relocation into `advanced/` is
@@ -23,7 +23,7 @@ not a capability-body container.
 
 **Prose SSOT.** Heavy / reusable analysis for this seat lives in MY-CODES: `modules/` is the library,
 `modules/validation/` is the validation-CLI half, `tools/` is the script half. Small helpers that are
-meaningful only beside a skill also live in MY-CODES; `**/scripts/` holds pointers, not a second copy.
+meaningful only beside a skill also live in MY-CODES.
 Do not vendor patient-table or modeling engines here.
 
 | Sub-domain | Pack | Path | Role | Runs from |

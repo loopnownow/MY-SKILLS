@@ -62,7 +62,6 @@ class VisualizationContract(unittest.TestCase):
         for rel in (
             "02_data-processing/advanced/visualization/visualization-architecture.md",
             "02_data-processing/advanced/visualization/visualization-source-contract.yaml",
-            "02_data-processing/advanced/visualization/scripts/README.md",
         ):
             self.assertTrue((ROOT / rel).is_file(), rel)
 

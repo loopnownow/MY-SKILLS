@@ -13,7 +13,7 @@ trigger is documentation only; not independently discoverable.
 
 # Statistical test selection (plus Bayesian / assumption notes)
 
-Contract only for stats-analysis: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/stats-analysis-digest.md`; pack data (`references/`, `scripts/`) stays beside it as data.
+Contract only for stats-analysis: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/stats-analysis-digest.md`; pack data (`references/`) stays beside it as data.
 
 Choose an appropriate test and check the assumptions that justify it. Absorbed former fine id `meta-analysis` (Bayesian notes + `assumption_checks.py`; retired name, not a runtime id). This pack does **not** teach sample-size/power (use `calc-sample-size`) or calibration / DCA / external validation (use `model-evaluation`).
 
@@ -58,9 +58,9 @@ Always state which assumptions were checked and what was done if they failed. Mi
 violations with n > 30 per group may still support a parametric test; otherwise use the
 non-parametric alternative or Welch variants. Assumption theory and remedy tables are general statistical knowledge and are not restated here; ask a statistician before departing from the pre-specified plan.
 
-The checker lives in `{CODES}\tools\stats-analysis\`; this pack keeps the pointer `scripts/README.md` (moved 2026-11-01, t1521u P3-A).
+The checker lives in `{CODES}\tools\stats-analysis\`.
 
-Import the helper from `{CODES}\tools\stats-analysis\assumption_checks.py` (module name `assumption_checks`); this pack keeps the pointer `scripts/README.md`.
+Import the helper from `{CODES}\tools\stats-analysis\assumption_checks.py` (module name `assumption_checks`).
 
 ## Handoffs
 
