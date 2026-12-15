@@ -25,7 +25,7 @@ Medical / Statistical Integrity: **only reference** `02_data-processing/qc/repor
 
 ## Core principles
 
-Authoritative standing rules (CONFIG on top / comment only config + how-to-run / no fallback / multi-module optional via config / dry-run / checkpoint resume / smoke test before background / background-run monitor / probe host hardware then prefer parallel and CUDA) → MY-RULES `My rule.md` §7 执行准则. Below is the skill-side expansion and template pointers.
+Authoritative standing rules (CONFIG on top / comment only config + how-to-run / no fallback / multi-module optional via config / dry-run / checkpoint resume / smoke test before background / background-run monitor / probe host hardware then prefer parallel and CUDA) → `{RULES}\core\execution.md` §4. Below is the skill-side expansion and template pointers.
 
 ### 1. Soft-coding (CONFIG on top)
 - Paths, keywords, and params live in a top-of-file config block (config before logic)
@@ -46,11 +46,11 @@ Authoritative standing rules (CONFIG on top / comment only config + how-to-run /
 - If the hardware allows and the work is suitable, prefer multithreading (or process parallelism) and CUDA acceleration. If there is no usable GPU / CUDA, or the job is tiny, I/O-bound, or inherently serial, keep a CPU path; do not force CUDA.
 
 ### 5. Comment rules
-- **2026-10-24 decision kept**: comments = config-field meaning + how to run; **do not** write long business “why”. Authority → `{RULES}` `My rule.md` §7 执行准则.
+- **2026-10-24 decision kept**: comments = config-field meaning + how to run; **do not** write long business “why”. Authority → `{RULES}\core\execution.md` §4.
 - Comment **only**: (a) config-field meaning; (b) how to run the script. No long business-logic comments.
 
 ### 5a. Docstring / `--help` on callable surfaces (t1628u → Rules t1622u)
-- Authority → `{RULES}` `My rule.md` §7 执行准则 new bullet (t1622u; tip `97a13d3`). This section is the skill-side expansion.
+- Authority → `{RULES}\core\execution.md` §4 new bullet (t1622u; tip `97a13d3`). This section is the skill-side expansion.
 - **Required** on every new or changed callable surface:
   - module header (files you create or materially change);
   - every function / method;

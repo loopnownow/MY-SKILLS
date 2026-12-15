@@ -11,16 +11,17 @@ A spec written for people, plus a configurable word list. It is not the text of 
 | [approved-en.lemmas.txt](approved-en.lemmas.txt) | lemma list |
 | [term-lock-default.tsv](term-lock-default.tsv) | default lock template for domain-general words |
 | [lexicons/](lexicons/) | de-AI / nominalization / hedges / four-character idioms |
-| [tools/check_spec_examples.py](tools/check_spec_examples.py) | check that every English positive example in the spec is in the dictionary or a lock table |
-| [tools/build_spec_html.py](tools/build_spec_html.py) | regenerate spec.html from the spec and the config |
 | [CHANGELOG.md](CHANGELOG.md) | version record |
+
+The runnable scripts live in `{CODES}\tools\lab-ste\`: `check_spec_examples.py` checks that every English positive example in the spec is in the dictionary or a lock table, and `build_spec_html.py` regenerates `spec.html` from the spec and the config. Set `SKILLS_ROOT` (or `MY_SKILLS`) to this repo; see `{CODES}\tools\lab-ste\README.md`.
 
 Specialty terms (IVIM, AUC, disease names, and others) go into each project's term lock table, not into the approved dictionary.
 Domain-general nouns (patient, feature, slice, reader, and others) go into `term-lock-default.tsv`.
 
-After changing the dictionary or the config:
+After changing the dictionary or the config (run from the MY-CODES checkout):
 
-```
-python tools/check_spec_examples.py
-python tools/build_spec_html.py
+```powershell
+$env:SKILLS_ROOT = "<path to MY-SKILLS checkout>"
+python -B tools/lab-ste/check_spec_examples.py
+python -B tools/lab-ste/build_spec_html.py
 ```

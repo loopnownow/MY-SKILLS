@@ -81,7 +81,7 @@ Not checked:
 
 Applies to manuscript Methods (high); for Introduction/Discussion only a readability subset (low). Email may reuse the Methods sentence-length and reference rules, but the word list is not enforced.
 
-**Where the example vocabulary comes from.** English examples use only words from the approved dictionary, plus the domain-general words in `term-lock-default.tsv`. The project lock table is also assumed to contain `logistic regression`, `nomogram`, `AUC`, `calibrate`, `covariate`, and `radiomics`. `tools/check_spec_examples.py` checks every positive example; on failure, change the example, never pad the dictionary to make it pass.
+**Where the example vocabulary comes from.** English examples use only words from the approved dictionary, plus the domain-general words in `term-lock-default.tsv`. The project lock table is also assumed to contain `logistic regression`, `nomogram`, `AUC`, `calibrate`, `covariate`, and `radiomics`. `{CODES}\tools\lab-ste\check_spec_examples.py` checks every positive example; on failure, change the example, never pad the dictionary to make it pass.
 
 ### EN-S01 Sentence length
 
@@ -388,7 +388,7 @@ Without metrics, thresholds cannot be changed. Every sampling check reports at l
 | De-AI hits / per 1000 words or characters | by layer: vocabulary/sentence pattern/discourse/format |
 | Semantic preservation | the set of numbers, locked terms, and negations is unchanged before and after the rewrite |
 | Dictionary coverage | (approved dictionary + default lock + project lock hits) / total words, computed only for `manuscript-methods-en` |
-| Example self-check | every positive example in the spec passes the dictionary and the lock tables (`tools/check_spec_examples.py`) |
+| Example self-check | every positive example in the spec passes the dictionary and the lock tables (`{CODES}\tools\lab-ste\check_spec_examples.py`) |
 | False-positive rate | manual sampling; change the config back, not the facts |
 
 A semantic-preservation failure counts as a failure of conflict layers 1–2 and may not be excused by an STE or de-AI score.
@@ -416,4 +416,4 @@ The version number is synchronized with `version` in `config.yaml`. Changes are 
 3. Keep writing the examples for this lab's own contexts, to avoid copyright problems and detachment from the domain.
 4. Grow specialty words only in the term locks, never in the approved dictionary.
 5. For false positives, lower the severity or add an exemption first, and delete a rule only afterwards.
-6. After changing a TSV, run `tools/check_spec_examples.py` first, then change the version number.
+6. After changing a TSV, run `{CODES}\tools\lab-ste\check_spec_examples.py` first, then change the version number.

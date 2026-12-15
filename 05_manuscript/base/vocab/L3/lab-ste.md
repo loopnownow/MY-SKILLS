@@ -18,7 +18,7 @@ Do **not** dump specialty nouns into L2 `approved-en.tsv`.
 **Skill SSOT (method):** this file + `lab-ste-spec-digest.md` + `lexicons/` + `term-lock-default.tsv`.
 **Approved EN lexicon:** `../L2/approved-en.tsv` (+ lemmas; hash-matched at absorb).
 **Live method SSOT:** this folder (`lab-ste.md` + `lab-ste-spec-digest.md` + lexicons).
-**Full SPEC / config / lexicons / tools / HTML** (`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`, 16 files; absorbed into the skill repo from park on 2026-11-14).
+**Full SPEC / config / lexicons / HTML** (`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`; absorbed into the skill repo from park on 2026-11-14). **Tools** live in `{CODES}\tools\lab-ste\`.
 **Spec version at absorb:** 0.2.1.
 **Not a Gate:** Lab-STE does not enter `00_orchestrator/gates.md`. Open it only when polishing Methods English, writing Chinese manuscript comments (manuscript-face comment), or tuning controllable-language checks.
 
@@ -31,8 +31,9 @@ Do **not** dump specialty nouns into L2 `approved-en.tsv`.
 | `lexicons/*.tsv` | `L3/lexicons/` (vendored — small) |
 | `term-lock-default.tsv` | `L3/term-lock-default.tsv` |
 | `approved-en.tsv` | `L2/approved-en.tsv` (already mirrored) |
-| Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`; all 16 files, absorbed 2026-11-14) |
-| `tools/` + `spec.html` | Same directory: `{doc_lab_ste}\tools\`, `{doc_lab_ste}\spec.html` (travels with the skill repo, do not copy) |
+| Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`; absorbed 2026-11-14) |
+| `spec.html` | `{doc_lab_ste}\spec.html` (travels with the skill repo, do not copy) |
+| `tools/` (`check_spec_examples.py`, `build_spec_html.py`) | `{CODES}\tools\lab-ste\` (set `SKILLS_ROOT`; do not copy into skills) |
 
 Project term-lock tables stay with each study folder. Per-project specialty nouns never enter L2.
 

@@ -21,5 +21,5 @@
 
 If Word/manuscript body **differs from text CC already edited** (tracked changes / known owner edits), **ask before overwriting**. Do not silently restore prior agent wording.
 
-- Authority: `{RULES}` `My rule.md` §3 交付与清理 (if CC already edited, ask first).
+- Authority: `{RULES}\My rule.md` §2 (§W2) and `{RULES}\projects\manuscript-docx.md` §1 版式 (if CC already edited, ask first).
 - Also: `05_manuscript/advanced/Aitor-format.md`; `06_review/base/word-edit.md`; revise skill must point here — do not bury only in revise.

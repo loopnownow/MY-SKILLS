@@ -7,11 +7,11 @@ Live medical and imaging research skill library. Seats `00`, `02`, `03`, `05`, `
 | Repo | Holds | Does not hold |
 |---|---|---|
 | **MY-RULES** | Standing operating policy: layout, delivery destinations, no-build zones, network red lines, skill-library contract | Professional skill bodies, runnable code |
-| **MY-SKILLS** (this repo) | Professional skills: `NN_slug/base/` capability bodies + `advanced/` revision layer (voice, habits, confirmed methods) + `qc/` gate standards (**prose SSOT**). Seats and `00_orchestrator` may keep **thin helpers** under `**/scripts/` | Heavy analysis or cleaning code; patient data |
+| **MY-SKILLS** (this repo) | Professional skills: `NN_slug/base/` capability bodies + `advanced/` revision layer (voice, habits, confirmed methods) + `qc/` gate standards (**prose SSOT**) | Runnable code; heavy analysis or cleaning code; patient data |
 | **MY-CODES** | Runnable code: `modules/` plus modeling/validation CLIs plus `tools/` — the 02 scripting half | Skill prose; project config; patient data |
 
 Rule of thumb: frequently used operating policy goes in RULES, professional skills go in SKILLS, heavy or reusable analysis goes in MY-CODES / `{CODES}`.
-This repo treats prose as SSOT. Thin helpers (lint, flowchart drawer, citation check, viz generator) may live under seat `**/scripts/` and `00_orchestrator/scripts/`. Heavy analysis, cleaning, and modeling CLIs are cited only as path aliases (`{CODES}` / `{code_modules}` / `{code_model_validation}` / `{CODES}`); this repo does not vendor those trees.
+This repo treats prose as SSOT and keeps no runnable code besides its tests. Analysis, cleaning, modeling, and helper CLIs live in MY-CODES and are cited only as path aliases (`{CODES}` / `{code_modules}` / `{code_model_validation}`); this repo does not vendor those trees.
 `{RULES}\core\skills.md` governs how this repo is changed (propose-only + PR). `{RULES}\My rule.md` is the global priority policy.
 
 ## Seats
@@ -25,7 +25,7 @@ This repo treats prose as SSOT. Thin helpers (lint, flowchart drawer, citation c
 | 06 review | `06_review` | Peer review (Lee) |
 | 07 response | `07_response` | Reviewer response (Aitee) |
 
-Capability bodies for seats 02-07 live in-repo under `NN_slug/base/`. The routing index is `00_orchestrator/registry.yaml`. Live path aliases (`{CODES}`, `{doc_root}`, `{RAW}`, and the rest) live only in `{RULES}\paths.yaml`; this repo keeps no second alias table. Heavy / reusable analysis stays on `{CODES}` (02 operations and the stats engine + modeling CLIs); human docs stay on `{doc_root}`. This repo may keep **thin helper scripts** under seat `**/scripts/` and `00_orchestrator/scripts/`; it is not a vendor of the MY-CODES library.
+Capability bodies for seats 02-07 live in-repo under `NN_slug/base/`. The routing index is `00_orchestrator/registry.yaml`. Live path aliases (`{CODES}`, `{doc_root}`, `{RAW}`, and the rest) live only in `{RULES}\paths.yaml`; this repo keeps no second alias table. Heavy / reusable analysis stays on `{CODES}` (02 operations and the stats engine + modeling CLIs); human docs stay on `{doc_root}`. This repo does not vendor the MY-CODES library.
 
 Paths under the six seat roots (`00_orchestrator`, `02_data-processing`, `03_research`, `05_manuscript`, `06_review`, `07_response`) are at most five parts from the repo root, except `NN_slug/base/**`.
 

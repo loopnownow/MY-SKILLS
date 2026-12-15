@@ -17,7 +17,7 @@ It does not duplicate research, statistical, imaging, writing, or discovery rule
 
 **Seats (07_response owns response letters):** 03 Victor · 02 Loopnow · 05 Aitee · 06 Lee · 00 Aitor (QC) · portal submit + ethics forms Bai (`fill-protocol` path stays under 03; off 00 main loop). Mid-entry allowed. Per-paper channel seats all six (max). Ownership: see `00_orchestrator/references/ownership-contract.md`. Do not adopt an external `orchestrate` pack as a third SOP.
 
-**Wall-clock estimate / sub-agents:** Before starting a project or task, estimate wall-clock runtime in good faith; do not inflate or deflate the estimate in order to open or avoid sub-agents. Short tasks still finish in place. If the estimate exceeds 1 hour, Aitor (00, lab dispatcher) opens sub-agents under the current seating system to run parallelizable parts and shorten wall clock. "Sub-agent" means a specialist bot / child agent dispatched by 00 (Loopnow / Victor / Aitee / Lee / Bai and other on-seat executor sub-agents); do not create ad-hoc accounts or bypass seats. Each dispatched part still follows one task → one executor. Coding / scripts / `MY-CODES` still default to Loopnow. Write-disk authorization and three-repo merge (「合」 / 「推合」) stay in `{RULES}\My rule.md` and are not relaxed here. Rule SSOT: `{RULES}\My rule.md` §7; dispatch alignment: [`references/ownership-contract.md`](references/ownership-contract.md).
+**Wall-clock estimate / sub-agents:** Wall-clock and sub-agent policy → `{RULES}\core\execution.md` §4; not restated here. 00-specific: Aitor opens sub-agents under the current seats, and each dispatched part still follows one task → one executor. Coding / scripts / `MY-CODES` default to Loopnow. Write-disk authorization and three-repo merge (「合」 / 「推合」) stay in `{RULES}\My rule.md` §2 / §6 (§S2); no gate is relaxed here. Dispatch alignment: [`references/ownership-contract.md`](references/ownership-contract.md).
 
 **Comments / conflicts:** Word author field is the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`); **A** is the owner only. Prefix rules → `06_review/advanced/review.md` §0. Assistant vs lab conflict stays in the comment with an edit plan; **the user decides**.
 
@@ -65,7 +65,7 @@ Look in the working project folder. Echo one lock line when the artifact is clea
 
 If detection is unclear, ask **one** question or render **one** decision node. Never two in the same turn. (Plan-card exception: [`references/plan-and-grilling.md`](references/plan-and-grilling.md).)
 
-**Plan card / flowchart approval / N1-N4:** [`references/plan-and-grilling.md`](references/plan-and-grilling.md). **Grilling policy:** MY-RULES `My rule.md` §2.1 (grilling). Never `--e2e`. N2 (PHI) applies before 02 tables or clinical extraction.
+**Plan card / flowchart approval / N1-N4:** [`references/plan-and-grilling.md`](references/plan-and-grilling.md). **Grilling policy:** `{RULES}\core\execution.md` §2 (owns §W6; grilling). Never `--e2e`. N2 (PHI) applies before 02 tables or clinical extraction.
 
 ### Fast routing (single-skill)
 
@@ -144,7 +144,7 @@ Triggers 「这个研究还能做什么」 (what else can this study do) and pee
 
 ## Boundaries
 
-**00 owns runtime decisions only:** schedule / route / pointers / flow order / QC. Domain knowledge stays in `02`-`07` (harvest for evolution). **Boundaries:** grilling policy → MY-RULES `My rule.md` §2.1 (grilling); visualization → `02_data-processing/advanced/visualization/`.
+**00 owns runtime decisions only:** schedule / route / pointers / flow order / QC. Domain knowledge stays in `02`-`07` (harvest for evolution). **Boundaries:** grilling policy → `{RULES}\core\execution.md` §2; visualization → `02_data-processing/advanced/visualization/`.
 
 **Lab SSOT:** `{RULES}\paths.yaml` (this repo keeps only a pointer page, `references/lab-paths.yaml`). Do not vendor `MY-CODES\tools` or `{doc_root}` into this repo. Env: prefer `STATS_ROOT`. Do not recreate retired code-shell or script-root environment variables. Before adding to `00`: **runtime decision vs domain knowledge?**
 

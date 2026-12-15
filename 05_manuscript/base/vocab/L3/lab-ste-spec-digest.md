@@ -1,7 +1,7 @@
 # lab-ste-spec-digest
 
 **Absorbed:** 2026-10-23 thin index from former `_library\lab-ste\` (SPEC + config + CHANGELOG) — the `lab-ste` park copy is **not found** under `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\`; the full tree was restored to `{doc_lab_ste}` on 2026-11-14.
-**Full narrative/examples:** durable/park only — do not re-vendor `Lab-STE-SPEC.md` / `spec.html` / `tools/`.
+**Full narrative/examples:** advanced layer only — do not re-vendor `Lab-STE-SPEC.md` / `spec.html` / `tools/` into base.
 **Version on absorb:** 0.2.1
 **Everyday rules:** `lab-ste.md` (same folder). **Lexicons:** `lexicons/*.tsv` + `term-lock-default.tsv` (vendored — small). **Approved EN:** `../L2/approved-en.tsv` (hash-matched to former disk SSOT).
 
@@ -9,9 +9,10 @@
 
 | Role | Path |
 |---|---|
-| Durable full tree | `{doc_lab_ste}\` (all 16 files, restored from park on 2026-11-14) |
+| Durable full tree | `{doc_lab_ste}\` (restored from park on 2026-11-14) |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\lab-ste\`~~ |
-| Tools / HTML (run from park or restore) | `…\lab-ste\tools\`, `spec.html` — **not in MY-SKILLS** |
+| Tools | `{CODES}\tools\lab-ste\` (set `SKILLS_ROOT`) |
+| HTML | `{doc_lab_ste}\spec.html` |
 
 ## Rule ID index
 
@@ -38,13 +39,13 @@
 | `llm-reply-zh` | Chinese LLM reply hygiene |
 | `manuscript-id-en` | I/D readability + de-AI (no approved-lexicon coverage force) |
 
-Numeric thresholds stay in parked `config.yaml` — do not hard-code a second copy in skills (see `lab-ste.md`).
+Numeric thresholds stay in `{doc_lab_ste}\config.yaml` — do not hard-code a second copy in skills (see `lab-ste.md`).
 
 ## Standing overrides (unchanged)
 
 05/06 house rules win over Lab-STE defaults — listed in `lab-ste.md` (Methods passive, Compared/set/attenuation bans, Track Changes ownership, L1 ban table SSOT).
 
-## Not absorbed into skills
+## Not absorbed into base vocab
 
-- `tools/*.py`, `spec.html`, full SPEC example bodies
+- `tools/*.py` (now in `{CODES}\tools\lab-ste\`), `spec.html` (in `{doc_lab_ste}\`), full SPEC example bodies
 - Per-project term-lock tables (stay with studies)
