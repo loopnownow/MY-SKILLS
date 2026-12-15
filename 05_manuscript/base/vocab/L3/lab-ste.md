@@ -6,7 +6,7 @@
 1. Lab-STE default term-lock in this folder (`term-lock-default.tsv`) + per-project lock tables under the study folder
 2. Per-project glossary under the study folder (when present)
 
-Do **not** dump specialty nouns into L2 `approved-en.tsv`.
+Do **not** dump specialty nouns into the approved dictionary (`{doc_lab_ste}\approved-en.tsv`).
 
 **L2 (not L3):** sequence names used as methods language; AUC / HR / OR and shared stats phrasing — see `../README.md`.
 
@@ -15,8 +15,8 @@ Do **not** dump specialty nouns into L2 `approved-en.tsv`.
 
 ## Lab-STE — pointer + reusable rules
 
-**Skill SSOT (method):** this file + `lab-ste-spec-digest.md` + `lexicons/` + `term-lock-default.tsv`.
-**Approved EN lexicon:** `../L2/approved-en.tsv` (+ lemmas; hash-matched at absorb).
+**Skill SSOT (method):** this file + `lab-ste-spec-digest.md` + `term-lock-default.tsv`; lexicons live in `{doc_lab_ste}\lexicons\`.
+**Approved EN lexicon:** `{doc_lab_ste}\approved-en.tsv` (+ `approved-en.lemmas.txt`).
 **Live method SSOT:** this folder (`lab-ste.md` + `lab-ste-spec-digest.md` + lexicons).
 **Full SPEC / config / lexicons / HTML** (`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`; absorbed into the skill repo from park on 2026-11-14). **Tools** live in `{CODES}\tools\lab-ste\`.
 **Spec version at absorb:** 0.2.1.
@@ -28,9 +28,9 @@ Do **not** dump specialty nouns into L2 `approved-en.tsv`.
 |---|---|
 | Everyday rules + overrides | this `lab-ste.md` |
 | Rule-ID index / profiles | `lab-ste-spec-digest.md` |
-| `lexicons/*.tsv` | `L3/lexicons/` (vendored — small) |
+| `lexicons/*.tsv` | `{doc_lab_ste}\lexicons\` (canonical; do not vendor a copy here) |
 | `term-lock-default.tsv` | `L3/term-lock-default.tsv` |
-| `approved-en.tsv` | `L2/approved-en.tsv` (already mirrored) |
+| `approved-en.tsv` | `{doc_lab_ste}\approved-en.tsv` |
 | Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`; absorbed 2026-11-14) |
 | `spec.html` | `{doc_lab_ste}\spec.html` (travels with the skill repo, do not copy) |
 | `tools/` (`check_spec_examples.py`, `build_spec_html.py`) | `{CODES}\tools\lab-ste\` (set `SKILLS_ROOT`; do not copy into skills) |
@@ -82,7 +82,7 @@ Numeric caps (words/sentence, passive ratio, etc.) live in parked `config.yaml` 
 - One fact per sentence; avoid long comma chains.
 - Prefer verbs: `提取特征` not `进行特征提取` (and similar `进行/开展/实施/做出 + verbal noun`).
 - Quantify hedges: replace bare `较大/明显/一定程度/较好` with a number or named comparator (except stats terms such as relative risk).
-- Cut empty four-character / stock phrases in comments (`至关重要`, `应运而生`, `综上所述` as empty openers, …). Full tables: `lexicons/hedge-zh.tsv`, `idiom-zh.tsv`, `nominalization-zh.tsv`, `de-ai-zh.tsv` (this folder).
+- Cut empty four-character / stock phrases in comments (`至关重要`, `应运而生`, `综上所述` as empty openers, …). Full tables: `{doc_lab_ste}\lexicons\hedge-zh.tsv`, `idiom-zh.tsv`, `nominalization-zh.tsv`, `de-ai-zh.tsv`.
 - Bare `该/其/此/这` need a unique antecedent; otherwise repeat the noun.
 
 #### Chinese manuscript-comment (manuscript-face comment) five slots

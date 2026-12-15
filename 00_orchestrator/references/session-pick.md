@@ -4,7 +4,7 @@
 
 Capability bodies live under `NN_slug/base/` (`source: my-skills`), except the non-routable `check-reporting` body at `05_manuscript/qc/check-reporting/`.
 
-Agents propose catalog fine ids from `registry.yaml`. Still ask each run; the user may change picks. Attribution is per skill path.
+Agents propose catalog fine ids from `registry.yaml`. Still ask each run; the user may change picks. Attribution is per skill path. `registry.local_packs` entries (currently `vocab`) are shared layers, not fine-id picks, and are not part of `session_picked_fine_ids`.
 
 **A listed id is not loaded until this run selects it.**
 
@@ -28,7 +28,7 @@ Say **bodies are in-repo under NN_slug/base/**.
 
 After merge: `git pull` on the MY-SKILLS clone (`{SKILLS}` is the single working tree). Do not copy into a second runtime folder, and do not edit live skill bodies outside PR/merge.
 
-Local DeepSeek (DSH) fine-id directories under `D:\DS\.dsh\skills` are directory junctions into this same `{SKILLS}` tree, not a second copy. After a path cutover, repoint those junctions as in [dsh-skills-junction.md](dsh-skills-junction.md). The retired GitHub folder that used to sit under `{doc_root}` is not a live path; `journal-format-compliance` has a special-case target under `05_manuscript\base\`.
+Local DeepSeek (DSH) fine-id, local-pack, and layer-entry directories under `D:\DS\.dsh\skills` are directory junctions into this same `{SKILLS}` tree, not a second copy; the class list is in [dsh-skills-junction.md](dsh-skills-junction.md). After a path cutover, repoint those junctions as in that page. The retired GitHub folder that used to sit under `{doc_root}` is not a live path; `journal-format-compliance` has a special-case target under `05_manuscript\base\`.
 
 ## Empty-path protocol
 
@@ -42,7 +42,7 @@ Never invent a local copy.
 
 ## Resolution order
 
-1. Read this skill's `registry.yaml` (the five seat rows + fine `fine ids:`).
+1. Read this skill's `registry.yaml` (the five seat rows, `fine_ids:`, and `local_packs:`).
 2. Resolve each fine id against `source: my-skills` (registry path; `NN_slug/base/` except `05_manuscript/qc/check-reporting/`). Retired ids are not on the menu (listed in `tests/retired_ids.py`). Trigger words at entry text are not runtime ids.
 3. If that path is empty or missing -> empty-path protocol.
 4. Evaluate capability, boundaries, dependencies, and overlap.

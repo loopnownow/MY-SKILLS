@@ -45,3 +45,11 @@ jobs:
           # the gate really runs and really fails on a broken cite.
           MY_SKILLS_MOCK_ROOT: ${{ runner.temp }}/myskills-mock-root
         run: python -B -m unittest discover -s tests -q
+      - name: rules gates (three-repo check)
+        env:
+          SKILLS_ROOT: ${{ github.workspace }}
+          MY_SKILLS: ${{ github.workspace }}
+        run: |
+          Set-Location "$env:RUNNER_WORKSPACE\MY-RULES"
+          python -B check_paths.py --check
+          python -B qc_rules.py

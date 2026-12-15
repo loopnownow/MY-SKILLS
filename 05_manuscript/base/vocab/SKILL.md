@@ -9,5 +9,5 @@ owner: "05_manuscript/base/vocab/MODULE.md"
 
 Capability body: [MODULE.md](MODULE.md). Layer inventory: [README.md](README.md).
 
-Do not treat this as a new fine ID — completes the pack contract for existing `vocab/`.
+`vocab` is a registry `local_packs` entry, not a fine ID; this folder completes the local-pack contract.
 Advanced overrides and the L2 advanced phrase table stay in `05_manuscript/advanced/vocab/`.

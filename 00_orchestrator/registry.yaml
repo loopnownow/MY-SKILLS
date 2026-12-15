@@ -266,6 +266,7 @@ fine_ids:
   a_domain: 07_response
   status: LIVE
 
+# Shared layers, not fine ids and not session-pick ids.
 local_packs:
 - id: vocab
   path: 05_manuscript/base/vocab/
