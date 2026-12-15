@@ -27,7 +27,7 @@ Module defaults ship **`ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = tr
 `getattr` fallbacks, console help text, and `test_console_ui_round2` assertions match. New runs draw
 score curves (Clinical / RadScore / block scores) and no per-feature curves by default.
 
-A project whose `ref/settings.ini` still pins the old pair (`ROC_PLOT_FEATURES = true`) keeps drawing
+A project whose `ref/settings.ini` sets `ROC_PLOT_FEATURES = true` keeps drawing
 per-feature curves — that is that project's explicit setting, not a stale default. Do not "fix" a
 landed project's ini to make a figure change; re-running a landed project needs the owner's naming.
 

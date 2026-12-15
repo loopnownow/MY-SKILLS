@@ -24,7 +24,7 @@ Discussion), plus venue house style and article shape once a journal family is k
 - Lab ethics IRB wording and author-line defaults
 - Language polish / De-AI → `05_manuscript/advanced/process/polisher-sections.md` section De-AI pass
 - Journal selection / where to submit → `03_research` (journal-selection) / `lit-search`. Do not add `journal-selection.md` here.
-- TRIPOD / CLAIM / CLEAR checklists → `05_manuscript/qc/check-reporting/` (qc-only; absorbed retired fine id check-reporting)
+- TRIPOD / CLAIM / CLEAR checklists → `05_manuscript/qc/check-reporting/` (qc-only)
 - Self-audit → `self-review`; other-paper review → `peer-review`; response → `revise`
 
 ## When to use

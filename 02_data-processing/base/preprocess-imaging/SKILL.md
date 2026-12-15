@@ -21,5 +21,3 @@ Recipes:
 - [references/mask-geometry.md](references/mask-geometry.md): mask geometry
 - [references/reader-protocol.md](references/reader-protocol.md): reader protocol
 - [references/reproducibility-qc.md](references/reproducibility-qc.md): reproducibility QC
-
-Retired id `imaging-io` is not a runtime id; do not recreate that tree.

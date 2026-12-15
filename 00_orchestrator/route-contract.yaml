@@ -28,7 +28,7 @@ routes:
     contains: ["de-AI", "05_manuscript"]
   - intent: pre-review
     contains: ["预审", "06_review"]
-  # ethics forms seat Bai; skill path is B 03_research/base/fill-protocol (no A stub)
+  # ethics forms seat Bai; skill path is 03_research/base/fill-protocol
   - intent: ethics
     contains: ["伦理申请表", "03_research"]
   - intent: his-extract
@@ -53,12 +53,6 @@ routes:
 counterexamples:
   - intent: journal-selection-misroute-to-05
     must_not_contain: ["选刊 → `05_manuscript`", "journal selection → `05_manuscript`"]
-  # Retired path. Venue house style lives in 05_manuscript/base/write-paper/.
-  - intent: old-venue-id
-    must_not_contain: ["05_manuscript/base/write-venue/"]
-  # Retired path. Tone polish lives in 07_response/base/tighten-response/ (mode tone-polish).
-  - intent: retired-response-tone-polisher
-    must_not_contain: ["07_response/base/response-tone-polisher/"]
   - intent: literature-into-01
     must_not_contain: ["文献 → `00_orchestrator`", "literature → `00_orchestrator`"]
   - intent: reply-into-05

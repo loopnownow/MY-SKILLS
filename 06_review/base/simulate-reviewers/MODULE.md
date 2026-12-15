@@ -10,7 +10,7 @@ owner: "06_review/base/simulate-reviewers/MODULE.md"
 
 Thin contract for multi-reviewer blind simulation: stance, isolation rules, bans, and pointers. The generic review envelope is `06_review/base/peer-review/references/review-envelope.md`; opener voice and comment habits are `06_review/advanced/review.md`; the scores are `06_review/qc/`. Sibling of `peer-review`; isolation principles also in `06_review/base/peer-review/references/external-principles.md`.
 
-Absorbed from Nature `skills/nature-reviewer/` (Apache-2.0). Source: [https://github.com/Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills)
+Source: Nature `skills/nature-reviewer/` (Apache-2.0). [https://github.com/Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills)
 
 ## Mission
 

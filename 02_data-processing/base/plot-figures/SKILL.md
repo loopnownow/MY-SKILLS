@@ -9,4 +9,4 @@ owner: "02_data-processing/base/plot-figures/MODULE.md"
 
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
-Retired ids `audit-figure-risk` / `scientific-visualization` resolve here; principles live in [external-principles.md](references/external-principles.md).
+Principles live in [external-principles.md](references/external-principles.md).

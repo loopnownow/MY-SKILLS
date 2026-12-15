@@ -17,5 +17,3 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 - nomogram / Combined funnel: [references/combined-funnel.md](references/combined-funnel.md)
 
 Lab hard rules (`VAL_MODE`, live modules, the nested-CV ban, ICC definitions) live in `02_data-processing/advanced/analysis/pipeline.md`; house deltas in `02_data-processing/advanced/analysis/radiomics-digest.md`. Generic high-dimensional statistics: `../stats-analysis/references/high-dimensional.md`. Imaging I/O / registration / ROI QC is `preprocess-imaging`; calibration / DCA / external validation is `model-evaluation`.
-
-Retired ids `radiomics-ml` and `02-radiomics-habitat` are not runtime ids; do not rebuild those trees.

@@ -1,7 +1,7 @@
 # TEXT-BY-FINEID park template card
 
 **Live SSOT:** [text-harvest-by-fine-id.md](text-harvest-by-fine-id.md) + `{lib_root}\harvest\HARVEST-STANDARD.md` §7 / §8.
-**This page:** copyable three-bucket + `candidates` skeleton from the retired park template. Does **not** replace the live procedure.
+**This page:** copyable three-bucket + `candidates` skeleton. Does **not** replace the live procedure.
 
 ## elements
 - One file holds one fine_id; a multi-ID source is split into files.

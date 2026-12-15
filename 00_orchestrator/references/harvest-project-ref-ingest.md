@@ -4,8 +4,7 @@
 - track: destination class (project-ref; script proposal `{CODES}\tools`)
 - evidence_type: user correction + successful case
 - ownership: R / Cap
-- disposition: promoted into skills, proposal
-- sources (script bodies, now under harvested): `{DEL}\harvested\_by-function\ingest_downloads_20261205.py`, `{DEL}\harvested\_by-function\ingest_fill_20261205.py`, `{DEL}\harvested\_by-function\append_ingest_ledger_20261205.py`
+- sources (script bodies, under harvested): `{DEL}\harvested\_by-function\ingest_downloads_20261205.py`, `{DEL}\harvested\_by-function\ingest_fill_20261205.py`, `{DEL}\harvested\_by-function\append_ingest_ledger_20261205.py`
 
 Thin digest: policy and gates only. No unpublished manuscript text.
 
@@ -35,4 +34,4 @@ Thin digest: policy and gates only. No unpublished manuscript text.
 - Overwriting is forbidden; if the target becomes occupied unexpectedly, skip it and mark FAIL.
 - Unpublished manuscript full text and comment bodies do not enter the harvest draft / skills; this extract keeps the process ruling only.
 - The body of a one-off script with hardcoded ITEMS may stay in `{DEL}`; **what is reusable is the ruling and the gate**.
-- Only **A** counts as an owner mark; do not newly write Adm; do not extract PHI.
+- Only **A** counts as an owner mark; do not extract PHI.

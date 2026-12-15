@@ -2,7 +2,7 @@
 
 **Standing rule:** searching / looking up / inventorying `{doc_root}` / `{lib_root}` is **Victor's** job. Aitor routes and monitors.
 
-**Map first:** live tops are listed in `{doc_root}\README.md` + `STRUCTURE.md`; the full rename / retirement history is in `{doc_root}\MOVED-FROM.md` §「2026-12-11 — 03_research 技能快照外移」. Do not re-derive path history here, and never treat a retired name as a live top.
+**Map first:** live tops are listed in `{doc_root}\README.md` + `{doc_root}\STRUCTURE.md`.
 
 ## When
 
@@ -25,7 +25,7 @@ Word originals live outside this tree: `{doc_word_archive}`.
 
 ## How
 
-1. Start from `README.md` + `STRUCTURE.md` + the relevant `index.csv` / `<topic>\INDEX.md`; never open a retired index as live.
+1. Start from `{doc_root}\README.md` + `{doc_root}\STRUCTURE.md` + the relevant `index.csv` / `<topic>\INDEX.md`.
 2. Prefer filename + index hits; open files only as needed (read-only).
 3. Reply in Chinese: **paths first**, then 2-6 lines of what was found; list approval numbers for ethics.
 4. `{lib_root}\ethics`: minimize PHI in chat; never commit ethics originals to GitHub.

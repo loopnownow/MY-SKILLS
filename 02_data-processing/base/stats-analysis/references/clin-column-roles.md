@@ -10,7 +10,7 @@ Do not treat disease-specific `CLIN_FORCE_*` lists, radiomics prefix-exclude lis
 
 `SKIP_CLIN_FEATURES` (no Table 1, no nomogram / model) outranks `FORCE_REMOVE_FEATURES` (Table 1 yes, nomogram / model no). Overlap stays in skip. Skip columns and force-remove columns cannot enter `FORCE_MODEL_FEATURES` or automatic clinical selection.
 
-`FORCE_INTER_FEATURES` is kept for ini compatibility and no longer participates in selection.
+`FORCE_INTER_FEATURES` is kept for ini compatibility and does not participate in selection.
 
 ## System default skip (implicit locked skip)
 
@@ -86,7 +86,7 @@ Non-empty `FORCE_MODEL_FEATURES` is the sole clinical selection source (Selected
 Skills policy above is the intended behaviour. A later `进codes` ticket should align, without expanding the work here:
 
 - `modules/config/defaults.py`: do not default `LABEL_COL` to `Name`; new-project default is the ID column
-- `modules/stats/data_io.py` `_skip_nonfeature_cols`: implicit skip must include the name and date names listed above (`PatientName`, `Name` / `name` when they are name columns, `StudyDate`, identity aliases including `PatientId` and typo `Pateint_ID`) and must not treat `Name` as skipped only because it was the old `LABEL_COL` default
+- `modules/stats/data_io.py` `_skip_nonfeature_cols`: implicit skip must include the name and date names listed above (`PatientName`, `Name` / `name` when they are name columns, `StudyDate`, identity aliases including `PatientId` and typo `Pateint_ID`) and must not treat `Name` as skipped only because it was the `LABEL_COL` default
 - `test/ref/settings.ini` should follow the same new-project defaults when that template is next edited under a codes ticket
 
 Until that alignment lands, a project may still list these names in `SKIP_CLIN_FEATURES` as a defensive copy of the system list.

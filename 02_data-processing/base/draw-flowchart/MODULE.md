@@ -10,7 +10,7 @@ trigger is documentation only; not independently discoverable.
 
 # Study / patient flow figures
 
-Contract only for draw-flowchart: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/draw-flowchart-digest.md`; pack data (`references/`) stays beside it as data. Runtime scripts live in `{code_figures}` (= `{CODES}\tools\draw-flowchart`); do not recreate `_code\02-data-processing\draw-flowchart`.
+Contract only for draw-flowchart: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/draw-flowchart-digest.md`; pack data (`references/`) stays beside it as data. Runtime scripts live in `{code_figures}` (= `{CODES}\tools\draw-flowchart`).
 
 STROBE-style enrolment flow, study-workflow diagrams, and methods-pipeline cartoons.
 Statistical plots live in `plot-figures`.

@@ -24,7 +24,7 @@ Search for concepts, not only exact titles. Combine:
 
 When the user asks for "近三年", "前沿", "高水平期刊", "发表规律", "选题依据",
 or journal-fit evidence, load the in-domain frontier notes under `03_research/base/design-study/references/`
-and `02_data-processing/base/stats-analysis/` (absorbed retired `meta-analysis`), plus the advanced lit bank (`03_research/advanced/lit-bank.md`).
+and `02_data-processing/base/stats-analysis/`, plus the advanced lit bank (`03_research/advanced/lit-bank.md`).
 journal selection / where to submit → `03_research` (journal-selection). Do not use `05_manuscript/base/write-paper/`
 as a journal-selection SOP (house style there applies after a venue is known).
 

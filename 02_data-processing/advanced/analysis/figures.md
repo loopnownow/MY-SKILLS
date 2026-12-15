@@ -9,13 +9,11 @@
 
 **Owner:** `02_data-processing/base/plot-figures/references/lab-palettes.md` — 20 console sets
 (`FIG_PALETTE`); hex must match `{code_modules}\config\style.py` `FIG_PALETTES` and
-`modules\console\console_schema.js` `PALETTES` (drift-tested). The former `_library\figures` mirror is
-absorbed here and **retired** — do not look for a live `_Library\figures`. Park copy (only copy, do not delete):
-`{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\library-figures-20261023\`.
+`modules\console\console_schema.js` `PALETTES` (drift-tested).
 
 One palette per manuscript. Main roles in order: **Combined, RadScore, Clinical, Reader, Age**.
-Auxiliary colors: remaining ROC curves, KM strata, unnamed models. `npg` keeps the **legacy
-named** map for clinical covariates (LNM, FIGO, …) so old figures do not recolor.
+Auxiliary colors: remaining ROC curves, KM strata, unnamed models. `npg` keeps the **named**
+map for clinical covariates (LNM, FIGO, …) so existing figures do not recolor.
 
 Config keys: `FIG_PALETTE`, `FIG_COLORS_MAIN`, `FIG_COLORS_AUX`. Hand-edited swatches become
 custom; write-back goes to `ref/settings.ini`. Generic journal role maps (ggsci NPG / Okabe-Ito /

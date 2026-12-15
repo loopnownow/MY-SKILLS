@@ -65,7 +65,7 @@ the file in Word; always handle the pair.
   dated destination only with an explicit apply flag.
 - Byte-identical copies are reported for human confirmation and are never moved
   automatically.
-- Keep the version scheme (`Manuscript_<slug>_V<n>`, `Response_<slug>_V<n>`); retired
+- Keep the version scheme (`Manuscript_<slug>_V<n>`, `Response_<slug>_V<n>`); superseded
   versions stay in the project's `ref/tmp`, not in a new tree.
 
 ## Hard rules

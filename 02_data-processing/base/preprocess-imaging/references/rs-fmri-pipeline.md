@@ -20,8 +20,7 @@ is recorded in *Deviations from the blog defaults*.
 - Single-subject QC report: <https://blog.csdn.net/dr_yingli/article/details/160082217>
 - Group statistics report: <https://blog.csdn.net/dr_yingli/article/details/160082276>
 
-The blog's `run_full_pipeline` / `run_post_process` names are legacy aliases.
-New code and text use `run_preprocess`, `run_post_analysis`, `generate_report`
+Code and text use `run_preprocess`, `run_post_analysis`, `generate_report`
 and `generate_stats_report`.
 
 ## Locked decisions
@@ -44,10 +43,10 @@ and `generate_stats_report`.
 | ReHo neighbourhood | 27 voxels (3 x 3 x 3, including the centre). | Any other neighbourhood is rejected. |
 | dFC and graph hubs | Off by default. | The report pages stay absent unless a later request turns them on explicitly. |
 | Fieldmap | No fieldmap means no distortion correction. Record "absent" truthfully. | Do not claim distortion correction that did not run. |
-| Two-step normalization | Coregister BOLD to T1 with ANTs Rigid, then apply the ANTs SyN T1-to-MNI transform to the BOLD series (~3 mm). CAT12 is no longer the execution engine. | Never normalize EPI directly to an EPI template. |
+| Two-step normalization | Coregister BOLD to T1 with ANTs Rigid, then apply the ANTs SyN T1-to-MNI transform to the BOLD series (~3 mm). | Never normalize EPI directly to an EPI template. |
 | Engineering guards | Warn when the T1 and BOLD origins differ by more than 150 mm. | Keep the check; it catches a wrong series selection. |
 | Paths | All paths and tool paths come from config or lab aliases. | No personal drive letters or hard-coded lab shares in new code or text. |
-| Naming | `run_preprocess`, `run_post_analysis`, `generate_report`, `generate_stats_report`. | Legacy names appear only in a mapping table, never as the primary name. |
+| Naming | `run_preprocess`, `run_post_analysis`, `generate_report`, `generate_stats_report`. | These are the primary names. |
 
 ## Deviations from the blog defaults
 
@@ -120,7 +119,7 @@ maximum FD and the fraction above 0.25 mm with the reference line.
 Coregister the BOLD series to that subject's T1 with ANTs Rigid. Segment T1 with
 ANTs Atropos into CSF/GM/WM probability maps, and register T1 to the MNI template
 with ANTs SyN. Apply the T1-to-MNI transform to the BOLD series to about 3 mm.
-This is the two-step route; an EPI-template route is not this chain. The legacy CAT12/MATLAB `.m` scripts have been parked in `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u` and are not in the repository; the Python entry does not call them.
+This is the two-step route; an EPI-template route is not this chain.
 
 ### 7. Denoising regression (T x 36)
 
@@ -209,15 +208,15 @@ wrong band-pass, data-driven seeds, missing TIV, a voxel threshold other than
 0.001, cluster FWE other than 0.05, a pooled FDR family, or an EPI-template
 normalization.
 
-ANTsPy (`antspyx`) is declared in the `imaging` optional-dependencies extra of `pyproject.toml`. Install that extra in the imaging environment and record the version actually used. Entry points live in `{code_preprocess_imaging}` (the fmri subfolder is `{code_preprocess_fmri}`). `{CODES}\tools\preprocess-imaging\t1vbm` still holds remaining CAT12 XML helpers; the MATLAB `.m` scripts are parked under `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u`.
+ANTsPy (`antspyx`) is declared in the `imaging` optional-dependencies extra of `pyproject.toml`. Install that extra in the imaging environment and record the version actually used. Entry points live in `{code_preprocess_imaging}` (the fmri subfolder is `{code_preprocess_fmri}`). `{CODES}\tools\preprocess-imaging\t1vbm` holds the remaining CAT12 XML helpers.
 Reusable algorithms live in `{code_modules_fmri}`, never in a second
 `modules` root. Import convention: `PYTHONPATH=<repo root>`.
 
-## Legacy MATLAB/CAT12 map
+## MATLAB/CAT12 map
 
-Eighteen legacy `.m` files (two under `fmri/`, sixteen under `t1vbm/`) are mapped function by function in `modules.fmri.matlab_map`, with Python targets in `{code_modules_fmri}`. Those scripts have been parked in `{DEL}\_by-function\preprocess-imaging-matlab-cat12-t2651u` and are no longer in the checkout. They are **not the execution engine**. The Python entry implements the chain and records ANTsPy as the segmentation/normalization backend. The parked `run_preprocess` and `parallel_preprocess` scripts still carry hard-coded paths and study values; do not copy those values into the Python config.
+Eighteen `.m` files (two under `fmri/`, sixteen under `t1vbm/`) are mapped function by function in `modules.fmri.matlab_map`, with Python targets in `{code_modules_fmri}`. The Python entry implements the chain and records ANTsPy as the segmentation/normalization backend.
 
-This park folder is H3 while those live pointers remain (`{RULES}\core\workspace-layout.md` §5, this file, and `{CODES}\modules\fmri\matlab_map.py`). Do not move or auto-empty it until the pointers are rewritten. Do not vendor the `.m` tree back into skills or MY-CODES. MATLAB outside this park (including or-codes) and the remaining t1vbm Python helpers were not moved with the `.m` scripts.
+Do not vendor the `.m` tree into skills or MY-CODES.
 
 ## QC checklist
 

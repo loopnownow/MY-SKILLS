@@ -1,4 +1,4 @@
-# references/ (retired mix)
+# references/
 
 Datasets → `../data/2026/` (SSOT).
 Rules / methods → `../rules/`.

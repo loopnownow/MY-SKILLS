@@ -49,7 +49,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 
 - `pre-review` / `peer-review` / `re-review` (post-QC only)
 - `thesis-review` / Chinese journal score sheet
-- `response` -- **moved to `07_response`**
+- `response` -- **handled in `07_response`**
 
 ## Internal calls
 

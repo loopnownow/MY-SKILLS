@@ -6,7 +6,7 @@ Whenever this lab **creates or edits** `.html`, follow [`html-visual-design.md`]
 
 ## Visualization compiler
 
-Visualization is rendered locally from the repository's own IR. It is not a skill and not a top-level `07` layer, and no external renderer runs. MY-SKILLS sources stay authoritative. Contract lives under **`02_data-processing/advanced/visualization/`**: `visualization-architecture.md`, `visualization-source-contract.yaml`. Rebuild: `python -B {CODES}\tools\visualization\gen_visualization.py` (offline; nothing is downloaded or unpacked). Generated HTML under the dir given by `--out` / env `MY_SKILLS_VIZ_OUT` (required; no default; former `my-skills-viz` retired) is disposable and is not a fact source. It is **not** committed under MY-SKILLS (`docs/` removed). Diagrams use the in-repo registry. Do not crawl outside this repo for skill bodies.
+Visualization is rendered locally from the repository's own IR. It is not a skill and not a top-level `07` layer, and no external renderer runs. MY-SKILLS sources stay authoritative. Contract lives under **`02_data-processing/advanced/visualization/`**: `visualization-architecture.md`, `visualization-source-contract.yaml`. Rebuild: `python -B {CODES}\tools\visualization\gen_visualization.py` (offline; nothing is downloaded or unpacked). Generated HTML under the dir given by `--out` / env `MY_SKILLS_VIZ_OUT` (required; no default) is disposable and is not a fact source. It is **not** committed under MY-SKILLS. Diagrams use the in-repo registry. Do not crawl outside this repo for skill bodies.
 
 ## Deliverable drop points
 
@@ -23,7 +23,7 @@ Disease shortcode + family L1 SSOT: `_DataBase\_diseases.csv` (`family` column).
 
 ## ethics retention
 
-Pointer only. **Retention / retire `_lab\ethics`** → `{RULES}\library\library-taxonomy.md` §3:
+Pointer only. **Retention of ethics material** → `{RULES}\library\library-taxonomy.md` §3:
 approval-letter originals with date ≥ 2023-11-10 only into `{lib_root}\ethics\approvals\` (no ethics folder kept on the `_DataBase` side);
-clinical protocol + ICF keep all there; `_DataBase\_lab\ethics` retired → `.Del` (Bai moves disk).
+clinical protocol + ICF keep all there; any remaining `_DataBase\_lab\ethics` content moves to `.Del` (Bai moves disk).
 `{lib_root}\ethics\approvals` remains library SSOT for indexed approval-letter PDF.

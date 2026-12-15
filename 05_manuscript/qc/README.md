@@ -3,12 +3,12 @@
 **Owner:** `00_orchestrator` only loads these at Gate time.
 **Domains/specialists do not self-certify via this folder.** 05 first-pass and polish use `base/` and `advanced/`; they do not self-certify lit or pre-submit via `qc/`.
 
-QC **standards** (pass/fail + fail→rollback station) are the table below. Reporting-checklist body: `05_manuscript/qc/check-reporting/` (qc-only; retired fine id `check-reporting`, non-routable; TRIPOD / CLAIM / CLEAR). Not session-picked. Other capability bodies stay in `advanced/` and `base/`.
+QC **standards** (pass/fail + fail→rollback station) are the table below. Reporting-checklist body: `05_manuscript/qc/check-reporting/` (qc-only; TRIPOD / CLAIM / CLEAR). Not session-picked. Other capability bodies stay in `advanced/` and `base/`.
 
 | File | Gate(s) |
 |---|---|
 | `check-reporting/` | **G-05** / Integrity · pre-06 — TRIPOD / CLAIM / CLEAR writing-audit stack (qc-only; not a registry fine id) |
-| `manuscript-local-qc.md` | **G-05** — science pre-submit check ids (QCS: stats/number/citation/process classes; voice checks moved out) |
+| `manuscript-local-qc.md` | **G-05** — science pre-submit check ids (QCS: stats/number/citation/process classes) |
 | `style-qc/style-qc.md` | **S4 only** — Style QC report (QCV, soft; report-only; never merges into a science score, never blocks G-05; locatable metrics and section differences live here, not a second score) |
 | `style-qc/scorecards.md` | **S4 only** — Intro / Discussion house-voice scorecards (QCV annex, soft) |
 | `reporting-guideline-route.md` | **G-05** / **Integrity · pre-06** — TRIPOD/STARD/STROBE/PRISMA + JSON router |

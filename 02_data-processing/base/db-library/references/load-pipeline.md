@@ -227,7 +227,7 @@ After each library is built, ship a read-only HTML page into the root directory 
 ```
 python -B tools/db-library/db5t/preview.py --root {RAW}/Family --family <FAM> --slug <slug> [--gates]
 # --out may be omitted: it defaults to <root>/<FAM>/<slug>/<slug>-库预览.html (the rebuildable preview page in the leaf)
-# old previews parked temporarily in {lab_root} have been moved under the new convention; the page must be regenerated whenever the library changes
+# the page must be regenerated whenever the library changes
 ```
 
 The page always answers seven things: row and column counts of person / clin / id, `identity_grain` and `period_unit`,
@@ -251,12 +251,12 @@ The preview is a read-only artifact: it enters no library and changes no meta. I
 ## 9 Pilots (for acceptance)
 
 By this round's decision, the operating convention for both pilots is **rebuild the live library directly + back up before starting** (no shadow library).
-The live library root is `{RAW}\Family`; by default `DB5T_ROOT` points there when `{RAW}\Family` exists, and `{DEL}` (including the old `_by-function` or an already-migrated keep path) is no longer written as a default live path.
-Historical record: the first pilot was completed on 2026-11-28: 28 old family libraries retired as a whole (28/28 sha256 re-checks identical; the retired tree is no longer a default live path),
+The live library root is `{RAW}\Family`; by default `DB5T_ROOT` points there when `{RAW}\Family` exists, and `{DEL}` is not a default live path.
+First pilot (2026-11-28): 28 family libraries were retired as a whole (28/28 sha256 re-checks identical; the retired tree is not a default live path),
 and `MM/zy_MM` was then rebuilt to person 250 / clin 185 / `_modules_us` 370 / us_value 5,832,
 compared cell by cell with the retired library at 0 key differences and only TEXT→REAL type upgrades, with gates `CHECK 全库汇总：全部通过` (D98's 1,775 items and D97's 1 column are report-only). Current acceptance follows the libraries on `{RAW}\Family`.
 
-On 2026-11-28 a second pilot 「根数据从零建」 was added: `MCI/sw_CI` (no retired library, the root `archived/MCI/sw_CI/FinalData_sw_CI.xlsx` is 98 rows×11 columns)
+Second pilot (2026-11-28) 「根数据从零建」: `MCI/sw_CI` (built from the root `archived/MCI/sw_CI/FinalData_sw_CI.xlsx`, 98 rows×11 columns, with no prior library)
 used `newdb --period-unit 1` → `fill` (`mint:MCI-900000` issued `MCI-900001…900098`, `const:` wrote `period_month=UNK` /
 `id_status=label_only`, `missing_rule=NA` turned 31 `NA` values into NULL) → `mkid --from-person`,
 final state person 98 / clin 98 / 38 columns / id 98 / id_number 0, gates all green (D97 cleared, D98's 1 item is a schema-native column name).
@@ -303,7 +303,7 @@ python -B tools/sync/gen_code_manifest.py
 | passing a path to `gates.py` | rc=2 (not a data error) | pass the family name only |
 | storing every value as `TEXT` | 1,037 numeric columns stored as text | set dtype by value domain; computable ones REAL/INTEGER |
 | an empty library copied from an existing one | 15 empty `path_*` placeholder columns across 79 libraries | generate from `schema.sql` |
-| creating a new `_thesis` directory | do not create it again | the thesis target landing is `__zip\thesis\<slug>\`; physical re-attachment awaits a separate explicit naming |
+| creating a new `_thesis` directory | do not create it | the thesis target landing is `__zip\thesis\<slug>\`; physical re-attachment awaits a separate explicit naming |
 
 ## 12 Old-library replay (one-off migration, not used when building from new sources)
 

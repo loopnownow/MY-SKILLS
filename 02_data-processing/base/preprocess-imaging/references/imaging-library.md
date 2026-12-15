@@ -1,6 +1,6 @@
 # Imaging-library source definition and stage
 
-This page is the source definition and five-step stage for the institutional general imaging library; families are not built by disease. Indication filtering stays with `ref_study` and outside the identity boundary. Clinical / phenotype-side sub-libraries still follow the `db-library` self-check contract (see [precheck.md](../../db-library/references/precheck.md)); it is not repeated here. Table names use the current `_modules_<mod>` + `<mod>_value`; do not use the retired old prefix or the old long-table suffix.
+This page is the source definition and five-step stage for the institutional general imaging library; families are not built by disease. Indication filtering stays with `ref_study` and outside the identity boundary. Clinical / phenotype-side sub-libraries still follow the `db-library` self-check contract (see [precheck.md](../../db-library/references/precheck.md)); it is not repeated here. Table names use the current `_modules_<mod>` + `<mod>_value`.
 
 ## Source and inclusion
 
@@ -27,7 +27,7 @@ Fields outside the whitelist go into `unmapped`; do not add columns on the fly. 
 
 An existing results table is loaded first (modality wide table + long table; one row per study or lesion, `entity` is the ROI name, an axis with no ROI is filled `global`; feature names normalized: all lowercase, trailing dot removed, `Shape.` changed to `shape_`). Re-extract only when no results exist: `pyradiomics 3.0.1`, fixed `binWidth=25`, `resampledPixelSpacing=[1,1,1]`, `interpolator=sitkBSpline`, `normalize=False`, feature classes `original + wavelet + log-sigma(1,3,5mm)`. The parameter file and its sha256 go into the batch extraction fields. Different batches must not mix different Params, and must not be pooled.
 
-Build an imaging modality table only when its DICOM exists; do not build empty tables. The family-level and sub-library table list used by the structural gate follows the current `{RULES}\database\db-schema.md` and the build-database contract; on promote apply the delta, and do not overwrite the live rules with the whole old DDL from the rules pack.
+Build an imaging modality table only when its DICOM exists; do not build empty tables. The family-level and sub-library table list used by the structural gate follows the current `{RULES}\database\db-schema.md` and the build-database contract; on promote apply the delta, and do not overwrite the live rules with the whole DDL from the rules pack.
 
 ## Five-step stage
 

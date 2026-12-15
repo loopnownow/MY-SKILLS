@@ -1,7 +1,5 @@
 # Aitor-format (Aitor / Jinshan)
 
-Formerly `house-format.md`.
-
 **Owner:** `05_manuscript/advanced/`. Single source for **every English SCI full paper** in this lab.
 
 **Writing-prep pointers only (not a second format):** before drafting, load `05_manuscript/base/write-paper/references/intake-brief.md`, `05_manuscript/base/write-paper/references/study-type.md`, and `05_manuscript/base/write-paper/references/claim-map.md`, then `05_manuscript/base/write-paper/references/figure-table-plan.md` and `05_manuscript/base/write-paper/references/method-experiment-align.md`, as already routed in `05_manuscript/route.md` and `write-paper`. Style metrics stay in `05_manuscript/qc/style-qc/`. This file remains the house-shape SSOT; do not copy those rule bodies here.
@@ -9,18 +7,17 @@ Formerly `house-format.md`.
 **Blank manuscript template (new SCI paper: copy, then fill):**
 `{doc_root}\templates\SCI-manuscript-scaffold.docx` (**blank SCI manuscript skeleton**; A4 + 2.54 cm, TNR 12 / 1.5, comments in the existing scaffold may still show author **A** and must not be rewritten, new comments use the executing seat name, no Heading 1/2/3, no yellow fill. Start a new paper from this one only)
 
-Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy named `SCI-manuscript-blank.docx` may also sit in `{doc_root}\templates` after the local rewrite; it is the same file, not a second template. Point every fill at **scaffold** and do not edit the two apart.
+Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy named `SCI-manuscript-blank.docx` may also sit in `{doc_root}\templates`; it is the same file, not a second template. Point every fill at **scaffold** and do not edit the two apart.
 
 **Gold reference (reply letter: Word typography and page geometry):**
-`{doc_root}\templates\Aitor-format-gold-response.docx` (**reply letter / typography gold reference**; not a new-paper starter template: it governs font size, margins and comment author. The former `_templates\02-layout-template.docx` is retired; do not reference it again)
+`{doc_root}\templates\Aitor-format-gold-response.docx` (**reply letter / typography gold reference**; not a new-paper starter template: it governs font size, margins and comment author)
 
 **Gold reference (reply-letter template, Markdown):**
 `07_response/advanced/references/response-letter-template-digest.md` (Markdown template digest; authoritative)
 （digest: `07_response/advanced/references/response-letter-template-digest.md`）
 
 **Voice and revision marks (same Aitor-format, do not fork):**
-`{doc_root}\templates\Aitor-format-gold-response.docx` (typography reference: A4, 2.54 cm margins, TNR 12, 1.5 spacing, existing comments may still show author **A** and must not be rewritten; new comments use the executing seat name) ·
-(Project sample of circular labels; the sample file is no longer on disk; delete extra tables).
+`{doc_root}\templates\Aitor-format-gold-response.docx` (typography reference: A4, 2.54 cm margins, TNR 12, 1.5 spacing, existing comments may still show author **A** and must not be rewritten; new comments use the executing seat name).
 
 Later-polish live files follow `Manuscript_<project-slug>_V<major>.<minor>.docx` or `_R<round>.<minor>.docx` (Rules SSOT) in the outcome folder. Use them for de-pipeline + number realignment only; **do not copy** sentence fusion, em-dash, internal `development`/`validation`, or disclaimer stacks.
 
@@ -43,7 +40,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 - **Hard gate (Rules SSOT):** do not change the original manuscript layout + new-draft body defaults → `{RULES}\projects\manuscript-docx.md` §1 版式. Detailed typography practice stays in this file and `05_manuscript/base/journal-format-compliance/references/house-style-defaults.md`.
 - **New blank paper** → copy `{doc_root}\templates\SCI-manuscript-scaffold.docx` into the outcome folder as `Manuscript_<slug>_V1.1.docx`, then fill it. Do not invent numbers or ethics Date/NO to fill the skeleton. Fill slots and their order: § Blank SCI manuscript skeleton (below).
 - Numbers only from the latest `*-results.html` / fixed tables. **Never invent** *n*, AUC, CI, *P*, ethics Date/NO, DOI, or unmade experiments. Never change an AUC/CI/*P* without re-reading that file. For ROC rows, take the **nomogram** (Combined) line, not a leftover pipeline `Combined` figure label that disagrees with Results.
-- Canonical filename (standing, Rules SSOT): `Manuscript_<project-slug>_V<major>.<minor>.docx` (e.g. `Manuscript_lxf_PP_V1.1.docx` pre-submit) or `Manuscript_<project-slug>_R<round>.<minor>.docx` (e.g. `Manuscript_lxf_PP_R1.1.docx` after comments), plus same-token `Comments_` / `Response_` / `Supplementary_` for that R (or P) round. Prefer `.docx`; md/pdf companions share the stem. **Root holds exactly two manuscript files:** `Manuscript_<slug>_clean.docx` (latest, all revisions accepted, no marks, no version number) and the latest versioned `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` = marks kept); edit the versioned file in place and regenerate the clean view after accepting. Older versioned copies, older tracked copies and root PDFs → `ref/tmp/` (kept, not deleted, not `{DEL}`). Authoritative → `{RULES}\projects\project-ref-layout.md` (SCI 稿件文件名). Legacy house-copy or polished stems are retired for new files.
+- Canonical filename (standing, Rules SSOT): `Manuscript_<project-slug>_V<major>.<minor>.docx` (e.g. `Manuscript_lxf_PP_V1.1.docx` pre-submit) or `Manuscript_<project-slug>_R<round>.<minor>.docx` (e.g. `Manuscript_lxf_PP_R1.1.docx` after comments), plus same-token `Comments_` / `Response_` / `Supplementary_` for that R (or P) round. Prefer `.docx`; md/pdf companions share the stem. **Root holds exactly two manuscript files:** `Manuscript_<slug>_clean.docx` (latest, all revisions accepted, no marks, no version number) and the latest versioned `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` = marks kept); edit the versioned file in place and regenerate the clean view after accepting. Older versioned copies, older tracked copies and root PDFs → `ref/tmp/` (kept, not deleted, not `{DEL}`). Authoritative → `{RULES}\projects\project-ref-layout.md` (SCI 稿件文件名).
 - Embed current figures from the subproject `PNG/` (the paper must contain images).
 - **No yellow fills.** Do not yellow-highlight empty slots (ethics Date/NO, author `[]`, missing *n*/AUC/DOI, unfinished phrases, placeholder cells). Missing method or product facts go in **Word comments only**, never in the body, never as yellow placeholders. Do not fabricate those facts. Same rule for **new writing and revision**.
 - Word **Track Changes** and **comments** author: **A**. Never `Grok`.

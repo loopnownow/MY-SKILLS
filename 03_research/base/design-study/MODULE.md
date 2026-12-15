@@ -15,8 +15,6 @@ trigger is documentation only; not independently discoverable.
 
 Contract only for design-study (protocol spine): scope, bans, phase names, and pointers. The house working method and the revision authority live in `03_research/advanced/`; this file does not restate a procedure. Pack data (`references/`) stays beside it as data.
 
-Former pack names that resolved into this seat are retired names only, not runtime ids (see `tests/retired_ids.py`); do not reopen those trees.
-
 Use this skill at the **front of the research chain**: someone has imaging data (and maybe clinical/pathology/molecular labels) but no settled study. It triages **feasibility** and converts a feasible idea into a **complete, submittable design**.
 
 ## Mission
@@ -83,6 +81,6 @@ Pacing rule: a clinician-impact claim without node 3, or a deployment claim with
 
 - Pre-stats lock → `stats-analysis` starts only after owner acceptance.
 - Sample size / EPV / Riley → `calc-sample-size`.
-- Deep-learning architecture → `03_research/advanced/`; clinical utility / reader study / prospective plan → § Clinical utility & translation in this file (absorbed fine id).
+- Deep-learning architecture → `03_research/advanced/`; clinical utility / reader study / prospective plan → § Clinical utility & translation in this file.
 - Ethics feasibility → `write-paper` radiology-ethics (placeholders only); reporting checklist → `05_manuscript/qc/check-reporting/`.
 - English peer review → `peer-review`. This skill plans research; it gives no clinical or diagnostic recommendations.

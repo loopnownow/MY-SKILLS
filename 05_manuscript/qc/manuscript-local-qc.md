@@ -1,6 +1,5 @@
 # Manuscript local QC (standards checklist; gate authority = 00)
 
-**Prior path:** former `advanced/qc/local-checks.md` under 05_manuscript.
 **Gate / scoring authority:** `00_orchestrator` (G-05 / Integrity · pre-06). This file is a **standards checklist** invoked by 00; seats execute but do **not** self-certify. 05 keeps only pointers in `route.md` / `handoff.md`.
 **Owner (file seat):** `05_manuscript` (checklist body); gate pass/fail = 00.
 
@@ -8,7 +7,7 @@
 
 ## Science checks (QCS)
 
-**Class:** QCS (science). The Intro/Discussion scorecards and the voice/structure checks moved to `style-qc/scorecards.md` and `style-qc/style-qc.md` (QCV, soft, S4 only). This file keeps the science pre-submit checks and the standing bans.
+**Class:** QCS (science). The Intro/Discussion scorecards and the voice/structure checks live in `style-qc/scorecards.md` and `style-qc/style-qc.md` (QCV, soft, S4 only). This file keeps the science pre-submit checks and the standing bans.
 
 ---
 
@@ -190,4 +189,4 @@ An observational design reports association, not causation (authority: `05_manus
 
 ## Reporting guidelines (qc-only; post-write)
 
-After major draft or number edits, run `05_manuscript/qc/check-reporting/` (TRIPOD / CLAIM / CLEAR / PROBAST stack) and `reporting-guideline-route.md`. Retired fine id `check-reporting` (non-routable body) — not session-picked; Gate G-05 / Integrity · pre-06 loads this path.
+After major draft or number edits, run `05_manuscript/qc/check-reporting/` (TRIPOD / CLAIM / CLEAR / PROBAST stack) and `reporting-guideline-route.md`. This is a qc-only body, not session-picked; Gate G-05 / Integrity · pre-06 loads this path.

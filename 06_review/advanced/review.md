@@ -11,11 +11,11 @@ Source: 2014-2026 self-authored journal-review full-text bank, 57 deduplicated f
 
 On-disk bank (internal review; source of the owner's comment style): `{doc_glossary}\banks\review-text.jsonl`（+ `REVIEW-TEXT.tsv`）。This file does not copy the bank body.
 
-This file serves **English journal peer review** only (letters written for others and submittable to the system; lab pre-review may reuse the same chapter skeleton). Thesis / dissertation review and Chinese-journal 1-5 scoring are **not** served here, and the two digests they used to point at are no longer in this repo; do not mix those tasks into this envelope.
+This file serves **English journal peer review** only (letters written for others and submittable to the system; lab pre-review may reuse the same chapter skeleton). Thesis / dissertation review and Chinese-journal 1-5 scoring are **not** served here; do not mix those tasks into this envelope.
 
 Early Chinese review forms can be blunt («并无新意» / «选择偏倚» / «未交代»). **Do not import that bluntness into English.** English uses polite, direct, actionable imperatives.
 
-**Mode entry:** `06_review/SKILL.md` (`pre-review` / `peer-review` / `response`). Do not cite deleted `mode-2-*.md`.
+**Mode entry:** `06_review/SKILL.md` (`pre-review` / `peer-review` / `response`).
 
 ---
 

@@ -35,7 +35,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or
 ## Advanced response-letter style (from historical letters)
 
 Source: de-duplicated bank of 42 external-review responses (Qiang lab, Aitor/Ju lab, and other groups). Skeleton and thank-you distributions only — no full-letter dumps, no unpublished results. Goal: drafted replies should read like the user wrote them.
-**This file is the letter skeleton and voice source of truth** (old `mode-3-response.md` was never split out). Opener defaults to A; B is almost never used. Triage and adjudication: `07_response/base/revise/references/resolution-protocol.md`.
+**This file is the letter skeleton and voice source of truth**. Opener defaults to A; B is almost never used. Triage and adjudication: `07_response/base/revise/references/resolution-protocol.md`.
 
 Disk bank (external reviews and revise replies): `{doc_glossary}\banks\`（`flattened.jsonl` + `FLATTENED.tsv`）。
 
@@ -103,7 +103,7 @@ Whenever a sentence was revised or a paragraph added, **quote the new wording in
 
 Every change is followed by a locus label. Format need not be uniform, but it must be concrete and findable.
 
-Never write only "revised accordingly" without a locus — same traceability bar as §3.2; a hard metric across this user's letters (old `response-audit-gate.md` was never split out).
+Never write only "revised accordingly" without a locus — same traceability bar as §3.2; a hard metric across this user's letters.
 
 #### 3.3 When you give a number, give the full set
 

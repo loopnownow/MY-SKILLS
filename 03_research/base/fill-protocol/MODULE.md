@@ -16,11 +16,11 @@ Contract only for fill-protocol (ethics form intake): scope, bans, phase names, 
 
 ## Draft first, then fill
 
-One chain: draft the protocol body (generic study-protocol text; not experimental design blueprints -- those stay in design-study), then lay that content into the institutional Word template with the principles below. The former write-protocol pack was a stub and is absorbed here.
+One chain: draft the protocol body (generic study-protocol text; not experimental design blueprints -- those stay in design-study), then lay that content into the institutional Word template with the principles below.
 
 
 
-> **Provenance / on-disk status (Batch1 F9; Batch4 B2 trim):**
+> **On-disk status:**
 > In-repo body under `03_research/base/fill-protocol/`. Runnable tools: `{code_fill_protocol}`.
 > This MODULE keeps **principles + paths only**. The following assets are **not present**
 > in `03_research/base/fill-protocol/` — do not pretend they exist; do not invent paths:

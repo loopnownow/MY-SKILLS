@@ -4,8 +4,7 @@
 - track: destination class (rules / codes disk-alias policy)
 - evidence_type: successful case + failed rework (the trap is fixed)
 - ownership: R / Cap
-- disposition: promoted into skills, proposal
-- sources (now under harvested): `{DEL}\harvested\_by-function\ds-unify-20261204\README.md`, `{DEL}\harvested\_by-function\ds-unify-20261204\unify-dsh-dotdirs.bat`
+- sources (under harvested): `{DEL}\harvested\_by-function\ds-unify-20261204\README.md`, `{DEL}\harvested\_by-function\ds-unify-20261204\unify-dsh-dotdirs.bat`
 
 Thin how-to digest. No library content from old `.dsh` trees.
 

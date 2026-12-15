@@ -7,8 +7,6 @@ Response-letter fine IDs live here. The packs carry scope, bans, mode names, and
 | `revise` | `revise/` | Point-by-point structure |
 | `tighten-response` | `tighten-response/` | Tightening / anti-accretion; on-demand tone-polish |
 
-Do not recreate a separate tone-only pack directory here. Structure stays `revise`.
-
 Routing table (decision-type × task-mode): [`routing.md`](routing.md). Does not move ownership off Aitee.
 
 **Flow:** base thin first pass -> 00 QC -> **07 advanced** revise loop and final authority.

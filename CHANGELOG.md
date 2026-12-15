@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-15 t20261215g history guard cleanup and lab-ste spec trim: removed remaining former/retired/absorbed guard wording and old-name/path notes from live skill docs; the lab-ste generator now builds `spec.html` from the spec and config only, and the generated page no longer carries a Date or a Changes section. Source/license attribution, data/evidence dates, thresholds, and routing triggers remain. No fine-id, routing, or version change.
+
 - 2026-12-15 t20261215f deeper live-history cleanup: removed history and date tags from all live frontmatter descriptions; removed change tickets and owner/source provenance dates across the six seats; removed the harvest skill's version-history section. Data and evidence dates, thresholds, source and license attribution, and routing guards remain. No fine-id, routing, or version change. (#490)
 
 - 2026-12-15 t20261215e live structural history cleanup: removed internal relocation, absorption, promotion, and rebind notes from the registry notes, the six seat handoff documents, and the route documents; route statements now read as current state. Source attribution, owner-ruling provenance, and data/evidence dates remain. No fine-id, routing, or version change. (#489)

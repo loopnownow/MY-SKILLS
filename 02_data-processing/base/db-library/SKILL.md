@@ -29,7 +29,7 @@ Recipes:
 - [references/load-pipeline.md](references/load-pipeline.md): new library (contract-driven): freeze `map.csv` / `qc_codes.tsv` / `schema.sql` first, then build the empty library, register sources, build identity, clean, backfill, close out. Hard constraints in `{RULES}\database\db-build-contract.md`, criteria in `{RULES}\database\db-gates.md` D93–D99 (not yet mechanized / report-only)
 - [references/precheck.md](references/precheck.md): 15 pre-build self-checks (column names and cohorts, merge conservation, PHI dual criterion, generated readme)
 - [references/leaf-and-align.md](references/leaf-and-align.md): the live five-file set inside a leaf, official-modality empty stubs and custom pairs, read-only lab-alignment scripts
-- [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md): moving ethics material out of a DB (no longer ingested; only index rows are touched, approval-letter entities are not deleted)
+- [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md): moving ethics material out of a DB (not ingested; only index rows are touched, approval-letter entities are not deleted)
 - [references/leaf-dir-readme-skeleton.md](references/leaf-dir-readme-skeleton.md): leaf `目录说明.md` startup-contract skeleton (YAML head + sources/exceptions/pending)
 
 Hard pointers:
@@ -40,6 +40,6 @@ Hard pointers:
 
 ## Two kinds of family library
 
-- **Families with PHI:** one family, one `Family\<family>\_PHI\<family>db`; identity lands only in `id` / `id_number` on the library side (the project-workbook worksheet `PHI` is the project-side exception in MY-RULES `My rule.md` §P1); PHI never sinks into a sub-library `Family\<family>\<slug>\<slug>db`. Only `{RAW}\Family\<family>\` counts as a live path; an old root without a Family layer is not a live layout. A family library keeps no `dict` table; the format source of truth is `{RAW}\Family\dict.db`.
+- **Families with PHI:** one family, one `Family\<family>\_PHI\<family>db`; identity lands only in `id` / `id_number` on the library side (the project-workbook worksheet `PHI` is the project-side exception in MY-RULES `My rule.md` §P1); PHI never sinks into a sub-library `Family\<family>\<slug>\<slug>db`. Only `{RAW}\Family\<family>\` counts as a live path. A family library keeps no `dict` table; the format source of truth is `{RAW}\Family\dict.db`.
 - **Families without PHI:** do not create `id` / `id_number` identity tables; the family library keeps only `meta` / `ref_project` (no `dict`). Family-level registration uses a **family code** plus a `ref_project` mapping; a sub-library records the family code it belongs to in `meta.family_code`; cross-library references use the family code, not `family_uid`. `id` / `id_number` / `family_uid` and the D24 / D27 / D54 / D63 / D75 rules that depend on them constrain families with PHI only.
 - **`OTHERS` is treated as a family with PHI** (consistent with `{RULES}\database\db-library-layout.md`): `_PHI\OTHERSdb` keeps `id` / `id_number`, and PHI is not split into a sub-library; identity is not merged up to family level. Landing paths / library file naming / gates → `{RULES}\database\db-library-layout.md` (「家族桶落点」「家族库 `_PHI`」).

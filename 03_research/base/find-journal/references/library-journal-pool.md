@@ -17,7 +17,7 @@ Selection-side private tables are flattened under `journals\` with no year folde
 ## Procedure
 
 1. After the year rolls, in **July** (after the new JCR release) rebuild `index.csv` as a whole table from that year's edition, updating `jcr_year` / `metric_year` / `queried_at` at the same time; do not hand-edit row by row.
-2. Before the rebuild, move the old `index.csv` (and any layer CSVs) to `{DEL}` and record one line in `{lib_root}\MOVED-FROM.md`. Leave no `archive\` in the library.
+2. Before the rebuild, move the current `index.csv` (and any layer CSVs) to `{DEL}` and record one line in `{lib_root}\MOVED-FROM.md`. Leave no `archive\` in the library.
 3. The `reviewed` tag is written into `index.csv` at the July annual refresh; daily appends change the whitelist table only.
 4. For journal selection, read this library's `index.csv` plus the skill-side list gates / submission URLs; do not write quartiles back into the URL table.
 5. A subproject's candidate journals use tables plus notes only; a superseded manuscript goes to `ref\tmp\`.

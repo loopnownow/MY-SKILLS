@@ -39,7 +39,7 @@ C-TBL   univariate / multivariate tables: the multivariate table lists every ent
 ## 3. Hard bans
 
 - Do not change the locked outcome, population, covariates, missing-data strategy, or primary model just because a model failed / a P value was large / the sample was thin (design-lock).
-- `FORCE_INTER_FEATURES` is a retained compatibility key and **no longer takes part in selection**.
+- `FORCE_INTER_FEATURES` is a retained compatibility key and **does not take part in selection**.
 - Do not use the Table 1 between-group p as a candidate-pool entry criterion.
 - Do not re-select clinical features on test/external; do not casually write unused lab columns into `SKIP_CLIN_FEATURES` (unless the owner names them).
 

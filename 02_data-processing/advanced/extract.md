@@ -4,7 +4,7 @@
 
 Extract clinical data from txt/docx, labs, and pathology text already exported off the hospital machine. Use for lab extraction, pathology full text, clinical data extraction, discharge-summary extract. Dash/阴性 = Negative, not missing. Do not invent labs. HIS login clients stay on the hospital machine, never in git.
 
-Advanced layer: `02_data-processing/advanced/extract.md` (moved from `clinical-data-extraction/SKILL.md`). Scripts stay under `{code_clean_data}\clinical-data-extraction\`, not in this repo.
+Advanced layer: `02_data-processing/advanced/extract.md`. Scripts stay under `{code_clean_data}\clinical-data-extraction\`, not in this repo.
 
 ## When it applies
 - Extract patient info from .txt / .docx (name, sex, age, outpatient ID)

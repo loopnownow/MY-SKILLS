@@ -14,7 +14,7 @@
   `lit-search`, `verify-refs` + `lit-pipeline-router.md` + pack data.
 - `advanced/`: house method and dated snapshots only — evidence/literature, grants/intake,
   radiology design/frontier, journal selection, docs-db, verify-refs protocol, digests.
-  Clinical translation / reader study is the § Clinical utility section of `base/design-study/MODULE.md` + `references/clinical-translation/`, not a folder or fine id.
+  Clinical translation / reader study is the § Clinical utility section of `base/design-study/MODULE.md` + `references/clinical-translation/`.
 - `fill-protocol/` body stays at `03_research/base/fill-protocol/` (Bai / ownership path stability).
 
 ## Dual sync
@@ -31,4 +31,4 @@ Journal results / submitted lists live under **subproject folders** (`<project>/
 
 ## Fine ids
 
-Do not rename fine IDs. `verify-refs` / `lit-fulltext` use source my-skills under `03_research/base/`; 03 documents post-QC trigger only. `clinical-translation` is not a runtime id; do not recreate it as a fine id.
+Do not rename fine IDs. `verify-refs` / `lit-fulltext` use source my-skills under `03_research/base/`; 03 documents post-QC trigger only.

@@ -9,7 +9,6 @@ Thin index for the full Lab-STE tree at `{doc_lab_ste}` (SPEC + config + CHANGEL
 | Role | Path |
 |---|---|
 | Durable full tree | `{doc_lab_ste}\` |
-| HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\lab-ste\`~~ |
 | Tools | `{CODES}\tools\lab-ste\` (set `SKILLS_ROOT`) |
 | HTML | `{doc_lab_ste}\spec.html` |
 
@@ -44,7 +43,7 @@ Numeric thresholds stay in `{doc_lab_ste}\config.yaml` — do not hard-code a se
 
 05/06 house rules win over Lab-STE defaults — listed in `lab-ste.md` (Methods passive, Compared/set/attenuation bans, Track Changes ownership, L1 ban table SSOT).
 
-## Not absorbed into base vocab
+## Not in base vocab
 
-- `tools/*.py` (now in `{CODES}\tools\lab-ste\`), `spec.html` (in `{doc_lab_ste}\`), full SPEC example bodies
+- `tools/*.py` in `{CODES}\tools\lab-ste\`, `spec.html` in `{doc_lab_ste}\`, full SPEC example bodies
 - Per-project term-lock tables (stay with studies)

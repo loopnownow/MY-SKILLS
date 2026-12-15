@@ -2,9 +2,9 @@
 
 Subtitle: also covers a light **Code QC Core** for research data-processing scripts (R / Python / MATLAB / shell; raw → analysis-ready), adapted from stable awesome-copilot-style principles for medical research.
 
-Source: Deep Code QC Report (`modules.zip` / `{code_modules}`) + Code QC Core absorption plan
-Home: `02_data-processing/qc/coding-qc.md` (moved from `code-refactoring/references/code-qc.md`)
-**Do not** put this into: MY-RULES skills.md (skill-evolution) / archived skill-harvest/qc (repo governance), `preprocess-imaging` (imaging QC), a new top-level skill, fine-id menus, parallel `02_data-processing/code-qc.md` / `coding-principles.md` <!-- negative-example -->, fine id Copilot `playbooks/quality/` / Council / CI.
+Source: Deep Code QC Report (`modules.zip` / `{code_modules}`) + Code QC Core
+Home: `02_data-processing/qc/coding-qc.md`
+**Do not** put this into: MY-RULES skills.md (skill-evolution; repo governance), `preprocess-imaging` (imaging QC), a new top-level skill, fine-id menus, parallel `02_data-processing/code-qc.md` / `coding-principles.md` <!-- negative-example -->, fine id Copilot `playbooks/quality/` / Council / CI.
 
 ## When to trigger
 - Review / deep review / Deep QC / code QC for `modules` / lab stats library
@@ -92,8 +92,7 @@ Add: deep-review flow and severity; Code QC Core (Data Safety, Reproducibility, 
 ## Explicit do-nots
 - Do not vendor whole-tree heavy `.py` / patient tables / project Excel into GitHub; runnable helpers live in MY-CODES
 - Do not turn the Medical axis into a second copy of 02 gold standards
-- Do not conflate archived skill-harvest `repo_qc.py` with this flow
-- ≠ archived skill-harvest/qc; ≠ imaging-qc; ≠ 02 model/figure QC; ≠ fine id Copilot playbooks/`quality/` / Council / CI
+- ≠ repo governance; ≠ imaging-qc; ≠ 02 model/figure QC; ≠ fine id Copilot playbooks/`quality/` / Council / CI
 - Do not add `02_data-processing/code-qc.md`, `coding-principles.md`, or `code-qc/` / `quality/` / `testing/` directories <!-- negative-example -->
 
 ## Post-write complexity check (stable ladder consensus)
