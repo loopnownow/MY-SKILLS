@@ -2,7 +2,8 @@
 
 Only the test tree may carry code here. A helper dropped into a pack or a
 skill-level tools/ directory would become a second source for executable
-behaviour, so this gate rejects it.
+behaviour, so this gate rejects it. In-pack scripts/ directories are gone too;
+their former pointer READMEs only repeated the MY-CODES mapping.
 """
 from __future__ import annotations
 
@@ -61,6 +62,20 @@ class CodeBoundary(unittest.TestCase):
         self.assertEqual(_code_files(["tests/test_x.py"]), [])
         self.assertEqual(
             _code_files(["05_manuscript/advanced/lab-ste/README.md"]), []
+        )
+
+    def test_no_scripts_directories(self) -> None:
+        dirs: list[str] = []
+        skip_parts = {".git", "__pycache__", ".pytest_cache", "tests"}
+        for path in ROOT.rglob("scripts"):
+            if not path.is_dir() or set(path.parts) & skip_parts:
+                continue
+            dirs.append(path.relative_to(ROOT).as_posix())
+        self.assertEqual(
+            sorted(dirs),
+            [],
+            "scripts/ helpers and their pointer shells moved to MY-CODES:\n"
+            + "\n".join(sorted(dirs)),
         )
 
 

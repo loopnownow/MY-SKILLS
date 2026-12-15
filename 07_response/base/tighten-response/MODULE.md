@@ -70,8 +70,7 @@ The files under `references/` and `templates/` are deep resources, not defaults.
 
 `07-qa-checklist.md` and `package-consistency-audit.md` are complementary and both apply to a final package: the first asks whether the response is complete, honest, and well-toned; the second asks whether the marked manuscript, the clean manuscript, and the letter actually agree with each other after editing. For a LaTeX package, run `{CODES}\tools\response-qc\check_package_consistency.py` after the first complete draft, after every manuscript edit, and immediately before delivery. Any manuscript edit invalidates the letter's verbatim quotes and page references, so re-run the audit rather than treating it as a one-time final check.
 
-Both scripts live in `{CODES}\tools\response-qc\` (with their `LICENSE_NOTE.txt`); this pack
-keeps the pointer `scripts/README.md` (moved 2026-11-01, t1521u P3-C). Offline, stdlib only.
+Both scripts live in `{CODES}\tools\response-qc\` (with their `LICENSE_NOTE.txt`). Offline, stdlib only.
 
 ## Worked examples
 

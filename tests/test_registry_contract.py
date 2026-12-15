@@ -36,6 +36,10 @@ CODE_FINE_IDS = {
     "draw-flowchart",
     "verify-refs",
     "track-changes",
+    "fill-protocol",
+    "lit-fulltext",
+    "revise",
+    "write-paper",
 }
 ALIAS_REF = re.compile(r"\{([A-Za-z0-9_]+)\}")
 

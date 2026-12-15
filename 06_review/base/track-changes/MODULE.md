@@ -23,11 +23,7 @@ Not a Word editor. Text decisions belong to `05_manuscript` (`Aitor-format.md`, 
 `06_review/advanced/review.md` for findings, and to `07_response/base/revise/` for letters. This
 pack only inspects and repacks the file.
 
-**Scripts moved out (2026-11-01, t1521u P3).** They used to sit in `scripts/office/` as a
-deliberate exception to the "code goes to MY-CODES" rule: Word-format mechanics, no patient data,
-and they travel with the redlining contract. They now live in `{CODES}\tools\office\`, and the
-Anthropic attribution moved with them (`{CODES}\tools\office\LICENSE.txt`). This pack keeps the
-contract plus a pointer (`scripts/README.md`) — no second copy in this repo.
+Word-format mechanics live in `{CODES}\tools\office\` (Anthropic attribution: `{CODES}\tools\office\LICENSE.txt`). This pack keeps the contract only; no second copy in this repo.
 
 ## Tools
 
@@ -146,4 +142,3 @@ More counting cautions:
   file still changes the manuscript.
 - Proof rounds are typesetting; their revision density is not comparable with author-revision rounds
   and must not enter the same baseline.
-

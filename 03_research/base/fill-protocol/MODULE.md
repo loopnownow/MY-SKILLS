@@ -61,7 +61,7 @@ institutional template.
 
 **Companion body:** `05_manuscript/qc/check-reporting/`,
 `calc-sample-size`. Do not vendor missing scripts into this pack; if automation is
-needed later, add real files under `scripts/` and update this MODULE in the same PR.
+needed later, add runnable files under `{CODES}\tools\fill-protocol\` and update this MODULE in the same PR.
 
 ## Anti-Patterns (summary)
 

@@ -315,7 +315,7 @@ See `../references/bank-patterns.md` for the tagged revision taxonomy when routi
 
 ## De-AI pass (de-AI 2026-10-30)
 
-Owner: 05 advanced (advanced-only; no registry fine id). Contract invariants, phase names, and procedure live here. Do not dispatch `write-paper` for de-AI. Pattern catalogue: `05_manuscript/advanced/references/ai_patterns.md`. Scripts: `05_manuscript/advanced/process/scripts/`. Voice/vocab: `05_manuscript/advanced/voice-portrait.md` + `05_manuscript/base/vocab/` + advanced vocab overrides.
+Owner: 05 advanced (advanced-only; no registry fine id). Contract invariants, phase names, and procedure live here. Do not dispatch `write-paper` for de-AI. Pattern catalogue: `05_manuscript/advanced/references/ai_patterns.md`. Scripts: `{CODES}\tools\manuscript-qc\`. Voice/vocab: `05_manuscript/advanced/voice-portrait.md` + `05_manuscript/base/vocab/` + advanced vocab overrides.
 
 ### Contract (absorbed from retired base pack)
 
@@ -346,8 +346,7 @@ Scored checklist: `05_manuscript/qc/style-qc/scorecards.md` (QCV, soft).
 python3 "{CODES}\tools\manuscript-qc\check_rewrite_fidelity.py" --before /tmp/pre_deai.md --after manuscript.md --out qc/rewrite_fidelity.json --strict
 python3 "{CODES}\tools\manuscript-qc\check_sentence_variety.py" --manuscript manuscript.md --out qc/sentence_variety.json
 ```
-Both detectors live in `{CODES}\tools\manuscript-qc\`; this pack keeps the pointer
-`scripts/README.md` (moved 2026-11-01, t1521u P3-C). Offline, stdlib only.
+Both detectors live in `{CODES}\tools\manuscript-qc\`. Offline, stdlib only.
 
 `NUMBER_DRIFT`, `NUMBER_REASSIGNED`, `CITATION_DROP` or `CITATION_MOVED` means the rewrite broke an invariant: revert that passage, redo it, flag it for the user. `EDIT_FOOTPRINT_HIGH` is advisory (Patterns 6 and 18 replace whole paragraphs by design); read the diff and confirm the argument survived instead of treating the percentage as a defect. Known limits: the fidelity gate does not check an added or removed negation, a number written in words, a changed unit, or a direction word next to a non-percentage; read the diff for those.
 
