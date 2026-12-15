@@ -1,14 +1,12 @@
 # 02_data-processing route -- top layer
 
-Route moved to the skill root 2026-12-09 (same layout as 05/06); top-layer flow rebind 2026-10-30.
-
 ## Top-layer flow
 
 1. **base thin first pass** data-processing fine-IDs (`clean-data`, `preprocess-imaging`, `stats-analysis`, ...): contracts only, pack data beside them
 2. **00 QC** (score, cite the `advanced/` anchor)
 3. **02 advanced revise loop** -- workspace/extract/coding protocols, per-pack digests, analysis pipeline; may re-trigger a base fine id when 00 says needed -> re-gate at 00
 
-**Stats / figures half of 02** (merged 2026-10-25): `advanced/analysis/route.md`.
+**Stats / figures half of 02:** `advanced/analysis/route.md`.
 
 ## Advanced load order
 

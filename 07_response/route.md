@@ -2,7 +2,7 @@
 
 **Canonical entry:** `SKILL.md`.
 
-## Flow (2026-10-30 rebind)
+## Flow
 
 1. base thin first pass: fine ids draft the response (`revise`, optional `tighten-response`, including on-demand tone-polish). Contracts in `07_response/base/`.
 2. **00 QC** (gates.md check **(e)**); scores cite the advanced anchor to fix at.
@@ -21,6 +21,6 @@
 - Lit substitute -> `03_research`
 - Exit QC -> `00_orchestrator`
 
-## Bank references (2026-10-23)
+## Bank references
 
 - `advanced/references/bank-reply-skeletons.md` — opener counts + reply skeleton (honor `response.md` opener)
