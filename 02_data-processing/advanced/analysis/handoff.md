@@ -17,4 +17,4 @@ Do not start formal tests until the pre-stats hygiene ledger exists and 00 S2 ha
 
 ## Note
 
-Capability bodies for 02 fine ids live in `02_data-processing/base/` (merged 2026-10-17). 02 advanced top layer stays route/handoff + true advanced lab files. Fine IDs unchanged.
+Capability bodies for 02 fine ids live in `02_data-processing/base/`. 02 advanced top layer stays route/handoff + true advanced lab files. Fine IDs unchanged.

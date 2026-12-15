@@ -1,6 +1,6 @@
 # 02_data-processing advanced route -- top layer
 
-## Top-layer flow (2026-10-30 rebind)
+## Top-layer flow
 
 1. **base thin first pass** stats/figures fine-IDs (`stats-analysis`, `calc-sample-size`, `model-evaluation`, `draw-flowchart`, `plot-figures`, ...): contracts only, pack data beside them
 2. **00 QC** (G-FACT / G-STATS; score, cite the advanced anchor)
@@ -13,7 +13,7 @@ Algorithm library entity = `{CODES}` (`GitHub\MY-CODES`). Do **not** split the `
 **Number conflict:** `Results*.html` wins over a companion `.xlsx`. Flag both loci; the workbook does not override the HTML. Detail: `console-ui.md` §6.
 
 
-## Standing thin digests (2026-10-24)
+## Standing thin digests
 
 Stats fine-IDs (norms / hard constraints / path pointers only; detail stays in methods/pipeline):
 

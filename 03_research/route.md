@@ -1,7 +1,6 @@
 # 03_research route -- top layer
 
-Three pillars. Load only what the task needs. Top-layer flow rebind 2026-10-30; route moved to
-the skill root 2026-12-09 (same layout as 05/06).
+Three pillars. Load only what the task needs.
 
 ## Top-layer flow
 
@@ -39,7 +38,7 @@ Standing pipeline. Run this **before** analysis or deep project work when the pr
    `ref/refer` and, when present, tables in the project root or `ref/data`. Do not leave the
    design-study result only in chat.
 
-**Deliverable path:** store the NLM + abstract list under **`ref/refer/`** (literature + NLM cite lists + abstracts; formerly「参考文献」 / `materials/citation`). Do **not** put this list in `ref/citation/` — that folder remains the audit ledger only (`CITATION_AUDIT`, skip notes, journal / citation logs). Do not conflate the two. Design-study results and the pre-stats lock land at the `ref/` root as `design-study.md` and `design-lock.md`.
+**Deliverable path:** store the NLM + abstract list under **`ref/refer/`** (literature + NLM cite lists + abstracts). Do **not** put this list in `ref/citation/` — that folder remains the audit ledger only (`CITATION_AUDIT`, skip notes, journal / citation logs). Do not conflate the two. Design-study results and the pre-stats lock land at `ref/design-study.md` and `ref/design-lock.md`.
 
 Intake task mode: `project-start-lit` (chains the three fine ids). Mode `guideline-first` remains as the endpoint-definition step inside `design-study` for this chain (see `intake.md`).
 
@@ -53,7 +52,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 
 | Fine id / body | When |
 |---|---|
-| `03_research/base/design-study/` | Design contract, feasibility, estimands, study blueprints, validation, ethics framing; clinical utility / reader study / prospective plan (§ Clinical utility, absorbed 2026-12-11) |
+| `03_research/base/design-study/` | Design contract, feasibility, estimands, study blueprints, validation, ethics framing; clinical utility / reader study / prospective plan (§ Clinical utility) |
 | `03_research/base/lit-search/` | Generic retrieval (first-pass) |
 | `03_research/base/verify-refs/` | **Post-QC 03-triggered** verify |
 | `03_research/base/lit-fulltext/` | OA full-text gate after verify-refs (project-start) |
@@ -71,7 +70,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 | live `verify-refs` | **Post-QC 03-triggered** verify |
 | live `lit-fulltext` | OA full-text gate after verify-refs (project-start) |
 | `advanced/lit-bank.md` | Lab citation bank (NLM store / Vancouver cite; advanced=group SCI; base=DOI-verified 5y or current guideline) |
-| `advanced/references/README.md` | Snapshot pointer index: grant index/skeleton, lab-ref method, lit-bank method, card schema, scanner registry — bodies live in `{doc_root}` (moved out 2026-12-11) |
+| `advanced/references/README.md` | Snapshot pointer index: grant index/skeleton, lab-ref method, lit-bank method, card schema, scanner registry — bodies live in `{doc_root}` |
 
 ## Design & exploration (advanced)
 
@@ -79,7 +78,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 |---|---|
 | `advanced/radiology-design.md` / `advanced/radiology-frontier.md` | Imaging design / novelty |
 | `advanced/ethics.md` | Ethics validity window design/form reference (main window clause in 05; general framing in `base/design-study/references/ethics.md`) |
-| `advanced/intake.md` | Triage; Grant Voice A/B bodies (absorbed 2026-10-30 from grant-* packs) |
+| `advanced/intake.md` | Triage; Grant Voice A/B bodies |
 | `advanced/design/study-blueprints.md` / `advanced/design/study-design.md` | House MVP-vs-stronger tiering; high-impact archetypes and venue logic |
 | `advanced/design/ai-radiogenomics-12-24-roadmap.md` | Program-level 12-24 month roadmap (dated snapshot) |
 | `handoff.md` | Layering + advanced-file authority; read before moving advanced files |
@@ -93,7 +92,7 @@ Multi-center content (design patterns, center-aware split, harmonisation, report
 | Location | What |
 |---|---|
 | `03_research/base/find-journal/` | Victor seats engine (no A stub) |
-| Runtime pools | `{find_journal_submission}` (`{lib_root}\journals`) — former `_library\find-journal\data\2026` retired; pools flat under `journals\` |
+| Runtime pools | `{find_journal_submission}` (`{lib_root}\journals`) — pools flat under `journals\` |
 | `<project>/ref/` | Per-project submitted lists -- never in MY-SKILLS |
 
 Call order: `advanced/journal-selection.md` → `03_research/base/find-journal/SKILL.md`. Format after choice → `05_manuscript/base/journal-format-compliance/` (+ companion `05_manuscript/base/write-paper/` styles).

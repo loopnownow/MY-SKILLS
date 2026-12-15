@@ -2,7 +2,7 @@
 
 **Canonical entry:** `SKILL.md`.
 
-## Layering (2026-10-30 rebind)
+## Layering
 
 - **base thin first pass:** `write-paper` must **load vocab** (`05_manuscript/base/vocab/`) before drafting; the pack itself carries scope, bans, and pointers only. the non-routable `check-reporting` body (`05_manuscript/qc/check-reporting/`) loads the same vocab before a checklist pass.
 - **00 QC** - gates.md checks **(b)** vocab loaded; **(d)** polish / De-AI when requested (advanced De-AI pass); scores come from `05_manuscript/qc/` and cite the advanced anchor to fix at.
@@ -10,7 +10,7 @@
 
 ## Vocabulary (body in base; advanced pointer at `advanced/vocab/README.md`)
 
-**Evidence seat (not criteria):** `GLOSSARY_ROOT` = `{lib_root}\glossary` — **四层** (`words` / `sentences` / `paragraphs` + `sections` pointer pages) + `index.csv`; `banks\` evidence-only. Criteria stay in `base/vocab/` (+ named advanced). Prefer env `GLOSSARY_ROOT`; do not use a separate glossary-banks alias in new text (that alias was retired 2026-11-01; use `GLOSSARY_ROOT\banks` or `{doc_glossary}\banks`).
+**Evidence seat (not criteria):** `GLOSSARY_ROOT` = `{lib_root}\glossary` — **四层** (`words` / `sentences` / `paragraphs` + `sections` pointer pages) + `index.csv`; `banks\` evidence-only. Criteria stay in `base/vocab/` (+ named advanced). Prefer env `GLOSSARY_ROOT`; do not use a separate glossary-banks alias in new text (use `GLOSSARY_ROOT\banks` or `{doc_glossary}\banks`).
 
 1. **L1 words:** `05_manuscript/base/vocab/L1/ban-phrases.md` + `ban-terms.yaml`
 2. **L1 patterns:** `05_manuscript/base/vocab/L1/patterns.md`
@@ -50,12 +50,12 @@ When polish requested after 00 QC:
 
 `advanced/Aitor-format.md` / `advanced/voice-portrait.md` / `route.md` / `handoff.md` / `advanced/vocab/README.md` (pointer) / `advanced/process/`
 
-## Bank references (2026-10-23)
+## Bank references
 
 - `advanced/references/bank-voice.md` — voice habits from quotes (pointer from `advanced/voice-portrait.md`)
 - `advanced/references/bank-patterns.md` — revision-pattern taxonomy (7255-unit summary)
 
-## former _Docs writing-rules absorb (2026-10-23)
+## Writing rules
 
 - Hard constraints: `base/write-paper/references/writing-rules-hard.md` (Track Changes; no invented docx/pdf layout; do not alter outcome/cutoff/covariate/missingness semantics).
 - Authority map (retargeted after seat move): `base/write-paper/references/writing-rules-map.md`.

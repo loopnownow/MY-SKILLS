@@ -2,7 +2,7 @@
 
 **Canonical entry:** `SKILL.md`.
 
-## Flow (layering 2026-10-30 rebind)
+## Flow
 
 1. base thin first pass: `simulate-reviewers` **isolation** -> `self-review` || `peer-review` (finding sets kept separate; contracts in `base/`, re-review recipe in `advanced/`)
 2. **00 QC** - gates.md check **(a)** isolated dual-review artifacts; scores come from `qc/` and cite the advanced anchor to fix at
@@ -22,6 +22,6 @@
 - Draft response letters here (use `07_response`)
 - Do not run first-pass base engines inside 06 after QC (re-review only)
 
-## Bank references (2026-10-23)
+## Bank references
 
 - `advanced/references/bank-review-habits.md` — harvest checklist (pointer from `advanced/review.md`)

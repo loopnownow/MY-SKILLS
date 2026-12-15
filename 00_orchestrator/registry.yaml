@@ -77,7 +77,7 @@ fine_ids:
   code:
   - '{CODES}\tools\lit-fulltext'
   status: LIVE
-  note: 'Absorbed Aperivue fulltext-retrieval 2026-10-30. Project-start gate after verify-refs.'
+  note: 'Project-start gate after verify-refs.'
 - id: design-study
   label: Study-design review
   source: my-skills
@@ -145,7 +145,6 @@ fine_ids:
   label: Imaging I/O and ROI/reader QC
   source: my-skills
   path: 02_data-processing/base/preprocess-imaging/
-  note: 'Absorbed imaging-io 2026-10-30 (I/O + ROI/reader/mask QC).'
   a_domain: 02_data-processing
   sub_domain: preprocessing
   code:
@@ -163,7 +162,6 @@ fine_ids:
   - '{CODES}\modules\stats'
   - '{CODES}\modules\pipeline.py'
   status: LIVE
-  note: 'Absorbed meta-analysis 2026-10-30 (Bayesian notes + assumption_checks). Test-selection core kept.'
 - id: model-evaluation
   label: Model-task correct metric selection
   source: my-skills
@@ -177,7 +175,6 @@ fine_ids:
   - '{CODES}\modules\validation\radiology_audit.py'
   - '{CODES}\modules\validation\recalc_xlsx.py'
   status: LIVE
-  note: 'Script half folded into modules/validation/ 2026-12-11 (was {CODES}\model-validation).'
 - id: calc-sample-size
   label: Sample-size calculation
   source: my-skills
@@ -187,7 +184,7 @@ fine_ids:
   code:
   - '{CODES}\tools\stats-analysis\calc_sample_size.py'
   status: LIVE
-  note: 'Runnable half added 2026-12-11: prospective (survival/two-prop/two-mean), retrospective
+  note: 'Runnable half: prospective (survival/two-prop/two-mean), retrospective
     (single-AUC precision, correlated-AUC approximation), high-dimensional (EPV, Riley criterion 1).
     Riley criteria 2-4 and a true DeLong variance decomposition are NOT implemented.'
 - id: draw-flowchart
