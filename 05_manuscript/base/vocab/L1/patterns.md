@@ -9,7 +9,7 @@ When de-AI flags conflict with manuscript house style: Methods stay **passive**;
 ## What to remove or fix
 
 ### Formatting
-- **Em dashes (— and --): hard ban.** Replace with **parentheses**, or a period / two sentences. Target: zero. En-dash (U+2013) is allowed for ranges, CIs and page spans (`5–10 mm`, `95% CI: X–X`); ASCII hyphen is fine too (owner t1683u, 2026-11-06). Unicode minus (U+2212) is allowed for signed numbers / difference spans (`−0.32`, `Q3−Q1`) (owner t1761u, 2026-11-07). Also ban ≈ (write about / exact number). Colon and semicolon are **discourage** (not recommended), not hard-ban — see ban-phrases.md.
+- **Em dashes (— and --): hard ban.** Replace with **parentheses**, or a period / two sentences. Target: zero. En-dash (U+2013) is allowed for ranges, CIs and page spans (`5–10 mm`, `95% CI: X–X`); ASCII hyphen is fine too. Unicode minus (U+2212) is allowed for signed numbers / difference spans (`−0.32`, `Q3−Q1`). Also ban ≈ (write about / exact number). Colon and semicolon are **discourage** (not recommended), not hard-ban — see ban-phrases.md.
 - **Bold overuse**: Strip bold from most phrases. One bolded phrase per major section at most, or none. If something's important enough to bold, restructure the sentence to lead with it instead.
 - **Emoji in headers**: Remove entirely. No `## 🚀 What This Means`. Exception: social posts may use one or two emoji sparingly — at the end of a line, never mid-sentence.
 - **Excessive bullet lists**: Convert bullet-heavy sections into prose paragraphs. Bullets only for genuinely list-like content (feature comparisons, step-by-step instructions, API parameters).
@@ -281,11 +281,11 @@ These slot-fill constructions signal that a sentence was generated, not written.
 ### Confidence calibration phrases
 - "It's worth noting that," "Interestingly," "Surprisingly," "Importantly," "Significantly," "Notably," "Certainly," "Undoubtedly," "Without a doubt" — AI uses these to signal how the reader should feel about a fact instead of letting the fact speak for itself.
 - "Here's what's interesting," "Here's the interesting part," "Here are the parts I found interesting" — reader-steering cue that pre-interprets importance. Works when followed by genuinely surprising data; fails when it introduces a restatement of something obvious (which is the AI default).
-- **Superseded 2026-08-29:** `05_manuscript/base/vocab/L1/ban-phrases.md` now hard-bans *notably*,
-  *interestingly*, *importantly*, and *novel* outright (density no longer
-  matters — zero is the target, not "one per 2,000 words"). This checklist
+- **Rule:** `05_manuscript/base/vocab/L1/ban-phrases.md` hard-bans *notably*,
+  *interestingly*, *importantly*, and *novel* outright (density does not
+  matter — zero is the target, not "one per 2,000 words"). This checklist
   entry is kept for the general reasoning (why these phrases read as AI
-  emphasis-stacking) but the density threshold below is no longer the
+  emphasis-stacking), but the density threshold below is not the
   operative rule for manuscript-core; treat any occurrence as a hit.
 
 ### Excessive structure

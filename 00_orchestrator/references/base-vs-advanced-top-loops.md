@@ -1,7 +1,6 @@
 # Three-layer contract: base thin protocol -> QC gate -> advanced revision
 
 **Layer SSOT for this repo.** Diagram: [`../runtime-flow.mmd`](../runtime-flow.mmd) (reading guide [`../runtime-flow.md`](../runtime-flow.md)). Gates: [`../gates.md`](../gates.md). Ids / paths / counts: [`../registry.yaml`](../registry.yaml).
-Owner lock 2026-10-30 (t1408u / t1409u); three-layer rewrite 2026-11-14 (t20261114d).
 
 ## 0 Scope and SSOT boundary
 

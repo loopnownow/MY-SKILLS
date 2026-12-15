@@ -1,7 +1,7 @@
 # Lab statistics deltas (02 advanced)
 
-House statistics policy only. The general statistics knowledge was moved to the base fine-id
-references on 2026-12-09; do not re-grow a handbook here.
+House statistics policy only. The general statistics knowledge lives in the base fine-id
+references; do not re-grow a handbook here.
 
 **General knowledge (base):**
 

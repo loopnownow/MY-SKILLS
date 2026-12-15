@@ -14,7 +14,7 @@ Treat as graylist when any of:
 
 Seed CSV lists full-pool Frontiers hits; the **pattern** still applies to new Frontiers titles not yet in the CSV.
 
-## Recommendation rule (user 2026-09-19)
+## Recommendation rule
 
 **If the layer already has better non-gray matches, do not use graylist journals.**
 

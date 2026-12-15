@@ -81,7 +81,7 @@ Word counts, citation placement, typography, and Table 1 layout live only in **`
 
 
 
-## Glossary evidence vs vocab criteria (2026-11-01)
+## Glossary evidence vs vocab criteria
 
 | Role | Location | Notes |
 |---|---|---|

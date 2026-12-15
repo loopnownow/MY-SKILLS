@@ -14,7 +14,7 @@ Hard rule. Do not rename fine ids to match a folder.
 
 A path must never be used to infer an id. QC tools use `registry.yaml` `id` as the only canonical identifier. Legacy call-site names (for example `02-tables` → `clean-data`) are not runtime ids. Do not reverse that direction. Retired names live in `tests/retired_ids.py` and in entry trigger words only.
 
-## Promotion and absorption (owner rule, 2026-12-11)
+## Promotion and absorption (owner rule)
 
 10. **Promotion threshold.** A candidate becomes a live fine id only when **all four** hold: (a) it was actually invoked at least 3 times in the last quarter — a mention, a plan or a one-off does not count; (b) it has its own trigger words that the parent pack would not catch; (c) it has its own output contract, not a section of the parent's; (d) it has its own gate, or a written reason why it needs none. Two of four is not enough: keep it as a section or a reference page of the parent pack.
 11. **Absorption threshold.** A live fine id is absorbed back when it produced no output in the last quarter and its decision nodes are a continuation of the parent pack's workflow. Record the date in the parent contract, in the seat's `handoff.md`, and in `CHANGELOG.md`; do not leave a fine id that exists only because it was once promoted.

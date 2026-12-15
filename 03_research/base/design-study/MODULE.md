@@ -46,7 +46,7 @@ Minimum: clinical question, modality, cohort sketch (n patients, centers, label 
 10. **After `lit-fulltext`**, you may return here to refresh the blueprint or lock. If the question or literature scope must change, stop and ask the owner; update only after a nod. Do not silently reframe during search.
 11. **Program-level plans** (12–24-month AI/radiogenomics route): the dated roadmap snapshot lives outside the skill; open `03_research/advanced/design/ai-radiogenomics-12-24-roadmap.md` for the pointer and `as_of`. Do not copy a generic roadmap into base.
 
-## Clinical utility & translation (absorbed `clinical-translation`, 2026-12-11)
+## Clinical utility & translation
 
 Enter only when the claim moves from "the model discriminates" to "the model helps in practice". Plan only; statistics stay in `02_data-processing`. Six nodes, detail in [references/clinical-translation/](references/clinical-translation/):
 

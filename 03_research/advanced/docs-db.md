@@ -1,8 +1,8 @@
 # `{doc_root}` document-library lookup (Victor)
 
-**Standing rule (2026-11-29 t2405u):** searching / looking up / inventorying `{doc_root}` / `{lib_root}` is **Victor's** job. Aitor routes and monitors.
+**Standing rule:** searching / looking up / inventorying `{doc_root}` / `{lib_root}` is **Victor's** job. Aitor routes and monitors.
 
-**Map first:** live tops are listed in `{doc_root}\README.md` + `STRUCTURE.md`; the full rename / retirement history (2026-09 → 2026-11, retired seats, harvest parks, moved-to-`{DEL}`) is in `{doc_root}\MOVED-FROM.md` §「2026-12-11 — 03_research 技能快照外移」. Do not re-derive path history here, and never treat a retired name as a live top.
+**Map first:** live tops are listed in `{doc_root}\README.md` + `STRUCTURE.md`; the full rename / retirement history is in `{doc_root}\MOVED-FROM.md` §「2026-12-11 — 03_research 技能快照外移」. Do not re-derive path history here, and never treat a retired name as a live top.
 
 ## When
 

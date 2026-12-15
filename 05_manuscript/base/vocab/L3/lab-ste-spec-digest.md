@@ -1,15 +1,14 @@
 # lab-ste-spec-digest
 
-**Absorbed:** 2026-10-23 thin index from former `_library\lab-ste\` (SPEC + config + CHANGELOG) — the `lab-ste` park copy is **not found** under `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\`; the full tree was restored to `{doc_lab_ste}` on 2026-11-14.
+Thin index for the full Lab-STE tree at `{doc_lab_ste}` (SPEC + config + CHANGELOG).
 **Full narrative/examples:** advanced layer only — do not re-vendor `Lab-STE-SPEC.md` / `spec.html` / `tools/` into base.
-**Version on absorb:** 0.2.1
 **Everyday rules:** `lab-ste.md` (same folder). **Lexicons / approved EN / term-lock-default:** `{doc_lab_ste}\lexicons\*.tsv`, `{doc_lab_ste}\approved-en.tsv`, and `{doc_lab_ste}\term-lock-default.tsv` (advanced lab-ste is canonical).
 
-## Live pointers (after move)
+## Live pointers
 
 | Role | Path |
 |---|---|
-| Durable full tree | `{doc_lab_ste}\` (restored from park on 2026-11-14) |
+| Durable full tree | `{doc_lab_ste}\` |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\lab-ste\`~~ |
 | Tools | `{CODES}\tools\lab-ste\` (set `SKILLS_ROOT`) |
 | HTML | `{doc_lab_ste}\spec.html` |

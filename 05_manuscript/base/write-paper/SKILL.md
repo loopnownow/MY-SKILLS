@@ -19,7 +19,7 @@ Venue shape is in this pack (MODULE mode `venue-shape`): `05_manuscript/advanced
 
 | Introduction | [radiology-writing/introduction.md](radiology-writing/introduction.md) |
 
-## Vocab load (2026-10-17)
+## Vocab load
 
 **First-pass must load** `05_manuscript/base/vocab/` (L1/L2/L3) before drafting. On top of it, `05_manuscript/advanced/vocab/` supplies the advanced L1 overrides and the L2 advanced phrase table (`05_manuscript/advanced/vocab/L2/preferred-advanced.md`); base stays canonical. See A gates.md check (b).
 

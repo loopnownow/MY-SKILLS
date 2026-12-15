@@ -14,7 +14,7 @@ Annual **list gates** for `find-journal`. Large runtime selection pools live in 
 
 Path: `{find_journal_submission}` = `{lib_root}\journals\`
 
-- `index.csv` + `index.xlsx` — **single table** (2026-10-31 t1458u): `layer`, `jcr_year`, `metric_year`, `jif_2025`, `quartile_jif`, `quartile_jci`, `articles`, `l1`, `l2`, `whitelist`, `gate`, `queried_at`
+- `index.csv` + `index.xlsx` — **single table**: `layer`, `jcr_year`, `metric_year`, `jif_2025`, `quartile_jif`, `quartile_jci`, `articles`, `l1`, `l2`, `whitelist`, `gate`, `queried_at`
 - `l1-l2-map.csv` — 70 WoS disciplines -> `l1`,`l2`
 - `archive\2026\` — pre-compression files (`full-pool.csv`, `layer1..layer4`, `category-index.csv`, `priority-compact.json`, `publisher-fees.csv`); read-only history
 
@@ -25,7 +25,7 @@ Layer filter values: `1-Q1且IF大于10` / `2-Q1且IF小于5` / `2补-Q1且IF5�
 ## Other SSOT
 
 - **Curated xlsx (`{doc_root}`):** `{doc_root}\journals\医学投稿推荐_JCR2026.xlsx`
-- Advanced prior / submitted / reviewed whitelist (`{doc_root}`, not in git): see alias `find_journal_submission` in `{RULES}\paths.yaml`. Review-invite / reviewed titles with a JCR quartile append here (t2016u).
+- Advanced prior / submitted / reviewed whitelist (`{doc_root}`, not in git): see alias `find_journal_submission` in `{RULES}\paths.yaml`. Review-invite / reviewed titles with a JCR quartile append here.
 - Per-project journal-selection / submitted-list -> `<project>/ref/citation/journals.csv` (+ `_notes.md`) — never in MY-SKILLS.
 - Rules / methods live in `../../rules/` and `../../SKILL.md`.
 - Alias removals (byte-identical): `secondary-journals.csv` → use `layer3-q2.csv`; `priority-journals.csv` → use `layer2b-q1-if-5to10.csv` (both now under `{doc_root}` pools).

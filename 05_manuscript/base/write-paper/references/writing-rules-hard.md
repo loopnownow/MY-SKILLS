@@ -1,7 +1,5 @@
-# Writing / revision hard constraints (former _Docs base absorb)
+# Writing / revision hard constraints
 
-> Digested 2026-10-23 from park `03-07-seats-20261023/05-manuscript/base/writing-rules/README.md`.
-> Provenance (the original was retired from park on 2026-11-14 and moved into `{DEL}`; this file is the durable summary and no longer cites the original path).
 > Lab standing next to Aitor advanced authority — not a second copy of `Aitor-format.md`.
 
 ## Three hard constraints
@@ -17,7 +15,7 @@
 - Vocab / QC bans → `05_manuscript/base/vocab/`, `05_manuscript/qc/manuscript-local-qc.md`, `05_manuscript/qc/claim-number-align.md`
 
 
-## Ask before overwrite (global; 2026-10-24)
+## Ask before overwrite (global)
 
 If Word/manuscript body **differs from text CC already edited** (tracked changes / known owner edits), **ask before overwriting**. Do not silently restore prior agent wording.
 

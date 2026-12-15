@@ -2,7 +2,7 @@
 
 Subtitle: also covers a light **Code QC Core** for research data-processing scripts (R / Python / MATLAB / shell; raw → analysis-ready), adapted from stable awesome-copilot-style principles for medical research.
 
-Source: 2026-09-07 Deep Code QC Report (`modules.zip` / `{code_modules}`) + 2026-09-22 Code QC Core absorption plan
+Source: Deep Code QC Report (`modules.zip` / `{code_modules}`) + Code QC Core absorption plan
 Home: `02_data-processing/qc/coding-qc.md` (moved from `code-refactoring/references/code-qc.md`)
 **Do not** put this into: MY-RULES skills.md (skill-evolution) / archived skill-harvest/qc (repo governance), `preprocess-imaging` (imaging QC), a new top-level skill, fine-id menus, parallel `02_data-processing/code-qc.md` / `coding-principles.md` <!-- negative-example -->, fine id Copilot `playbooks/quality/` / Council / CI.
 
@@ -100,7 +100,7 @@ Add: deep-review flow and severity; Code QC Core (Data Safety, Reproducibility, 
 
 See `coding.md` “Complexity ladder”. In Deep QC reports this may appear under Architecture / Optional (or Required when duplicating an existing module); **must not** outrank Critical.
 
-## Critical checklist (from 2026-09-07 modules deep review; changing modules needs an explicit user ask)
+## Critical checklist (from the modules deep review; changing modules needs an explicit user ask)
 
 - **C-01**: incomplete config-fallback keys without `settings.ini` → stats import fails (startup)
 - **C-02**: full-training-set impute/scale/NZV/corr + AUC top-k before LASSO CV → fold leakage

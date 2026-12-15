@@ -26,24 +26,24 @@ QC **standards** (pass/fail + fail→rollback station) are the table below. Repo
 | `paper-claim-audit-gate.md` | **G-05** / **G-FACT** — Layer 3 cold-read number fidelity (+ base paper-claim-audit) |
 | `citation-audit-gate.md` | **G-LIT** / **G-LIT** — Layer 4 existence+metadata+context (extends refs-verified) |
 
-### Attribution (P0 absorb 2026-10-19)
+### Attribution (P0)
 
 - Yuan1z0825/nature-skills (`nature-statistics`, `nature-figure`) — Apache-2.0 — figure legend/QA minima
 - K-Dense-AI/scientific-agent-skills (`peer-review` reporting_guidelines.json) — MIT — router metadata only
 - See also root `NOTICE`
 
-### Attribution (P1 absorb 2026-10-19)
+### Attribution (P1)
 
 - Yuan1z0825/nature-skills (`nature-ref-verifier`, `nature-data`) — Apache-2.0 — refs-verified + data/code availability gates
 - K-Dense-AI/scientific-agent-skills (`venue-templates`) — MIT — venue compliance minima + currency rule
 - See also root `NOTICE`
 
-### Attribution (ARIS P0 absorb 2026-10-19)
+### Attribution (ARIS P0)
 
 - wanshuiyin/Auto-claude-code-research-in-sleep — assurance-contract + result-to-claim / paper-claim-audit / citation-audit — lab rewrite, host-agnostic
 - Chain index: `06_review/qc/assurance-audit-chain.md`
 
-### Attribution (ARIS P1 process 2026-10-19)
+### Attribution (ARIS P1 process)
 
 - Stage/resubmit process lives under domain `qc/` (00 stubs point here) + `06_review/qc/review-loop-state.md` (not 05).
 - Item-3 nature-ref Crossref axes extended in `refs-verified.md` (Yuan1z Apache-2.0); venue minima/currency already present (K-Dense MIT).

@@ -91,7 +91,7 @@ In-service example: the 2026-11-09 one-shot closeout script for 16 families, `bu
 - [ ] the relevant leaf / family `目录说明.md` gains a 「表格数据入库」 section, the leaf closes out to the five-file set with the reason for each not-loaded exception; the `__zip` root `目录说明.md` item counts / MiB match the actual disk; the `_index.csv` note is appended
 - [ ] `structure_check.py` all gates PASS
 
-## 7 The three `{DEL}` roots and the ledger (t1952u)
+## 7 The three `{DEL}` roots and the ledger
 
 - **Three roots**: `db_core.DEL = {DEL}`; `DEL_ROOT = {DEL}\harvested` (ledger / history); `WORK_ROOT = {DEL}\_by-function` (new batches write here; do not write to the final-discard tree).
 - Get a batch directory with `core.batch_dir(name)`; replay a historical batch with `core.find_batch(name)` (in order `WORK_ROOT` → `DEL_ROOT` → `<name>__bulk-*`).

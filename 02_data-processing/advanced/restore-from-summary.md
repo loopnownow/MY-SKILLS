@@ -1,6 +1,6 @@
 # Restore subject-level data from summary tables (synthetic reconstruction)
 
-Advanced layer page for `02_data-processing` (proposed 2026-11-11; no new fine id — an advanced reference page, routed from `clean-data`).
+Advanced layer page for `02_data-processing` (no new fine id — an advanced reference page, routed from `clean-data`).
 Code: `{CODES}\tools\restore-from-summary\` (`restore_raw.py`, `smoke_test.py`).
 First use: `re.xlsx` (mT2 / mT1 / mFA / mADC / GA / SINBAD / Age / BMI; n = 56: Pos 23 / Neg 13 / Ctrl 20; Sheet1 = 51-person subset).
 
@@ -16,7 +16,7 @@ First use: `re.xlsx` (mT2 / mT1 / mFA / mADC / GA / SINBAD / Age / BMI; n = 56: 
 - Predicting what a *new* study would show (that is sample-size / simulation) → `calc-sample-size`.
 - Reported-number consistency in a manuscript → `02_data-processing/qc/report-checks.md`; prose claims → 05.
 
-## Three-tier match contract (owner ruling 2026-11-11)
+## Three-tier match contract
 
 | Tier | Target | Rule |
 |---|---|---|
@@ -34,7 +34,7 @@ First use: `re.xlsx` (mT2 / mT1 / mFA / mADC / GA / SINBAD / Age / BMI; n = 56: 
 
 ## Hard rules and known traps
 
-- **Two precisions, both read off the table.** *Simulation precision* — 4 decimals for variables that carry AUC/CI targets (the reported AUC is 3 dp, but the attainable grid is k/(nA·nB), so the search needs finer values); every other variable uses the **SD's** decimals (age 71.2(8.4) → 1 dp). *Landing precision* — the **mean's** decimals: mT2 90.4 → 1 dp, mFA 0.418 → 3 dp, ordinal scores integer. RawData is written at landing precision; never a blanket 4 dp (owner ruling 2026-11-11: 模拟精度…落盘…与表格一致).
+- **Two precisions, both read off the table.** *Simulation precision* — 4 decimals for variables that carry AUC/CI targets (the reported AUC is 3 dp, but the attainable grid is k/(nA·nB), so the search needs finer values); every other variable uses the **SD's** decimals (age 71.2(8.4) → 1 dp). *Landing precision* — the **mean's** decimals: mT2 90.4 → 1 dp, mFA 0.418 → 3 dp, ordinal scores integer. RawData is written at landing precision; never a blanket 4 dp (owner ruling: 模拟精度…落盘…与表格一致).
 - **Verify both levels.** Rows at simulation precision say what the paper's table is matched against; `*-landed` rows recompute the same statistics on the written values. Any difference is `DRIFT` (e.g. one sensitivity count stepping over the cut at 1 dp) — report it, never hide it behind a formatting trick.
 - **Rounding must be repaired, not hoped away.** If the search runs on continuous values and rounds afterwards, a pre-round hit flips. Observed once: mADC Neg vs Ctrl sensitivity 9/13 → 10/13 because one critical value crossed the cut. Fix by nudging only the critical values (&#124;value − cut&#124; ≤ a few units in the last simulated place) with a moment-preserving three-point move, accepting only moves that keep the displayed moments and lower the discrete loss (2026-11-11).
 - **ROC granularity ceiling.** With nA·nB pairs and n per group, most printed AUC/sens/spec are unreachable (e.g. AUC 0.948 in 19×12 → 216/228 = 0.9474; sens 0.889 in 19 → 17/19 = 0.895). Take the nearest attainable value and label it `UNREACHABLE-*` in the README sheet.

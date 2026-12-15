@@ -32,4 +32,4 @@ Runnable scripts live in the code repo at `tools/db-library/lab-align/` (`align_
 
 ## Related
 
-- Early-stage leaf readme YAML skeleton (before `gen_readme.py`): [leaf-dir-readme-skeleton.md](leaf-dir-readme-skeleton.md) (t2922u)
+- Early-stage leaf readme YAML skeleton (before `gen_readme.py`): [leaf-dir-readme-skeleton.md](leaf-dir-readme-skeleton.md)

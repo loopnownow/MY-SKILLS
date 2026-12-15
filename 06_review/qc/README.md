@@ -24,21 +24,21 @@ QC **standards only** (pass/fail + fail to rollback station). Capability bodies 
 
 Reporting-guideline **router** lives under 05: `05_manuscript/qc/reporting-guideline-route.md` + `reporting-guidelines-router.json` (Integrity · pre-06).
 
-### Attribution (P0 absorb 2026-10-19)
+### Attribution (P0)
 
 - Yuan1z0825/nature-skills (`nature-statistics`, `nature-reviewer`) — Apache-2.0 — failure modes, forensic, coverage, release gates
 - See also root `NOTICE`
 
-### Attribution (P1 absorb 2026-10-19)
+### Attribution (P1)
 
 - K-Dense-AI/scientific-agent-skills (`scientific-critical-thinking`) — MIT — appraisal tool router only
 - See also root `NOTICE`
 
-### Attribution (ARIS P0 absorb 2026-10-19)
+### Attribution (ARIS P0)
 
 - wanshuiyin/Auto-claude-code-research-in-sleep — experiment-audit / kill-argument / assurance chain — lab rewrite
 - Contract: `06_review/qc/assurance-verdicts.md`
 
-### Attribution (ARIS P1 absorb 2026-10-19)
+### Attribution (ARIS P1)
 
 - wanshuiyin/Auto-claude-code-research-in-sleep — auto-review-loop / resumable-runs — lab rewrite; Lee seat + assurance-audit-chain

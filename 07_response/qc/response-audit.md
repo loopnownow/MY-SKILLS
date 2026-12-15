@@ -7,7 +7,7 @@
 
 07 first-pass must not self-certify via `qc/`. 00 may load this standard when auditing a drafted point-by-point response.
 
-## Owner standing checks (2026-10-19; all-comments rule 2026-12-14 t3151u)
+## Owner standing checks
 
 - [ ] Response letter set carries **every** reviewer/editor comment of the round (no omitted item, no file-pointer substitute for the comment body)
 - [ ] Original reviewer/editor comments kept **complete and verbatim** (no simplify / no paraphrase / no rewrite / no silent fix)
@@ -15,9 +15,9 @@
 - [ ] No invented letter format (shell/template only)
 - [ ] Edits via Track Changes; word/sentence units; no large-block overwrite
 - [ ] Uniform typography: TNR 12 / 1.5 / spacing 0 / justify / LTR / no special format
-- [ ] Response **bodies blue**, reviewer/editor quoted comments **black** (color overlay only; layout unchanged). Reaffirmed 2026-12-14 t3152u: every author reply to an editor or reviewer comment is blue; a reply left in default black fails this check.
+- [ ] Response **bodies blue**, reviewer/editor quoted comments **black** (color overlay only; layout unchanged). Every author reply to an editor or reviewer comment is blue; a reply left in default black fails this check.
 - [ ] Every reply point tagged with purpose (REVISE/DISCUSS/SUPPLEMENT·3a/3b/PROVIDE) and landing (manuscript revision + TC / letter only) → `comment-purpose.md`; declined-experiment items meet four-beat + verbatim limitation → `no-new-experiment.md`
 
-## Disclaimer / incompleteness (owner 2026-10-21)
+## Disclaimer / incompleteness
 
 - [ ] Response-letter **body** and revised manuscript body have **no** disclaimer/CYA/未做-class hedges → see `disclaimer-comment-only.md` (compose AL-5). Comments only + suggested replacement text.

@@ -70,7 +70,7 @@ Handoff payload: `templates/handoff.yaml`.
 Prose repairs: word/sentence units only. Ownership: see `00_orchestrator/references/ownership-contract.md`. Assistant vs lab conflicts: comment with edit plan; user decides; Aitee applies Track Changes after that decision.
 State: `templates/project-state.yaml` fields `pipeline` (stage includes `03`), `qc` (`last_gate` includes G-FACT / G-LIT / G-CODE), `defects` (per-defect `rounds`, max 3), `manuscript.citation_verify` (G-LIT).
 
-### G-05 sub-check: `style-lint`  (CHG-20260920-001)
+### G-05 sub-check: `style-lint`
 
 Runs on the 05 polish output, before hand-off to 06. Export the manuscript to text/markdown first
 (keep the headings, so Methods / Results can be skipped).
@@ -131,7 +131,7 @@ Response-letter wording and point-by-point tracking stay on 07. 06 comments or r
 Science pre-submit checks: `05_manuscript/qc/manuscript-local-qc.md` (QCS). Style scorecards and the QCV report: `05_manuscript/qc/style-qc/style-qc.md` (S4 only; report-only; never merged into a science score and never a G-05 blocker). Additional 05 qc standards: `reporting-guideline-route.md` + `reporting-guidelines-router.json`, `claim-number-align.md`, `anti-leak-placeholders.md` (incl. AL-5 disclaimer→comment annotation+suggested rewrite; compose 06/07 `disclaimer-comment-only.md`), `style-spotcheck.md`, `figure-stats-legend.md`, `figure-qa-minima.md`, `refs-verified.md`, `venue-compliance-minima.md`, `venue-currency.md`, `data-code-availability.md`. Cross-manuscript: `06_review/qc/cross-manuscript-qc.md`. Additional 06 qc standards: `editorial-decision-matrix.md`, `rr-re-review.md`, `stats-reporting-spotcheck.md`, `stats-failure-modes.md`, `forensic-consistency.md`, `technical-concern-coverage.md`, `review-release-gates.md`, `appraisal-tool-route.md`. Domain `qc/` holds WHAT to check (standards only; pass/fail + fail→rollback); this file holds WHEN / PASS-FAIL / who repairs. Formal Gate ownership stays here in 00.
 
 
-## Top-layer QC checks (2026-10-17; three-layer run order revised 2026-11-14)
+## Top-layer QC checks
 
 After the base thin first pass and before / during the advanced revise loops, 00 verifies (run order SSOT: `references/base-vs-advanced-top-loops.md` §2):
 
@@ -197,4 +197,4 @@ Standard: `02_data-processing/qc/pre-stats-table-hygiene.md`. No new `G-*` id.
 | **Pass** | The workspace review ledger and hygiene evidence table exist, or the packet is documented `NOT_APPLICABLE`. 00 S2 has recorded PASS / WARN / FAIL / UNVERIFIABLE / `NOT_APPLICABLE` (never a silent PASS). Missingness inventory, dtype/format uniformity, and structural plausibility flags have been reviewed; no silent repairs; ledger do-not-re-review / re-review-corrected-only rules respected. |
 | **Fail →** | 02 Loopnow / `clean-data` repairs. Do not start formal tests, and do not run **G-STATS**, until this pass completes or is documented `NOT_APPLICABLE`. |
 
-This gate does **not** compare values to laboratory reference intervals. Lab-RI review stays on the existing soft-check contract (`{lib_root}\lab-ref-ranges\qc\gate-hooks.md`, Hook C / UU-4) plus `02_data-processing/advanced/lab-ref-review.md`: detect only, never auto-rewrite numbers. After the 2026-11-29 path cutover, live roots are `{lab_root}` at `D:\MyProjects` and `{lib_root}` at `D:\MyProjects\_Library`. Official digest: `{lib_root}\lab-ref-ranges\method-digest.md` (moved out of the skill 2026-12-11).
+This gate does **not** compare values to laboratory reference intervals. Lab-RI review stays on the existing soft-check contract (`{lib_root}\lab-ref-ranges\qc\gate-hooks.md`, Hook C / UU-4) plus `02_data-processing/advanced/lab-ref-review.md`: detect only, never auto-rewrite numbers. After the path cutover, live roots are `{lab_root}` at `D:\MyProjects` and `{lib_root}` at `D:\MyProjects\_Library`. Official digest: `{lib_root}\lab-ref-ranges\method-digest.md` (moved out of the skill).

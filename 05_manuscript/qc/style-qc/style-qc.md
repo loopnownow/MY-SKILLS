@@ -31,7 +31,7 @@ Every check names its evidence: `style_lint.py --json` output, a paragraph map, 
 | QCV-VOC-2 | AI-pattern reading beyond the machine list | pattern from `05_manuscript/base/vocab/L1/patterns.md` Tier 1-3 still present after revision | annotated excerpt | WARN only (judgement call) | `patterns.md`; de-AI pass below |
 | QCV-STR-1 | Introduction map | not five body paragraphs / eight beats, or a beat is moved/missing | paragraph map (one line per paragraph) | FAIL-SOFT | `05_manuscript/advanced/Aitor-format.md` § Introduction |
 | QCV-STR-2 | Discussion shape | not the inverted funnel (findings without cites/numbers → contrast → hedged mechanism → clinical use → Limitations paragraph → Conclusion), or aims unanswered | paragraph map + aim table | FAIL-SOFT | `Aitor-format.md` § Discussion |
-| QCV-STR-3 | paragraph lock | one sentence per line / per paragraph in IMRAD body | layout excerpt | FAIL-SOFT | `05_manuscript/advanced/voice-portrait.md` "Paragraph lock (2026-10-01)" |
+| QCV-STR-3 | paragraph lock | one sentence per line / per paragraph in IMRAD body | layout excerpt | FAIL-SOFT | `05_manuscript/advanced/voice-portrait.md` "Paragraph lock" |
 | QCV-LEN-1 | sentence band | more than 10% of sentences outside 10-30 words | sentence-length histogram | WARN | `05_manuscript/advanced/Aitor-format.md` § Introduction (≤800 words) |
 | QCV-FMT-1 | house format numbers | word bands, 10-15 refs, Table 1 shape, typography diverge from house defaults | side-by-side table | FAIL-SOFT | `Aitor-format.md` § DOCX typography / § Tables / § Figures |
 | QCV-HED-1 | calibrated hedging | unhedged mechanism claim in Discussion, or stacked empty hedges | sentence list | WARN | `05_manuscript/advanced/references/style-guardrails.md` § Hedging calibration; science side = QCS `no_causal_overclaim_observational` |
@@ -126,4 +126,4 @@ The following questions require a human reading. A detector may surface a candid
 
 Tag such candidates for review. Do not pretend they were machine-decided.
 
-*Lab rewrite, 2026-11-27, on locatable style metrics and IMRAD section differences; deepened 2026-12-01 (t2479u) with Abstract / Introduction / Methods scope, numerical density, evaluative modifiers, and tense/voice-by-section; Results table-duplication (t2487u / t2488u) and Discussion number restatement (t2491u), still inside this same Style QC (not a second scoring system, no CV thresholds). P < 0.001 floor (t2494u). Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*
+*Covers Abstract / Introduction / Methods scope, numerical density, evaluative modifiers, tense/voice-by-section, Results table duplication, and Discussion number restatement inside this Style QC (not a second scoring system, no CV thresholds). P < 0.001 floor. Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*

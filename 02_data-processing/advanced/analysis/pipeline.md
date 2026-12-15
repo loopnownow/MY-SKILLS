@@ -32,10 +32,10 @@ Paper numbers come from `python -m modules.pipeline` → `Results{subproject}.ht
 | Topic | Live behavior | Not the lab |
 |-------|---------------|-------------|
 | AUC 95% CI | 1000-replicate bootstrap (`_boot_auc_ci`) | DeLong *intervals* |
-| DeLong | Paired model-comparison **p** (Sun & Xu 2014 midranks). `ROC_METRICS` columns `DeLong vs {model}`. Added 2026-08-28. | CI method; unpaired DeLong; pROC as the lab runner |
+| DeLong | Paired model-comparison **p** (Sun & Xu 2014 midranks). `ROC_METRICS` columns `DeLong vs {model}`. | CI method; unpaired DeLong; pROC as the lab runner |
 | LASSO | StratifiedKFold **AUC path on TRAIN only** | Nested CV (not implemented) |
 | Survival | KM + log-rank always. Optional univariable Cox: `statsmodels` `PHReg`, Breslow. Library default `DO_COX = False`. Contrasts: High vs Low at **train-median** cut, and **per 1 SD**. Report HR, 95% CI, P, N, Events, Schoenfeld `PH_p`. | lifelines / `CoxPHFitter`; multivariate Cox (not implemented); Cox on by default |
-| Hosmer-Lemeshow | Quantile bins matching the calibration curve (`DEFAULT_N_BINS = 8`). χ² with **df = G−2**; empty/0-1 expectation bins out of G. Written to `HL_METRICS` + results HTML (`_hl_metrics_html`); **not** drawn on the plot. Added by 2026-09-06 harvest (overrides older “no HL in modules”). | HL as the sole calibration claim; HL *intervals*; claiming modules have no HL |
+| Hosmer-Lemeshow | Quantile bins matching the calibration curve (`DEFAULT_N_BINS = 8`). χ² with **df = G−2**; empty/0-1 expectation bins out of G. Written to `HL_METRICS` + results HTML (`_hl_metrics_html`); **not** drawn on the plot. | HL as the sole calibration claim; HL *intervals*; claiming modules have no HL |
 | Calibration `recalibrate` | `plot_calibration(..., recalibrate=True)` default refits a display logistic on that layer then bins (legacy). For `lock_threshold` / `refit` validation layers set **`recalibrate=False`** (use the layer probabilities as-is). | Always recalibrating the locked / refit layer for the figure |
 | Primary model | **Combined** (named primary; nomogram in manuscript prose) | Habitat-tree `LassoCV` as the headline model |
 | ICC | Radiomics keep if **ICC(A,1) ≥ 0.75** | Unspecified ICC model |
@@ -69,7 +69,7 @@ Pairwise is the same pagination case as multiple outcomes:
 
 ## IDs and columns
 
-Standing hook rules and the default-skip name list: `02_data-processing/base/stats-analysis/references/clin-column-roles.md` (t2588u / t2589u).
+Standing hook rules and the default-skip name list: `02_data-processing/base/stats-analysis/references/clin-column-roles.md`.
 
 Project-root main workbook path, default sheet names (`cln` / `rad` / `qc` / `icc`), and `INPUT` alignment: `02_data-processing/base/clean-data/references/main-workbook-format.md`.
 
@@ -91,9 +91,9 @@ Project-root main workbook path, default sheet names (`cln` / `rad` / `qc` / `ic
 - `FORCE_INTER_FEATURES`: key kept for compatibility, **no longer participates in selection**. Missing key inherits public/ini; one outcome's override does not write into others. With multi-outcome console, edit only on each outcome page (public page does not draw it).
 - `FORCE_MODEL_FEATURES`: when non-empty, is the sole clinical selection source (Selected / Clinical score / Combined clinical cols / single-clinical ROC). When empty, use candidate-pool multivariate p < `ROC_MV_P_THRESHOLD`. Candidate pool: univariate Logistic p < `TABLE1_P_THRESHOLD`, drop complete separation, drop univariate VIF ≥ `VIF_THRESHOLD_HIGH`. Table 1 between-group p does not decide pool entry. Skip cols and force-remove cols cannot be selected. Missing key inherits public; per-outcome overrides do not affect each other. Console “nomogram variables” = this manual list.
 - `FORCE_CLIN_FOR_ROC`: draws extra ROC/NRI/DCA lines only; **must not** drop columns already in `FORCE_MODEL` from the nomogram/Combined.
-- **Formal ROC curves (lab default, t2860u):** formal statistics ROC plots show **RadScore** (with Combined and any clinical single-variable / named comparator curves the experiment design already requires). Do **not** draw individual radiomics / LASSO feature curves unless the owner names those feature curves that turn.
+- **Formal ROC curves (lab default):** formal statistics ROC plots show **RadScore** (with Combined and any clinical single-variable / named comparator curves the experiment design already requires). Do **not** draw individual radiomics / LASSO feature curves unless the owner names those feature curves that turn.
 - `ref/settings.ini` for that default: `ROC_PLOT_FEATURES = false` (no per-feature curves: selected clinical columns + radiomics LASSO features); `ROC_PLOT_SCORE_CURVES = true` (draw score curves: Clinical / RadScore / block scores as applicable). `ROC_PLOT_EXCLUDE` only hides named **model** curves from the figure (tables still compute them); it does **not** replace turning off per-feature curves. Example: `ROC_PLOT_EXCLUDE = ["Clinical"]` still leaves LASSO feature curves on if `ROC_PLOT_FEATURES` stays true.
-- Module gold defaults now match this policy (t20261211a: `ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = true`; the version SSOT stays `{code_modules}\__init__.py` and is not restated here). A project whose `ref/settings.ini` still pins the old pair keeps plotting per-feature curves — that is an explicit project choice, not the default. Re-running a landed project still needs the owner's naming.
+- Module gold defaults now match this policy (`ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = true`; the version SSOT stays `{code_modules}\__init__.py` and is not restated here). A project whose `ref/settings.ini` still pins the old pair keeps plotting per-feature curves — that is an explicit project choice, not the default. Re-running a landed project still needs the owner's naming.
 - **Nomogram / Combined:** clinical cols = `FORCE_MODEL_FEATURES`; when radiomics is present add **RadScore** (literal `RadScore` in `FORCE_MODEL` is the radiomics score, not a clinical col). Dropdown must include RadScore when a rad sheet exists. Figure **must not** draw right-side `max … pts` / `OR=` / `β=` side notes.
 - **External validation:** requires `EXTERNAL_FILE` + clinical sheet + radiomics sheet; default sheet names with no file = **no external validation** (do not pass the main-table input off as external); when disabled the report omits the locked-nomogram external block.
 - **Advanced-analysis report gates:** when `DO_NRI` / `DO_DAG` / `DO_MEDIATION` are off, omit those report blocks (default False).

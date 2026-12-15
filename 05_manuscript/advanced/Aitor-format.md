@@ -7,7 +7,7 @@ Formerly `house-format.md`.
 **Writing-prep pointers only (not a second format):** before drafting, load `05_manuscript/base/write-paper/references/intake-brief.md`, `05_manuscript/base/write-paper/references/study-type.md`, and `05_manuscript/base/write-paper/references/claim-map.md`, then `05_manuscript/base/write-paper/references/figure-table-plan.md` and `05_manuscript/base/write-paper/references/method-experiment-align.md`, as already routed in `05_manuscript/route.md` and `write-paper`. Style metrics stay in `05_manuscript/qc/style-qc/`. This file remains the house-shape SSOT; do not copy those rule bodies here.
 
 **Blank manuscript template (new SCI paper: copy, then fill):**
-`{doc_root}\templates\SCI-manuscript-scaffold.docx` (**blank SCI manuscript skeleton**, created 2026-11-04 in `{doc_root}\templates`; A4 + 2.54 cm, TNR 12 / 1.5, comments in the existing scaffold may still show author **A** and must not be rewritten, new comments use the executing seat name, no Heading 1/2/3, no yellow fill. Start a new paper from this one only)
+`{doc_root}\templates\SCI-manuscript-scaffold.docx` (**blank SCI manuscript skeleton**; A4 + 2.54 cm, TNR 12 / 1.5, comments in the existing scaffold may still show author **A** and must not be rewritten, new comments use the executing seat name, no Heading 1/2/3, no yellow fill. Start a new paper from this one only)
 
 Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy named `SCI-manuscript-blank.docx` may also sit in `{doc_root}\templates` after the local rewrite; it is the same file, not a second template. Point every fill at **scaffold** and do not edit the two apart.
 
@@ -15,12 +15,12 @@ Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy na
 `{doc_root}\templates\Aitor-format-gold-response.docx` (**reply letter / typography gold reference**; not a new-paper starter template: it governs font size, margins and comment author. The former `_templates\02-layout-template.docx` is retired; do not reference it again)
 
 **Gold reference (reply-letter template, Markdown):**
-`07_response/advanced/references/response-letter-template-digest.md` (Markdown template digest; the original was retired with the 2026-11-14 park, so this digest is authoritative)
+`07_response/advanced/references/response-letter-template-digest.md` (Markdown template digest; authoritative)
 （digest: `07_response/advanced/references/response-letter-template-digest.md`）
 
 **Voice and revision marks (same Aitor-format, do not fork):**
 `{doc_root}\templates\Aitor-format-gold-response.docx` (typography reference: A4, 2.54 cm margins, TNR 12, 1.5 spacing, existing comments may still show author **A** and must not be rewritten; new comments use the executing seat name) ·
-(HISTORIC 2026-11-08: project sample of circular labels; the sample file is no longer on disk; delete extra tables).
+(Project sample of circular labels; the sample file is no longer on disk; delete extra tables).
 
 Later-polish live files follow `Manuscript_<project-slug>_V<major>.<minor>.docx` or `_R<round>.<minor>.docx` (Rules SSOT) in the outcome folder. Use them for de-pipeline + number realignment only; **do not copy** sentence fusion, em-dash, internal `development`/`validation`, or disclaimer stacks.
 
@@ -35,7 +35,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 
 `<Stem>_<project-slug>_` + `V<major>.<minor>` or `R<round>.<minor>` (proofs optional `P1` / `P1.1`) with Stem = `Manuscript` | `Comments` | `Response` | `Supplementary` (Supplementary only when supplements exist). Version matches the manuscript revision token. Prefer `.docx`. Rules SSOT → `{RULES}\projects\project-ref-layout.md`.
 
-**Version tokens (2026-11-06 t1698u, Rules SSOT, covers 2026-11-05 V2/V3/V9 map).** `V` = pre-submission, including post-submit edits before reviewer comments (`V1.1`…`V1.10`; no zero-padding; **sort numerically**). Moving `drafting` → `pre-submit` does not renumber; the submitted file keeps its `V` token. After submit, before comments, bump the V minor (e.g. `V1.11`); do not invent `R0`. `R` = after reviewer comments (`R1.1`, `R1.2` same round; next comments start `R2.1`). `P` = optional proofs (`P1` or `P1.1`). `Comments_` / `Response_` / `Supplementary_` share the same R (or P) token as that round’s manuscript; pre-submit V files usually have no Comments/Response. Reject-and-resubmit stays on V (major may bump, e.g. `V2.1`). After acceptance keep the last R; proofs use P.
+**Version tokens (Rules SSOT).** `V` = pre-submission, including post-submit edits before reviewer comments (`V1.1`…`V1.10`; no zero-padding; **sort numerically**). Moving `drafting` → `pre-submit` does not renumber; the submitted file keeps its `V` token. After submit, before comments, bump the V minor (e.g. `V1.11`); do not invent `R0`. `R` = after reviewer comments (`R1.1`, `R1.2` same round; next comments start `R2.1`). `P` = optional proofs (`P1` or `P1.1`). `Comments_` / `Response_` / `Supplementary_` share the same R (or P) token as that round’s manuscript; pre-submit V files usually have no Comments/Response. Reject-and-resubmit stays on V (major may bump, e.g. `V2.1`). After acceptance keep the last R; proofs use P.
 
 ## How to use
 
@@ -64,9 +64,9 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 
 **Times New Roman, 12 pt, black.** Line spacing **1.5**. Alignment **justified**. Direction **left to right**. Space before/after paragraph **0**. Space before/after text **0**. **Special paragraph format: none** (special format: none). Same typography for manuscript, comments shell, and response letter.
 
-**Exception — response-letter reply bodies are blue (owner 2026-11-01 t1588u):** the author reply text under each `Response:` block in the response letter is **blue font** (RGB 0,0,255 or theme `Blue`); quoted reviewer comments stay black. Color overlay only — the font/spacing above still applies. Manuscript body and comments shell stay **black**. Rule SSOT: `07_response/advanced/response.md`. Do not make manuscript body blue.
+**Exception — response-letter reply bodies are blue:** the author reply text under each `Response:` block in the response letter is **blue font** (RGB 0,0,255 or theme `Blue`); quoted reviewer comments stay black. Color overlay only — the font/spacing above still applies. Manuscript body and comments shell stay **black**. Rule SSOT: `07_response/advanced/response.md`. Do not make manuscript body blue.
 
-**Dual track (2026-10-24):** body / legends shell = Times New Roman; **in-figure text (axes, panel labels, flowchart boxes) = Arial**. Do not mix the two inside one surface.
+**Dual track:** body / legends shell = Times New Roman; **in-figure text (axes, panel labels, flowchart boxes) = Arial**. Do not mix the two inside one surface.
 
 When **revising an existing `.docx`**: writing must not change the original format. Wording only via **Track Changes**, at **word- or sentence-level** (no large-block overwrite). Layout or journal-format changes, if named this turn, go to a separately saved target-journal format copy, never in-place on the master copy (see the hard gate above). See `06_review/base/word-edit.md`.
 
@@ -87,7 +87,7 @@ Bold is a content mark, not a restyle pass:
 
 There is **no 16 pt title** and **no 14 pt section title**. Do not restyle table cells on revision.
 
-- *P* italic. `n = N`. `95% CI: X–X` or `95% CI: X-X` (no spaces). Not `X to X`. **Hard ban** em-dash (U+2014 / spaced `--`); replace with **parentheses**. **En dash allowed** (U+2013): numeric ranges, CIs and page spans may use it (`0.80–0.93`, `5–10 mm`, `123–145`); ASCII hyphen `-` stays fine where already used (owner t1683u, 2026-11-06; reverses the 2026-10-30 en-dash ban). **Unicode minus allowed** (U+2212): signed numbers and difference spans may use it (`−0.32`, `Q3−Q1`); ASCII `-` stays fine (owner t1761u, 2026-11-07). **Hard ban** `≈` (write `about` / exact). Colon and semicolon are **discourage** (not recommended) in running prose; keep label colons (`Objective:` `95% CI:`).
+- *P* italic. `n = N`. `95% CI: X–X` or `95% CI: X-X` (no spaces). Not `X to X`. **Hard ban** em-dash (U+2014 / spaced `--`); replace with **parentheses**. **En dash allowed** (U+2013): numeric ranges, CIs and page spans may use it (`0.80–0.93`, `5–10 mm`, `123–145`); ASCII hyphen `-` stays fine where already used. **Unicode minus allowed** (U+2212): signed numbers and difference spans may use it (`−0.32`, `Q3−Q1`); ASCII `-` stays fine. **Hard ban** `≈` (write `about` / exact). Colon and semicolon are **discourage** (not recommended) in running prose; keep label colons (`Objective:` `95% CI:`).
 - **English punctuation only.**
 - English sentence ≤55 words. **One fact per sentence.** Do not merge adjacent sentences with semicolons (not recommended) or stacked *and*; prefer a period. Related short sentences still belong in the **same paragraph** (as paragraphs); do not lay out one sentence per line or one sentence per paragraph (see `voice-portrait.md` Paragraph lock).
 - Software: `Analyses were performed in Python 3.13.` (version after Python; no parentheses unless the user adds a build, e.g. 3.13.9).
@@ -160,7 +160,7 @@ Methods still opens with Ethics even if ethics is on the title page.
 
 ## Introduction (≤800 words)
 
-Five paragraphs, eight beats, in funnel order (owner 2026-10-30 t1401u/t1402u). Beats in the same paragraph are one to three sentences each; related studies may run longer inside para 3.
+Five paragraphs, eight beats, in funnel order. Beats in the same paragraph are one to three sentences each; related studies may run longer inside para 3.
 
 1. **Disease / burden** (para 1). Opening cites the verified source when one exists. Zero citations here is a fail (`05_manuscript/qc/style-qc/scorecards.md` § Introduction, intro-opening rule).
 2. **Clinical significance** (para 1). Why the disease or decision matters for patients or practice.
@@ -223,7 +223,7 @@ Pack rules:
 - **Evaluation splits into its own subtitle only in `A2`** (83% of that pack). In A / B / C / D it stays inside `Model building`.
 - Feature extraction and selection fold into `Image processing`; only `A2` keeps clinical feature selection and imaging feature selection as their own subtitles.
 - `Clinical usefulness` / diagnostic-performance subtitles are optional extras, never required slots.
-- **Results subtitles follow the chosen pack order, not a one-for-one mirror** (owner t1671u). Some Methods steps produce no result. A Methods-only step may have no Results subtitle; do not invent Results to close it. Keep the asymmetric defect: a Results subtitle with no Methods parent is a defect.
+- **Results subtitles follow the chosen pack order, not a one-for-one mirror**. Some Methods steps produce no result. A Methods-only step may have no Results subtitle; do not invent Results to close it. Keep the asymmetric defect: a Results subtitle with no Methods parent is a defect.
 - Do not copy these corpus defects: `Ethics: Ethics`, a run-in `Ethics:` label inside the first paragraph, `Study design and sample size` moved into Results, and `Reporting guideline` / `General information` / `None` used as subtitles.
 
 Full tables (per-slot required / optional / absent, corpus aliases, evidence paths, corpus→canonical normalization): `{doc_skill_harvest}\methods-subtitle-variants\methods-subtitle-packs.md`. Heading frequency and the per-paper extraction log sit in the same folder (46 manuscripts, 2026-11-05).
@@ -266,21 +266,21 @@ Impossible or biologically implausible lab cells: shown, not interpreted; *P* = 
 
 ## Discussion (≤800 words)
 
-Inverted funnel (owner 2026-10-30 t1404u): key findings (no cites; do not restate this study's result values) → literature contrast per finding → hedged mechanism if any → one clinical use-case → Limitations own paragraph → Conclusion. Do not recopy values already given in a table or in Results (means ± SD, versus pairs, AUCs, counts). Write a comparative conclusion (who is higher/lower, or whether there was a statistically significant difference) and the interpretation. Direction and significance may stay; do not restate the specific result values. If a *P* value is written, values below 0.001 are given as `P < 0.001` (or the venue's leading-zero form), not the exact figure. Literature numbers that are not this study's results may still appear when contrasting prior work. Every Introduction aim/hypothesis must be answered here (finding, limitation, or explicit deferral); QC: `05_manuscript/qc/style-qc/scorecards.md` § Discussion scorecard / LOG-5; Style QC `QCV-NUM-4`.
+Inverted funnel: key findings (no cites; do not restate this study's result values) → literature contrast per finding → hedged mechanism if any → one clinical use-case → Limitations own paragraph → Conclusion. Do not recopy values already given in a table or in Results (means ± SD, versus pairs, AUCs, counts). Write a comparative conclusion (who is higher/lower, or whether there was a statistically significant difference) and the interpretation. Direction and significance may stay; do not restate the specific result values. If a *P* value is written, values below 0.001 are given as `P < 0.001` (or the venue's leading-zero form), not the exact figure. Literature numbers that are not this study's results may still appear when contrasting prior work. Every Introduction aim/hypothesis must be answered here (finding, limitation, or explicit deferral); QC: `05_manuscript/qc/style-qc/scorecards.md` § Discussion scorecard / LOG-5; Style QC `QCV-NUM-4`.
 
 Do **not** compress Discussion by page quota (no “cut to 1.5 pages”). Length follows the word band and content need.
 
 1. Key findings — **no citations**; do not restate this study's result values (means ± SD, versus pairs, AUCs). A comparative conclusion (who is higher/lower, or no statistically significant difference) is enough; direction and significance may stay.
 2. One block per finding — new literature; still no copied AUCs from this study.
 3. Clinical application — **one** short use-case sentence. No disclaimer stack (*It is not a replacement… A high score should not…*).
-4. **Limitations: its own paragraph**, First… Second… Put label circularity **First** when a predictor is part of the endpoint. Facts only. No closer *rather than a ready clinical tool*. Prefer **no citations** in Limitations; a needed literature contrast belongs in the earlier literature-contrast block, not here (owner t1671u). Check the ordinals: `First` / `Second` / `Third` … must be sequential, complete, and in the actual sentence order; the count of ordinals must match the number of limitation sentences.
+4. **Limitations: its own paragraph**, First… Second… Put label circularity **First** when a predictor is part of the endpoint. Facts only. No closer *rather than a ready clinical tool*. Prefer **no citations** in Limitations; a needed literature contrast belongs in the earlier literature-contrast block, not here. Check the ordinals: `First` / `Second` / `Third` … must be sequential, complete, and in the actual sentence order; the count of ordinals must match the number of limitation sentences.
 5. **Conclusion** — 2-3 sentences; echo the objective; **no AUC / CI / *n***. If no external cohort exists, *A validation set is required* / *No validation set was available* go in a **Word comment only** — never in Conclusion, Limitations, Highlights, or Figure 1.
 
 ---
 
 ## Blank SCI manuscript skeleton (SCI-manuscript-scaffold.docx)
 
-Fill-slot map for the blank manuscript at `{doc_root}\templates\SCI-manuscript-scaffold.docx`, for radiomics / clinical-plus-imaging prediction papers (owner t1643-t1645u, absorbed t1647u). This is **not** a second format: it is the slot checklist used to enrich that docx from corpus (Cline / agents). Page, typography, bans, quotas, bold marks, and the Methods fixed order above are unchanged and still govern. Spelling: **preprocessing**, **NRI/IDI** (never NIR). **Results subtitles follow the Methods order. Some Methods steps produce no Results; leave those without a Results subtitle (owner t1671u).**
+Fill-slot map for the blank manuscript at `{doc_root}\templates\SCI-manuscript-scaffold.docx`, for radiomics / clinical-plus-imaging prediction papers. This is **not** a second format: it is the slot checklist used to enrich that docx from corpus (Cline / agents). Page, typography, bans, quotas, bold marks, and the Methods fixed order above are unchanged and still govern. Spelling: **preprocessing**, **NRI/IDI** (never NIR). **Results subtitles follow the Methods order. Some Methods steps produce no Results; leave those without a Results subtitle.**
 
 Placeholders are the only fill values allowed in the skeleton: `[PLACEHOLDER: …]`. Never bake a real IRB number, AUC, scanner serial, or DOI into this skill as a required value. Jinshan defaults already in the title-page table and the scanner pair in Methods may stay as defaults; every project-specific value stays a placeholder until verified against the source.
 
@@ -343,7 +343,7 @@ Beat labels only; the shape is § Introduction above (five paragraphs, eight bea
 
 ### Results fill slots
 
-Subtitles follow the Methods order, not a one-for-one mirror (owner t1671u). A Methods-only step may have no Results subtitle; do not invent one. A Results subtitle with no Methods parent is still a defect. Fill flowchart counts, then table and figure cross-references in the first body paragraph (`The study flowchart is shown in Figure 1.`). An unfilled Results section keeps its heading and carries `Results pending [PLACEHOLDER: …]`; do not drop the heading in the blank. Never invent a count, AUC, or *P* to close a slot.
+Subtitles follow the Methods order, not a one-for-one mirror. A Methods-only step may have no Results subtitle; do not invent one. A Results subtitle with no Methods parent is still a defect. Fill flowchart counts, then table and figure cross-references in the first body paragraph (`The study flowchart is shown in Figure 1.`). An unfilled Results section keeps its heading and carries `Results pending [PLACEHOLDER: …]`; do not drop the heading in the blank. Never invent a count, AUC, or *P* to close a slot.
 
 ### Discussion content checklist (radiomics blank)
 
@@ -375,7 +375,7 @@ When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized s
 - Title above: `Table 1. ` **bold**; remainder not bold; flush left.
 - Notes below: 12 pt, flush left, no indent (justified allowed). **No** `Source: *-results.html` and **no** file paths. Abbreviations expansions and the same explanatory note need appear only **once** in the manuscript (lab house rule); later tables or figures need not repeat them. A unique abbreviation or note not yet listed still belongs on that display. See `05_manuscript/advanced/venue/radiology-house-style.md` § Abbreviations.
 - Header cells: **no** `(n = 57)`.
-- Cells: **12 pt**, single spacing, header bold. (2026-10-24 adjudicated; was 11 pt)
+- Cells: **12 pt**, single spacing, header bold.
 
 ---
 
@@ -386,7 +386,7 @@ When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized s
 
 - Embed the latest PNGs.
 - Image first, legend below.
-- **Figure 1 (study flowchart):** one paragraph. `Figure 1. ` bold; rest not bold. This is the only flowchart. Do not also draw an enrollment-only figure. Boxes and counts are read from **Materials and Methods** only: collection period and screened *n*; inclusion beside exclusion; patients included with both group counts; **Training Cohort** and **Test Cohort** on one row, each with both group counts; **Validation Cohort** on that same row only when Methods states an external cohort and its counts. Downsample or SMOTE, LASSO, Clinical / Radiomics / Nomogram, and ROC AUC, calibration, DCA, NRI, IDI, DAG, or mediation are drawn only when Methods names them. Downsample is not an exclusion criterion. Do not invent a missing count or a missing step. Canonical file is **PDF** (preferred over PNG), **Arial** 12 pt, black (`bbox_inches=tight`, `pad_inches=0`). (2026-10-24: PDF + figure Arial dual-track.) Do **not** add “the figure does not depict a validation set.”
+- **Figure 1 (study flowchart):** one paragraph. `Figure 1. ` bold; rest not bold. This is the only flowchart. Do not also draw an enrollment-only figure. Boxes and counts are read from **Materials and Methods** only: collection period and screened *n*; inclusion beside exclusion; patients included with both group counts; **Training Cohort** and **Test Cohort** on one row, each with both group counts; **Validation Cohort** on that same row only when Methods states an external cohort and its counts. Downsample or SMOTE, LASSO, Clinical / Radiomics / Nomogram, and ROC AUC, calibration, DCA, NRI, IDI, DAG, or mediation are drawn only when Methods names them. Downsample is not an exclusion criterion. Do not invent a missing count or a missing step. Canonical file is **PDF** (preferred over PNG), **Arial** 12 pt, black (`bbox_inches=tight`, `pad_inches=0`). Do **not** add “the figure does not depict a validation set.”
 - **Figure 2 and later:**
   - Line 1 — short title (`Figure 2. ` bold + short name), flush left, no indent.
   - Next paragraph — what the panel shows, same as body. Annotate panels **(A)** / **(B)** or left/right sets separately.
@@ -398,9 +398,9 @@ When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized s
 
 ## No disclaimers, no repetition
 
-**Process negation / not-done class (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as* / *is not a replacement for*) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **comments** (author = executing seat name), and every comment must include **suggested replacement text**; bare flags forbidden. This is a pattern, not a closed list (AL-5). Empirical negative findings of the study itself (e.g. *no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
+**Process negation / not-done class:** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as* / *is not a replacement for*) **must not enter the body** (manuscript, revision, response letter). Put them only in Word **comments** (author = executing seat name), and every comment must include **suggested replacement text**; bare flags forbidden. This is a pattern, not a closed list (AL-5). Empirical negative findings of the study itself (e.g. *no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
 
-SCI full papers have **no disclaimer**. Ban (owner 2026-10-21 / 2026-10-23: process-negation / disclaimer / CYA / 未做-class → Word comments only, with suggested replacement text, never body; see `05_manuscript/qc/anti-leak-placeholders.md` AL-5):
+SCI full papers have **no disclaimer**. Ban (process-negation / disclaimer / CYA / 未做-class → Word comments only, with suggested replacement text, never body; see `05_manuscript/qc/anti-leak-placeholders.md` AL-5):
 
 - *for research use only* / *not medical advice* / *the authors disclaim*
 - *not a ready clinical tool*

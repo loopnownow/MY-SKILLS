@@ -5,7 +5,6 @@ Purpose: record design principles found in cross-package research that are worth
 without adopting the whole package. Stack these as gate rules on top of the fig-plot
 (make-figures) flow; do not call any external package.
 Source: Scientific (K-Dense) scientific-visualization SKILL.md
-Extracted: 2026-09-13
 
 ## External principle reference for figure production
 

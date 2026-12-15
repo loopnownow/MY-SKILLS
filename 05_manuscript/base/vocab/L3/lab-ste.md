@@ -18,11 +18,11 @@ Do **not** dump specialty nouns into the approved dictionary (`{doc_lab_ste}\app
 **Skill SSOT (method):** this file + `lab-ste-spec-digest.md`; lexicons and `term-lock-default.tsv` live in `{doc_lab_ste}\`.
 **Approved EN lexicon:** `{doc_lab_ste}\approved-en.tsv` (+ `approved-en.lemmas.txt`).
 **Live method SSOT:** this folder (`lab-ste.md` + `lab-ste-spec-digest.md` + lexicons).
-**Full SPEC / config / lexicons / HTML** (`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`; absorbed into the skill repo from park on 2026-11-14). **Tools** live in `{CODES}\tools\lab-ste\`.
-**Spec version at absorb:** 0.2.1.
+**Full SPEC / config / lexicons / HTML** (`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`). **Tools** live in `{CODES}\tools\lab-ste\`.
+**Spec version:** 0.2.1.
 **Not a Gate:** Lab-STE does not enter `00_orchestrator/gates.md`. Open it only when polishing Methods English, writing Chinese manuscript comments (manuscript-face comment), or tuning controllable-language checks.
 
-### What lives where (after absorb)
+### What lives where
 
 | Asset | Location |
 |---|---|
@@ -31,17 +31,17 @@ Do **not** dump specialty nouns into the approved dictionary (`{doc_lab_ste}\app
 | `lexicons/*.tsv` | `{doc_lab_ste}\lexicons\` (canonical; do not vendor a copy here) |
 | `term-lock-default.tsv` | `{doc_lab_ste}\term-lock-default.tsv` |
 | `approved-en.tsv` | `{doc_lab_ste}\approved-en.tsv` |
-| Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`; absorbed 2026-11-14) |
+| Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`) |
 | `spec.html` | `{doc_lab_ste}\spec.html` (travels with the skill repo, do not copy) |
 | `tools/` (`check_spec_examples.py`, `build_spec_html.py`) | `{CODES}\tools\lab-ste\` (set `SKILLS_ROOT`; do not copy into skills) |
 
 Project term-lock tables stay with each study folder. Per-project specialty nouns never enter L2.
 
-### Standing overrides (moved)
+### Standing overrides
 
 House overrides (Methods voice, compared/relative, attenuated, split names, short sentences, Track Changes ownership, author/funding/ethics defaults) moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`. Ban tables stay in `05_manuscript/base/vocab/L1/ban-phrases.md`.
 
-### Reusable rules (new relative to prior advanced files)
+### Reusable rules
 
 #### Conflict order
 

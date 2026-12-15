@@ -1,6 +1,6 @@
 # Response letter (style + resolution)
 
-## Structure digest (former _Docs absorb 2026-10-23)
+## Structure digest
 
 Letter skeleton + unique bans: `references/response-structure-digest.md`. Type stubs: `references/response-letter-template-digest.md`. **Do not fork** opener nouns / thanks bank — this file remains SSOT.
 
@@ -9,7 +9,7 @@ Letter skeleton + unique bans: `references/response-structure-digest.md`. Type s
 
 If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or tightening a response letter. Follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: one semantic item stays one ledger row; do not re-open `不改` unless re-named or data changed; contradictions stay pending with the owner; map reply points to ledger status rather than inventing a parallel tracker.
 
-## Hard rules (owner 2026-10-19; all-comments rule owner 2026-12-14 t3151u)
+## Hard rules
 
 - **Do not invent** response-letter format. Follow the existing comment shell / venue template / gold layout only.
 - **Carry every reviewer/editor comment into the response letter(s).** The letter set for that round must include the full comment text for every editor checklist item and every reviewer comment of that round, including points already answered in an earlier letter. Do not omit a comment because another file already answered it, and do not replace the comment with a summary, file pointer, or "see Response_..." cross-reference.
@@ -17,7 +17,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before drafting or
 - **Do not** add invented subheadings (no extra `Editor comment N` / thematic mini-titles unless already in the shell).
 - Editing an existing `.docx` response or comments shell: use **Track Changes**; word- or sentence-level inserts only—**no** large-block overwrite.
 - Typography (manuscript = comments = response): Times New Roman, 12 pt, 1.5 line spacing, paragraph before/after 0, text before/after 0, justify, LTR, **no special paragraph format**. Do not change fonts/layout unless the owner asks this turn.
-- **Color overlay — Response bodies are blue (owner 2026-11-01 t1588u; reaffirmed 2026-12-14 t3152u).** In the response letter `.docx`, the **author reply content** — the answer text under each `Response:` / `**Response:**` / reply block — must be **blue font** (standard Word blue, e.g. RGB 0,0,255 or theme `Blue`). This applies to every reply to an editor or reviewer comment. Leaving the reply in the default black is not compliant. This is a color overlay on the TNR 12 / 1.5 layout above, **not** a new format family.
+- **Color overlay — Response bodies are blue.** In the response letter `.docx`, the **author reply content** — the answer text under each `Response:` / `**Response:**` / reply block — must be **blue font** (standard Word blue, e.g. RGB 0,0,255 or theme `Blue`). This applies to every reply to an editor or reviewer comment. Leaving the reply in the default black is not compliant. This is a color overlay on the TNR 12 / 1.5 layout above, **not** a new format family.
 - Reviewer/editor **quoted comments stay black** (default body color). Do not recolor the verbatim comment text.
 - Opening *Dear Editor* letter and closing thanks stay default **black** unless the gold template already sets blue there; when ambiguous, put blue only on the per-point Response bodies.
 
@@ -193,7 +193,7 @@ When drafting a reply:
 - Fine-id suggestion vs lab doctrine conflict: comment states conflict + fix plan (before/after); **the user decides**. After agreement, Aitee still applies Track Changes. Lee does not edit the body by default.
 - Decidable body edits: Lee comments for Aitee TC-fix. Past tense only for edits already landed.
 - Still undecidable (missing source/analysis, ethics Date/NO unset): the **matching response point** must say pending and name the pending source. Do not write that point as already done. `Suggested …` stays in Word comments (see ownership-contract), not as invent/disclaimer in the letter body. Do not pretend experiments were done.
-- **Process-negation / 未做-class (owner 2026-10-23):** Sentences that flag work not done («未做 / 未进行 / 我们未…» or similar CYA) **must not enter the body** (manuscript, revision, response letter). Word **comments** only (author = executing seat name), and every comment **must** include **suggested replacement text**; bare flags forbidden. Empirical negative findings (*no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
+- **Process-negation / 未做-class:** Sentences that flag work not done («未做 / 未进行 / 我们未…» or similar CYA) **must not enter the body** (manuscript, revision, response letter). Word **comments** only (author = executing seat name), and every comment **must** include **suggested replacement text**; bare flags forbidden. Empirical negative findings (*no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
 - This-round new citations in the response letter: one `[cite-src]` comment on the letter's major heading (`05_manuscript/base/write-paper/references/heading-source-comment.md`). New citations added into the manuscript are still placed by Aitee on the manuscript headings.
 
 ---
@@ -213,4 +213,4 @@ Bank habit for **审稿回复** / response letters (not for inventing data):
 
 ### Part B — Resolution protocol
 
-Moved 2026-11-14 to `07_response/base/revise/references/resolution-protocol.md` (bot map, issue card, roles, resolution checklist, three exits, out of scope, bank-skeleton pointers). This file keeps the letter voice. Standing letter opener remains authoritative here: **Thank you for your comments** | **suggestions** | **inquiry**.
+The resolution protocol lives in `07_response/base/revise/references/resolution-protocol.md` (bot map, issue card, roles, resolution checklist, three exits, out of scope, bank-skeleton pointers). This file keeps the letter voice. Standing letter opener remains authoritative here: **Thank you for your comments** | **suggestions** | **inquiry**.

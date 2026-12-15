@@ -13,7 +13,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 - Every change to a `.docx` uses **Track Changes**.
 - **Prove it before delivering.** `python {CODES}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>` must exit `0`. Exit `1` means a span was overwritten without a revision; redo it. Mechanics → `06_review/base/track-changes/` (fine id `track-changes`).
 
-## Revision grain (owner 2026-10-19)
+## Revision grain
 
 - Edit by **word** or **sentence**; **forbid** wholesale overwrite of whole paragraphs/sections.
 - Existing `.docx` always lands text under **Track Changes**; forbid silent plain-text overwrite of a `-copy` shell.

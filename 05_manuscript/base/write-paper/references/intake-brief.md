@@ -69,4 +69,4 @@ Optional cells (population or n, a named target venue, already confirmed limitat
 - Copying study-type, Claim Map, figure-table-plan, or alignment rule bodies
 - Changing 00 gate composition or editing 02 production rules
 
-*Thin lab rewrite, 2026-11-27, on a writing-entry intake summary (what is already known before drafting, not a new form or gate). Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*
+*Writing-entry intake summary (what is already known before drafting, not a new form or gate). Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*

@@ -1,6 +1,6 @@
 # Introduction (contract stub)
 
-The `05_manuscript/advanced/` layer owns the shape. Authority for the funnel, the beats, sentence length, and the structure bans: `05_manuscript/advanced/Aitor-format.md` § Introduction (owner 2026-10-30 t1401u/t1402u). This file does not restate the beat map.
+The `05_manuscript/advanced/` layer owns the shape. Authority for the funnel, the beats, sentence length, and the structure bans: `05_manuscript/advanced/Aitor-format.md` § Introduction. This file does not restate the beat map.
 
 ## Contract
 

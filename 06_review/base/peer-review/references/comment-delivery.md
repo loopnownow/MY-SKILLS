@@ -1,9 +1,8 @@
 # Comment delivery, localization, and conflicts (lab hard rules)
 
-Framework-level rules for how 06 findings reach a manuscript. Extracted from
-`06_review/advanced/review.md` on 2026-12-09 (the advanced page keeps the English review voice and
-comment habits). Sections keep the §0 / §0.1 / §0.2 labels so existing cross-references still mean
-the same thing.
+Framework-level rules for how 06 findings reach a manuscript. The advanced page keeps the English
+review voice and comment habits. Sections keep the §0 / §0.1 / §0.2 labels so existing
+cross-references still mean the same thing.
 
 Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
@@ -19,7 +18,7 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 - **When a fine-id suggestion conflicts with lab doctrine:** do not silently adopt the fine id fix. Put everything in the comment: conflict point + **fix plan** (before/after sentence, or “keep sentence + swap reference”). **The user decides.** After the user agrees, Aitee still lands Track Changes; Lee comments only.
 - **Decidable issues:** Lee writes a clear comment (locus, defect, word or sentence to change) and hands Aitee a TC-fix. Lee does not edit the body by default.
 - Undecidable facts (missing n, ethics, analysis not done): mark `cannot_invent`, ask the user. Chinese comment plus English suggested wording and/or suggested literature (see ownership-contract). Victor supplies suggested literature. Lee does not land manuscript edits; after the user chooses, Aitee applies Track Changes to the body.
-- **Process-negation / not-done class (owner 2026-10-23 / 2026-12-03):** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as*) **must not enter the body** (manuscript, revision, response letter). Actively scan; Word **comments** only (author = executing seat name), and every comment must include **suggested replacement text**; report to the owner; do not silently delete or rewrite. Bare flags are forbidden. True negative study results (e.g. *no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
+- **Process-negation / not-done class:** Process-negation, 不能解释为-class hedges, and CYA stacks («未做 / 没有执行 / 不能解释为» or *should not be interpreted as*) **must not enter the body** (manuscript, revision, response letter). Actively scan; Word **comments** only (author = executing seat name), and every comment must include **suggested replacement text**; report to the owner; do not silently delete or rewrite. Bare flags are forbidden. True negative study results (e.g. *no significant difference*, *was not associated with*) are not banned by this rule. QC: `05_manuscript/qc/anti-leak-placeholders.md` AL-5; `07_response/qc/disclaimer-comment-only.md`.
 - Edit unit: **word or sentence**; forbid whole-paragraph rewrites.
 - This-round new or changed citation sources on the review report: one `[cite-src]` Word comment on that report's major heading (`05_manuscript/base/write-paper/references/heading-source-comment.md`). Do not mix with comments aimed at the manuscript. Lee does not edit the manuscript body.
 
@@ -34,7 +33,7 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 - **When the locus is uncertain:** do not invent precise line numbers. In the Word **comment**, state why it is uncertain + suggested locator + suggested revision; comment **author field** = the executing seat's display name (never **A**). After the user confirms, change only that item in the review **envelope**. Do not Track-Change the manuscript body here (see ownership-contract).
 - If the user pastes a source sentence: align line numbers on Proof/plain first, then write into the matching chapter; do not spawn a new review docx.
 
-## 0.2 Standing — condensed findings → Word comments on the original text (2026-10-27 owner)
+## 0.2 Standing — condensed findings → Word comments on the original text
 
 For future **peer-review / pre-review / 06 re-review** on a manuscript `.docx`:
 

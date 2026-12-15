@@ -10,7 +10,7 @@ owner: "03_research/base/verify-refs/MODULE.md"
 
 Citation authenticity check + BibTeX format/write.
 
-Thin contract for verify-refs (DOI-first integrity): scope, bans, phase names, and pointers. The house working method and the revision authority live in `03_research/advanced/`; this file does not restate a procedure. Pack data (`references/`) stays beside it as data. Absorbed from Scientific `skills/citation-management/` (MIT, 2026-10-17); source line: `references/api_contracts.md`.
+Thin contract for verify-refs (DOI-first integrity): scope, bans, phase names, and pointers. The house working method and the revision authority live in `03_research/advanced/`; this file does not restate a procedure. Pack data (`references/`) stays beside it as data. Absorbed from Scientific `skills/citation-management/` (MIT); source line: `references/api_contracts.md`.
 
 ## Mission
 
@@ -37,7 +37,7 @@ Minimum: a DOI / PMID / arXiv ID, a `.bib` file, or a reference list to audit. I
 - Never cite a retracted or expression-of-concern record without flagging it.
 - Never bypass a paywall or use Sci-Hub (OA-only retrieval belongs to `lit-fulltext`).
 - Never rename or correct a DOI in only one layer: entity filename, index row and project pointer move together in one operation (`references/library-pointer-sync.md`).
-- Network gate (2026-11-01): every script that reaches PubMed / OpenAlex / Crossref / Unpaywall / Retraction Watch refuses to run by default and exits 1 with `network disabled`; opt in per call with `--allow-network`, or per shell with `SKILLS_ALLOW_NETWORK=1`. Offline scripts (`format_bibtex.py`, `search_google_scholar.py`) need no flag; `validate_citations.py` takes the flag even for a local-only run. Command examples omit the flag for readability only.
+- Network gate: every script that reaches PubMed / OpenAlex / Crossref / Unpaywall / Retraction Watch refuses to run by default and exits 1 with `network disabled`; opt in per call with `--allow-network`, or per shell with `SKILLS_ALLOW_NETWORK=1`. Offline scripts (`format_bibtex.py`, `search_google_scholar.py`) need no flag; `validate_citations.py` takes the flag even for a local-only run. Command examples omit the flag for readability only.
 - Scripts live under `{CODES}\tools\verify-refs\`; this pack keeps pointers, not a copy.
 
 ## Output and handoff

@@ -22,7 +22,7 @@ Convert raw clinical, imaging, picture, and fMRI data into **analysis-ready** da
 then transform analysis-ready data into valid statistical results, predictive-model results, and publication-ready figures.
 
 **02 is the advanced top layer** (like 03/05/06): route, handoff, post-QC triggers, and post-QC authority for lab numbers/figures.
-Capability **bodies** for clean/imaging/stats/figures fine ids all live in **`02_data-processing/base/`** (analysis packs merged 2026-10-25). Fine IDs are not renamed.
+Capability **bodies** for clean/imaging/stats/figures fine ids all live in **`02_data-processing/base/`** (analysis packs merged here). Fine IDs are not renamed.
 
 Live lab modules are the lab default (`{code_modules}`; version SSOT is `modules/__init__.py`). Nested CV, multivariate Cox, lifelines, and DeLong *intervals* are **not** implemented as lab defaults -- say so if asked; never write them as what the lab ran. Imaging / stats hard rules live in `advanced/analysis/pipeline.md`, not in this seat SKILL.
 

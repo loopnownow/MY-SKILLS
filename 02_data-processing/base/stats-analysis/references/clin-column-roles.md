@@ -1,4 +1,4 @@
-# Clinical column roles (t2588u / t2589u)
+# Clinical column roles
 
 Standing hook list for lab clinical + radiomics statistics. Policy SSOT for short rules remains `02_data-processing/advanced/analysis/pipeline.md` (IDs and columns). This file names which columns hook to which keys.
 

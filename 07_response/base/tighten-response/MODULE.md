@@ -8,7 +8,7 @@ owner: "07_response/base/tighten-response/MODULE.md"
 
 
 Reviewer-blind response drafting + anti-accretion tightening.
-Absorbed from Nature `skills/nature-response/` on 2026-10-17 (Apache-2.0).
+Absorbed from Nature `skills/nature-response/` (Apache-2.0).
 Sibling of `revise`; principles also in `07_response/base/revise/references/external-principles.md`.
 
 Contract only: this pack routes. Letter voice, opener templates, and resolution status are `07_response/advanced/response.md`; scores are `07_response/qc/`.
@@ -49,7 +49,7 @@ For a local edit or bounded audit, return the revised passage or findings and re
 facts. Do not expand it into a master tracker, cover letter, or complete revision package unless
 requested. Apply the package workflow below only to the parts needed for the requested output.
 
-`tone-polish` is tone-only. Use it when the draft is already structured and the job is to soften defensive, confrontational, dismissive, or harsh phrasing while keeping the author's scientific position. Do not rebuild point-by-point structure (that stays `revise`) and do not expand a local polish into a full package. Decision type may stay unknown. Load `references/tone_patterns.md` and `references/polite_expressions.json`. Optional mechanical pass: `{CODES}\tools\response-qc\tone_polish_main.py` (polish level `light` / `moderate` / `heavy`; response type `accept` / `partial` / `decline`). If a catalog phrase conflicts with `references/tone-and-stance.md`, follow tone-and-stance. The pass does not check scientific accuracy and can over-soften; the author confirms the position is still clear and that specific changes are still named. Best for English. A former tone-only pack was absorbed here (see `LICENSE_NOTE.txt`).
+`tone-polish` is tone-only. Use it when the draft is already structured and the job is to soften defensive, confrontational, dismissive, or harsh phrasing while keeping the author's scientific position. Do not rebuild point-by-point structure (that stays `revise`) and do not expand a local polish into a full package. Decision type may stay unknown. Load `references/tone_patterns.md` and `references/polite_expressions.json`. Optional mechanical pass: `{CODES}\tools\response-qc\tone_polish_main.py` (polish level `light` / `moderate` / `heavy`; response type `accept` / `partial` / `decline`). If a catalog phrase conflicts with `references/tone-and-stance.md`, follow tone-and-stance. The pass does not check scientific accuracy and can over-soften; the author confirms the position is still clear and that specific changes are still named. Best for English. See `LICENSE_NOTE.txt` for upstream license attribution.
 
 ### 3. Run the workflow
 

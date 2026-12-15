@@ -5,7 +5,7 @@ Use this file for **section-by-section polish templates** (§1-§9).
 When polishing, scan the body for AL-5 disclaimer / 不能解释为-class language: Word comment + suggested replacement text, give to CC; do not silently delete or rewrite. Canonical: `05_manuscript/qc/anti-leak-placeholders.md` AL-5.
 If anything conflicts with `Aitor-format.md` or top-level `05_manuscript` hard rules, **prefer Aitor-format / top-level** (e.g. prediction-model CI is `95% CI: X-X` in `Aitor-format.md`; no em-dash; one fact per sentence). Full-paper second pass: de-pipeline + results.html numbers only; do not reorder IMRAD; do not fuse short sentences.
 
-Source: former `ying-li-polisher` skill (merged P1).
+Source: former `ying-li-polisher` skill.
 
 ---
 
@@ -232,10 +232,9 @@ Do **not** compress Discussion by page count. Structure and word band win over �
 - *"superior"* (use *"outperformed"* or *"showed higher AUC than"*)
 - *"will"* for predictions (use *"may"* or *"could"*)
 
-**Banned — the 2026-08-29 reversal stands:** *"novel"*, *"notably"*, *"interestingly"*,
+**Banned:** *"novel"*, *"notably"*, *"interestingly"*,
 *"importantly"*. The bank does hold old occurrences (59 / 21 / 13 / 9), and that
-count is history, not a licence: the ban was decided after those manuscripts were
-written. Authority: `05_manuscript/base/vocab/L1/ban-terms.yaml`, human table in
+count is not a licence. Authority: `05_manuscript/base/vocab/L1/ban-terms.yaml`, human table in
 `05_manuscript/base/vocab/L1/ban-phrases.md`. `{CODES}\tools\orchestrator\style_lint.py`
 enforces it. Delete the word and state the fact instead.
 
@@ -307,17 +306,17 @@ Conclusion : 1-2 sentences, echo objective, affirm clinical value
 For extended examples and sentence-level templates, see `05_manuscript/base/write-paper/references/section-templates.md`.
 For statistical reporting checklists, see `05_manuscript/advanced/references/stat-reporting.md`.
 
-### Bank patterns (2026-10-23)
+### Bank patterns
 
 See `../references/bank-patterns.md` for the tagged revision taxonomy when routing polish edits.
 
 ---
 
-## De-AI pass (de-AI 2026-10-30)
+## De-AI pass
 
 Owner: 05 advanced (advanced-only; no registry fine id). Contract invariants, phase names, and procedure live here. Do not dispatch `write-paper` for de-AI. Pattern catalogue: `05_manuscript/advanced/references/ai_patterns.md`. Scripts: `{CODES}\tools\manuscript-qc\`. Voice/vocab: `05_manuscript/advanced/voice-portrait.md` + `05_manuscript/base/vocab/` + advanced vocab overrides.
 
-### Contract (absorbed from retired base pack)
+### Contract
 
 Phase names: `Scan` -> `Report` -> `Fix` -> `Verify`.
 
@@ -388,7 +387,7 @@ Two detectors ship with the pack and are its only runnable commands:
 | `check_rewrite_fidelity.py` | citation and numerical preservation, rewrite footprint |
 | `check_sentence_variety.py` | fix rule 7 sentence-length bands |
 
-**Deliberately not shipped** (owner decision 2026-10-25, do not vendor): `check_paren_spans.py` (Pattern 13), `check_emphasis_density.py` (25), `check_aphorism_density.py` (26), `check_rhetorical_density.py` (27), `check_classical_style.py` (Pattern 21 body disclosure). Those gates stay ENFORCED · manual, checked by hand against `ai_patterns.md`; Pattern 21 detection is a body grep for the disclosure strings plus a journal-profile location check. Detector names are kept only so a verdict code in a report traces to its pattern. Only a new owner decision reopens this; no agent may add them.
+**Deliberately not shipped** (do not vendor): `check_paren_spans.py` (Pattern 13), `check_emphasis_density.py` (25), `check_aphorism_density.py` (26), `check_rhetorical_density.py` (27), `check_classical_style.py` (Pattern 21 body disclosure). Those gates stay ENFORCED · manual, checked by hand against `ai_patterns.md`; Pattern 21 detection is a body grep for the disclosure strings plus a journal-profile location check. Detector names are kept only so a verdict code in a report traces to its pattern. Only a new owner decision reopens this; no agent may add them.
 
 ### Language lint (report-only)
 

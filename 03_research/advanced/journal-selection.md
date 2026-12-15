@@ -13,7 +13,7 @@ Do not promise “sure accept” / “easy accept” or decide on stale IF. Scop
 
 When the user asks for “patterns from high-tier journals in the last three years” or whether the paper fits Radiology / Lancet Digital Health / Nature Medicine / npj Precision Oncology, first read:
 
-- live `stats-analysis` (`02_data-processing/base/stats-analysis/`; absorbed retired `meta-analysis`) — former `literature-evidence-2023-2026.md` retired 2026-09-22
+- live `stats-analysis` (`02_data-processing/base/stats-analysis/`; absorbed retired `meta-analysis`) — former `literature-evidence-2023-2026.md` (retired)
 - this file §「2023-2026 journal patterns」(merged below; stands in for the retired standalone file)
 
 Those files give PubMed-verified seed evidence and journal patterns — not a full systematic review. Final submit advice still needs same-day verification of the journal site and recent similar papers.
@@ -130,7 +130,7 @@ Author must confirm
 
 When the user wants “recommend journals / JCR·JCI tiered selection / ease-of-submit index”, load the advanced pack:
 
-- `03_research/base/find-journal/SKILL.md` (authoritative flow; Victor; version ≥ **1.14**; Gemini+ChatGPT 2026-09)
+- `03_research/base/find-journal/SKILL.md` (authoritative flow; Victor; version ≥ **1.14**; Gemini+ChatGPT)
 - `03_research/base/find-journal/references/AGENTS.md` (must stay consistent with SKILL/policy)
 - Curated table: `{doc_root}\journals\医学投稿推荐_JCR2026.xlsx`
 - Indices and modules: `03_research/base/find-journal/rules/jesi-model.md` (JESI/JEI / JDI / JCI-C / **MJF=MFI** / PAI), `modules.md`, `query-sources.md`
@@ -142,7 +142,7 @@ Journal selection routes through 03 `find-journal`; formatting through `05_manus
 
 ---
 
-## 2023-2026 journal patterns (pointer — snapshot moved out 2026-12-11)
+## 2023-2026 journal patterns (pointer)
 
 Use this section when the user asks where to submit a radiomics, medical imaging AI, radiogenomics,
 or imaging deep-learning manuscript and wants advice grounded in recent high-impact patterns.

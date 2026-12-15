@@ -291,4 +291,4 @@ No new fine ids for R1-R5.
 
 ## 7. CHG note
 
-Recorded as `CHG-20260924-002`. Expanding cards into a second global schema or new fine ids needs a new CHG + user nod.
+Expanding cards into a second global schema or new fine ids needs a new CHG + user nod.

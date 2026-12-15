@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator`. Applies whenever any skill **generates or edits** a `.html` for this lab (journal-selection deliverables, QC, architecture notes, report pages, etc.).
 
-**Source:** user Principles HTML 2026-09-10 (full sample in skill-library `extracts/00_orchestrator/`; do not require reading the full HTML at runtime).
+**Source:** user Principles HTML (full sample in skill-library `extracts/00_orchestrator/`; do not require reading the full HTML at runtime).
 
 **Not in scope now:** full-repo architecture audit / Decision Ledger theater. Keep those sections dormant until the user asks for an audit HTML.
 

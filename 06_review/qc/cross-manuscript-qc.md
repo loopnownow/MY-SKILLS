@@ -1,6 +1,6 @@
 # Cross-manuscript QC (standards checklist; gate authority = 00)
 
-**Prior path:** lived under `06_review` advanced/qc naming before domain `qc/` (2026-10-18). Related checklist: `05_manuscript/qc/manuscript-local-qc.md`.
+**Prior path:** lived under `06_review` advanced/qc naming before domain `qc/`. Related checklist: `05_manuscript/qc/manuscript-local-qc.md`.
 **Gate / scoring authority:** `00_orchestrator` (G-06). Standards checklist invoked by 00; Lee executes comments but does not self-certify.
 **Owner (file seat):** `06_review` (checklist body); gate pass/fail = 00.
 

@@ -1,6 +1,6 @@
 # L2 advanced writing phrases (owner's recurring usage)
 
-Advanced L2 layer. The personal frequency bank is `05_manuscript/advanced/vocab/L2/preferred-bank.md` (moved 2026-11-14; base `05_manuscript/base/vocab/L2/preferred.md` is a thin pointer);
+Advanced L2 layer. The personal frequency bank is `05_manuscript/advanced/vocab/L2/preferred-bank.md` (base `05_manuscript/base/vocab/L2/preferred.md` is a thin pointer);
 this file records only expressions **this owner** reuses, with the count that
 justifies each entry. Base wins on anything the two disagree about; nothing here
 may contradict `05_manuscript/advanced/Aitor-format.md` or `05_manuscript/advanced/voice-portrait.md`.
@@ -184,7 +184,7 @@ These rows scored 0 and carry no lock. `Count / Docs` stay blank: rewrite the wo
 
 Banned words are not restated here; the single authority is
 `05_manuscript/base/vocab/L1/ban-terms.yaml` with the human table in
-`05_manuscript/base/vocab/L1/ban-phrases.md`. The four 2026-08-29 reversals
+`05_manuscript/base/vocab/L1/ban-phrases.md`. The four banned words
 (`novel`, `notably`, `interestingly`, `importantly`) are banned regardless of how
 often the bank counts them.
 

@@ -3,7 +3,7 @@ name: medical-research-design-and-evidence
 description: >
  Advanced research top layer: study design, literature, evidence, frontier,
  journal/topic selection, grants, ethics, translational/reader-study design.
- Base contracts for 03 fine ids live in 03_research/base/ (clinical translation folded into design-study);
+ Base contracts for 03 fine ids live in 03_research/base/;
  house method in 03_research/advanced/.
  Triggers: 文献/literature, 选刊/journal select, 基金/grants, 伦理/ethics, 研究设计/study design,
  临床转化/clinical translation, reader study/读者研究, 前瞻性验证, lit-search, find-journal, fill-protocol,
@@ -19,7 +19,7 @@ description: >
 Turn a clinical/biomedical idea into a defensible protocol and evidence base.
 **03 is the advanced top layer** (like 05/06): route, handoff, and post-QC triggers.
 Ownership: see `00_orchestrator/references/ownership-contract.md`.
-Capability **bodies** for lit/design fine ids live in **`03_research/base/`** (merged 2026-10-17).
+Capability **bodies** for lit/design fine ids live in **`03_research/base/`**.
 
 ## Layer model
 

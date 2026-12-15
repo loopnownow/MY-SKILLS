@@ -1,4 +1,4 @@
-# plot-figures — thin standing digest (2026-10-24)
+# plot-figures — thin standing digest
 
 Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` (figures lane). Cap stays `base/plot-figures`. No new fine-id.
 

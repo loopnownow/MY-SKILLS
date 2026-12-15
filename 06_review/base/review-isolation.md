@@ -1,6 +1,6 @@
 # Review isolation workflow (06 base)
 
-Contract 2026-10-17. Bodies of engines stay in `06_review/base/`.
+Bodies of engines stay in `06_review/base/`.
 
 ## Pattern
 

@@ -115,7 +115,7 @@ A revision round is not one file.
 - Response letters → `07_response/base/revise/`
 - Formatting contract → `05_manuscript/advanced/Aitor-format.md`
 
-## Reading archived manuscripts for harvest (t1953u)
+## Reading archived manuscripts for harvest
 
 When a `harvest` round targets `archived\<family>\<slug>\`:
 

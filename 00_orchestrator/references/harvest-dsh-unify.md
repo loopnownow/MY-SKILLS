@@ -1,10 +1,10 @@
 # Harvest digest — DSH dotdir unify (DSH dotdir merge)
 
-- harvest: t2901u round `{DEL}\harvest-park\rounds\20261208a-del-floor\HARVEST-destination-class-dsh-unify.md`; 「进skills」 by the owner t2903u
+- harvest: round `{DEL}\harvest-park\rounds\20261208a-del-floor\HARVEST-destination-class-dsh-unify.md`; 「进skills」 by the owner
 - track: destination class (rules / codes disk-alias policy)
 - evidence_type: successful case + failed rework (the trap is fixed)
 - ownership: R / Cap
-- disposition: promoted into skills, proposal (t2903u PR)
+- disposition: promoted into skills, proposal
 - sources (now under harvested): `{DEL}\harvested\_by-function\ds-unify-20261204\README.md`, `{DEL}\harvested\_by-function\ds-unify-20261204\unify-dsh-dotdirs.bat`
 
 Thin how-to digest. No library content from old `.dsh` trees.

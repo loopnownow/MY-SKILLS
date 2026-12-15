@@ -1,7 +1,5 @@
 # Table signals (raw numeric tables)
 
-> Relocated from `table-qc/` → `02_data-processing/advanced/table-signals.md` (2026-10-16).
-
 ## Purpose
 
 Lightweight **signals** on raw numeric tables. Human review decides; nothing here proves misconduct.

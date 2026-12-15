@@ -20,7 +20,7 @@ The machine-readable lists live in ONE place: `05_manuscript/base/vocab/L1/ban-t
 - `robustness` is NOT matched: "feature robustness" (ICC / test-retest) is standard radiomics wording.
 - `elevate` / `enhance` are not listed: "elevated ALT", "contrast-enhanced".
 - Calibrated hedging is house style: one may / suggest is fine; only *stacked* hedges are flagged.
-- En-dash (U+2013) is **allowed** in skill prose and scanned manuscript text, typically for numeric ranges, CIs and page spans (`0.80–0.93`, `5–10 mm`); ASCII hyphen `-` remains fine, so neither form is mandatory (owner t1683u, 2026-11-06; the 2026-10-30 en-dash ban is reversed). Unicode minus (U+2212, `−`) is **allowed** for signed numbers and difference spans (`−0.32`, `Q3−Q1`); do not force conversion (owner t1761u, 2026-11-07). Em-dash (U+2014 / spaced `--`) stays hard-banned (prefer parentheses).
+- En-dash (U+2013) is **allowed** in skill prose and scanned manuscript text, typically for numeric ranges, CIs and page spans (`0.80–0.93`, `5–10 mm`); ASCII hyphen `-` remains fine, so neither form is mandatory. Unicode minus (U+2212, `−`) is **allowed** for signed numbers and difference spans (`−0.32`, `Q3−Q1`); do not force conversion. Em-dash (U+2014 / spaced `--`) stays hard-banned (prefer parentheses).
 - A genuine term of art (e.g. "high-leverage point") is exempted per phrase via `ALLOW_PHRASES`, never by deleting the rule.
 
 ## Fix rule

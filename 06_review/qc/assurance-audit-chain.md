@@ -44,7 +44,7 @@
 | Lee (06) | Path collection / cold-read / kill-argument; marks, does not self-revise ms by default |
 | Bai | Portal submit only after submission-level assurance green or user override recorded |
 
-## ARIS P1 process standards (absorbed 2026-10-19)
+## ARIS P1 process standards
 
 - Stage map W1→W3 + artifact contracts → seats: `03_research/qc/research-stage-artifacts.md`
 - Review→fix→re-review + resumable `REVIEW_STATE`: `06_review/qc/review-loop-state.md` (Lee)

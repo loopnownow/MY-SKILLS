@@ -8,7 +8,7 @@ metadata:
   owner: "03_research/base/find-journal/MODULE.md"
   seat_route: A 03_research/find-journal (Victor)
   home: 03_research/base/find-journal (A 03_research/find-journal is Victor seat pointer only)
-  advice_merged: Gemini+ChatGPT 2026-09
+  advice_merged: Gemini+ChatGPT
 ---
 
 # Medical Journal Submit
@@ -24,7 +24,7 @@ Recommend journals from the lab's curated JCR pool with an auditable fit/ease ra
 In: journal recommendation / journal selection, layer and list gates, similar-article check, Phase-2 short table, portal-URL write-back.
 Out: journal formatting to author guidelines (`05_manuscript/base/journal-format-compliance/`); manuscript prose; APC/AIM lookups before the user confirms a shortlist.
 
-Routing: lives in `03_research/base/find-journal/`; the former advanced `find-journal/` stub was removed 2026-10-17 — do not recreate it. Called from `03_research/advanced/journal-selection.md`. Bai handles Phase-1 checkbox HTML → export JSON; Aitee only for formatting.
+Routing: lives in `03_research/base/find-journal/`; the former advanced `find-journal/` stub was removed — do not recreate it. Called from `03_research/advanced/journal-selection.md`. Bai handles Phase-1 checkbox HTML → export JSON; Aitee only for formatting.
 
 ## Input
 
@@ -77,6 +77,6 @@ Minimum: the manuscript (or its abstract + design), and the target layer order d
 
 ## Annual refresh and provenance
 
-New JCR workbook → follow `rules/annual-update.md` (July, after the JCR release); keep `rules/policy.md` unless blacklist/layers/10-per-layer rules also change. Advice provenance: merged Gemini + ChatGPT private advice (2026-09); absorb/query/delete table in `rules/persistence.md`.
+New JCR workbook → follow `rules/annual-update.md` (July, after the JCR release); keep `rules/policy.md` unless blacklist/layers/10-per-layer rules also change. Advice provenance: merged Gemini + ChatGPT private advice; absorb/query/delete table in `rules/persistence.md`.
 
 Central journal-pool columns and year-refresh landing in `{lib_root}\journals`: [references/library-journal-pool.md](references/library-journal-pool.md).

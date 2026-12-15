@@ -1,9 +1,9 @@
 # DB ethics purge: reusable procedure
 
-**Absorbed:** t2922u keep harvest (extract 1). Scripts park: `{DEL}\_keep-do-not-purge\_by-function\db-ethics-purge-20261113\` (read bodies only).
+Scripts park: `{DEL}\_keep-do-not-purge\_by-function\db-ethics-purge-20261113\` (read bodies only).
 
-**Source scripts:** purge_ethics.py + check_after.py (this round read the script bodies only; backup/OTHERSdb content was not opened into the report).
-**Policy convention (2026-11-13):** ethics is no longer ingested into a DB: ethics applications, approval letters, informed consents, and review forms must not enter a family library.
+**Source scripts:** purge_ethics.py + check_after.py.
+**Policy convention:** ethics is no longer ingested into a DB: ethics applications, approval letters, informed consents, and review forms must not enter a family library.
 
 ## elements
 - Target DB: {RAW}\Family\OTHERS\_PHI\OTHERSdb (the instance path for the current round is authoritative)
