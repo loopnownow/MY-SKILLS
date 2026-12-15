@@ -654,10 +654,19 @@ class RuleLanding(unittest.TestCase):
 
     def test_standing_delivery_drop_points(self) -> None:
         sd = t("00_orchestrator/references/standing-delivery.md")
-        for needle in ("subproject root", "derivatives", "Asia/Shanghai"):
-            self.assertIn(needle, sd, f"standing-delivery missing {needle}")
-        # 0result retired as standard deliverable folder (2026-10-24)
-        self.assertIn("do **not** use a live `0result", sd)
+        # Drop points live in Rules; this file is a pointer only.
+        self.assertIn("{RULES}\\zones\\zone-projects.md", sd)
+        self.assertIn("{RULES}\\projects\\project-ref-layout.md", sd)
+        self.assertIn("{RULES}\\My rule.md", sd)
+        self.assertIn("{RULES}\\core\\execution.md", sd)
+        # The conflicting and duplicated policy blocks are gone.
+        self.assertNotIn("Editing existing files is OK", sd)
+        self.assertNotIn("Deliverable drop points (lab)", sd)
+        self.assertNotIn("| Artifact | Format | Where |", sd)
+        self.assertNotIn("## New folders", sd)
+        self.assertNotIn("## New files outside", sd)
+        self.assertNotIn("## Reporting levels", sd)
+        self.assertNotIn("## Project `ref/` subfolders", sd)
 
     def test_manuscript_local_qc_bans(self) -> None:
         ml = t("05_manuscript/qc/manuscript-local-qc.md")
@@ -675,7 +684,8 @@ class RuleLanding(unittest.TestCase):
         self.assertIn("{RULES}\\core\\workspace-layout.md", skill)
         self.assertNotIn("advanced/workspace.md", skill)
         sd = t("00_orchestrator/references/standing-delivery.md")
-        self.assertIn("{RULES}\\core\\workspace-layout.md", sd)
+        # Workspace / drop-point policy is not restated here; it points to Rules.
+        self.assertIn("{RULES}\\zones\\zone-projects.md", sd)
         self.assertIn("{RULES}\\My rule.md", sd)
         self.assertNotIn("`{WORK_A}", sd)
         self.assertNotIn("`{WORK_B}", sd)
@@ -686,6 +696,14 @@ class RuleLanding(unittest.TestCase):
         oc = t("00_orchestrator/references/ownership-contract.md")
         self.assertIn("## Dispatch", oc)
         self.assertIn("one executor", oc.lower())
+        # Roles and wall-clock policy point at Rules; not duplicated here.
+        self.assertIn("{RULES}\\core\\execution.md` §6", oc)
+        self.assertIn("{RULES}\\core\\execution.md` §4", oc)
+        self.assertNotIn("| Role | Seat | Owns |", oc)
+        self.assertNotIn("Single source for lab roles", oc)
+        self.assertNotIn("Rule SSOT: `{RULES}\\My rule.md` §7", oc)
+
+
 class PreSubmitFrontmatter(unittest.TestCase):
     def test_writing_checks_parse_and_cover_every_class(self) -> None:
         data, body = embedded_frontmatter(WRITING, name="pre-submit-consistency")

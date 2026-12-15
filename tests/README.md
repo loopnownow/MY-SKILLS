@@ -33,6 +33,7 @@ checkout can still opt out explicitly.
 | `test_seat_packs.py` | seat packs, routing, review interaction, pack dedupe |
 | `test_no_old_bucket_paths.py` | old bucket paths (`_db/`, `_share/`, bare `_db`, `modal_` prefix) stay out of skill docs; ledger lines with `PR #` exempt |
 | `test_repo_hygiene.py` | BOM, empty stubs, retired folders, mount vocabulary, pack side docs, test index match, cleanup invariants |
+| `test_code_boundary.py` | runnable code stays in MY-CODES; only the `tests/` tree may hold code in MY-SKILLS |
 | `test_qc_guards.py` | retired lab tree, anchors, flow steps, punctuation wording |
 | `test_claim_map.py` | Claim Map file, hard constraints, write-paper / evidence pointers; not a new fine id |
 | `test_study_type.py` | Study-type route file, coarse classes, hard constraints, write-paper / route pointers; not a new fine id or second router |
@@ -46,6 +47,7 @@ checkout can still opt out explicitly.
 | `test_banned_words.py` | banned leftover tokens (retired seats, pack slugs, mount/PROPOSED, machine-path stems) stay out of the live tree |
 | `test_stub_policy.py` | pointer-only stubs must have a live consumer (else deleted) |
 | `test_section_refs.py` | every in-repo `§ Name` section citation resolves to a heading in the file it names (MY-RULES / `{doc_root}` anchors and numbered sections exempt) |
+| `test_rules_section_refs.py` | every live `{RULES}` section citation resolves to a numbered heading or unique `**§ID**` definition in MY-RULES (cross-repo sibling required; fenced code and skill-local refs exempt) |
 
 Conventions: `unittest` only, `from __future__ import annotations`, constants at the
 top of each file, no network or LLM calls, failure lists truncated to 20-40 items.

@@ -14,7 +14,7 @@ not a capability-body container.
 | `analysis` | `stats-analysis`, `calc-sample-size`, `model-evaluation`, `radiomics`, `plot-figures`, `draw-flowchart` | analysis-ready -> valid numbers and publication figures |
 
 **Script direction is one-way: `tools/` -> `modules/`.** A capability body never imports from `tools/`;
-`tools/` may import `modules/`. Scripts therefore land in exactly two places (plus in-pack thin helpers):
+`tools/` may import `modules/`. Runnable scripts therefore land in exactly two places:
 
 | Layer | Location | Holds |
 |---|---|---|
@@ -22,24 +22,24 @@ not a capability-body container.
 | script | `{code_data_processing}` | one-off / project-bound CLIs, thin wrappers, extraction and tidy chains |
 
 **Prose SSOT.** Heavy / reusable analysis for this seat lives in MY-CODES: `modules/` is the library,
-`modules/validation/` is the validation-CLI half, `tools/` is the script half. In-pack `scripts/` may hold
-**thin helpers** that are meaningful only beside the skill (flowchart drawer, assumption check). Do not
-vendor patient-table or modeling engines here.
+`modules/validation/` is the validation-CLI half, `tools/` is the script half. Small helpers that are
+meaningful only beside a skill also live in MY-CODES; `**/scripts/` holds pointers, not a second copy.
+Do not vendor patient-table or modeling engines here.
 
 | Sub-domain | Pack | Path | Role | Runs from |
 |---|---|---|---|---|
 | `preprocessing` | `clean-data` | `clean-data/` | Clinical Excel/CSV cleaning / cohort tables | `{code_clean_data}` (incl. `impute` CLI `impute_excel.py` / `mi_impute.py`) + `{code_modules}\utils` |
 | `preprocessing` | `db-library` | `db-library/` | `_DataBase` family SQLite library | `{code_data_processing}\db-library` |
 | `preprocessing` | `preprocess-imaging` | `preprocess-imaging/` | Imaging I/O + ROI / reader QC (absorbed `imaging-io`) | `{code_preprocess_imaging}` + `{code_modules_fmri}` |
-| `analysis` | `stats-analysis` | `stats-analysis/` | Test selection / assumptions / Bayesian notes (absorbed `meta-analysis`) | `{code_modules}\stats` + in-pack `scripts/` |
+| `analysis` | `stats-analysis` | `stats-analysis/` | Test selection / assumptions / Bayesian notes (absorbed `meta-analysis`) | `{code_modules}\stats` + `{CODES}\tools\stats-analysis` |
 | `analysis` | `calc-sample-size` | `calc-sample-size/` | Sample size / power | `{code_data_processing}\stats-analysis\calc_sample_size.py` + `{code_modules}` |
 | `analysis` | `model-evaluation` | `model-evaluation/` | Calibration / DCA / external validation + leakage gates | `{code_model_validation}` |
 | `analysis` | `radiomics` | `radiomics/` | Radiomics/clinical/Combined modeling funnels -> RadScore | `{code_modules}\stats` |
 | `analysis` | `plot-figures` | `plot-figures/` | Statistical plots / imaging panels | `{code_modules}\stats` + `{code_modules}\config` |
 | `analysis` | `draw-flowchart` | `draw-flowchart/` | STROBE / patient-flow | `{code_data_processing}\draw-flowchart` + `{code_modules}\flowfigure` |
 
-In-pack `scripts/` is reserved for code that is meaningful only as skill prose (a flowchart
-drawer, a citation validator). Anything that touches patient tables belongs in `stats-analysis`.
+Runnable helpers for skill-prose tasks (for example a flowchart drawer or a citation validator)
+live in `{CODES}\tools\<group>\`. Anything that touches patient tables belongs in `stats-analysis`.
 
 `calc_sample_size.py` is deliberately light (numpy/scipy/statsmodels only) and covers the three study
 shapes: prospective (survival / two-prop / two-mean), retrospective (single-AUC precision, correlated-AUC
