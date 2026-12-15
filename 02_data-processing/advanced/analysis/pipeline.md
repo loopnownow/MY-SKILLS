@@ -27,7 +27,7 @@ General threshold doctrine (never tune the cut on the test set to maximise accur
 Version SSOT is `{code_modules}\__init__.py` `__version__`. Do not restate a different number here.
 
 Do **not** vendor `{CODES}` Python into this skill. Implementation stays in `modules/`.
-Paper numbers come from `python -m modules.pipeline` → `Results{subproject}.html` (e.g. `Resultsperfusion.html`). Manuscript numbers come only from that page. Old `{endpoint}-results.html` and `results.html` are still recognized for reading; newly written files use the new name. Habitat-tree `LassoCV` is a coding helper, **not** the paper primary.
+Paper numbers come from `python -m modules.pipeline` → `Results{subproject}.html` (e.g. `Resultsperfusion.html`). Manuscript numbers come only from that page. `{endpoint}-results.html` and `results.html` are read as well. Habitat-tree `LassoCV` is a coding helper, **not** the paper primary.
 
 | Topic | Live behavior | Not the lab |
 |-------|---------------|-------------|
@@ -65,7 +65,7 @@ Pairwise is the same pagination case as multiple outcomes:
 - Output dirs are `{outcome}/{pos_display}_vs_{neg_display}` (single endpoint still uses the outcome column name as the parent). Pairwise PNG/QC live only in the pair folder — do not leave `{outcome}/PNG`
 - Per-pair overrides: `PAIRWISE_OVERRIDES[outcome][pos_value_vs_neg_value]`; folder name follows display names. Missing keys inherit that outcome, then public
 - `GROUP_LEVEL_DISPLAY` maps Group-column values to short labels (e.g. `Clear Cell Carcinoma` → `CCC`). Pair folders and legends default to these names. Table 1 group headers and legends use short display names (`GROUP_LEVEL_DISPLAY` when a level is mapped; otherwise `GROUP_DISPLAY_POS` / `GROUP_DISPLAY_NEG`). Positive/negative are chosen on the pair page, not the public group card.
-- Do not infer groups from ID prefixes in the console (`GROUP_FROM_ID` stays off unless an old ini still sets it)
+- Do not infer groups from ID prefixes in the console (`GROUP_FROM_ID` stays off unless that project's ini sets it)
 
 ## IDs and columns
 
@@ -82,18 +82,18 @@ Project-root main workbook path, default sheet names (`cln` / `rad` / `qc` / `ic
 - Clinical column roles, skip first: `SKIP_CLIN_FEATURES` (no Table 1, no nomogram) outranks `FORCE_REMOVE_FEATURES` (Table 1 yes, nomogram no). Overlap stays in skip. Implicit locked skip (system default; these names do not have to be copied into `SKIP_CLIN_FEATURES`) is: `CLIN_ID_COL`, `LABEL_COL`, the identity names above, `Group` / `group`, `OUTCOME_COLS`, name columns `PatientName` / `Name` / `name` (when they are name columns), and `StudyDate`. `Name` is skipped because it is a name column, not because `LABEL_COL` defaults to `Name`.
 - Reader columns stay out of Table 1 and out of the model unless the owner names them in. When named in as comparators, use `READER_COLS`. Do not default to `FORCE_REMOVE_FEATURES` + `READER_COLS` (that would put them in Table 1). Putting a reader column into Table 1 is a separate owner request.
 - Labs that are merely unused in the manuscript are not routinely added to `SKIP_CLIN_FEATURES`; skip them only when the owner names them.
-- Clinical Table 1 types apply to every lab project / subproject: a raw column that is all numbers (including integer 0-6 such as `Reproductive_History`) is **continuous** by default. English labels and roman/ordinal tokens stay categorical. `CLIN_FORCE_CATEGORICAL` / `CLIN_FORCE_CONTINUOUS` override. `ORDINAL_MAX_LEVELS` no longer reclassifies raw integer columns as counts.
-- User-facing endpoints are `OUTCOME_COLS` only (single endpoint = one-item list). `GROUP_SOURCE_COL` is a runtime slot written by `set_outcome`, not a console key. Output dirs are `{outcome}` or `{outcome}/{pos_display}_vs_{neg_display}` when pairwise; `SUBPROJECT_BY_OUTCOME` still remaps the parent. `OUT_DIR_BASE` is retired.
+- Clinical Table 1 types apply to every lab project / subproject: a raw column that is all numbers (including integer 0-6 such as `Reproductive_History`) is **continuous** by default. English labels and roman/ordinal tokens stay categorical. `CLIN_FORCE_CATEGORICAL` / `CLIN_FORCE_CONTINUOUS` override. `ORDINAL_MAX_LEVELS` does not reclassify raw integer columns as counts.
+- User-facing endpoints are `OUTCOME_COLS` only (single endpoint = one-item list). `GROUP_SOURCE_COL` is a runtime slot written by `set_outcome`, not a console key. Output dirs are `{outcome}` or `{outcome}/{pos_display}_vs_{neg_display}` when pairwise; `SUBPROJECT_BY_OUTCOME` still remaps the parent.
 - Sub-outcome grouping comes from that outcome column: running `response_6m` uses `response_6m` levels (then collapsed to 0/1 via `OUTCOME_BINARIZE`). Even if the sheet already has `Group`, do not use it or another outcome column as this sub-outcome's grouping. Fall back to `Group` / `GROUP_COL_KEYWORD` only when the current outcome column is missing.
 - `SUBGROUP_COL`: when different from the outcome column, **evaluate only — do not retrain**. Train the primary model on the full cohort by outcome (nomogram / RadScore / Clinical); then apply the locked formula to each level of this column (ROC, calibration, DCA). `GROUP_KEEP` / pairwise lists only decide which strata to evaluate — they do not filter training rows and do not trigger pairwise retrain. Empty or equal to the current outcome = no stratified evaluation.
 - Public page has three independent dropdowns (do not follow each other): `VAL_MODE` internal validation, `SUBGROUP_VAL_MODE` subgroup validation, `EXTERNAL_VAL_MODE` external validation. Options order: `lock_threshold` (default; independent) / `apply_formula` / `refit` (opt-in model update only). None re-select features (不重筛). Subgroup blank = `apply_formula`. External blank = `lock_threshold` (independent external). Neither follows internal `VAL_MODE`. Illegal VAL_MODE raises ValueError (no silent fallback). If the console copy says blank follows internal validation, these two sentences win.
 - External validation evaluates the whole cohort (no further subgroup split). Requires `EXTERNAL_FILE` + dual sheets; multiple rows concatenate horizontally, a single row does not. List key `EXTERNAL_TESTS` (start page may hold several).
-- `FORCE_INTER_FEATURES`: key kept for compatibility, **no longer participates in selection**. Missing key inherits public/ini; one outcome's override does not write into others. With multi-outcome console, edit only on each outcome page (public page does not draw it).
+- `FORCE_INTER_FEATURES`: key kept for compatibility, **does not participate in selection**. Missing key inherits public/ini; one outcome's override does not write into others. With multi-outcome console, edit only on each outcome page (public page does not draw it).
 - `FORCE_MODEL_FEATURES`: when non-empty, is the sole clinical selection source (Selected / Clinical score / Combined clinical cols / single-clinical ROC). When empty, use candidate-pool multivariate p < `ROC_MV_P_THRESHOLD`. Candidate pool: univariate Logistic p < `TABLE1_P_THRESHOLD`, drop complete separation, drop univariate VIF ≥ `VIF_THRESHOLD_HIGH`. Table 1 between-group p does not decide pool entry. Skip cols and force-remove cols cannot be selected. Missing key inherits public; per-outcome overrides do not affect each other. Console “nomogram variables” = this manual list.
 - `FORCE_CLIN_FOR_ROC`: draws extra ROC/NRI/DCA lines only; **must not** drop columns already in `FORCE_MODEL` from the nomogram/Combined.
 - **Formal ROC curves (lab default):** formal statistics ROC plots show **RadScore** (with Combined and any clinical single-variable / named comparator curves the experiment design already requires). Do **not** draw individual radiomics / LASSO feature curves unless the owner names those feature curves that turn.
 - `ref/settings.ini` for that default: `ROC_PLOT_FEATURES = false` (no per-feature curves: selected clinical columns + radiomics LASSO features); `ROC_PLOT_SCORE_CURVES = true` (draw score curves: Clinical / RadScore / block scores as applicable). `ROC_PLOT_EXCLUDE` only hides named **model** curves from the figure (tables still compute them); it does **not** replace turning off per-feature curves. Example: `ROC_PLOT_EXCLUDE = ["Clinical"]` still leaves LASSO feature curves on if `ROC_PLOT_FEATURES` stays true.
-- Module gold defaults now match this policy (`ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = true`; the version SSOT stays `{code_modules}\__init__.py` and is not restated here). A project whose `ref/settings.ini` still pins the old pair keeps plotting per-feature curves — that is an explicit project choice, not the default. Re-running a landed project still needs the owner's naming.
+- Module gold defaults now match this policy (`ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = true`; the version SSOT stays `{code_modules}\__init__.py` and is not restated here). A project whose `ref/settings.ini` sets `ROC_PLOT_FEATURES = true` keeps plotting per-feature curves — that is an explicit project choice, not the default. Re-running a landed project still needs the owner's naming.
 - **Nomogram / Combined:** clinical cols = `FORCE_MODEL_FEATURES`; when radiomics is present add **RadScore** (literal `RadScore` in `FORCE_MODEL` is the radiomics score, not a clinical col). Dropdown must include RadScore when a rad sheet exists. Figure **must not** draw right-side `max … pts` / `OR=` / `β=` side notes.
 - **External validation:** requires `EXTERNAL_FILE` + clinical sheet + radiomics sheet; default sheet names with no file = **no external validation** (do not pass the main-table input off as external); when disabled the report omits the locked-nomogram external block.
 - **Advanced-analysis report gates:** when `DO_NRI` / `DO_DAG` / `DO_MEDIATION` are off, omit those report blocks (default False).
@@ -115,7 +115,7 @@ Validation modes keep the clinical meanings: default `lock_threshold` locks coef
 
 ## Missingness and HTML
 
-- Inventory missingness before the run. Impute and record, or stop and ask the owner if missingness is large-area (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy). Do not silently drop columns above a cutoff (the former >50% drop is withdrawn) or switch the primary analysis to complete-case.
+- Inventory missingness before the run. Impute and record, or stop and ask the owner if missingness is large-area (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy). Do not silently drop columns above a cutoff or switch the primary analysis to complete-case.
 - Results HTML: if a survival curve is drawn twice (sidebar + main), keep the **main** pane only.
 
 ## Run
@@ -128,7 +128,7 @@ Settings pitfalls: `TRAIN_RATIO=1.0` fits and evaluates on the same rows; that i
 python -m modules.pipeline
 ```
 
-One `Results{subproject}.html` per subproject. Numbers in the manuscript come only from that page. Old `{endpoint}-results.html` and `results.html` are still recognized for reading; newly written files use the new name.
+One `Results{subproject}.html` per subproject. Numbers in the manuscript come only from that page. `{endpoint}-results.html` and `results.html` are read as well.
 
 ## HTML Logistic tables
 

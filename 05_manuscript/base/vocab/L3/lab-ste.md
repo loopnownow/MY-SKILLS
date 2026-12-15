@@ -39,7 +39,7 @@ Project term-lock tables stay with each study folder. Per-project specialty noun
 
 ### Standing overrides
 
-House overrides (Methods voice, compared/relative, attenuated, split names, short sentences, Track Changes ownership, author/funding/ethics defaults) moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`. Ban tables stay in `05_manuscript/base/vocab/L1/ban-phrases.md`.
+House overrides (Methods voice, compared/relative, attenuated, split names, short sentences, Track Changes ownership, author/funding/ethics defaults) live in `05_manuscript/advanced/vocab/L3/voice-habits.md`. Ban tables stay in `05_manuscript/base/vocab/L1/ban-phrases.md`.
 
 ### Reusable rules
 
@@ -75,7 +75,7 @@ Use with the standing Methods-passive override above.
 - Same subsection: do not mix past-tense procedure verbs with present-tense procedure verbs (Figure N shows may stay present when the house allows).
 - Prefer one subordinate clause; avoid stacked non-restrictive `which`.
 
-Numeric caps (words/sentence, passive ratio, etc.) live in parked `config.yaml` (see `lab-ste-spec-digest.md`) — do not hard-code a second copy here.
+Numeric caps (words/sentence, passive ratio, etc.) live in `config.yaml` (see `lab-ste-spec-digest.md`) — do not hard-code a second copy here.
 
 #### Chinese habits (comments / LLM reply)
 
@@ -87,7 +87,7 @@ Numeric caps (words/sentence, passive ratio, etc.) live in parked `config.yaml` 
 
 #### Chinese manuscript-comment (manuscript-face comment) five slots
 
-Moved to `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author is the executing seat name (**A** is the owner only).
+See `05_manuscript/advanced/vocab/L3/voice-habits.md`; Word author is the executing seat name (**A** is the owner only).
 
 #### Profiles (when to open the full SPEC)
 

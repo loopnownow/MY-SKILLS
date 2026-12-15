@@ -17,7 +17,7 @@ Supplied facts > venue format > generic English. Do not invent results or citati
 | `outline-only` | Outline only | Outline + evidence map |
 | `revision` | Revise body after review | Revised prose (the letter itself → `revise`) |
 | `abstract-only` | Abstract only | Abstract + keywords |
-| `lit-review` | Review article | Annotated synthesis (`stats-analysis`; absorbed retired `meta-analysis`) |
+| `lit-review` | Review article | Annotated synthesis (`stats-analysis`) |
 | `citation-check` | Check citations | Citation audit (`verify-refs`) |
 
 Default when unsure: **`plan`**.

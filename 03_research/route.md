@@ -56,8 +56,8 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 | `03_research/base/lit-search/` | Generic retrieval (first-pass) |
 | `03_research/base/verify-refs/` | **Post-QC 03-triggered** verify |
 | `03_research/base/lit-fulltext/` | OA full-text gate after verify-refs (project-start) |
-| `03_research/base/find-journal/` | Victor seats engine (no A stub) |
-| `03_research/base/fill-protocol/` | Ethics forms (Bai seat; no A stub) |
+| `03_research/base/find-journal/` | Victor seats engine |
+| `03_research/base/fill-protocol/` | Ethics forms (Bai seat) |
 
 ## Evidence & literature
 
@@ -91,7 +91,7 @@ Multi-center content (design patterns, center-aware split, harmonisation, report
 
 | Location | What |
 |---|---|
-| `03_research/base/find-journal/` | Victor seats engine (no A stub) |
+| `03_research/base/find-journal/` | Victor seats engine |
 | Runtime pools | `{find_journal_submission}` (`{lib_root}\journals`) — pools flat under `journals\` |
 | `<project>/ref/` | Per-project submitted lists -- never in MY-SKILLS |
 

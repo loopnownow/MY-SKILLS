@@ -1,7 +1,7 @@
 ---
 name: find-journal
 label_cn: 选刊推荐
-mount_status: absorbed_from_A
+mount_status: live
 description: Recommend medical journals from curated JCR pools; format to target AIM after user confirms.
 owner: 03_research/base/find-journal/MODULE.md
 ---
@@ -16,6 +16,6 @@ Victor seat routing lives in this pack; advanced submission priors live in `{fin
 
 Companion house-style templates: `05_manuscript/base/write-paper/` (not the journal-selection engine).
 
-## Venue compliance (P1 absorb)
+## Venue compliance
 
 Pre-submit pass/fail: `05_manuscript/qc/venue-compliance-minima.md` + currency `05_manuscript/qc/venue-currency.md`. Do not bundle LaTeX/BST here.

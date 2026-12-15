@@ -95,16 +95,16 @@ Reduce adverb use. Short rule, not a lexicon: cut decorative *-ly* softeners and
 
 ## Lab-unused stock (0 hits in 389 unique drafts, 2026-08-28)
 
-These used to appear as recommended conclusion templates. Harvest of 389 unique drafts found **0** uses. Do not recommend; do not insert.
+These are not recommended. Harvest of 389 unique drafts found **0** uses. Do not recommend; do not insert.
 
 | Avoid | Prefer |
 |-------|--------|
 | suggesting its potential | name the task (`could assist [task]`) or drop the clause |
 | demonstrated good performance | report `AUC of X (95% CI: X-X)` in training **and** test |
 
-See `05_manuscript/advanced/vocab/L2/preferred-bank.md` §1c (the former `sentence-templates.md` / `phrase-bank.md` were merged into it).
+See `05_manuscript/advanced/vocab/L2/preferred-bank.md` §1c.
 
-## Also cut (stop-slop / detector overlap)
+## Also cut (general-prose overlap)
 
 - Throat-clearing: "Here is…", "In this section we…"
 - Binary contrast templates: "Not X, but Y" when Y alone suffices
@@ -129,7 +129,7 @@ Prefer rewrite; do not fail a style gate on a single hit.
 - Reporting-guideline language (STROBE/TRIPOD/CLAIM)
 - Calibrated hedges in Discussion only: may, might, could, suggest
 
-See also: `archive/blog/` (archived blog references), parent hard rules.
+See also: parent hard rules.
 
 
 ## Meta-narration / pipeline self-talk / QC-in-body

@@ -91,7 +91,7 @@ Patient-flow / STROBE / study-workflow / methods-pipeline cartoons → `../draw-
   external cohorts extend the letters). Do not hand-stitch that pair.
 - **No in-figure titles by default** (`FIGURE_PANEL_TITLES=False`): ROC, calibration, DCA and the
   nomogram carry no title, so cohort tokens (`train`, `ext_Validation`) never reach the artwork. Cohort
-  name, n and events belong in the caption; `true` restores the old behaviour.
+  name, n and events belong in the caption; `true` draws the cohort token in the title.
 - Every panel must state **n and events** in the caption, and DeLong P values must be attributed to the
   panel's own cohort (derivation and external P values are not interchangeable).
 - Verify before shipping: aspect ratio of the placed image must equal the file's (≤1% drift), and the

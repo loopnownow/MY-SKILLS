@@ -1,4 +1,4 @@
-# former _Docs response-structure (pointer)
+# Response-structure pointer
 
 Lab letter skeleton + unique bans:
 

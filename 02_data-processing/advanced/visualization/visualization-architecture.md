@@ -10,8 +10,8 @@ The renderer is the in-repo generator `{CODES}\tools\visualization\gen_visualiza
 
 The mapping contract is [`visualization-source-contract.yaml`](visualization-source-contract.yaml). The generator is `{CODES}\tools\visualization\gen_visualization.py`. It reads [`runtime-flow.mmd`](../../../00_orchestrator/runtime-flow.mmd), [`runtime-flow.md`](../../../00_orchestrator/runtime-flow.md), [`gates.md`](../../../00_orchestrator/gates.md), [`README.md`](../../../README.md), and [`registry.yaml`](../../../00_orchestrator/registry.yaml). It reads only the in-repo files named above.
 
-Generated files live under the dir given by `--out` / `MY_SKILLS_VIZ_OUT` (required; no default; former `my-skills-viz` retired).
-The generator lives in `{CODES}\tools\visualization\`. `SKILLS_ROOT` (or `MY_SKILLS`) must name this repo, and generated pages carry a generated marker, a rebuild command, the source fingerprint, the IR schema versions, and a build status. Every page is rendered from the IR by the in-repo generator; no page comes from an external renderer. `architecture/status.html` and `workflow/status.html` are the architecture and workflow pages. Hand-authored sources are this note, the mapping contract, and the generator. MY-SKILLS must **not** keep a committed `docs/` tree. GitHub Pages settings are not changed. **No in-repo GitHub Actions CI** (the former `.github/workflows/visualization.yml` is a `{DEL}` park, not a repo path). Local rebuild uses `gen_visualization.py --check` only (no write / no commit). A shape failure exits before replacing lab OUT files, so the last good files stay.
+Generated files live under the dir given by `--out` / `MY_SKILLS_VIZ_OUT` (required; no default).
+The generator lives in `{CODES}\tools\visualization\`. `SKILLS_ROOT` (or `MY_SKILLS`) must name this repo, and generated pages carry a generated marker, a rebuild command, the source fingerprint, the IR schema versions, and a build status. Every page is rendered from the IR by the in-repo generator; no page comes from an external renderer. `architecture/status.html` and `workflow/status.html` are the architecture and workflow pages. Hand-authored sources are this note, the mapping contract, and the generator. MY-SKILLS must **not** keep a committed `docs/` tree. GitHub Pages settings are not changed. **No in-repo GitHub Actions CI**. Local rebuild uses `gen_visualization.py --check` only (no write / no commit). A shape failure exits before replacing lab OUT files, so the last good files stay.
 
 Delta output lists added, removed, and changed identifiers and labels. It does not assign merge risk.
 
@@ -37,7 +37,7 @@ Rendering is not a new MY-SKILLS layer. The generator is a read-only consumer of
 
 ## 3. Canonical data flow
 
-MY-SKILLS source → 00 registry / runtime metadata → 00 visualization gate → typed JSON IR → IR shape validation → local HTML render → HTML QC → lab `my-skills-viz` OUT.
+MY-SKILLS source → 00 registry / runtime metadata → 00 visualization gate → typed JSON IR → IR shape validation → local HTML render → HTML QC → lab OUT.
 
 Reverse dependency is forbidden. Generated HTML, previous generated HTML, screenshots, and an LLM guess about the repository are not the next round's architecture facts.
 
@@ -99,7 +99,7 @@ There is no version record and no update policy, because nothing outside the rep
 
 ## 8. Local check / build (no in-repo CI)
 
-There is **no** committed `.github/workflows` CI in this repository (retired workflow was parked under `{DEL}` (HISTORIC; may be cleared)). On relevant path changes, regenerate IR and docs locally from sources with `gen_visualization.py`. Shape or schema failure does not overwrite the last good artifact. Rendering is local: no download, unzip, or external process runs at build time. GitHub Pages is not configured here.
+There is **no** committed `.github/workflows` CI in this repository. On relevant path changes, regenerate IR and docs locally from sources with `gen_visualization.py`. Shape or schema failure does not overwrite the last good artifact. Rendering is local: no download, unzip, or external process runs at build time. GitHub Pages is not configured here.
 
 Gates:
 
@@ -126,7 +126,7 @@ A review compares Before, the structural diff, and After. Delta lists added, rem
 | Skill detail | Generated from `SKILL.md` frontmatter, with a path back to the source file |
 | Design history | Decisions and this specification. Not the homepage |
 
-## 11. Suggested lab OUT layout (`my-skills-viz`, retired)
+## 11. Suggested lab OUT layout
 
 ```text
 <OUT>/
@@ -172,6 +172,6 @@ What is generated: IR JSON, homepage, status pages, skill pages from frontmatter
 
 What stays manual: this specification, `visualization-source-contract.yaml`, and the generator.
 
-Local check/rebuild: `python {CODES}\tools\visualization\gen_visualization.py` (`--check` = in-memory gates, no write). Rendering is local; nothing is downloaded, unpacked, or executed from outside the repository. Lab OUT must be explicitly supplied via `--out` or `MY_SKILLS_VIZ_OUT`; there is no default output directory. A failed shape check returns before replacing last-good lab files. **No in-repo `.github` CI** (retired workflow archived under `{DEL}`).
+Local check/rebuild: `python {CODES}\tools\visualization\gen_visualization.py` (`--check` = in-memory gates, no write). Rendering is local; nothing is downloaded, unpacked, or executed from outside the repository. Lab OUT must be explicitly supplied via `--out` or `MY_SKILLS_VIZ_OUT`; there is no default output directory. A failed shape check returns before replacing last-good lab files. **No in-repo `.github` CI**.
 
 **Size note:** {CODES}\tools\visualization\gen_visualization.py is ~55 KB (single generator). Prefer edits in place; split only if edit friction rises.

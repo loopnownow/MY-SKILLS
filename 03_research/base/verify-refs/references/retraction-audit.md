@@ -2,7 +2,7 @@
 
 ## Scope
 
-- Skill: `retraction-watcher`
+- Skill: `verify-refs`
 - Core purpose: Automatically scan document reference lists and check against Retraction.
 - Use only within the documented workflow and category boundary defined in `SKILL.md`
 

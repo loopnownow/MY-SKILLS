@@ -1,7 +1,6 @@
 # Lab-STE controlled-language spec
 
 **Version:** 0.2.1
-**Date:** 2026-10-03
 **Status:** internal lab spec (written for people; thresholds and word lists live in the config file)
 **This is not:** a translation or an excerpt of ASD-STE100. The rules are rewritten for this lab. The examples are our own, not copied from the official standard.
 
@@ -395,15 +394,13 @@ A semantic-preservation failure counts as a failure of conflict layers 1–2 and
 
 ---
 
-## 12. Alignment with the existing skill package
+## 12. Relation to the rest of the skill package
 
-| Package | Relation |
-|---|---|
-| legacy personal de-AI profile (retired, not in this repo) | the entry point for de-AI words and the em dash ban. This spec externalizes the thresholds so versions can be compared. |
-| legacy stop-slop profile (retired) | general hygiene; the medical coverage clauses still take precedence over its blog rules. |
-| legacy ai-writing-detector profile (retired) | used only when the user asks for a detection report. The AI-* rules in this spec are configurable checks, not a detector score. |
-| legacy forbidden-phrases profile (retired) | hard-banned lab words. De-AI entries with a threshold of 0 should point the same way; on conflict the hard-banned words win. |
-| legacy 06 comment-author profile (retired, not in this repo) | comment author A, source prefix, one line per item. CM-01 adds the Chinese five slots and does not replace the envelope. |
+- De-AI words and the em dash ban live in `05_manuscript/base/vocab/`; this spec externalizes the thresholds so versions can be compared.
+- The medical coverage clauses take precedence over general blog rules.
+- A detection report runs only when the user asks for one. The AI-* rules in this spec are configurable checks, not a detector score.
+- De-AI entries with a threshold of 0 should point the same way as hard-banned lab words; on conflict the hard-banned words win.
+- CM-01 adds the Chinese five slots and does not replace the English review envelope. The Word author field is the display name of the executing seat (§7).
 
 The version number is synchronized with `version` in `config.yaml`. Changes are recorded in `CHANGELOG.md`.
 

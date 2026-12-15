@@ -8,7 +8,7 @@ owner: "07_response/base/tighten-response/MODULE.md"
 
 
 Reviewer-blind response drafting + anti-accretion tightening.
-Absorbed from Nature `skills/nature-response/` (Apache-2.0).
+Source: Nature `skills/nature-response/` (Apache-2.0).
 Sibling of `revise`; principles also in `07_response/base/revise/references/external-principles.md`.
 
 Contract only: this pack routes. Letter voice, opener templates, and resolution status are `07_response/advanced/response.md`; scores are `07_response/qc/`.

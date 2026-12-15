@@ -25,7 +25,7 @@ SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their st
 | Same-turn authorization | the owner named this round, this source, and this track set in the current turn |
 | Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase\Family` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
 | Not other closeout | no byte move, rename, delete, or warehouse ingest except the post-absorb 抽完即搬 of this round folder |
-| No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **A** comments and tracked changes may be harvested (marks only). Bot-named marks are not owner harvest. The owner confirmed previously processed **A** marks are the owner. Do not newly write **Adm**. Do not rewrite existing `w:author` values |
+| No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **A** comments and tracked changes may be harvested (marks only). Bot-named marks are not owner harvest. Do not rewrite existing `w:author` values |
 
 `archived` is read-only by default: extracting from the cold store also needs the same-turn name. A lifecycle
 stage never triggers harvest by itself. Source and stage authority: `{RULES}\zones\zone-projects.md`
@@ -45,7 +45,7 @@ Owner rule: `{RULES}\zones\zone-docs.md` §1 (H1–H4). Classify the batch first
 Repeatedly used, functionally similar one-off scripts are harvest objects (H1): extract the reusable procedure, interface and traps, and propose them to MY-CODES. Do not class them as H2 just because they were written or filed as one-offs. A truly single-use patch remains H2.
 
 Reusable how-to with no live fine id and no ready destination class is parked as 待定, not classed H2 and discarded. Do not invent a fine id (including a `vocab` id) to force a home.
-Glossary entries that were previously parked as 待定 for lack of a `vocab` fine id now dest to the live `{doc_root}\glossary` folder. Writing still needs 「进库」 or 「放 _Library」.
+Glossary entries (including those with no `vocab` fine id) dest to the live `{doc_root}\glossary` folder. Writing still needs 「进库」 or 「放 _Library」.
 
 ## 3 Tracks
 
@@ -63,7 +63,7 @@ Live `{doc_root}` destination folders (do not invent a fine id to match them):
 |---|---|
 | `ethics` | durable ethics entries (for example approved filings) |
 | `glossary` | durable glossary / writing-corpus entries |
-| `authors` | author roster at `{lib_root}\authors\authors.xlsx` (title-page English name, affiliation, address; includes the former graduate roster) |
+| `authors` | author roster at `{lib_root}\authors\authors.xlsx` (title-page English name, affiliation, address; includes the graduate-student roster) |
 | `journals` | journal pool and submission priors |
 | `lab-ref-ranges` | laboratory reference ranges |
 | `lit-bank` | bibliographic bank |
@@ -102,7 +102,7 @@ gets three buckets.
   round's evidence (aggregate, delta, moves plan, gate log).
 - Evidence types: user correction / failed rework / successful case / AI hypothesis. Success cases default into the bank; corrections and
   rework become candidates; AI hypotheses are recorded and never auto-promote.
-- Word comments and Track Changes by author **A** are the owner's marks and first-class harvest sources (user correction / successful case). Extract the marks only, never the full manuscript body. Do not harvest bot-named comments or Track Changes (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`, `DSH`, `Cline`) as owner corrections. Do not newly write **Adm**. Do not rewrite existing `w:author` values.
+- Word comments and Track Changes by author **A** are the owner's marks and first-class harvest sources (user correction / successful case). Extract the marks only, never the full manuscript body. Do not harvest bot-named comments or Track Changes (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`, `DSH`, `Cline`) as owner corrections. Do not rewrite existing `w:author` values.
 - LLM-sourced lanes mark `evidence_type: AI hypothesis` and `ownership: Cap`, keep only what the rule is and when it breaks,
   and never invent numbers, cutoffs, citations or DOIs. Figure-derived lanes record layout parameters and criteria
   only, never the image, and cite the source DOI.
@@ -206,11 +206,11 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
    point into it. Never delete the folder; re-point the aliases before any move.
 2. Round directories are not a live SSOT under `{doc_root}\harvest`; see §8.
 3. Never invent a track or a fine id.
-4. Never harvest a data body, full manuscript or grant text, or PHI. Author **A** comments and tracked changes are marks, not the body. Bot-named marks are not owner harvest. Do not newly write **Adm**. Do not rewrite existing `w:author` values.
+4. Never harvest a data body, full manuscript or grant text, or PHI. Author **A** comments and tracked changes are marks, not the body. Bot-named marks are not owner harvest. Do not rewrite existing `w:author` values.
 5. Never present an LLM hypothesis as lab practice.
 6. No mirror snapshots, no second evolution log, no fifth knowledge base.
 7. A round with no `evidence/` is not a finished round.
-8. 待定 is not H2: reusable how-to with no live fine id and no ready destination class is parked as 待定, not discarded. Do not invent a fine id to force a home. Glossary now dests to `{doc_root}\glossary`.
+8. 待定 is not H2: reusable how-to with no live fine id and no ready destination class is parked as 待定, not discarded. Do not invent a fine id to force a home. Glossary dests to `{doc_root}\glossary`.
 9. Absorb into skills or `{doc_root}` first, then move the round folder to `{DEL}\harvested\rounds\` (抽完即搬). Extraction and intake QC alone are not enough. 待定 stays in harvest-park until dest and absorb. Promote updates the ledger and destinations and still needs 「进skills」 or 「进库」. Do not empty `{DEL}` or invent closeout of other trees.
 
 ## 11 Pointers

@@ -1,6 +1,6 @@
 # Code optimization and refactor
 
-Advanced layer: `02_data-processing/advanced/coding.md` (moved from `code-refactoring/SKILL.md`; complexity ladder merged below).
+Advanced layer: `02_data-processing/advanced/coding.md`.
 Deep code QC detail: `../qc/coding-qc.md`. Do not create a new top-level skill or register a coarse id outside the five seats.
 
 ## When it applies
@@ -10,7 +10,7 @@ Deep code QC detail: `../qc/coding-qc.md`. Do not create a new top-level skill o
 - dry-run
 - Smoke test before background / background-run monitor
 - **Deep review / Deep QC / modules code QC** (five axes + medical integrity **by reference** to 02)
-- Write-time code ladder / post-write complexity check (stable method absorption, not an external fine id)
+- Write-time code ladder / post-write complexity check (stable method, not an external fine id)
 - Research data-processing scripts (R/Python/MATLAB/shell; raw→analysis-ready) release-ready QC
 
 ## Capability map
@@ -77,7 +77,7 @@ Authoritative standing rules (CONFIG on top / comment only config + how-to-run /
 - Triggers, severity, Preflight→Verdict, Data Safety / Reproducibility: `../qc/coding-qc.md`
 - Scrap → `{DEL}`, submodule dry-run, no silent success: `../qc/coding-qc.md`
 - Critical/Required/Optional are primary labels; P0-P3 are report aliases
-- Boundary: ≠ the retired `skill-harvest/qc` / MY-RULES `{RULES}\core\skills.md` (skill-evolution); ≠ `preprocess-imaging`; ≠ 02 model/figure QC; ≠ Copilot playbooks/`quality/`
+- Boundary: ≠ MY-RULES `{RULES}\core\skills.md` (skill-evolution); ≠ `preprocess-imaging`; ≠ 02 model/figure QC; ≠ Copilot playbooks/`quality/`
 - Do not vendor the whole `{code_modules}` tree
 - 00 routing: `gates.md` **G-CODE**
 
@@ -95,9 +95,9 @@ Authoritative standing rules (CONFIG on top / comment only config + how-to-run /
 
 ---
 
-## Complexity ladder (absorbed from complexity-ladder.md)
+## Complexity ladder
 
-Absorbed stable consensus (Ponytail-style lazy ladder). **Not** a registry fine id / coarse id.
+Stable consensus (Ponytail-style lazy ladder). **Not** a registry fine id / coarse id.
 
 ## When writing (stop at first yes)
 

@@ -1,7 +1,7 @@
 # Glossary evidence layer — maintenance contract
 
 Open when maintaining `GLOSSARY_ROOT` (four layers + `index.csv`), adding entries,
-regenerating section pointer pages, or migrating legacy section text. This is the
+regenerating section pointer pages, or migrating section text. This is the
 **evidence seat**: rule bodies stay in `05_manuscript/base/vocab/` (and named advanced
 files); a glossary row may only point back with `rule_ptr`.
 
@@ -12,7 +12,7 @@ sections, updated_at`
 
 | Column | Rule |
 |---|---|
-| `layer` | only `words` / `sentences` / `paragraphs`; a `sections` layer is retired — section text lives in pointer pages |
+| `layer` | only `words` / `sentences` / `paragraphs`; section text lives in pointer pages |
 | `sub` | `words`: terms / collocations / avoid · `sentences`: writing / review / reply · `paragraphs`: moves / connectives / length |
 | `sub2` | filled **only** for `sentences` + `review` (bucket: grant-review / journal-review / thesis-review / projects); leave empty elsewhere |
 | `sections` | multi-value `;`; values from abstract, intro, methods, results, discussion, limitation, conclusion, other |
@@ -62,12 +62,10 @@ structure check 18 pass / 0 fail / 2 skip, 8 section pages and ~41 pointer rows,
 0 stale `rule_ptr`. These numbers drift with every batch — recompute them, use them
 only to notice a large drop or duplication spike.
 
-## Migration discipline
+## Merge discipline
 
-Legacy section text and one-off fragments are absorbed, not deleted:
-`659 → 203` entries (net −456), sections `340 → 0`, auto fragments `469 → 13`
-overview rows. On merge keep at least one `evidence_ref`; move additional refs into
-`note`; never drop an entry without owner approval.
+On merge keep at least one `evidence_ref`; move additional refs into `note`;
+never drop an entry without owner approval.
 
 ## Failure modes
 

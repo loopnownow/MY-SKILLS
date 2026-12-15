@@ -16,7 +16,7 @@ Skills hold **this procedure only** — never mirror the CSV into MY-SKILLS. Cre
 
 ## Layout note
 
-On disk under `{lib_root}\lit-bank\` the old `advanced\` / `base\` **directory wrappers were flattened**. `layer=advanced|base` remains a **CSV column**, not a folder. Method docs: skill `advanced/references/lit-bank-method-digest.md` (originals in `{DEL}\_keep-do-not-purge\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; `{DEL}` methods park / lit-bank-method path **absent**; live bank name remains **lit-bank**).
+On disk under `{lib_root}\lit-bank\` the `layer` field (`advanced|base`) is a **CSV column**, not a folder. Method docs: `{lib_root}\lit-bank\method-digest.md`.
 
 ## Layers
 
@@ -106,7 +106,7 @@ When drafting Introduction / Related Work / Discussion needs **group evidence**,
 
 - ORCID iD (public): `0000-0001-5062-0230` — works via `https://pub.orcid.org/v3.0/0000-0001-5062-0230/works`
 - Data SSOT: `{lib_root}\lit-bank\index.csv` (`layer=advanced`). Skills hold **procedure only** — never mirror the paper list here.
-- ORCID iD roster: a table with an ORCID column designated by CC (not in the repo; the old filename is no longer valid; take data from the `index.csv` and disposition ledger below). Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{lib_root}\lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
+- ORCID iD roster: a table with an ORCID column designated by CC (not in the repo; take data from the `index.csv` and disposition ledger below). Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{lib_root}\lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
 - Prefer-cite: see section above (`layer=advanced` before `base`).
 
 ## Pointers

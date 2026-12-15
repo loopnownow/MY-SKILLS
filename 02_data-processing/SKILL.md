@@ -22,7 +22,7 @@ Convert raw clinical, imaging, picture, and fMRI data into **analysis-ready** da
 then transform analysis-ready data into valid statistical results, predictive-model results, and publication-ready figures.
 
 **02 is the advanced top layer** (like 03/05/06): route, handoff, post-QC triggers, and post-QC authority for lab numbers/figures.
-Capability **bodies** for clean/imaging/stats/figures fine ids all live in **`02_data-processing/base/`** (analysis packs merged here). Fine IDs are not renamed.
+Capability **bodies** for clean/imaging/stats/figures fine ids all live in **`02_data-processing/base/`**. Fine IDs are not renamed.
 
 Live lab modules are the lab default (`{code_modules}`; version SSOT is `modules/__init__.py`). Nested CV, multivariate Cox, lifelines, and DeLong *intervals* are **not** implemented as lab defaults -- say so if asked; never write them as what the lab ran. Imaging / stats hard rules live in `advanced/analysis/pipeline.md`, not in this seat SKILL.
 
@@ -54,7 +54,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | Stats checklist / reported consistency (00 gate standards) | `qc/report-checks.md` |
 | Pre-submit check ids (writing actions; 05 owns prose) | `05_manuscript/qc/manuscript-local-qc.md` |
 | Visualization IR + rebuild scripts | `advanced/visualization/` |
-| Imaging preprocess (live) | Python/ANTsPy entry under `{code_preprocess_imaging}` (see `base/preprocess-imaging/references/rs-fmri-pipeline.md`). Legacy MATLAB `.m` scripts are parked and are no longer in the checkout. |
+| Imaging preprocess (live) | Python/ANTsPy entry under `{code_preprocess_imaging}` (see `base/preprocess-imaging/references/rs-fmri-pipeline.md`). |
 | Leakage / split / radiology audit | `{code_model_validation}\split_leakage_check.py`, `{code_model_validation}\radiology_audit.py` |
 | Clinical / HIS extraction scripts | `{code_clean_data}\clinical-data-extraction\` |
 | Soft-coding / dry-run / CONFIG on top | `{code_data_processing}\templates\soft_code_template.py` (see `advanced/coding.md`) |
@@ -66,20 +66,18 @@ A base pack that grows a long procedure has drifted: the procedure belongs in `0
 
 **This-run pick:** wait for the 00 session fine-id pick (`00_orchestrator/references/session-pick.md`). Registry fine-id menu (SSOT) = pick list.
 
-- `clean-data` -- clinical Excel/CSV cleaning and cohort tables (`02_data-processing/base/clean-data/`); `batch-cohort` resolves here as a retired alias
+- `clean-data` -- clinical Excel/CSV cleaning and cohort tables (`02_data-processing/base/clean-data/`)
 - `db-library` -- `_DataBase` family SQLite library (`Family\<family>\_PHI\<family>db`) + loose-table merge (`02_data-processing/base/db-library/`)
-- `preprocess-imaging` -- Imaging I/O and ROI/reader QC (`02_data-processing/base/preprocess-imaging/`); absorbed retired `imaging-io`
-- `stats-analysis` -- test selection / assumptions / Bayesian notes (`02_data-processing/base/stats-analysis/`); absorbed retired `meta-analysis`
+- `preprocess-imaging` -- Imaging I/O and ROI/reader QC (`02_data-processing/base/preprocess-imaging/`)
+- `stats-analysis` -- test selection / assumptions / Bayesian notes (`02_data-processing/base/stats-analysis/`)
 - `calc-sample-size` -- sample size / power (`02_data-processing/base/calc-sample-size/`)
 - `model-evaluation` -- calibration / DCA / external validation + leakage gates (`02_data-processing/base/model-evaluation/`)
 - `draw-flowchart` -- STROBE / patient-flow (`02_data-processing/base/draw-flowchart/`)
 - `plot-figures` -- statistical plots / imaging panels (`02_data-processing/base/plot-figures/`)
 - `radiomics` -- radiomics feature-selection funnel → RadScore → Table2 → `VAL_MODE` (`02_data-processing/base/radiomics/`); hosts the clinical-selection and Combined/nomogram funnels
-- Radiomics/habitat **prep** (imaging side) -- via `preprocess-imaging` / `stats-analysis` (former `radiomics-habitat` absorb; modeling split out to `radiomics`)
+- Radiomics/habitat **prep** (imaging side) -- via `preprocess-imaging` / `stats-analysis`; modeling uses `radiomics`
 
 Neither `plot-figures` nor `draw-flowchart` may be duplicated as a second figure stack inside 05.
-
-Retired ids stay off the menu; they are not runtime ids (see `tests/retired_ids.py`).
 
 ## Precedence
 

@@ -5,7 +5,7 @@ Use this file for **section-by-section polish templates** (§1-§9).
 When polishing, scan the body for AL-5 disclaimer / 不能解释为-class language: Word comment + suggested replacement text, give to CC; do not silently delete or rewrite. Canonical: `05_manuscript/qc/anti-leak-placeholders.md` AL-5.
 If anything conflicts with `Aitor-format.md` or top-level `05_manuscript` hard rules, **prefer Aitor-format / top-level** (e.g. prediction-model CI is `95% CI: X-X` in `Aitor-format.md`; no em-dash; one fact per sentence). Full-paper second pass: de-pipeline + results.html numbers only; do not reorder IMRAD; do not fuse short sentences.
 
-Source: former `ying-li-polisher` skill.
+Source: `ying-li-polisher` skill.
 
 ---
 

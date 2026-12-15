@@ -89,7 +89,7 @@ A revision round is not one file.
    `Manuscript_<slug>_clean.docx` (latest, all revisions accepted, no marks, no version number)
    and the latest versioned `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` =
    marks kept). Older versioned copies, older tracked copies and root PDFs go to `ref/tmp/`
-   (kept, not deleted, not `{DEL}`); other retired originals follow the `{DEL}` rule with the
+   (kept, not deleted, not `{DEL}`); other superseded originals follow the `{DEL}` rule with the
    relative path kept.
 3. Renames run from an explicit plan (project, source name, target name, root or tmp). Dry-run by
    default, write only on an explicit apply flag; a missing source or an occupied target is

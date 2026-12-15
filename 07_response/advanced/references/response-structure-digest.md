@@ -26,7 +26,7 @@ Editor comments (if any) go **first** (`To the Editor` / `Additional Editor Comm
 
 Already covered in `../response.md` Hard rules — **do not fork:** no invent format; carry every comment; comments verbatim and unedited; author replies blue and quoted comments black; no invented subheadings; Track Changes; typography locked to gold.
 
-**Also enforce (from former _Docs structure):**
+**Also enforce:**
 
 1. **No promised-but-undone edits.** If not changed: write decline + reason (not "we will…").
 2. **No unread citations** in the letter; DOI / pages must be verified.
@@ -41,7 +41,7 @@ Already covered in `../response.md` Hard rules — **do not fork:** no invent fo
 
 ## Dedup notes
 
-| Existing | Overlap | Absorb action |
+| Existing | Overlap | Disposition |
 |---|---|---|
 | `07_response/base/tighten-response/references/response-structure.md` | Package order, tracker, per-reviewer files, cover letter | **Skip** — different layer (package), keep as-is |
 | `07_response/base/revise/references/response.md` | Imaging-AI posture + short template | **Skip** — add optional pointer only |
@@ -53,5 +53,4 @@ Already covered in `../response.md` Hard rules — **do not fork:** no invent fo
 - Letter voice SSOT: `../response.md`
 - Template type stubs (no PII dump): `response-letter-template-digest.md`
 - Bank stems: `bank-reply-skeletons.md`
-- Reply units: ~~`{code_md_bank}\s18_reply_units.py`~~ — **md-bank retired** (the script sat at `{DEL}\_by-function\docs-deep-clean-20261027\removed` (HISTORIC; may already be purged), read-only); original counts `reply-cards.md`
-- Bulk cards / flattened: HISTORIC park cleared — ~~`{DEL}\_by-project\seats-05-07-roles-20261023\07-response\advanced\`~~（do not resolve）
+- Reply-unit counts: `reply-cards.md`

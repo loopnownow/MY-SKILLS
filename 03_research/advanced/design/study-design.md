@@ -3,8 +3,7 @@
 > **Role split (D2, keep both):** the design contract and feasibility order live in
 > `03_research/base/design-study/references/study-design.md`. This page keeps the house
 > judgement: literature-driven archetypes, the project-option template, and where to aim.
-> English MVP↔stronger templates → sibling `study-blueprints.md`. Archive note:
-> `frontier-patterns-2023-2026.md` stubs — do not recreate.
+> English MVP↔stronger templates → sibling `study-blueprints.md`.
 
 ## Literature-driven design
 

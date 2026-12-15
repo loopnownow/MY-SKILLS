@@ -52,7 +52,7 @@ See `route.md` for the full pointer table.
 | Intro evidence pack | `advanced/intro-evidence-pack.md` |
 | Journal-selection SOP | `advanced/journal-selection.md` |
 | Grants / ethics / intake / multicenter / radiology | under `advanced/` |
-| Clinical translation | `base/design-study/` § Clinical utility & translation + `references/clinical-translation/` (no separate fine id) |
+| Clinical translation | `base/design-study/` § Clinical utility & translation + `references/clinical-translation/` |
 | Ethics forms | Bai seats `03_research/base/fill-protocol/`; Jinshan PHI in `advanced/fill-protocol/` |
 | Find-journal pack | engine `03_research/base/find-journal/` |
 | Question-to-reference spine | `00_orchestrator/workflows/question-to-reference.md` |

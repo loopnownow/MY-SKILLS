@@ -30,8 +30,8 @@ Do not vendor patient-table or modeling engines here.
 |---|---|---|---|---|
 | `preprocessing` | `clean-data` | `clean-data/` | Clinical Excel/CSV cleaning / cohort tables | `{code_clean_data}` (incl. `impute` CLI `impute_excel.py` / `mi_impute.py`) + `{code_modules}\utils` |
 | `preprocessing` | `db-library` | `db-library/` | `_DataBase` family SQLite library | `{code_data_processing}\db-library` |
-| `preprocessing` | `preprocess-imaging` | `preprocess-imaging/` | Imaging I/O + ROI / reader QC (absorbed `imaging-io`) | `{code_preprocess_imaging}` + `{code_modules_fmri}` |
-| `analysis` | `stats-analysis` | `stats-analysis/` | Test selection / assumptions / Bayesian notes (absorbed `meta-analysis`) | `{code_modules}\stats` + `{CODES}\tools\stats-analysis` |
+| `preprocessing` | `preprocess-imaging` | `preprocess-imaging/` | Imaging I/O + ROI / reader QC | `{code_preprocess_imaging}` + `{code_modules_fmri}` |
+| `analysis` | `stats-analysis` | `stats-analysis/` | Test selection / assumptions / Bayesian notes | `{code_modules}\stats` + `{CODES}\tools\stats-analysis` |
 | `analysis` | `calc-sample-size` | `calc-sample-size/` | Sample size / power | `{code_data_processing}\stats-analysis\calc_sample_size.py` + `{code_modules}` |
 | `analysis` | `model-evaluation` | `model-evaluation/` | Calibration / DCA / external validation + leakage gates | `{code_model_validation}` |
 | `analysis` | `radiomics` | `radiomics/` | Radiomics/clinical/Combined modeling funnels -> RadScore | `{code_modules}\stats` |
@@ -48,5 +48,3 @@ does *not* implement - Riley criteria 2-4 and a true DeLong variance decompositi
 is never attributed to an engine that did not produce it.
 
 Lab pipeline policy stays in `advanced/analysis/` and is the authority; a base pack that grows a long procedure points there instead of restating it.
-
-Retired directory names — never recreate: `pictures`, `fmri`, `radiomics-habitat`, `imaging-io`, `meta-analysis`. Do not treat those names as runtime ids (see `tests/retired_ids.py`).

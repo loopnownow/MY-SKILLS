@@ -15,7 +15,7 @@ trigger is documentation only; not independently discoverable.
 
 Contract only for preprocess-imaging: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/pipeline.md`; pack data (`references/`) stays beside it as data.
 
-Covers volumetric **I/O** (DICOM/NIfTI read, convert, organise, geometry preserve) and **ROI / reader / mask QC** before radiomics or modelling. Absorbed former fine id `imaging-io` (retired name, not a runtime id). This pack does **not** translate papers and does **not** launch a bilingual reader. Full-text retrieve is `lit-search`.
+Covers volumetric **I/O** (DICOM/NIfTI read, convert, organise, geometry preserve) and **ROI / reader / mask QC** before radiomics or modelling. This pack does **not** translate papers and does **not** launch a bilingual reader. Full-text retrieve is `lit-search`.
 
 ## When to use
 
@@ -41,7 +41,7 @@ Covers volumetric **I/O** (DICOM/NIfTI read, convert, organise, geometry preserv
 
 ## Workflow
 
-### Phase A - I/O (former imaging-io)
+### Phase A - I/O
 
 1. **Identify** the input: DICOM series, NIfTI/NII, or mixed.
 2. **Read** with a named library (pydicom, SimpleITK, nibabel). Record software + version.

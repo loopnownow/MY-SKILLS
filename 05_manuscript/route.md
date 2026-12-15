@@ -58,5 +58,5 @@ When polish requested after 00 QC:
 ## Writing rules
 
 - Hard constraints: `base/write-paper/references/writing-rules-hard.md` (Track Changes; no invented docx/pdf layout; do not alter outcome/cutoff/covariate/missingness semantics).
-- Authority map (retargeted after seat move): `base/write-paper/references/writing-rules-map.md`.
+- Authority map: `base/write-paper/references/writing-rules-map.md`.
 - Optional base pointer: `base/write-paper/references/docs-writing-rules-pointer.md`.

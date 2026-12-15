@@ -3,7 +3,7 @@
 Scripts park: `{DEL}\_keep-do-not-purge\_by-function\db-ethics-purge-20261113\` (read bodies only).
 
 **Source scripts:** purge_ethics.py + check_after.py.
-**Policy convention:** ethics is no longer ingested into a DB: ethics applications, approval letters, informed consents, and review forms must not enter a family library.
+**Policy convention:** ethics is not ingested into a DB: ethics applications, approval letters, informed consents, and review forms must not enter a family library.
 
 ## elements
 - Target DB: {RAW}\Family\OTHERS\_PHI\OTHERSdb (the instance path for the current round is authoritative)

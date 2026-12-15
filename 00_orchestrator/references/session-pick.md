@@ -28,7 +28,7 @@ Say **bodies are in-repo under NN_slug/base/**.
 
 After merge: `git pull` on the MY-SKILLS clone (`{SKILLS}` is the single working tree). Do not copy into a second runtime folder, and do not edit live skill bodies outside PR/merge.
 
-Local DeepSeek (DSH) fine-id, local-pack, and layer-entry directories under `D:\DS\.dsh\skills` are directory junctions into this same `{SKILLS}` tree, not a second copy; the class list is in [dsh-skills-junction.md](dsh-skills-junction.md). After a path cutover, repoint those junctions as in that page. The retired GitHub folder that used to sit under `{doc_root}` is not a live path; `journal-format-compliance` has a special-case target under `05_manuscript\base\`.
+Local DeepSeek (DSH) fine-id, local-pack, and layer-entry directories under `D:\DS\.dsh\skills` are directory junctions into this same `{SKILLS}` tree, not a second copy; the class list is in [dsh-skills-junction.md](dsh-skills-junction.md). When a path changes, repoint those junctions as in that page; `journal-format-compliance` has a special-case target under `05_manuscript\base\`.
 
 ## Empty-path protocol
 
@@ -43,7 +43,7 @@ Never invent a local copy.
 ## Resolution order
 
 1. Read this skill's `registry.yaml` (the five seat rows, `fine_ids:`, and `local_packs:`).
-2. Resolve each fine id against `source: my-skills` (registry path; `NN_slug/base/` except `05_manuscript/qc/check-reporting/`). Retired ids are not on the menu (listed in `tests/retired_ids.py`). Trigger words at entry text are not runtime ids.
+2. Resolve each fine id against `source: my-skills` (registry path; `NN_slug/base/` except `05_manuscript/qc/check-reporting/`). Only current live ids are on the menu. Trigger words at entry text are not runtime ids.
 3. If that path is empty or missing -> empty-path protocol.
 4. Evaluate capability, boundaries, dependencies, and overlap.
 5. Update `registry.yaml` only when the user confirms a catalog change (no generated mirror).

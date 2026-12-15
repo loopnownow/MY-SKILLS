@@ -126,9 +126,9 @@ Ask before final wording when missing facts would otherwise fabricate:
 
 ---
 
-## Absorbed grant packs
+## Grant packs
 
-Standalone `grant-*` pointer stubs are retired; the full bodies live below (design / frontier / route point here). `radiology-design` / `radiology-frontier` / `multicenter` links resolve via stubs.
+The full bodies live below (design / frontier / route point here).
 
 ### Grant Voice A (review others)
 

@@ -6,8 +6,8 @@ metadata:
   version: "1.20"
   source_table: '{doc_root}\journals\医学投稿推荐_JCR2026.xlsx'
   owner: "03_research/base/find-journal/MODULE.md"
-  seat_route: A 03_research/find-journal (Victor)
-  home: 03_research/base/find-journal (A 03_research/find-journal is Victor seat pointer only)
+  seat_route: Victor
+  home: 03_research/base/find-journal
   advice_merged: Gemini+ChatGPT
 ---
 
@@ -24,7 +24,7 @@ Recommend journals from the lab's curated JCR pool with an auditable fit/ease ra
 In: journal recommendation / journal selection, layer and list gates, similar-article check, Phase-2 short table, portal-URL write-back.
 Out: journal formatting to author guidelines (`05_manuscript/base/journal-format-compliance/`); manuscript prose; APC/AIM lookups before the user confirms a shortlist.
 
-Routing: lives in `03_research/base/find-journal/`; the former advanced `find-journal/` stub was removed — do not recreate it. Called from `03_research/advanced/journal-selection.md`. Bai handles Phase-1 checkbox HTML → export JSON; Aitee only for formatting.
+Routing: lives in `03_research/base/find-journal/`. Called from `03_research/advanced/journal-selection.md`. Bai handles Phase-1 checkbox HTML → export JSON; Aitee only for formatting.
 
 ## Input
 

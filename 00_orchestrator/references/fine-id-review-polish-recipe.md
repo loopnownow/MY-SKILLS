@@ -12,7 +12,7 @@ Typical one-liner (Chinese):
 Use my skills, fine id <pack>, review/polish <path>.docx
 ```
 
-Pack aliases seen in lab traffic: resolve user synonyms to registry fine ids via `00_orchestrator/registry.yaml`. Do not invent ids. Historical pack nicknames are not live menus.
+Pack aliases seen in lab traffic: resolve user synonyms to registry fine ids via `00_orchestrator/registry.yaml`. Do not invent ids.
 
 ## Default chain
 

@@ -1,6 +1,6 @@
-# L1 SCI overrides (from former stop-slop-core)
+# L1 SCI overrides (source: stop-slop-core)
 
-**Load after L1 ban words/patterns.** Blog/general stop-slop body archived.
+**Load after L1 ban words/patterns.**
 
 ## Academic override (mandatory for SCI manuscripts)
 
@@ -12,15 +12,6 @@ Stop-slop was written for general prose. For Aitor imaging SCI:
 4. Prefer structural burstiness (sentence length mix) over informal register.
 5. **Hard ban** em-dash (replace with parentheses) and `≈` (write about/exact); **en dash allowed** for ranges, CIs and page spans (`5–10 mm`, `95% CI: X–X`), ASCII hyphen also fine; **Unicode minus allowed** (U+2212) for signed numbers / difference spans (`−0.32`, `Q3−Q1`); **discourage** colon and semicolon in running prose (label colons stay). See Aitor-format.md + ban-phrases.md.
 6. Forbidden academic fluff is owned in manuscript-core hard rules + `05_manuscript/base/vocab/L1/ban-phrases.md`.
-
-**Below this line is the original general-prose stop-slop ruleset, kept for reference.**
-**Where it conflicts with the override above, the override wins — do not apply Core Rule 3
-(active voice) to Methods, and do not apply Core Rule 7 (skip softening) to Discussion hedges.
-Items 1/5/8 below and most of the archive bank (`archive/blog/phrases.md` / `structures.md` / `examples.md`
-(no such path in this repo; historical marker, do not treat as a live pointer) target informal/blog
-prose (e.g. "Plot twist:", "circle back") that does not occur in medical SCI writing — treat
-them as background reference, not active rules, unless polishing non-manuscript text.**
-
 
 ## Structure-level tells (Introduction first) — mandatory for SCI manuscripts
 

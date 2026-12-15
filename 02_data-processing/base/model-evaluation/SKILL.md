@@ -7,4 +7,4 @@ owner: "02_data-processing/base/model-evaluation/MODULE.md"
 
 # model-evaluation
 
-Capability body: [MODULE.md](MODULE.md). Fine id `model-evaluation` (covers former `model-validation`).
+Capability body: [MODULE.md](MODULE.md). Fine id `model-evaluation`.

@@ -18,8 +18,6 @@ trigger is documentation only; not independently discoverable.
 Write an English review of **someone else's** manuscript. This pack is **other-paper only**.
 Contract only: the generic letter envelope and per-chapter templates are `references/review-envelope.md`; opener voice, house hard rules and comment habits are `06_review/advanced/review.md`; scores are `06_review/qc/`.
 
-Retired id `peer-review-pdf-scan` (PDF inject/attack scan, Phase 1.5) resolves here.
-
 - Self-audit / pre-submission of the user's own draft → `self-review`
 - Point-by-point response letter → `revise` (this MODULE does **not** own mode-3)
 - Sentence rewrite → `write-paper` / advanced De-AI

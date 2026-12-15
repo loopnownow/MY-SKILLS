@@ -14,7 +14,7 @@ These are **session-pick** bans, not skill deletions:
 - Never perform literature research, statistics, manuscript writing, or peer review (00 is index only).
 - Never rewrite MY-SKILLS because an external text exists.
 - Never replace an advanced / top layer because an external text is more general.
-- Advanced de-AI (`05_manuscript/advanced/process/polisher-sections.md` section De-AI pass) owns generic de-AI (de-AI; base tree removed). Not a LIVE fine id. The advanced forbidden list still wins.
+- Advanced de-AI (`05_manuscript/advanced/process/polisher-sections.md` section De-AI pass) owns generic de-AI. Not a LIVE fine id. The advanced forbidden list still wins.
 - Top layers are not capability rows (00 owns base→QC→advanced).
 
 ## Fine-id expansion
@@ -22,6 +22,6 @@ These are **session-pick** bans, not skill deletions:
 Prefer merge into an existing fine id / sub-capability / same source-path. Do not open a new fine id unless architecture review approves. Live count is `fine_id_count_canonical` in `registry.yaml` (must equal `len(fine ids)`). Do not restate the number in prose.
 
 
-## load_priority
+## Session pick order
 
-Optional historical metadata. Live rows no longer carry `load_priority`. Session pick order follows coarse grouping + agent judgment, not P0/P1/P2 folders.
+Session pick order follows coarse grouping + agent judgment.
