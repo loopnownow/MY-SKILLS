@@ -209,56 +209,53 @@ class RegistryMenu(unittest.TestCase):
         self.assertGreaterEqual(len(want_pick), 10)
         self.assertFalse((ROOT / "00_orchestrator" / "MOUNTED_SKILLS.md").exists())
 class ArchitectureSsot(unittest.TestCase):
-    """README.md holds intent tables + QC/handoff + ownership + live routing keywords."""
+    """README.md is an orientation page; routing and ownership stay in their SSOTs."""
 
-    def test_architecture_live_rules(self) -> None:
+    def test_readme_points_at_its_ssots(self) -> None:
         text = read("README.md")
-        low = text.lower()
-        self.assertGreater(len(text), 500)
+        for token in (
+            "00_orchestrator/registry.yaml",
+            "00_orchestrator/SKILL.md",
+            "00_orchestrator/references/fast-routing.md",
+            "00_orchestrator/route-contract.yaml",
+            "00_orchestrator/gates.md",
+            "00_orchestrator/runtime-flow.mmd",
+            "00_orchestrator/references/session-pick.md",
+            "00_orchestrator/references/ownership-contract.md",
+            "00_orchestrator/templates/handoff.yaml",
+            "00_orchestrator/references/base-vs-advanced-top-loops.md",
+            "{RULES}\\paths.yaml",
+            "{RULES}\\core\\skills.md",
+            "{CODES}",
+            "{doc_root}",
+            "registry / index / session-pick",
+            "ask-each-run",
+            "draw-flowchart",
+            "plot-figures",
+            "figure-engine",
+        ):
+            self.assertIn(token, text, token)
         self.assertRegex(text, r"(five parts|≤\s*5|at most five)")
-        self.assertIn("my-skills", low)
-        self.assertIn("in-repo", low)
-        self.assertNotIn("my-skills-base", low)
-        self.assertNotIn("MY-SKILLS-base", text)
-        self.assertIn("ethics", low)
-        self.assertIn("03_research", text)
-        self.assertIn("ask-each-run", text)
-        self.assertIn("draw-flowchart", text)
-        self.assertIn("plot-figures", text)
-        self.assertIn("find-journal", text)
-        self.assertIn("05_manuscript/base/write-paper/", text)
-        self.assertNotIn("write-venue", text)
-        self.assertIn("calc-sample-size", text)
-        self.assertNotIn("05-write-venue", text)
-        self.assertNotIn("04-stats-power", text)
-        self.assertIn("00_orchestrator/registry.yaml", text)
+        self.assertIn("in-repo", text.lower())
+        self.assertNotIn("01_automation", text)
         self.assertNotRegex(text, r"52 fine")
-        self.assertNotRegex(low, r"≤\s*3")
         self.assertNotIn("role: default-candidate", text)
         self.assertNotIn("Default candidate: `Imbad0202", text)
 
-    def test_architecture_owns_intent_and_qc(self) -> None:
+    def test_readme_does_not_duplicate_routing_and_qc_tables(self) -> None:
         text = read("README.md")
-        self.assertIn("## Skill selection", text)
-        self.assertIn("Lab-specific flows", text)
-        self.assertIn("## Final QC", text)
-        self.assertIn("Local recovery", text)
-        self.assertIn("fill-protocol", text)
-        self.assertIn("advanced/extract.md", text)
-        # Full fine-id/ceiling/Cache section headings stay out of this intent file
-        self.assertNotIn("## A/B no-reflow contract", text)
-        self.assertNotIn("## Fine-id expansion ceiling", text)
-        self.assertNotIn("## Cache ≠ Live ≠ Active", text)
-        self.assertNotIn("## load_priority", text)
-
-    def test_readme_keeps_lab_homes(self) -> None:
-        readme = read("README.md")
-        self.assertIn("{CODES}", readme)
-        self.assertIn("lab", readme.lower())
-        self.assertIn("{doc_root}", readme)
-        text = read("README.md")
-        self.assertIn("find-journal", text)
-        self.assertIn("fill-protocol", text)
+        for heading in (
+            "## Skill selection",
+            "Lab-specific flows",
+            "## Domain boundaries",
+            "## Final QC",
+        ):
+            self.assertNotIn(heading, text, heading)
+        self.assertNotIn("advanced/extract.md", text)
+        # Those facts stay in the SSOT files this README points at.
+        self.assertIn("选刊 → `03_research`", read("00_orchestrator/references/fast-routing.md"))
+        self.assertIn("03_research", read("00_orchestrator/registry.yaml"))
+        self.assertIn("G-05", read("00_orchestrator/gates.md"))
 class RoutingFourTuple(unittest.TestCase):
     def test_find_journal_and_fill_protocol_stay_on_03(self) -> None:
         reg = yaml.safe_load(REG.read_text(encoding="utf-8"))
@@ -644,6 +641,12 @@ class LabSte(unittest.TestCase):
         self.assertFalse((BASE_VOCAB / "vocab" / "L3" / "lexicons").exists())
         self.assertTrue(
             (SKILLS / "05_manuscript" / "advanced" / "lab-ste" / "approved-en.tsv").is_file()
+        )
+        self.assertFalse(
+            (BASE_VOCAB / "vocab" / "L3" / "term-lock-default.tsv").is_file()
+        )
+        self.assertTrue(
+            (SKILLS / "05_manuscript" / "advanced" / "lab-ste" / "term-lock-default.tsv").is_file()
         )
         self.assertFalse((SKILLS / "lab-ste").exists())
 class RuleLanding(unittest.TestCase):

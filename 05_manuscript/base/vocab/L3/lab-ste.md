@@ -3,7 +3,7 @@
 # L3 specialty terms (pointer)
 
 **Specialty nouns** (disease names, anatomy-specific labels, study-unique endpoints, named devices/software) live in:
-1. Lab-STE default term-lock in this folder (`term-lock-default.tsv`) + per-project lock tables under the study folder
+1. Lab-STE default term-lock in `{doc_lab_ste}\term-lock-default.tsv` + per-project lock tables under the study folder
 2. Per-project glossary under the study folder (when present)
 
 Do **not** dump specialty nouns into the approved dictionary (`{doc_lab_ste}\approved-en.tsv`).
@@ -15,7 +15,7 @@ Do **not** dump specialty nouns into the approved dictionary (`{doc_lab_ste}\app
 
 ## Lab-STE — pointer + reusable rules
 
-**Skill SSOT (method):** this file + `lab-ste-spec-digest.md` + `term-lock-default.tsv`; lexicons live in `{doc_lab_ste}\lexicons\`.
+**Skill SSOT (method):** this file + `lab-ste-spec-digest.md`; lexicons and `term-lock-default.tsv` live in `{doc_lab_ste}\`.
 **Approved EN lexicon:** `{doc_lab_ste}\approved-en.tsv` (+ `approved-en.lemmas.txt`).
 **Live method SSOT:** this folder (`lab-ste.md` + `lab-ste-spec-digest.md` + lexicons).
 **Full SPEC / config / lexicons / HTML** (`{doc_lab_ste}` = `05_manuscript\advanced\lab-ste`; absorbed into the skill repo from park on 2026-11-14). **Tools** live in `{CODES}\tools\lab-ste\`.
@@ -29,7 +29,7 @@ Do **not** dump specialty nouns into the approved dictionary (`{doc_lab_ste}\app
 | Everyday rules + overrides | this `lab-ste.md` |
 | Rule-ID index / profiles | `lab-ste-spec-digest.md` |
 | `lexicons/*.tsv` | `{doc_lab_ste}\lexicons\` (canonical; do not vendor a copy here) |
-| `term-lock-default.tsv` | `L3/term-lock-default.tsv` |
+| `term-lock-default.tsv` | `{doc_lab_ste}\term-lock-default.tsv` |
 | `approved-en.tsv` | `{doc_lab_ste}\approved-en.tsv` |
 | Full SPEC + `config.yaml` + CHANGELOG | `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`; absorbed 2026-11-14) |
 | `spec.html` | `{doc_lab_ste}\spec.html` (travels with the skill repo, do not copy) |
