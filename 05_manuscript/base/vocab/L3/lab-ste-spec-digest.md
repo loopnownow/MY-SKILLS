@@ -3,7 +3,7 @@
 **Absorbed:** 2026-10-23 thin index from former `_library\lab-ste\` (SPEC + config + CHANGELOG) — the `lab-ste` park copy is **not found** under `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\`; the full tree was restored to `{doc_lab_ste}` on 2026-11-14.
 **Full narrative/examples:** advanced layer only — do not re-vendor `Lab-STE-SPEC.md` / `spec.html` / `tools/` into base.
 **Version on absorb:** 0.2.1
-**Everyday rules:** `lab-ste.md` (same folder). **Lexicons:** `lexicons/*.tsv` + `term-lock-default.tsv` (vendored — small). **Approved EN:** `../L2/approved-en.tsv` (hash-matched to former disk SSOT).
+**Everyday rules:** `lab-ste.md` (same folder). **Lexicons / approved EN:** `{doc_lab_ste}\lexicons\*.tsv` and `{doc_lab_ste}\approved-en.tsv` (advanced lab-ste is canonical); base keeps `term-lock-default.tsv`.
 
 ## Live pointers (after move)
 
