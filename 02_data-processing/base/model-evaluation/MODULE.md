@@ -29,4 +29,4 @@ Lab pipeline / DeLong / Cox policy stays in `02_data-processing/advanced/analysi
 6. **External / temporal / geographic** validation when generalisability is claimed; otherwise bound the claim.
 7. **Plots** — `plot-figures`. Reporting checklists — `05_manuscript/qc/check-reporting/`.
 
-Legacy alias: `model-validation` → `model-evaluation` (2026-10-17 round 3).
+Legacy alias: `model-validation` → `model-evaluation`.

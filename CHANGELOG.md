@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-15 t20261215f deeper live-history cleanup: removed history and date tags from all live frontmatter descriptions; removed change tickets and owner/source provenance dates across the six seats; removed the harvest skill's version-history section. Data and evidence dates, thresholds, source and license attribution, and routing guards remain. No fine-id, routing, or version change. (#490)
+
 - 2026-12-15 t20261215e live structural history cleanup: removed internal relocation, absorption, promotion, and rebind notes from the registry notes, the six seat handoff documents, and the route documents; route statements now read as current state. Source attribution, owner-ruling provenance, and data/evidence dates remain. No fine-id, routing, or version change. (#489)
 
 - 2026-12-15 t20261215d term-lock dedupe and README slimming: `05_manuscript/advanced/lab-ste/term-lock-default.tsv` is now the single default lock template; the base copy is removed (bytes/hash in `{DEL}\_by-function\t20261215d-surface-cleanup\`; ledger there) and base/advanced vocab docs point to `{doc_lab_ste}`. The root README is now an orientation page with SSOT pointers; the duplicate Skill selection / Lab-specific flows / Domain boundaries / Final QC tables and their route examples were removed (the facts stay in registry, fast-routing, route-contract, gates, ownership-contract, session-pick, and base-vs-advanced-top-loops), with tests updated. DSH shim aliases were synced outside this repo to `{CODES}` / `{code_modules}`. No fine-id, routing, or version change. (#488)

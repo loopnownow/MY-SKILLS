@@ -3,8 +3,7 @@ name: "design-study"
 domain: "03_research"
 description: >-
   Study design, feasibility, validation blueprints. Also clinical translation, reader studies,
-  prospective/real-world plans, PACS/RIS workflow and deployment readiness (absorbed fine id
-  2026-12-11). Triggers: 研究设计, 可行性, 样本量框架, 读者研究, reader study, 临床转化,
+  prospective/real-world plans, PACS/RIS workflow and deployment readiness. Triggers: 研究设计, 可行性, 样本量框架, 读者研究, reader study, 临床转化,
   clinical translation, 前瞻性验证, PACS/RIS, deployment readiness.
 owner: "03_research/base/design-study/MODULE.md"
 ---

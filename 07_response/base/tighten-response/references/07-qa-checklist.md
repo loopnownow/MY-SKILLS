@@ -22,7 +22,7 @@ Use this checklist before finalizing a response package or when auditing an exis
 - Every ID has a response or an explicit unresolved flag.
 - Every reviewer/editor comment of the round appears in the response letter set with its full original text; a summary or "see other Response file" pointer does not replace that text.
 - No reviewer comment is paraphrased, rewritten, translated, or silently fixed.
-- Author reply text under each response to an editor or reviewer comment is **blue** (standard Word blue, RGB 0,0,255 or theme `Blue`); quoted comments stay black. Reaffirmed 2026-12-14 t3152u.
+- Author reply text under each response to an editor or reviewer comment is **blue** (standard Word blue, RGB 0,0,255 or theme `Blue`); quoted comments stay black.
 - Repeated concerns are answered fully in every relevant reviewer-specific response rather than cross-referenced across reviewers.
 - No major concern is answered only with thanks.
 - Editor-specific instructions are addressed before reviewer comments when supplied.
@@ -78,7 +78,7 @@ Use this checklist before finalizing a response package or when auditing an exis
 
 ## Tone
 
-- No em dash, and no avoidable colon or semicolon, is used as a routine sentence connector (en dash allowed in numeric ranges, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine; t1683u / t1761u). Source-faithful
+- No em dash, and no avoidable colon or semicolon, is used as a routine sentence connector (en dash allowed in numeric ranges, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine). Source-faithful
   reviewer quotations and required identifiers or syntax are unchanged.
 - No accusations of reviewer incompetence, bias, or misunderstanding unless the user is explicitly preparing an appeal and supplies evidence.
 - No excessive apologies.

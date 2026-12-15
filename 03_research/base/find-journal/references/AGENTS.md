@@ -4,13 +4,13 @@ Authority order: `SKILL.md` -> `03_research/base/find-journal/rules/policy.md` -
 If this file conflicts with `SKILL.md` / `policy.md`, **follow SKILL/policy**.
 
 Aligned with **SKILL.md metadata.version 1.18** (10/10/10 + layer-4 default + general journals allowed).
-2026-10-31 (t1458u): runtime pools collapsed to one table; per-project journal notes live in `ref/citation`.
+Runtime pools are one table; per-project journal notes live in `ref/citation`.
 
 ## Data locations (single source)
 
 - List gates: `data/2026/` (blacklist / graylist / whitelist-bmc-medicine / submission-urls) - in this pack.
 - Runtime selection pools: `{find_journal_submission}` = `{find_journal_submission}` - `index.csv` (`layer`, `jif_2025`, `jcr_year`, `l1`, `l2`, `whitelist`, `queried_at`), `index.xlsx`, `l1-l2-map.csv`; archive under `journals\archive\<year>\`.
-- Submitted / review-invite whitelist + priors: `{find_journal_submission}` (review-invite / reviewed + JCR quartile also seed `whitelist-submitted.csv`; t2016u).
+- Submitted / review-invite whitelist + priors: `{find_journal_submission}` (review-invite / reviewed + JCR quartile also seed `whitelist-submitted.csv`).
 - Curated xlsx: `{lib_root}\journals\医学投稿推荐_JCR2026.xlsx` (`{lib_root}\journals\`, not in git).
 - Per-project candidates: `<project>/ref/citation/journals.csv` + `_notes.md`.
 - Ethics approvals (batch numbers / validity) are outside this pack: `{doc_ethics_approvals}` + `{doc_ethics_index}`.

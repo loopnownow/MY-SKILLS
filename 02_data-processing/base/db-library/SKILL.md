@@ -29,7 +29,7 @@ Recipes:
 - [references/load-pipeline.md](references/load-pipeline.md): new library (contract-driven): freeze `map.csv` / `qc_codes.tsv` / `schema.sql` first, then build the empty library, register sources, build identity, clean, backfill, close out. Hard constraints in `{RULES}\database\db-build-contract.md`, criteria in `{RULES}\database\db-gates.md` D93–D99 (not yet mechanized / report-only)
 - [references/precheck.md](references/precheck.md): 15 pre-build self-checks (column names and cohorts, merge conservation, PHI dual criterion, generated readme)
 - [references/leaf-and-align.md](references/leaf-and-align.md): the live five-file set inside a leaf, official-modality empty stubs and custom pairs, read-only lab-alignment scripts
-- [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md): moving ethics material out of a DB (no longer ingested; only index rows are touched, approval-letter entities are not deleted; t2922u)
+- [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md): moving ethics material out of a DB (no longer ingested; only index rows are touched, approval-letter entities are not deleted)
 - [references/leaf-dir-readme-skeleton.md](references/leaf-dir-readme-skeleton.md): leaf `目录说明.md` startup-contract skeleton (YAML head + sources/exceptions/pending)
 
 Hard pointers:

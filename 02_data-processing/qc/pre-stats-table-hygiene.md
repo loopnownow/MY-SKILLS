@@ -18,7 +18,7 @@ Lab reference-interval comparison is **not** in this gate. That review is advanc
 | PTH-2 | Column dtype / format / unit / codebook uniformity has been reviewed (mixed number/text, mixed date formats, units inside cells) | Loopnow / `clean-data` |
 | PTH-3 | Structural plausibility flags have been reviewed (impossible values only: negative age, a proportion >100%, impossible dates). Do not require laboratory RI cutoffs here | Loopnow / `clean-data` |
 | PTH-4 | No silent repairs: the review did not silently impute, drop rows, or coerce types to tidy the table | Loopnow / `clean-data` |
-| PTH-5 | Workspace review ledger rules respected: do not re-review data already reviewed in that ledger; if there has been manual correction, re-review only the corrected portion (t2438u) | Loopnow / `clean-data` |
+| PTH-5 | Workspace review ledger rules respected: do not re-review data already reviewed in that ledger; if there has been manual correction, re-review only the corrected portion | Loopnow / `clean-data` |
 
 Ledger default: project `ref/review/pre-stats-hygiene-ledger` (table or TSV; do not pre-create an empty file). Evidence table columns: column, issue type, n/examples, blocking or not. This ledger is not `ref/review/issue-ledger.yaml` and not the `clean-data` disk-cleanup ledger.
 

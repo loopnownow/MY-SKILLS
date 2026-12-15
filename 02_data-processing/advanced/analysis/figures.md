@@ -1,6 +1,6 @@
 # Figures (palettes + claim planning)
 
-## Standing defaults (2026-10-24)
+## Standing defaults
 
 - **In-figure text = Arial** (dual track with body Times New Roman). See `plot-figures-digest.md`.
 - **Flowchart (Figure 1) = PDF preferred** — `draw-flowchart-digest.md` + `02_data-processing/base/draw-flowchart/references/style.md`.
@@ -9,9 +9,8 @@
 
 **Owner:** `02_data-processing/base/plot-figures/references/lab-palettes.md` — 20 console sets
 (`FIG_PALETTE`); hex must match `{code_modules}\config\style.py` `FIG_PALETTES` and
-`modules\console\console_schema.js` `PALETTES` (drift-tested). The former `_library\figures` mirror was
-absorbed there on 2026-11-01 (t1560u) / landed 2026-11-06 (t1712u); that library folder is **retired** —
-do not look for a live `_Library\figures`. Park copy (only copy, do not delete):
+`modules\console\console_schema.js` `PALETTES` (drift-tested). The former `_library\figures` mirror is
+absorbed here and **retired** — do not look for a live `_Library\figures`. Park copy (only copy, do not delete):
 `{DEL}\_keep-do-not-purge\_by-function\harvest-park-retired-20261114\harvest-sources-park\library-figures-20261023\`.
 
 One palette per manuscript. Main roles in order: **Combined, RadScore, Clinical, Reader, Age**.
@@ -94,7 +93,7 @@ This reuses the `gates.md` rule “same defect ≤3 rounds, then unresolved and 
 
 #### 1. Steps
 
-1. **De-identify first:** crop burned-in patient identifiers — name (including Chinese names), MRN, and other PHI. Handle `Page x of y`, `IM/SE`, rulers/tick marks, edge bars, and extra black borders per this run's brief. **Standing (owner 2026-10-21):** before stripping **non-patient** burned-in labels/text (device params, sequence names, non-PHI notes, …), **ask the owner** whether to keep them; do not strip without explicit consent. **Open every cropped result and visually confirm** no residual patient ID — “coordinates were calculated” is not enough.
+1. **De-identify first:** crop burned-in patient identifiers — name (including Chinese names), MRN, and other PHI. Handle `Page x of y`, `IM/SE`, rulers/tick marks, edge bars, and extra black borders per this run's brief. **Standing rule:** before stripping **non-patient** burned-in labels/text (device params, sequence names, non-PHI notes, …), **ask the owner** whether to keep them; do not strip without explicit consent. **Open every cropped result and visually confirm** no residual patient ID — “coordinates were calculated” is not enough.
 2. **Do not change WL/WW or contrast:** crop + resample (Lanczos) only; leave pixel values untouched.
 3. **Grid:** rows×cols as the owner specifies; panel order follows the owner's original filenames a-f (after rename, map back by size etc.); do not reorder by sequence type.
 4. **Cells:** equal squares; scale preserving aspect; **black fill** for empty margins.

@@ -1,7 +1,7 @@
 # 03_research / advanced / references — snapshot pointers
 
 These were **snapshots** (facts that change with the world, not with the method). They left the
-skill repo on 2026-12-11 so the skill keeps only `pointer + schema + as_of` and the data lives in
+skill repo so the skill keeps only `pointer + schema + as_of` and the data lives in
 `{doc_root}`. This file is the only index; do not re-create the data inside the skill.
 
 | Contents | New home | as_of | Refresh when |

@@ -5,7 +5,7 @@ AI request.
 
 Writing / figures → `05_manuscript`. Pre-submission / **journal** peer review → `06_review`. Reviewer response / response letter → `07_response`.
 Reviewing someone else's NSFC → Voice A (this file § Grant Voice A) (this skill, not 06_review). Writing your own → Voice B (this file § Grant Voice B). Do not mix the two voice habits.
-Clinical translation / reader studies → `base/design-study/` § Clinical utility & translation (absorbed fine id 2026-12-11). Ethics form packs → `fill-protocol`.
+Clinical translation / reader studies → `base/design-study/` § Clinical utility & translation. Ethics form packs → `fill-protocol`.
 
 ## Task modes
 
@@ -126,9 +126,9 @@ Ask before final wording when missing facts would otherwise fabricate:
 
 ---
 
-## Absorbed grant packs (2026-10-30)
+## Absorbed grant packs
 
-Standalone `grant-*` pointer stubs were removed on 2026-11-14; the full bodies live below (design / frontier / route now point here). `radiology-design` / `radiology-frontier` / `multicenter` left unchanged this round (their links resolve via stubs).
+Standalone `grant-*` pointer stubs are retired; the full bodies live below (design / frontier / route point here). `radiology-design` / `radiology-frontier` / `multicenter` links resolve via stubs.
 
 ### Grant Voice A (review others)
 

@@ -10,4 +10,4 @@ Thin contracts for 06 review. No domain-level SKILL.md. The generic letter envel
 
 **Isolation contract:** see [review-isolation.md](review-isolation.md) (dual-review isolation + post-draft fresh-session audit). **Word TC / delivery:** [word-edit.md](word-edit.md).
 
-Response-letter packs live under `07_response/base/` (moved 2026-10-17).
+Response-letter packs live under `07_response/base/`.

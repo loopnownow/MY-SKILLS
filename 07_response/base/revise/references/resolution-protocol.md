@@ -1,6 +1,6 @@
 # Review resolution protocol (thin)
 
-Issue status and ownership for a review round. Moved out of `07_response/advanced/response.md` on 2026-11-14: the letter voice, opener templates and phrase banks stay in the advanced file; this base file states the bot map, issue card, roles, resolution checklist, three exits and out-of-scope list. Gate ids G-P1..G-P3 stay in the revise contract.
+Issue status and ownership for a review round. This base file states the bot map, issue card, roles, resolution checklist, three exits and out-of-scope list; the letter voice, opener templates and phrase banks stay in `07_response/advanced/response.md`. Gate ids G-P1..G-P3 stay in the revise contract.
 
 ## Review Resolution protocol (thin)
 
@@ -106,8 +106,7 @@ Only if this-run pick left a needed pack unloaded — go through the **00 sessio
 - Specialist packs writing free-form Word comments without status cards when this protocol is in use
 - Any backup becoming a standing fourth reviewer
 
-### Bank reply skeletons (2026-10-23)
+### Bank reply skeletons
 
 Frequency evidence + per-point skeleton: `07_response/advanced/references/bank-reply-skeletons.md`.
 Standing letter opener remains authoritative in `07_response/advanced/response.md`: **Thank you for your comments** | **suggestions** | **inquiry**.
-

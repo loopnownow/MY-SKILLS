@@ -35,6 +35,7 @@ checkout can still opt out explicitly.
 | `test_repo_hygiene.py` | BOM, empty stubs, retired folders, mount vocabulary, pack side docs, test index match, cleanup invariants |
 | `test_code_boundary.py` | runnable code stays in MY-CODES; only the `tests/` tree may hold code in MY-SKILLS |
 | `test_qc_guards.py` | retired lab tree, anchors, flow steps, punctuation wording |
+| `test_skill_descriptions.py` | live frontmatter descriptions stay current-state (no history tags, dates, or change tickets) |
 | `test_claim_map.py` | Claim Map file, hard constraints, write-paper / evidence pointers; not a new fine id |
 | `test_study_type.py` | Study-type route file, coarse classes, hard constraints, write-paper / route pointers; not a new fine id or second router |
 | `test_figure_table_plan.py` | Figure/table plan file, hard constraints, write-paper / route / Claim Map pointers; not a new fine id or QC gate |

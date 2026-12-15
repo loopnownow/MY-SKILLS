@@ -20,13 +20,12 @@ House deltas for the radiomics / clinical / Combined modeling funnels. Cap stays
 - **Primary model = Combined;** RadScore is a component, not the headline.
 - **Formal ROC = RadScore** score curves (+ Combined / named clinical comparators), not per-feature curves.
 
-## code drift (closed 2026-12-11)
+## code defaults
 
-The ROC default pair used to contradict the lab policy. Fixed at the source (t20261211a, version SSOT
-`{code_modules}\__init__.py`): module defaults ship **`ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = true`**, matching
-`pipeline.md` "Formal ROC curves (lab default)", and the module `getattr` fallbacks, console help text, and
-`test_console_ui_round2` assertions were flipped with it. New runs now draw score curves (Clinical /
-RadScore / block scores) and no per-feature curves by default.
+Module defaults ship **`ROC_PLOT_FEATURES = false` / `ROC_PLOT_SCORE_CURVES = true`** (version SSOT
+`{code_modules}\__init__.py`), matching `pipeline.md` "Formal ROC curves (lab default)". The module
+`getattr` fallbacks, console help text, and `test_console_ui_round2` assertions match. New runs draw
+score curves (Clinical / RadScore / block scores) and no per-feature curves by default.
 
 A project whose `ref/settings.ini` still pins the old pair (`ROC_PLOT_FEATURES = true`) keeps drawing
 per-feature curves — that is that project's explicit setting, not a stale default. Do not "fix" a

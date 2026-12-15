@@ -17,6 +17,6 @@ Protocol: [rebuttal-protocol.md](references/rebuttal-protocol.md). Gates: [respo
 
 This-round new citations in the response letter: heading source comment (`05_manuscript/base/write-paper/references/heading-source-comment.md`).
 
-## Owner-edit stop (2026-10-24)
+## Owner-edit stop
 
 If body differs from the owner's edits → **ask before overwrite**. Global: `{RULES}\My rule.md` §2 (§W2); `{RULES}\projects\manuscript-docx.md` §1 版式. Skill pointer: `../../advanced/references/ask-before-overwrite-pointer.md`.

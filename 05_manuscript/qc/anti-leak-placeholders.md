@@ -7,7 +7,7 @@ Inspired by ARS topology/checklists (short original text; no ARS copy).
 
 Missing material → **Word comments only**. Never invent filler in body prose. Never add "not tested" / "we did not examine…" **negation lists** (owner de-AI ban).
 
-**Process-negation / disclaimer / CYA / incompleteness (owner 2026-10-21; reinforce 2026-10-23 / 2026-12-03):** Language that flags work not done, tells the reader how **not** to interpret the paper, or stacks legal/CYA hedges **must not appear in the body**. It may appear **only** in Word comments, and every such comment **must** include **suggested replacement text**—not a bare flag. Empirical negative findings that are study results are allowed in the body.
+**Process-negation / disclaimer / CYA / incompleteness:** Language that flags work not done, tells the reader how **not** to interpret the paper, or stacks legal/CYA hedges **must not appear in the body**. It may appear **only** in Word comments, and every such comment **must** include **suggested replacement text**—not a bare flag. Empirical negative findings that are study results are allowed in the body.
 
 This is a **pattern rule**, not a closed phrase list. Do not maintain a separate disclaimer lexicon. Recognize these classes (examples are illustrative, not exhaustive):
 

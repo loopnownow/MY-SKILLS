@@ -1,4 +1,4 @@
-# calc-sample-size — thin standing digest (2026-10-24)
+# calc-sample-size — thin standing digest
 
 Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}\harvest-park\by-fine-id\`. Cap stays `base/calc-sample-size`. Generic methods: `02_data-processing/base/calc-sample-size/references/sample-size-methods.md` + `effect_sizes_and_power.md`; lab detail SSOT: `pipeline.md` (+ writer deltas in `methods.md`).
 
@@ -14,5 +14,5 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}
 
 ## cautions
 - **Ban:** `A formal a priori sample-size calculation was not performed.`
-- Do not present the derivation trail as Results (2026-08-15 · 01a002c1).
+- Do not present the derivation trail as Results.
 - Do not answer a reviewer post-hoc-power ask with observed power; offer CI width or MDES vs a clinical difference (Hoenig & Heisey 2001). Detail: `02_data-processing/base/calc-sample-size/references/sample-size-methods.md`.

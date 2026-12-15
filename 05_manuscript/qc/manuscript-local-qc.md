@@ -1,6 +1,6 @@
 # Manuscript local QC (standards checklist; gate authority = 00)
 
-**Prior path:** former `advanced/qc/local-checks.md` under 05_manuscript (moved 2026-10-18 into domain `qc/`).
+**Prior path:** former `advanced/qc/local-checks.md` under 05_manuscript.
 **Gate / scoring authority:** `00_orchestrator` (G-05 / Integrity · pre-06). This file is a **standards checklist** invoked by 00; seats execute but do **not** self-certify. 05 keeps only pointers in `route.md` / `handoff.md`.
 **Owner (file seat):** `05_manuscript` (checklist body); gate pass/fail = 00.
 

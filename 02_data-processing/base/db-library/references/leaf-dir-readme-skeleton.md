@@ -1,6 +1,6 @@
 # Leaf `目录说明.md`: startup-contract skeleton
 
-**Absorbed:** t2922u keep harvest (extract 4). Whole build trees stay H2/H3 leave-keep. Live generator remains `gen_readme.py` (see [leaf-and-align.md](leaf-and-align.md)); this page keeps the copyable YAML + sources/exceptions/pending skeleton for early-stage leaves.
+Whole build trees stay H2/H3 leave-keep. Live generator remains `gen_readme.py` (see [leaf-and-align.md](leaf-and-align.md)); this page keeps the copyable YAML + sources/exceptions/pending skeleton for early-stage leaves.
 
 **Source:** db5t-build isomorphic files (one sample extracted only; the whole tree is not mirrored).
 **Class:** build-artifact trees are H2/H3 leave-keep as a whole.
@@ -45,4 +45,3 @@ dict_owner: {RAW}\Family\dict.db
 
 - Backfill has not started; this file is completed at closeout with stages 5/6
 ```
-

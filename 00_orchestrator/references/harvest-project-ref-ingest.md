@@ -1,17 +1,17 @@
 # Harvest digest — project-ref ingest (manuscript master intake)
 
-- harvest: t2901u round `{DEL}\harvest-park\rounds\20261208a-del-floor\HARVEST-destination-class-project-ingest.md`; 「进skills」 by the owner t2903u
+- harvest: round `{DEL}\harvest-park\rounds\20261208a-del-floor\HARVEST-destination-class-project-ingest.md`; 「进skills」 by the owner
 - track: destination class (project-ref; script proposal `{CODES}\tools`)
 - evidence_type: user correction + successful case
 - ownership: R / Cap
-- disposition: promoted into skills, proposal (t2903u PR)
+- disposition: promoted into skills, proposal
 - sources (script bodies, now under harvested): `{DEL}\harvested\_by-function\ingest_downloads_20261205.py`, `{DEL}\harvested\_by-function\ingest_fill_20261205.py`, `{DEL}\harvested\_by-function\append_ingest_ledger_20261205.py`
 
 Thin digest: policy and gates only. No unpublished manuscript text.
 
 ## Bank elements
 
-- Owner ruling 2026-12-05: **intake of a subproject file = into `<subproject>/ref/tmp`**.
+- Owner ruling: **intake of a subproject file = into `<subproject>/ref/tmp`**.
 - An intake item = the received master original itself: keep the original name, keep the bytes; do not rename, do not change content, do not overwrite an existing item.
 - Already-intaken criterion: a `.docx` with the same sha256 exists at **any level** under `ref/tmp` (including round subfolders); the flat level `<as-received filename>` is the official destination.
 - Leftovers in the Downloads folder / duplicate items: move to `{DEL}` only (§X1 move, never delete).

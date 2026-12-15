@@ -1,4 +1,4 @@
-# model-evaluation — thin standing digest (2026-10-24)
+# model-evaluation — thin standing digest
 
 Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}\harvest-park\by-fine-id\`. Cap stays `base/model-evaluation` (covers former `model-validation`). Lab detail SSOT: `pipeline.md` (+ writer deltas in `methods.md`); generic evaluation knowledge in `02_data-processing/base/model-evaluation/references/`.
 
@@ -14,7 +14,7 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → `{DEL}
 - Plots hand off to `plot-figures` / `figures.md`.
 
 ## cautions
-- **No VIF on `Combined model covariates`.** VIF belongs to development-set Multivariate only (2026-08-04 · 019fca80).
+- **No VIF on `Combined model covariates`.** VIF belongs to development-set Multivariate only.
 - **A calibration plot alone is not "well calibrated".** Report slope and intercept (and Brier when supplied); a curve without a calibration statistic supports only "graphically acceptable", never a quantitative claim.
 - **Bootstrap AUC CI needs an effective-`B` count.** Resamples that land on a single outcome class are `NA`; report how many of the 1000 were usable (small / imbalanced sets lose many).
 - **DCA grid:** sweep the full `0.01–0.99` range and mark the clinically relevant threshold band on the figure; a DCA clipped to 0.1–0.9 hides the crossing the reviewer wants to see.

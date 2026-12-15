@@ -10,7 +10,7 @@
 | Query-source list (capability, not values) | `query-sources.md` |
 | Blacklist names | `blacklist.csv` / `blacklist-names.csv` |
 | BMC/Medicine/MDPI priority whitelist | `whitelist-bmc-medicine.csv` |
-| Submitted / review-invite whitelist | `{find_journal_submission}\whitelist-submitted.csv` (seed / sync from `data/2026/submission-urls.csv`, and from review-invite / reviewed titles that have a JCR quartile; t2016u) |
+| Submitted / review-invite whitelist | `{find_journal_submission}\whitelist-submitted.csv` (seed / sync from `data/2026/submission-urls.csv`, and from review-invite / reviewed titles that have a JCR quartile) |
 | Graylist (not recommended) | `graylist.csv` / `graylist-names.csv` |
 | Yearly screening cache (layer membership + metrics) | `{doc_root}` `{find_journal_submission}` = `{lib_root}\journals\index.csv` (+ `index.xlsx`, `l1-l2-map.csv`) — rebuilt annually; archive under `journals\archive\<year>\` |
 | Absorbed methodology (rewrite, not copy) | Fit / Risk / Evidence / Submission Tier logic in modules 04 path (`modules.md`, `jesi-model.md`) |
@@ -25,7 +25,7 @@
 
 These metrics may appear in **HTML or Markdown delivery reports only**, queried or joined at **run time** from the yearly screening cache or live sources. They must **not** be merged into `data/2026/submission-urls.csv` or baked into skill text as durable delivery data. Retain **query capability** only (`query-sources.md` / module 03 path).
 
-**Single approved exception (2026-10-31, t1458u):** the yearly screening cache `{lib_root}\journals\index.csv` (rebuilt in July, never hand-edited) may carry `jif_2025`, quartiles, `articles` and `layer`. It is a screening pool, not a submission ledger; the ban above still applies to `submission-urls.csv`, `submission-prior.jsonl` and skill prose.
+**Single approved exception:** the yearly screening cache `{lib_root}\journals\index.csv` (rebuilt in July, never hand-edited) may carry `jif_2025`, quartiles, `articles` and `layer`. It is a screening pool, not a submission ledger; the ban above still applies to `submission-urls.csv`, `submission-prior.jsonl` and skill prose.
 
 ## Candidate shortlist (project-side process file)
 
@@ -43,7 +43,7 @@ Two layers, never merged:
 - The source JCR / CAS table is not copied into the project tree and not parked in `{DEL}`; cite the pool row instead.
 - Private selection priors (why this lab likes a title) stay out of skill text and out of the shortlist.
 
-## Absorb / Query / Delete (ChatGPT 2026-09 + Gemini)
+## Absorb / Query / Delete (ChatGPT + Gemini)
 
 Stable methodology is rewritten into MY-SKILLS; changing journal numbers stay query-only; unsuitable prediction/fixed-scoring logic is deleted. Do **not** install `zero565656/journal-recommender` as a live skill.
 

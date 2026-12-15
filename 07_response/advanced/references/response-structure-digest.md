@@ -1,7 +1,5 @@
-# Response-letter structure digest (former _Docs base absorb)
+# Response-letter structure digest
 
-> Digested 2026-10-23 from park `…/07-response/base/response-structure/README.md`.
-> Provenance (the originals park was retired on 2026-11-14 and moved into `{DEL}`; this file is the durable digest and no longer cites the original paths).
 > **Voice / opener / thanks bank SSOT remains** `../response.md` — this file is skeleton + unique bans only. Do not triplicate opener nouns.
 
 ## Letter skeleton (fixed order)
@@ -22,7 +20,7 @@ Salutation (venue / portal; do not invent)
 
 Editor comments (if any) go **first** (`To the Editor` / `Additional Editor Comments`).
 
-**All-comments rule (owner 2026-12-14 t3151u):** every editor checklist item and every reviewer comment of this round must appear with its **full original comment text** in the response letter set. Partial excerpts, paraphrases, rewritten comments, and reply-only rows that drop the comment are forbidden. Splitting into per-reviewer files is allowed; omitting a comment from every letter because another file already answered it is not.
+**All-comments rule:** every editor checklist item and every reviewer comment of this round must appear with its **full original comment text** in the response letter set. Partial excerpts, paraphrases, rewritten comments, and reply-only rows that drop the comment are forbidden. Splitting into per-reviewer files is allowed; omitting a comment from every letter because another file already answered it is not.
 
 ## Unique bans (vs tighten-response package anatomy)
 
@@ -55,5 +53,5 @@ Already covered in `../response.md` Hard rules — **do not fork:** no invent fo
 - Letter voice SSOT: `../response.md`
 - Template type stubs (no PII dump): `response-letter-template-digest.md`
 - Bank stems: `bank-reply-skeletons.md`
-- Reply units: ~~`{code_md_bank}\s18_reply_units.py`~~ — **2026-10-27 md-bank retired** (the script sat at `{DEL}\_by-function\docs-deep-clean-20261027\removed` (HISTORIC; may already be purged), read-only); original counts `reply-cards.md`
-- Bulk cards / flattened: HISTORIC park cleared — ~~`{DEL}\_by-project\seats-05-07-roles-20261023\07-response\advanced\`~~（t1490u；do not resolve）
+- Reply units: ~~`{code_md_bank}\s18_reply_units.py`~~ — **md-bank retired** (the script sat at `{DEL}\_by-function\docs-deep-clean-20261027\removed` (HISTORIC; may already be purged), read-only); original counts `reply-cards.md`
+- Bulk cards / flattened: HISTORIC park cleared — ~~`{DEL}\_by-project\seats-05-07-roles-20261023\07-response\advanced\`~~（do not resolve）

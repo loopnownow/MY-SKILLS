@@ -1,4 +1,4 @@
-# revise — ask-before-overwrite pointer (2026-10-24)
+# revise — ask-before-overwrite pointer
 
 **Global stop (not revise-only):** if Word/manuscript body differs from text the owner already edited (tracked changes / known owner edits), **ask before overwriting**. Do not silently restore prior agent wording.
 

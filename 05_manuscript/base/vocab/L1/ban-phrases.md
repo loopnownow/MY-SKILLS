@@ -1,7 +1,7 @@
 # Forbidden / replace table (lab SCI)
 
 **Owner:** manuscript-core. Apply on every polish/draft/de-ai pass.
-**Authority (skill SSOT after 2026-10-18):** standing body/comment bans live in `05_manuscript/qc/manuscript-local-qc.md`. This file is the phrase/table detail (`ban-terms.yaml` = machine source). Do not fork standing bans here.
+**Authority (skill SSOT):** standing body/comment bans live in `05_manuscript/qc/manuscript-local-qc.md`. This file is the phrase/table detail (`ban-terms.yaml` = machine source). Do not fork standing bans here.
 
 ## Exception checks (before applying a ban)
 
@@ -43,15 +43,15 @@
 | interestingly | delete; state the fact |
 | importantly | delete, or restructure so the load-bearing sentence carries its own weight |
 
-**Policy reversal, 2026-08-29:** *novel*, *notably*, *interestingly*, *importantly* are **banned**. Bank counts do not lift the ban.
+**Policy:** *novel*, *notably*, *interestingly*, *importantly* are **banned**. Bank counts do not lift the ban.
 
-**Only (2026-12-06):** AI-ism, owner t2780u. Ban *only*. Prefer dropping the adverb, or naming the restriction (*limited to* / *restricted to* / *n patients*). Rewrite *not only X but also Y* as *X and Y*. Formal *if and only if* still contains the word; rewrite as *precisely when* / *exactly when*. The quoted-source exception above still applies.
+**Only:** AI-ism. Ban *only*. Prefer dropping the adverb, or naming the restriction (*limited to* / *restricted to* / *n patients*). Rewrite *not only X but also Y* as *X and Y*. Formal *if and only if* still contains the word; rewrite as *precisely when* / *exactly when*. The quoted-source exception above still applies.
 
-**Disentangled (2026-10-14):** AI-ism. Ban *disentangle / disentangled / disentangling*. Prefer *separated*, *distinguished*, *isolated*, or plain *teased apart*.
+**Disentangled:** AI-ism. Ban *disentangle / disentangled / disentangling*. Prefer *separated*, *distinguished*, *isolated*, or plain *teased apart*.
 
-**Attenuated (2026-10-03):** AI-ism. Replace with *reduced*, *lower*, or *decreased*. The imaging noun *attenuation* (attenuation correction, beam attenuation) is not this ban.
+**Attenuated:** AI-ism. Replace with *reduced*, *lower*, or *decreased*. The imaging noun *attenuation* (attenuation correction, beam attenuation) is not this ban.
 
-## Comparison wording (2026-10-03)
+## Comparison wording
 
 Prefer *Compared* when *Relative* is a comparison word in prose.
 
@@ -102,20 +102,20 @@ These used to appear as recommended conclusion templates. Harvest of 389 unique 
 | suggesting its potential | name the task (`could assist [task]`) or drop the clause |
 | demonstrated good performance | report `AUC of X (95% CI: X-X)` in training **and** test |
 
-See `05_manuscript/advanced/vocab/L2/preferred-bank.md` §1c (the former `sentence-templates.md` / `phrase-bank.md` were merged into it on 2026-10-16; the bank moved to advanced on 2026-11-14).
+See `05_manuscript/advanced/vocab/L2/preferred-bank.md` §1c (the former `sentence-templates.md` / `phrase-bank.md` were merged into it).
 
 ## Also cut (stop-slop / detector overlap)
 
 - Throat-clearing: "Here is…", "In this section we…"
 - Binary contrast templates: "Not X, but Y" when Y alone suffices
-- Em-dash (—, Unicode U+2014) and spaced --: **hard ban**. Prefer parentheses (…). En-dash (U+2013) is **allowed** for ranges, CIs and page spans (`5–10 mm`, `95% CI: X–X`, `123–145`); ASCII hyphen is fine too (owner t1683u, 2026-11-06). Unicode minus (U+2212, `−`) is **allowed** for signed numbers and difference spans (`−0.32`, `Q3−Q1`); do not force conversion from ASCII `-` (owner t1761u, 2026-11-07). Owner 2026-10-28 / 2026-11-06 / 2026-11-07.
-- Approximately-equal sign (≈, U+2248): **hard ban**. Prefer about / approximately / an exact number. Owner 2026-10-28.
+- Em-dash (—, Unicode U+2014) and spaced --: **hard ban**. Prefer parentheses (…). En-dash (U+2013) is **allowed** for ranges, CIs and page spans (`5–10 mm`, `95% CI: X–X`, `123–145`); ASCII hyphen is fine too. Unicode minus (U+2212, `−`) is **allowed** for signed numbers and difference spans (`−0.32`, `Q3−Q1`); do not force conversion from ASCII `-`.
+- Approximately-equal sign (≈, U+2248): **hard ban**. Prefer about / approximately / an exact number.
 - Symmetrical three-item lists used as style filler
 - Pull-quote one-liners ending every paragraph
 
 ## Discourage (not recommended; not hard-ban)
 
-Prefer rewrite; do not fail a style gate on a single hit. Owner 2026-10-28.
+Prefer rewrite; do not fail a style gate on a single hit.
 
 | Avoid / minimize | Prefer | Keep when |
 |------------------|--------|-----------|
@@ -132,7 +132,7 @@ Prefer rewrite; do not fail a style gate on a single hit. Owner 2026-10-28.
 See also: `archive/blog/` (archived blog references), parent hard rules.
 
 
-## Meta-narration / pipeline self-talk / QC-in-body (2026-10-24)
+## Meta-narration / pipeline self-talk / QC-in-body
 
 Banned in manuscript **body** and figure legends (put in Word comment, author = executing seat name, if needed). From Grok-session triage; not already covered by the pipeline-token row above.
 

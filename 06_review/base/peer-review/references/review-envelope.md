@@ -1,6 +1,6 @@
 # English peer-review envelope (generic templates)
 
-Generic letter envelope and per-chapter attack points for an English review. Moved out of `06_review/advanced/review.md` on 2026-11-14: base keeps the envelope and the comment-delivery hard rules (§0-§0.2, [comment-delivery.md](comment-delivery.md)), advanced keeps the opener/AI-disclosure voice (§3), the pre-submit consistency asks (§4.9), the tone/forbidden lists (§5-§6) and the comment habits (Part B). Section numbers are preserved, so `§2` / `§4.7` anchors still mean the same thing.
+Generic letter envelope and per-chapter attack points for an English review. This base file keeps the envelope and the comment-delivery hard rules (§0-§0.2, [comment-delivery.md](comment-delivery.md)); advanced keeps the opener/AI-disclosure voice (§3), the pre-submit consistency asks (§4.9), the tone/forbidden lists (§5-§6) and the comment habits (Part B). Section numbers are preserved, so `§2` / `§4.7` anchors still mean the same thing.
 
 ## 2. Default envelope (2024-2026)
 

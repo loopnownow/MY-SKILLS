@@ -38,7 +38,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | Word comment delivery | `base/word-edit.md` |
 | Track Changes verify (unpack / validate / pack) | `base/track-changes/` (fine id `track-changes`) |
 | Dual-review isolation workflow | `base/review-isolation.md` |
-| Response letter / resolution | **`07_response/advanced/response.md`** (moved 2026-10-17) |
+| Response letter / resolution | **`07_response/advanced/response.md`** |
 
 ## Live capability ids
 

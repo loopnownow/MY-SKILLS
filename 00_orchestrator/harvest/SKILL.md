@@ -44,8 +44,7 @@ Owner rule: `{RULES}\zones\zone-docs.md` §1 (H1–H4). Classify the batch first
 
 Repeatedly used, functionally similar one-off scripts are harvest objects (H1): extract the reusable procedure, interface and traps, and propose them to MY-CODES. Do not class them as H2 just because they were written or filed as one-offs. A truly single-use patch remains H2.
 
-Reusable how-to with no live fine id and no ready destination class is parked as 待定, not classed H2 and discarded. A 2026-11-13 follow-up
-round treated no-fine-id as H2 (wrong). Do not invent a fine id (including a `vocab` id) to force a home.
+Reusable how-to with no live fine id and no ready destination class is parked as 待定, not classed H2 and discarded. Do not invent a fine id (including a `vocab` id) to force a home.
 Glossary entries that were previously parked as 待定 for lack of a `vocab` fine id now dest to the live `{doc_root}\glossary` folder. Writing still needs 「进库」 or 「放 _Library」.
 
 ## 3 Tracks
@@ -80,8 +79,7 @@ When an authorized harvest round includes a manuscript title page, upsert author
 
 One source may feed many tracks: split by track, never paste the whole text into every track. Cross-cutting
 house rules that belong to a fine-id seat go to that seat's `advanced/`; pure policy goes to `{RULES}`.
-Never invent a track name that looks like a new fine id. One 2026-11-10 round used non-existent fine-id
-lanes in five of six sections and was fully reworked.
+Never invent a track name that looks like a new fine id.
 
 ## 4 Three buckets
 
@@ -200,8 +198,7 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
   `**SNN**` row in `{doc_root}\test\QC-REQUIREMENTS.md` with the incident it prevents; a miss that needs judgement stays a manual
   gate. First instance: S29 `harvest-rounds`, 2026-11-14, prevents promoted rounds and dead round pointers from
   coming back into the live floor.
-- Propose at most one core behaviour change per PR; answer the four regression questions from `skills.md` §3 and
-  record the change in the version row below.
+- Propose at most one core behaviour change per PR; answer the four regression questions from `skills.md` §3.
 
 ## 10 Anti-regression (learned failures)
 
@@ -246,21 +243,3 @@ These are cleanup methods, not a reason to empty `{DEL}`, and not a substitute f
 3. Keep relative paths, verify sha256, and record the batch in `MOVED.tsv` (and the summary table if one is being appended).
 4. Leave an empty `ref\tmp` container in the archived tree; do not delete the project structure.
 5. Move, do not delete. Do not treat `_keep-do-not-purge` as a harvest drop, and do not empty `{DEL}`.
-
-## Version
-
-- 1.0 (2026-11-14, t20261114a): first body, split out of the «Harvest task flow» section of
-  `00_orchestrator/references/skill-evolution.md`; 00 keeps scheduling, gates and the round review and points here.
-- 1.1 (2026-11-14, t20261114c): round shape and exit consistency become the machine gate S29 in
-  `{doc_root}\test\structure_check.py`; the round retro is the `rounds\LEDGER.tsv` retro column; QC misses that a
-  script can decide become gates, judgement misses stay manual.
-- 1.2 (2026-11-15, t2073u): author **A** Word comments and tracked changes are the owner's marks and first-class harvest sources; extract marks only, never the full body.
-- 1.3 (2026-11-19, t155u): the owner's Word author mark is **Adm**, not **A** (corrects 1.2 / t2073u); harvest Adm revisions and comments (marks only). Helper comments/TC remain author **A**.
-- 1.4 (2026-11-19, t2154u): repeatedly used, functionally similar one-off scripts are harvest objects (H1); single-use patches remain H2.
-- 1.5: round working directories move to `{DEL}`; `harvest\rounds` + `by-fine-id` is not a live SSOT under `{doc_root}`; three-way deposit to skills / rules / code; after promote, the owner may delete the round folder.
-- 1.6 (2026-11-29, t2378u): tracks are a live fine id, a destination class, or 待定 (not fine-id-only). 待定 is not H2. Family extract scope includes contracts, QC/how-to, readmes, schema notes, and reusable scripts (still no identity DBs, dict rows, measured values, or PHI). Promote updates the ledger and destinations; moving the round folder is closeout and waits for the owner. Script deposit is `tools\<group>\`. Ledger path is `{doc_root}\harvest\LEDGER.tsv`.
-- 1.7 (2026-11-30, t2445u): corrects 1.3 / t155u. First-class owner harvest going forward is author **A**, plus historical **Adm**. Helper comments and Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`); local DeepSeek / Cline use `DSH` / `Cline`; do not harvest those as owner corrections, and do not write **Adm** on new edits. Files written under the old convention (before t2445u) may still store helper marks as **A**; do not rewrite existing `w:author` values, and do not blindly treat every historical **A** as the owner — review those cases.
-- 1.8 (2026-12-01, t2479u): owner harvest mark is **A** only. Drop live **Adm** harvest wording; do not newly write **Adm**; do not rewrite existing `w:author` values. The owner confirmed previously processed **A** marks are the owner, so the 1.7 helper-trace caveat is withdrawn. 抽完即搬: after extraction is complete, move the round folder to `{DEL}\harvested\rounds\`; this overrides 1.6 “promote ≠ closeout / do not auto-move the folder”. Promote still updates the ledger and destinations only, and still needs 「进skills」. Do not empty `{DEL}` or move other trees.
-- 1.9 (2026-12-01, t2487u): destination classes align with live `{doc_root}` folders (ethics, glossary, graduate, journals, lab-ref-ranges, lit-bank, references, scanner-registry, templates). `test` takes QC rules and checks only; `harvest` is ledger and standard only, not an extract drop. Do not invent a fine id. Glossary may dest to `glossary` (no `vocab` fine id). A draft may go to both a fine id and a library folder. Writing still needs 「进skills」 or 「进库」 / 「放 _Library」. 抽完即搬 is refined: absorb first, then move the round folder; this overrides 1.8 “move after extraction and intake QC”. 待定 stays in harvest-park until dest and absorb. Items already in `{DEL}\harvested` that were not absorbed should still be absorbed (no auto-ingest of H2 / PHI / data tables / pictures / database dumps; `_keep-do-not-purge` is not a harvest drop). Do not empty `{DEL}` or move other trees.
-- 1.10 (2026-12-03, t2681u): add zone cleanup how-to for Desktop/Downloads leftovers (confirm sha256, copy-then-remove, ethics/grant leftovers are not new library intake) and for archived-project `ref\tmp` only (do not touch live-stage tmp; do not empty `{DEL}`).
-- 1.11 (2026-12-05, t2724u): destination class `graduate` is retired. Live folder is `authors` (`{lib_root}\authors\authors.xlsx`, sheet `authors`). Harvest of a named manuscript title page upserts English name, affiliation, and address (plus email/ORCID when present on the title page). Match on name, or the English name if there is no Chinese name; do not overwrite non-empty cells with blanks; conflicts keep the existing value and are reported to the owner. Do not backfill unnamed historical manuscripts. Do not write account/password/ID number or roster rows into skills or rules.

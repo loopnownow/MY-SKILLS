@@ -1,7 +1,6 @@
 # Visualization Source Contract v1.0
 # Mapping from MY-SKILLS facts to the typed IR. Not a copy of any external schema.
 version: "1.0"
-approved: "2026-10-03"
 role: mapping-contract
 
 views:

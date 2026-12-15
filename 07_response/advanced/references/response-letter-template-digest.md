@@ -1,6 +1,5 @@
 # Response-letter template digest (type stubs only)
 
-> Digested 2026-10-23 from the HISTORIC park ~~`{DEL}\_meta\02-response-letter-template.md`~~ (purged; this file is the durable digest; t1490u).
 > **Not** a full dump: opener / thanks bank / closings / PII stay in `../response.md` (and mem for contact).
 > Use with `response-structure-digest.md` for order + bans.
 

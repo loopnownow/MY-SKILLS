@@ -1,6 +1,6 @@
 # Lab literature bank (lit-bank)
 
-**Standing (2026-10-21 owner):** maintain a reusable citation bank, **no PDF/full text**. Store bibliographic records in **NLM** form; when inserting into a manuscript, render as **Vancouver**. Every record must carry a short **main result | conclusion** line for next-time reuse.
+**Standing:** maintain a reusable citation bank, **no PDF/full text**. Store bibliographic records in **NLM** form; when inserting into a manuscript, render as **Vancouver**. Every record must carry a short **main result | conclusion** line for next-time reuse.
 
 **Owner:** Victor (ingest / QC / theme tags). **Router:** Aitor. **Path lookup in `{doc_root}`:** Victor.
 
@@ -14,9 +14,9 @@
 
 Skills hold **this procedure only** — never mirror the CSV into MY-SKILLS. Create the `lit-bank\` tree on `{doc_root}` only after owner consent (folder-create rule).
 
-## Layout note (2026-10-23)
+## Layout note
 
-On disk under `{lib_root}\lit-bank\` the old `advanced\` / `base\` **directory wrappers were flattened**. `layer=advanced|base` remains a **CSV column**, not a folder. Method docs: skill `advanced/references/lit-bank-method-digest.md` (absorbed 2026-10-23; originals in `{DEL}\_keep-do-not-purge\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; `{DEL}` methods park / lit-bank-method path **absent**; live bank name remains **lit-bank**).
+On disk under `{lib_root}\lit-bank\` the old `advanced\` / `base\` **directory wrappers were flattened**. `layer=advanced|base` remains a **CSV column**, not a folder. Method docs: skill `advanced/references/lit-bank-method-digest.md` (originals in `{DEL}\_keep-do-not-purge\_by-function\20261129-intake\_lab\originals\_Docs-library-methods-20261023\lit-corpus-method` (retired lit-corpus-method originals; `{DEL}` methods park / lit-bank-method path **absent**; live bank name remains **lit-bank**).
 
 ## Layers
 
@@ -111,7 +111,7 @@ When drafting Introduction / Related Work / Discussion needs **group evidence**,
 
 ## Pointers
 
-- Script catalog + NET gate (26 one-shots, names only): `{lib_root}\lit-bank\method-digest.md` § Script catalog detail (t2922u; moved out of the skill 2026-12-11)
+- Script catalog + NET gate (26 one-shots, names only): `{lib_root}\lit-bank\method-digest.md` § Script catalog detail
 
 - Verify body: `03_research/base/verify-refs/`
 - Advanced verify protocol: `03_research/advanced/verify-refs.md`

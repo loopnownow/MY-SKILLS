@@ -10,7 +10,7 @@ owner: "06_review/base/simulate-reviewers/MODULE.md"
 
 Thin contract for multi-reviewer blind simulation: stance, isolation rules, bans, and pointers. The generic review envelope is `06_review/base/peer-review/references/review-envelope.md`; opener voice and comment habits are `06_review/advanced/review.md`; the scores are `06_review/qc/`. Sibling of `peer-review`; isolation principles also in `06_review/base/peer-review/references/external-principles.md`.
 
-Absorbed from Nature `skills/nature-reviewer/` on 2026-10-17 (Apache-2.0). Source: [https://github.com/Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills)
+Absorbed from Nature `skills/nature-reviewer/` (Apache-2.0). Source: [https://github.com/Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills)
 
 ## Mission
 
@@ -48,7 +48,7 @@ Minimum: the manuscript material + the journal criteria + the requested reviewer
 - Never omit technical failings the supplied evidence cannot establish, and never create concerns to fill a quota.
 - Never downgrade a core evidence/validity/ethics/integrity problem to Minor, or upgrade a local presentation issue to sound severe.
 - Never label a numerical anomaly a confirmed error without arithmetic proof or source data; never hide a confirmed internal contradiction no reviewer raised.
-- Punctuation: avoid em dashes, and avoid colons/semicolons as routine clause connectors (en dash allowed in numeric ranges such as `95% CI: X–X`; Unicode minus U+2212 allowed for signed numbers; ASCII hyphen fine); rule home `05_manuscript/base/vocab/L1/ban-phrases.md`, t1683u / t1761u. Preserve punctuation in titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax.
+- Punctuation: avoid em dashes, and avoid colons/semicolons as routine clause connectors (en dash allowed in numeric ranges such as `95% CI: X–X`; Unicode minus U+2212 allowed for signed numbers; ASCII hyphen fine); rule home `05_manuscript/base/vocab/L1/ban-phrases.md`. Preserve punctuation in titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax.
 
 ## Output and handoff
 

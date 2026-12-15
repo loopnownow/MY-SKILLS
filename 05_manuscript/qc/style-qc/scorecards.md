@@ -14,7 +14,7 @@ Locatable style metrics and IMRAD section differences (Abstract / Introduction /
 
 **Owner (checklist body):** `05_manuscript`. Use as a self-check after drafting and as an independent score before submission. A drafter's own score is provisional; **final Gate / scoring authority = `00_orchestrator`** (seats do not self-certify).
 
-**Funnel contract (owner 2026-10-30 t1402u/t1404u):** five paragraphs / eight beats, authority `05_manuscript/advanced/Aitor-format.md` § Introduction. Para 1 = burden + clinical significance; para 2 = guideline (diagnostic or examination criteria) + current standards/methods; para 3 = this-study methods + related studies; para 4 = gap and method link; para 5 = aim/hypothesis (**no citations**). Score Logic against that map; do not invent a sixth body paragraph for the aim. The beats themselves are not restated here.
+**Funnel contract:** five paragraphs / eight beats, authority `05_manuscript/advanced/Aitor-format.md` § Introduction. Para 1 = burden + clinical significance; para 2 = guideline (diagnostic or examination criteria) + current standards/methods; para 3 = this-study methods + related studies; para 4 = gap and method link; para 5 = aim/hypothesis (**no citations**). Score Logic against that map; do not invent a sixth body paragraph for the aim. The beats themselves are not restated here.
 
 Seven dimensions, 0-10 each, total 70. Start every dimension at 10, apply the deductions below, floor at 0, then apply the caps. Write the deduction codes next to each score.
 
@@ -41,7 +41,7 @@ Seven dimensions, 0-10 each, total 70. Start every dimension at 10, apply the de
 | FLU-1 | 2 | Three or more sentences in a paragraph open with the same words or the same frame | 2 | `05_manuscript/advanced/Aitor-format.md` § Introduction (structure bans) |
 | FLU-2 | 2 | A run of three sentences that each carry a number and a citation | 1 | `05_manuscript/advanced/Aitor-format.md` § Introduction (structure bans) |
 | FLU-3 | 2 | More than 10% of sentences outside 10-30 words | 1 per 10%, max 3 | `05_manuscript/advanced/Aitor-format.md` § Introduction (≤800 words) |
-| FLU-4 | 2 | IMRAD body laid out as one sentence per line or one sentence per paragraph | 2 | `05_manuscript/advanced/voice-portrait.md` "Paragraph lock (2026-10-01)" |
+| FLU-4 | 2 | IMRAD body laid out as one sentence per line or one sentence per paragraph | 2 | `05_manuscript/advanced/voice-portrait.md` "Paragraph lock" |
 | CIT-1 | 3 | A literature claim with no citation in its sentence or its same-source group | 1 per 2 claims | `05_manuscript/advanced/process/evidence.md` § Claim coverage |
 | CIT-2 | 3 | More than 15 references without a recorded ranking, or an incomplete entry (volume, pages, DOI) | 1 | `05_manuscript/advanced/Aitor-format.md` § Citation (quota) |
 | CIT-3 | 3 | Numbers verified below L2, or a guideline definition or appraisal verified below L3 | 1 | `05_manuscript/advanced/process/evidence.md` § Verification levels |

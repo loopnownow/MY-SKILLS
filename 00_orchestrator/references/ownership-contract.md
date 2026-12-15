@@ -2,7 +2,7 @@
 
 Skill-level contract for seat-by-object dispatch, manuscript Track Changes, and citation-verify. Lab roles and seat ownership stay in `{RULES}\core\execution.md` §6; other skill files point here and do not paste this text.
 
-**Boundary:** After the 2026-10-18 consolidation, this file plus domain `qc/` own standing manuscript/review policy. Standing bans live in `05_manuscript/qc/manuscript-local-qc.md`; review-side consistency in `06_review/qc/cross-manuscript-qc.md`. Rules `My rule.md` keeps only the minimal invariants and a pointer. Do not paste Rules text here.
+**Boundary:** This file plus domain `qc/` own standing manuscript/review policy. Standing bans live in `05_manuscript/qc/manuscript-local-qc.md`; review-side consistency in `06_review/qc/cross-manuscript-qc.md`. Rules `My rule.md` keeps only the minimal invariants and a pointer. Do not paste Rules text here.
 
 ## Roles
 
@@ -14,7 +14,7 @@ Per-paper channel seats all six (max).
 
 ## Seat by object, not by action
 
-Owner ruling 2026-12-11. A task goes to the seat that owns its **object**; the verb (write / review / reply) never moves it.
+Owner ruling. A task goes to the seat that owns its **object**; the verb (write / review / reply) never moves it.
 
 | Object | Write | Review | Reply |
 |---|---|---|---|

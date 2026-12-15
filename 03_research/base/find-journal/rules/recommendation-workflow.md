@@ -8,7 +8,7 @@ PLoS One, Scientific Reports, MEDICINE (LWW Baltimore). Never recommend.
 
 1. **Blacklist** — never recommend (`blacklist.csv`).
 2. **Graylist** — not recommended when better options exist (`graylist.csv`; includes **Frontiers family** by publisher/title pattern). Fill layers with non-gray first; only use gray if the layer would otherwise be short (reasonable fit) or the user asks; mark 「灰名单/不推荐」; no boost.
-3. **Submitted / review-invite whitelist** — `{find_journal_submission}\whitelist-submitted.csv` (seeded from `data/2026/submission-urls.csv`, and from review-invite / reviewed titles that have a JCR quartile; t2016u). Stronger boost inside layer after MJF.
+3. **Submitted / review-invite whitelist** — `{find_journal_submission}\whitelist-submitted.csv` (seeded from `data/2026/submission-urls.csv`, and from review-invite / reviewed titles that have a JCR quartile). Stronger boost inside layer after MJF.
 4. **BMC/Medicine/MDPI pattern whitelist** — `whitelist-bmc-medicine.csv`: titles/ISO containing **BMC** or **Medicine**, or publisher/publisher_group **MDPI** (case-insensitive). Priority boost inside layer after MJF. Never include LWW MEDICINE.
 
 ## Decision flow (ChatGPT architecture mapped to this pack)
@@ -49,7 +49,7 @@ Tier labels must be driven by **Journal Ease (JEI/JESI) × MJF × PAI × Practic
 
 Score inside a layer by **稿件匹配度** (MJF/MFI, highest) → **submitted / review-invite whitelist** (`whitelist-submitted.csv`) → **BMC/Medicine/MDPI pattern** (`whitelist-bmc-medicine.csv`) → **投稿易投指数** (JESI) → capacity signal. Prefer non-gray; skip Frontiers/graylist when better matches fill the layer. Do not use a curated submission-ease index. Use **dynamic weights** when the user states constraints (speed / Q1 / APC).
 
-**Similar-article check (2026-10-08), round 2:** round 1 ranks by the criteria above and does not search. Round 2 searches each candidate journal for similar articles from the last 3-5 years. No similar article → lower it inside its layer and write 「近年未见类似文章，已降级」 in the match reason column. Full rule: `SKILL.md` step 4 "Similar-article round".
+**Similar-article check, round 2:** round 1 ranks by the criteria above and does not search. Round 2 searches each candidate journal for similar articles from the last 3-5 years. No similar article → lower it inside its layer and write 「近年未见类似文章，已降级」 in the match reason column. Full rule: `SKILL.md` step 4 "Similar-article round".
 
 ## Candidate shortlist (project-side, before formatting)
 

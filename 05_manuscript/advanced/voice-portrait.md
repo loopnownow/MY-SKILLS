@@ -3,16 +3,16 @@
 Advanced upper layer for **writing**. Bank: multi-paper Track Changes + comments (SCI medical).
 Executable format remains `Aitor-format.md`. This file keeps the **overall portrait** and habits that must not be watered down.
 
-**Locks (2026-09-24 / 2026-10-01):** keep **set** (`training` / `test` / `validation set`); **short sentences** (one fact per sentence) **inside continuous paragraphs**; figure legends **below** figures; Discussion **not** compressed by page quota.
+**Locks:** keep **set** (`training` / `test` / `validation set`); **short sentences** (one fact per sentence) **inside continuous paragraphs**; figure legends **below** figures; Discussion **not** compressed by page quota.
 
-**Paragraph lock (2026-10-01):** Write body as paragraphs; do not one-sentence-per-line / one-sentence-per-paragraph. Short sentences OK, but keep related sentences in the same paragraph. Abstract four-section labels, Methods/Results subheads, Highlights bullets, table/figure notes still follow `Aitor-format.md`.
+**Paragraph lock:** Write body as paragraphs; do not one-sentence-per-line / one-sentence-per-paragraph. Short sentences OK, but keep related sentences in the same paragraph. Abstract four-section labels, Methods/Results subheads, Highlights bullets, table/figure notes still follow `Aitor-format.md`.
 
-**Pre-submit (2026-10-02):** run science QC `05_manuscript/qc/manuscript-local-qc.md` before a house draft is called final; at S4 run style QCV `05_manuscript/qc/style-qc/style-qc.md`. Introduction opening paragraph cites when a verified source exists. Element 6 stays uncited. Final body and legends carry no pipeline tokens, source-attribution hedges, or placeholders.
+**Pre-submit:** run science QC `05_manuscript/qc/manuscript-local-qc.md` before a house draft is called final; at S4 run style QCV `05_manuscript/qc/style-qc/style-qc.md`. Introduction opening paragraph cites when a verified source exists. Element 6 stays uncited. Final body and legends carry no pipeline tokens, source-attribution hedges, or placeholders.
 
 ---
 
-**Bank harvest (2026-10-23):** additive notes in `05_manuscript/advanced/references/bank-voice.md` (quote habits). Do not wipe this portrait; process-negation sentences stay in Word comments only.
-**Advanced L2 (2026-10-27; bank moved 2026-11-14):** the frequency bank lives in `05_manuscript/advanced/vocab/L2/preferred-bank.md`; recurring wording with counts in `05_manuscript/advanced/vocab/L2/preferred-advanced.md`. Base keeps the machine lists and the canonical bans.
+**Bank harvest:** additive notes in `05_manuscript/advanced/references/bank-voice.md` (quote habits). Do not wipe this portrait; process-negation sentences stay in Word comments only.
+**Advanced L2:** the frequency bank lives in `05_manuscript/advanced/vocab/L2/preferred-bank.md`; recurring wording with counts in `05_manuscript/advanced/vocab/L2/preferred-advanced.md`. Base keeps the machine lists and the canonical bans.
 
 ## 1. Overall portrait
 
@@ -93,8 +93,6 @@ Detail templates stay in `polisher-sections.md` / `Aitor-format.md`. This sectio
 
 ---
 
-## L2 format / paragraph slice (merged 2026-10-16)
-
 ## L2 format / paragraph habits (writing layer)
 
 **Authority:** full locks and portrait stay in `voice-portrait.md` and IMRAD/DOCX in `Aitor-format.md`.
@@ -112,6 +110,5 @@ This file is the **L2 writing slice** only (how paragraphs and set wording are p
 - Legends **below** figures (`voice-portrait.md`).
 
 ### Punctuation that affect wording
-- **Hard ban:** em-dash (— / spaced `--`) — replace with **parentheses**; `≈` — write `about` / exact. En-dash (U+2013) is **allowed** for ranges, CIs and page spans (`5–10 mm`, `0.80–0.93`); ASCII hyphen stays fine (owner t1683u, 2026-11-06). Unicode minus (U+2212) is **allowed** for signed numbers / difference spans (`−0.32`, `Q3−Q1`) (owner t1761u, 2026-11-07). See `Aitor-format.md` and `05_manuscript/base/vocab/L1/ban-phrases.md`.
+- **Hard ban:** em-dash (— / spaced `--`) — replace with **parentheses**; `≈` — write `about` / exact. En-dash (U+2013) is **allowed** for ranges, CIs and page spans (`5–10 mm`, `0.80–0.93`); ASCII hyphen stays fine. Unicode minus (U+2212) is **allowed** for signed numbers / difference spans (`−0.32`, `Q3−Q1`). See `Aitor-format.md` and `05_manuscript/base/vocab/L1/ban-phrases.md`.
 - **Discourage (not recommended):** colon and semicolon in running prose (label colons such as `Objective:` / `95% CI:` stay).
-

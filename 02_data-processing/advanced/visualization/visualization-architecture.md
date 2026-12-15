@@ -1,16 +1,16 @@
 # MY-SKILLS Visualization Architecture v1.1
 
-Approved design specification. User approved execution on 2026-10-03. Revision 1.1 (2026-10-20) removed the external renderer: the IR is rendered to HTML by the in-repo generator only. This file is a source document. It is not the documentation homepage. The generated homepage is written under the lab output dir given by `--out` / `MY_SKILLS_VIZ_OUT` (no default); not in-repo. Design-history pages only point here.
+Approved design specification. User approved execution. The IR is rendered to HTML by the in-repo generator only. This file is a source document. It is not the documentation homepage. The generated homepage is written under the lab output dir given by `--out` / `MY_SKILLS_VIZ_OUT` (no default); not in-repo. Design-history pages only point here.
 
 ## Implementation record
 
-The renderer is the in-repo generator `{CODES}\tools\visualization\gen_visualization.py`. It renders the typed IR to HTML locally. No external renderer package is fetched, unpacked, verified, or executed, and no pin record is kept: the former `archify-version.yaml` was deleted on 2026-10-20 together with its G-VIZ-01 field checks.
+The renderer is the in-repo generator `{CODES}\tools\visualization\gen_visualization.py`. It renders the typed IR to HTML locally. No external renderer package is fetched, unpacked, verified, or executed, and no pin record is kept.
 
 `schema_version` is fixed by this specification: Architecture IR uses **1**; Workflow IR uses **2**. Both constants live in the generator and are asserted by `tests/test_frontmatter.py`.
 
 The mapping contract is [`visualization-source-contract.yaml`](visualization-source-contract.yaml). The generator is `{CODES}\tools\visualization\gen_visualization.py`. It reads [`runtime-flow.mmd`](../../../00_orchestrator/runtime-flow.mmd), [`runtime-flow.md`](../../../00_orchestrator/runtime-flow.md), [`gates.md`](../../../00_orchestrator/gates.md), [`README.md`](../../../README.md), and [`registry.yaml`](../../../00_orchestrator/registry.yaml). It reads only the in-repo files named above.
 
-Generated files live under the dir given by `--out` / `MY_SKILLS_VIZ_OUT` (required; no default; former `my-skills-viz` retired 2026-10-20).
+Generated files live under the dir given by `--out` / `MY_SKILLS_VIZ_OUT` (required; no default; former `my-skills-viz` retired).
 The generator lives in `{CODES}\tools\visualization\`. `SKILLS_ROOT` (or `MY_SKILLS`) must name this repo, and generated pages carry a generated marker, a rebuild command, the source fingerprint, the IR schema versions, and a build status. Every page is rendered from the IR by the in-repo generator; no page comes from an external renderer. `architecture/status.html` and `workflow/status.html` are the architecture and workflow pages. Hand-authored sources are this note, the mapping contract, and the generator. MY-SKILLS must **not** keep a committed `docs/` tree. GitHub Pages settings are not changed. **No in-repo GitHub Actions CI** (the former `.github/workflows/visualization.yml` is a `{DEL}` park, not a repo path). Local rebuild uses `gen_visualization.py --check` only (no write / no commit). A shape failure exits before replacing lab OUT files, so the last good files stay.
 
 Delta output lists added, removed, and changed identifiers and labels. It does not assign merge risk.
@@ -90,7 +90,7 @@ Architecture documents use `components`, `boundaries`, and `connections` with `s
 
 | Field | Value |
 | --- | --- |
-| external renderer | none (removed 2026-10-20) |
+| external renderer | none |
 | render | in-repo generator, offline, read-only |
 | network | builds stay offline and reproducible |
 | upgrade | none; adding a renderer requires a new approved revision of this file |
@@ -99,7 +99,7 @@ There is no version record and no update policy, because nothing outside the rep
 
 ## 8. Local check / build (no in-repo CI)
 
-There is **no** committed `.github/workflows` CI in this repository (retired workflow was parked under `{DEL}` (HISTORIC; may be cleared; t1490u)). On relevant path changes, regenerate IR and docs locally from sources with `gen_visualization.py`. Shape or schema failure does not overwrite the last good artifact. Rendering is local: no download, unzip, or external process runs at build time. GitHub Pages is not configured here.
+There is **no** committed `.github/workflows` CI in this repository (retired workflow was parked under `{DEL}` (HISTORIC; may be cleared)). On relevant path changes, regenerate IR and docs locally from sources with `gen_visualization.py`. Shape or schema failure does not overwrite the last good artifact. Rendering is local: no download, unzip, or external process runs at build time. GitHub Pages is not configured here.
 
 Gates:
 
@@ -126,7 +126,7 @@ A review compares Before, the structural diff, and After. Delta lists added, rem
 | Skill detail | Generated from `SKILL.md` frontmatter, with a path back to the source file |
 | Design history | Decisions and this specification. Not the homepage |
 
-## 11. Suggested lab OUT layout (`my-skills-viz`, retired 2026-10-20)
+## 11. Suggested lab OUT layout (`my-skills-viz`, retired)
 
 ```text
 <OUT>/

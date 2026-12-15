@@ -103,20 +103,16 @@ class PunctuationWording(unittest.TestCase):
         # Rule home is ban-phrases.md; the derived docs must not reintroduce a ban.
         home = (ROOT / "05_manuscript" / "base" / "vocab" / "L1" / "ban-phrases.md").read_text(encoding="utf-8")
         self.assertIn("En-dash (U+2013) is **allowed**", home)
-        self.assertIn("t1683u", home)
         aitor = (ROOT / "05_manuscript" / "advanced" / "Aitor-format.md").read_text(encoding="utf-8")
         self.assertIn("**En dash allowed**", aitor)
-        self.assertIn("t1683u", aitor)
 
     def test_unicode_minus_allowed_rule_has_one_home(self) -> None:
         # owner t1761u 2026-11-07: U+2212 allowed beside en-dash; em-dash / ≈ stay banned.
         home = (ROOT / "05_manuscript" / "base" / "vocab" / "L1" / "ban-phrases.md").read_text(encoding="utf-8")
         self.assertIn("Unicode minus (U+2212", home)
         self.assertIn("is **allowed**", home)
-        self.assertIn("t1761u", home)
         aitor = (ROOT / "05_manuscript" / "advanced" / "Aitor-format.md").read_text(encoding="utf-8")
         self.assertIn("**Unicode minus allowed**", aitor)
-        self.assertIn("t1761u", aitor)
 
 
 if __name__ == "__main__":

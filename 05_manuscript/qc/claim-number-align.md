@@ -32,6 +32,6 @@ Lab-ref soft-check contract (detect only; **never** auto-edit manuscript numbers
 **FAIL:** silent mismatch → HARD block (G-FACT) before next node / before 06.
 
 
-## Logic absorb (2026-10-30 t1404u)
+## Logic
 
 CN-5 pairs with `result-to-claim.md` RC-7 and `05_manuscript/qc/style-qc/scorecards.md` D-MECH-1 / LOG-5. Do not duplicate reporting-guideline names in Introduction.

@@ -1,6 +1,6 @@
 # English peer review (style + habits)
 
-> **Post-QC re-review (2026-10-17):** 06 runs after base isolation + 00 QC. See `06_review/base/review-isolation.md`. Response letters -> `07_response`.
+> **Post-QC re-review:** 06 runs after base isolation + 00 QC. See `06_review/base/review-isolation.md`. Response letters -> `07_response`.
 
 
 ## Part A — English peer-review envelope
@@ -19,9 +19,9 @@ Early Chinese review forms can be blunt («并无新意» / «选择偏倚» / �
 
 ---
 
-**Bank harvest (2026-10-23):** checklist themes in `06_review/advanced/references/bank-review-habits.md` (methods / consistency / overclaim). Envelope rules in this file win on conflict.
+**Bank harvest:** checklist themes in `06_review/advanced/references/bank-review-habits.md` (methods / consistency / overclaim). Envelope rules in this file win on conflict.
 
-### 0. Comment delivery (moved)
+### 0. Comment delivery
 
 Lab hard rules for the comment author field, source prefix / dual tag, conflict escalation,
 decidable / undecidable handoff, process-negation comments, edit unit, and opinion-item
@@ -44,9 +44,9 @@ Do not put Accept / Reject / Major revision scores in the body; scores go in int
 
 ---
 
-### 2. Default envelope (2024-2026) — moved
+### 2. Default envelope (2024-2026)
 
-Generic envelope moved 2026-11-14 to `06_review/base/peer-review/references/review-envelope.md` §2. This file keeps the §3 opener/disclosure voice, §4.9 pre-submit asks and Part B habits; the comment-delivery hard rules (§0-§0.2) live in `06_review/base/peer-review/references/comment-delivery.md`.
+Generic envelope: `06_review/base/peer-review/references/review-envelope.md` §2. This file keeps the §3 opener/disclosure voice, §4.9 pre-submit asks and Part B habits; the comment-delivery hard rules (§0-§0.2) live in `06_review/base/peer-review/references/comment-delivery.md`.
 
 ### 3. Opening (2-4 sentences)
 
@@ -69,13 +69,13 @@ Thank you for inviting me to evaluate this article. The purpose of this study wa
 
 Do not put Accept/Reject in the Opening.
 
-**AI disclosure (owner 2026-10-24):** Do **not** write an AI-disclosure footnote by default. Only when the owner explicitly asks for AI disclosure, append exactly: `AI was used to refine the readability of the peer review comments, all of which came from the reviewer.` — polish syntax only; do not change the judgment.
+**AI disclosure:** Do **not** write an AI-disclosure footnote by default. Only when the owner explicitly asks for AI disclosure, append exactly: `AI was used to refine the readability of the peer review comments, all of which came from the reviewer.` — polish syntax only; do not change the judgment.
 
 ---
 
 ### 4. Chapter review focus (template) and high-frequency attack points
 
-Per-chapter templates (§4.1-§4.8) moved 2026-11-14 to `06_review/base/peer-review/references/review-envelope.md` §4. §4.9 (pre-submit consistency asks) stays below.
+Per-chapter templates (§4.1-§4.8) live in `06_review/base/peer-review/references/review-envelope.md` §4. §4.9 (pre-submit consistency asks) stays below.
 
 #### 4.9 Pre-submit consistency requests
 
@@ -132,9 +132,9 @@ Advanced upper layer for **review** / pre-submission pre-review (find defects, e
 Journal-facing English envelope stays in `review.md`.
 This file is the **consistency-first** habit layer.
 
-**Locks (2026-09-24):** do **not** teach minimal `?` / bare “核实” as the house style. Lead with **statement consistency**, then **data consistency**, then integrity stops.
+**Locks:** do **not** teach minimal `?` / bare “核实” as the house style. Lead with **statement consistency**, then **data consistency**, then integrity stops.
 
-**Locks (2026-10-02):** on a data conflict, annotate every locus. Do not invent a replacement number. Pre-submit classes and sister-paper checks: `06_review/qc/cross-manuscript-qc.md`. Check ids: `05_manuscript/qc/manuscript-local-qc.md`. call/require 03 citation-verify — do not self-certify lit.
+**Locks:** on a data conflict, annotate every locus. Do not invent a replacement number. Pre-submit classes and sister-paper checks: `06_review/qc/cross-manuscript-qc.md`. Check ids: `05_manuscript/qc/manuscript-local-qc.md`. call/require 03 citation-verify — do not self-certify lit.
 
 **Locks (Word revise ownership):** Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
