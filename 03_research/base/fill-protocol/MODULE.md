@@ -1,7 +1,7 @@
 ---
 name: "fill-protocol"
 domain: "03_research"
-description: "Fill institutional Word form templates (.doc/.docx) for IRB protocols, ethics applications and grant proposals, preserving original styles, table layouts, fonts and page geometry. Draft protocol content then fill the template. Absorbed former write-protocol draft step (2026-10-30)."
+description: "Fill institutional Word form templates (.doc/.docx) for IRB protocols, ethics applications and grant proposals, preserving original styles, table layouts, fonts and page geometry. Draft protocol content then fill the template."
 trigger: ["IRB", "伦理", "知情同意", "表单填充", "fill protocol", "fill template", "fill IRB form", "ethics template", "grant template", "申请包", "基金申请"]
 inputs: ["protocol_template"]
 outputs: ["filled_protocol"]
