@@ -10,7 +10,7 @@ may contradict `05_manuscript/advanced/Aitor-format.md` or `05_manuscript/advanc
 | Bucket | Goes here? | Where it actually lives |
 |---|---|---|
 | Structural wording (sentence families, limitations skeleton, closers, connectors) | yes | this file, with counts |
-| Domain nouns (disease, sequence, device, named metric) | no | `05_manuscript/base/vocab/L3/term-lock-default.tsv` |
+| Domain nouns (disease, sequence, device, named metric) | no | `05_manuscript/advanced/lab-ste/term-lock-default.tsv` |
 | Banned words | no | `05_manuscript/base/vocab/L1/ban-terms.yaml` (the linter reads that file only) |
 
 ## Tiers
