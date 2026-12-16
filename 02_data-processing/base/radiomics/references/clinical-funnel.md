@@ -9,7 +9,8 @@ which holds `clinical.py` / `selectors.py`). Threshold SSOT: `02_data-processing
 - `cln` sheet, ID in `CLIN_ID_COL`, aligned to rad.
 - Column *role* is decided before *selection*: identity, `Name`, `StudyDate` (these live in `phi`
   and are never analysis columns), `Group`, `OUTCOME_COLS`, and outcome-defining columns are never
-  predictors. `meta` marks `outcome_candidate`; `OUTCOME_COLS` remains the runtime selector.
+  predictors. `meta` marks `outcome_candidate`; `OUTCOME_COLS` remains the runtime selector; every
+  selected outcome must be a `scope=column` row with `outcome_candidate=true` (gate D102).
 
 ## 1. Column typing (before selection)
 

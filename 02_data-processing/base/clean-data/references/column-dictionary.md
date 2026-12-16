@@ -2,7 +2,7 @@
 
 Data companion to [MODULE.md](../MODULE.md): the 22 core source columns, measured alias table, value enums, the six per-sheet questions, and the header/missingness pathologies that were measured. The **Standard column dictionary v1** (one canonical analysis schema) is in §3. Gates stay in MODULE; this file is the reference data.
 
-The global dictionary `{RAW}\Family\dict.db` is the authority for full names (`full_name_en`), units, decimals, and conversions; entry-layer `meta` records the names and the project's application of them.
+The global dictionary `{RAW}\Family\dict.db` is the authority for full names (`full_name_en`), units, decimals, and conversions; entry-layer `meta` (one long table with `scope` / `name` / `value`) records the names and the project's application of them, and every selected outcome must be a `scope=column` row with `outcome_candidate=true` (gate D102).
 
 ## 1 Core 22 columns (four groups)
 
@@ -118,6 +118,6 @@ Answers are recorded as that sheet's source metadata; they are the ingest judgem
 ## 8 Missingness decisions (measured)
 
 - 样本编号 missing >10%: 7 sheets, all `ly_THESIS` enzyme/activity tables; cause is stacked blocks where the sequence number appears only on the first row of each block. Fix the block structure, do not impute the identifier.
-- The analysis-entry layer drops columns with **strictly >50%** missing. If `Split` exists, compute missingness on `train`; otherwise use the whole analysis cohort. Never drop `Patient_ID`, `Split`, `Group`, outcome, or time columns. Log dropped columns with the missing rate in `meta` / `qc`; the source layer and library keep them.
+- The analysis-entry layer drops columns with **strictly >50%** missing. If `Split` exists, compute missingness on `train`; otherwise use the whole analysis cohort. Never drop `Patient_ID`, `Split`, `Group`, outcome, or time columns. The pipeline must not mutate the input workbook; it records the drop in `ref/qc_missingness_drop.json`, and the release / QC step mirrors the dropped columns and missing rates into the workbook `meta` / `qc`; the source layer and library keep them. The same dropped columns are removed from the Cox source frame (`cox_source`). Gate D104.
 - The `clean-data` base layer itself does not drop columns. Missingness between 20% and 50% remains large-area and asks the owner before imputation (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`).
 - Decide **after** the cause check; a fixable block layout is not missing data.

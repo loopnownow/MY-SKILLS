@@ -107,7 +107,7 @@ The following practices are written for the live db5t (the family library keeps 
 - Originals de-ingested and archived need two copies on separate disks; plaintext PHI kept in an in-library blob must be de-identified again before any outward transfer (pseudonymised ≠ de-identified).
 - When a manual check finds 「台账 dst 不存在」: gather evidence first (recycle bin → local frozen snapshot → whole-disk landing), ask the owner before acting; write `REVOKED-*.tsv` only after confirming the purge, and never restore or delete silently.
 - No table may be built before the contracts are complete, and no ALTER may run without a dict row: see `{RULES}\database\db-build-contract.md` contract 1, law 4.
-- Chinese mappings and conversion factors do not enter `dict` / `qc`: see `{RULES}\database\db-build-contract.md` law 1.
+- Chinese mappings and conversion factors do not enter `dict` / `qc` (CJK is allowed only in extract-related tables, gate D105): see `{RULES}\database\db-build-contract.md` law 1.
 
 ## Failure modes (measured this round)
 

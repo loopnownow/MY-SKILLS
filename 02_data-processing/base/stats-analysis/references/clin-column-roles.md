@@ -50,7 +50,7 @@ If a sheet stores an identifier in a column literally named `Name`, it is still 
 - Time-to-event columns for those endpoints (for example a recurrence-time column next to a recurrence label)
 - Columns that define the grouping outcome (leaving them in the model produces a circular AUC)
 
-Multiple outcome columns are allowed; `meta` marks each `outcome_candidate`. `settings.ini` `OUTCOME_COLS` remains the runtime selector, and a gate / consistency check must ensure every selected outcome is `meta`-marked. Outcomes are never predictors of each other or of another outcome.
+Multiple outcome columns are allowed; `meta` marks each `outcome_candidate`. `settings.ini` `OUTCOME_COLS` remains the runtime selector, and every selected outcome must be a `scope=column` row with `outcome_candidate=true` (gate D102). Outcomes are never predictors of each other or of another outcome.
 
 If an outcome-defining column should not appear in Table 1, it stays in this system skip (or is listed in `SKIP_CLIN_FEATURES`). If the owner wants it described in Table 1 but kept out of the model, use `FORCE_REMOVE_FEATURES`.
 
@@ -85,7 +85,7 @@ Non-empty `FORCE_MODEL_FEATURES` is the sole clinical selection source (Selected
 Skills policy above is the intended behaviour. A later `进codes` ticket should align, without expanding the work here:
 
 - `modules/config/defaults.py`: `LABEL_COL` is retired (legacy read only); new docs / ini omit it; do not default it to `Name`
-- `modules/stats/data_io.py` `_skip_nonfeature_cols`: implicit skip must include the identity names listed above (including `PatientId` and typo `Pateint_ID`), plus any legacy `PatientName` / `Name` / `name` / `StudyDate` still present; selected outcomes should be checked against `meta` `outcome_candidate`; `phi` / `meta` / `changelog` are not statistics-entry sheets and `phi` must never be read
+- `modules/stats/data_io.py` `_skip_nonfeature_cols`: implicit skip must include the identity names listed above (including `PatientId` and typo `Pateint_ID`), plus any legacy `PatientName` / `Name` / `name` / `StudyDate` still present; selected outcomes should be checked against `meta` `outcome_candidate` (gate D102); `phi` / `meta` / `changelog` are not statistics-entry sheets and `phi` must never be read (gate D101)
 - `test/ref/settings.ini` should follow the same new-project defaults when that template is next edited under a codes ticket (`Split` values `train` / `test`; no `LABEL_COL`)
 
 Until that alignment lands, a project may still list these names in `SKIP_CLIN_FEATURES` as a defensive copy of the system list.

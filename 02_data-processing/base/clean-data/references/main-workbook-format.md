@@ -32,10 +32,10 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 | `phi` | sensitive identity fields | when the project holds identity fields |
 | `changelog` | whole-workbook release history | always at release |
 
-- New projects use this 7-sheet set. Historical projects are **not** mass-migrated; migrate one only when the owner names it.
+- New projects use this 7-sheet set. Historical projects are **not** mass-migrated; migrate one only when the owner names it. Gate D100 checks 7-sheet compliance (report-only initially).
 - `dict` is only the global dictionary `{RAW}\Family\dict.db` (test names, units, ranges, enums, regex, conversions). It is not a workbook sheet; do not add a `dict` sheet.
 - Crosswalk, merge notes, ledgers, and subset lists go under `ref/`, not as extra sheets. Do not add arbitrary sheets.
-- `meta`, `phi`, and `changelog` are not statistics-entry sheets: do not write their names into `settings.ini` as data-sheet keys. `phi` is never read by the console or preview (see below).
+- `meta`, `phi`, and `changelog` are not statistics-entry sheets: do not write their names into `settings.ini` as data-sheet keys. `phi` is never read by the console, preview, or analysis (see below).
 - When there is no radiomics and clinical plus quantitative parameters already sit in one sheet (for example `RawData` only), follow the sheet names already written in that project's ini; do not build empty `rad` / `cln` just to match the default.
 - When `qc` / `icc` are unused, leave the matching ini keys empty; do not write the string `null` as a fake sheet name.
 - For a new project do not use `Sheet1` (or a Chinese notes page) as the statistics entry. It may stay during collection, but before statistics start it should be tidied into the sheets above (or the project's agreed sheet names) and the ini updated.
@@ -51,9 +51,12 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 
 `meta` is the per-project data-description sheet (it replaces the old per-project `dict`). It is descriptive: `settings.ini` `OUTCOME_COLS` remains the runtime source of truth for which outcome is selected.
 
-- Per-column fields: `cluster`, `standard_name`, `full_name`, `dtype`, `unit_si`, `unit_old`, `conversion_factor`, `conversion_offset`, `conversion_source`, `enum_values`, `decimals`, `plausible_low`, `plausible_high`, `role`, `outcome_candidate` (true / false), `derivation`, `reader`, `source`, `note`.
-- Workbook-level keys: `release_date`, `clin_asof`, `imaging_asof`, `qc_asof`, `period_unit`, `standard_version`, `unit_system`, `id_policy`.
-- Multiple outcome columns are allowed; `meta` marks `outcome_candidate` per outcome column. `OUTCOME_COLS` remains the runtime selector; a gate / consistency check must ensure every selected outcome is `meta`-marked. Outcomes are never predictors.
+- Machine layout: one sheet `meta`, one header row, one long table with a `scope` column. Header: `scope | name | value | cluster | full_name | dtype | unit_si | unit_old | conversion_factor | conversion_offset | conversion_source | enum_values | decimals | plausible_low | plausible_high | role | outcome_candidate | derivation | reader | source | note`.
+- `scope=workbook`: `name` is a workbook key (`release_date`, `clin_asof`, `imaging_asof`, `qc_asof`, `period_unit`, `standard_version`, `unit_system`, `id_policy`, `dropped_columns`) and `value` is its value.
+- `scope=column`: `name` is the standard column name (not `standard_name`); the remaining fields carry the column metadata.
+- `outcome_candidate` is `true` / `false` (case-insensitive).
+- A legacy workbook may have an unrelated `meta` sheet. Recognise a sheet as v1 `meta` only when its header contains `scope`, `name`, and `outcome_candidate`; never fail a legacy workbook for lacking v1 `meta`.
+- Multiple outcome columns are allowed; `meta` marks `outcome_candidate` per outcome column. `OUTCOME_COLS` remains the runtime selector; when a v1 `meta` sheet exists, every selected `OUTCOME_COLS` entry must exist as a `scope=column` row with `outcome_candidate=true` (fail loud). Workbooks with no `meta`, or only an unrelated legacy `meta`, are exempt. Outcomes are never predictors. Gate D102.
 - Abbreviation full names live in `meta` and the global dictionary (`full_name_en`). The global dictionary is the authority for full names, units, decimals, and conversions; `meta` records the project's application of them.
 - Manual / human-read values record `reader = doctor`; instrument read = `instrument`; unknown = blank.
 - Current as-of dates live here (`clin_asof`, `imaging_asof`, `qc_asof`); the `changelog` sheet keeps the release history.
@@ -61,7 +64,7 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 ### `phi` sheet (sensitive fields)
 
 - `phi` has the same `Patient_ID` key plus a `uid` column (`fuid` or project pseudonym), `Name`, `Name_Suffix`, `BirthDate`, `StudyDate`, `Phone`, `ID_Card`, `Address`, and identity numbers (outpatient, inpatient, pathology, imaging, sample, physical-exam, MRN).
-- `phi` is fixed non-statistical: never in `settings.ini`, never read by the console or preview, never exported, never offered as a sheet.
+- `phi` is fixed non-statistical: never in `settings.ini`, never read by the console, preview, export, or analysis, never offered as a sheet. Gate D101.
 - §P1 is not relaxed: `Name`, ID card, phone, and address never appear in `cln`, `rad`, `qc`, or `icc`. Analysis sheets keep the ID only.
 - `StudyDate` lives in `phi`, not in `cln`. Temporal analyses use derived intervals / durations in `cln` (for example `Time_to_Event` in months); never re-introduce a raw date into `cln`.
 - Existing projects are not given `phi` and are not stripped of those columns unless the owner names that tidying. A dated snapshot under `ref\data\` copies the whole workbook, so a snapshot that contains `phi` stays on this machine and is not sent out.
@@ -86,7 +89,8 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 
 - The analysis-entry layer drops columns with **strictly >50%** missing. If `Split` exists, compute missingness on `train`; otherwise use the whole analysis cohort.
 - Never drop `Patient_ID`, `Split`, `Group`, outcome, or time columns.
-- Log every dropped column and its missing rate in `meta` / `qc`. The source layer and library keep the columns.
+- The drop happens at the analysis entry: the pipeline must not mutate the input workbook. The pipeline keeps the machine receipt at `ref/qc_missingness_drop.json` (dropped columns and missing rates); the release / QC step mirrors those dropped columns and rates into the workbook `meta` / `qc` (`meta` workbook key `dropped_columns`, or a `qc` row). The source layer and library keep the columns.
+- The same dropped columns are removed from the Cox source frame (`cox_source`), so Cox cannot reintroduce a dropped column; the pre-filter baseline frame follows the post-drop column list. Gate D104.
 - The `clean-data` base layer itself does not drop columns. Missingness between 20% and 50% is still large-area and asks the owner before imputation (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`).
 - Historical projects are not changed unless the owner names the migration.
 
