@@ -3,8 +3,9 @@ name: "clean-data"
 domain: "02_data-processing"
 description: >
   Clinical Excel/CSV: headers, missingness, ID integrity, cohort columns
-  (training/test; validation = external only). Nested impute/.
-  Column dictionary v1 (22 core columns, aliases, value enums) in references/.
+  (train/test; validation = external only). Nested impute/.
+  Column dictionary v1 (22-column source dictionary, aliases, value enums) and
+  the Standard column dictionary v1 in references/.
 owner: "02_data-processing/base/clean-data/MODULE.md"
 ---
 

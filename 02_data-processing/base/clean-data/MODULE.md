@@ -16,7 +16,7 @@ Thin contract for clean-data: scope, bans, phase names, and pointers. The house 
 
 **clean-data** front: research **clinical Excel/CSV** — headers, missingness, ID integrity, and cohort columns. Nested `impute/` points at the fill/outlier code in `{code_model_validation}`. Writing the workbook itself (formulas, styling, formatting) is ordinary `openpyxl` work — do it in the analysis script, not here.
 
-Imaging data-availability statements live in `preprocess-imaging` [`data.md`](../preprocess-imaging/references/data.md), not here. Column semantics for ingest — 22 core columns, measured alias table, value enums, the six per-sheet questions — live in [`references/column-dictionary.md`](references/column-dictionary.md); the gates stay in this MODULE.
+Imaging data-availability statements live in `preprocess-imaging` [`data.md`](../preprocess-imaging/references/data.md), not here. Column semantics for ingest — the 22-column source dictionary, measured alias table, value enums, the six per-sheet questions, and the **Standard column dictionary v1** — live in [`references/column-dictionary.md`](references/column-dictionary.md); the gates stay in this MODULE. Entry-layer sheets (`meta` / `phi` / `changelog`), v1 value domains, SI units, and the analysis-entry >50% drop rule live in [`references/main-workbook-format.md`](references/main-workbook-format.md).
 
 Tables that report **only aggregates** (n, mean(SD), AUC, sens/spec, P) are not clean-data input: reconstruct subject-level **synthetic** rows per [`restore-from-summary.md`](../../advanced/restore-from-summary.md).
 
@@ -28,25 +28,25 @@ Out of scope: LASSO / nomogram / ROC / DCA (`stats-analysis`); fill/outlier impl
 
 ## Input
 
-Minimum: the workbook (xlsx/csv) + which sheet + the analysis unit (usually patient). The three required columns below must exist or be mapped by the user. If the split column exists but its semantics are unclear (training/test vs external validation), ask before touching it.
+Minimum: the workbook (xlsx/csv) + which sheet + the analysis unit (usually patient). The three required columns below must exist or be mapped by the user. If the split column exists but its semantics are unclear (train/test vs external validation), ask before touching it.
 
 For a lab subproject, that workbook is the root main workbook named in the project's `ref/settings.ini` (`INPUT`, sheet names, ID columns). Fill and align it per [`references/main-workbook-format.md`](references/main-workbook-format.md) before the header / ID / cohort pass below.
 
 ## Required columns
 
-1. **Patient ID** — one identifier per analysis unit. Keep as text (`dtype={id_col: str}`) so leading zeros survive.
-2. **Split / cohort** — `training` / `test`. **Validation = external only** (another centre, time, or device). Never carve a random slice of the same pool and call it validation. Never label the training set "Development set".
-3. **Outcome** — the endpoint column used later. Do not recode it after seeing test AUC.
+1. **Patient ID** — one identifier per analysis unit, a pseudonym or `fuid`, never a name. Keep as text (`dtype={id_col: str}`) so leading zeros survive. Identity fields, `Name`, and `StudyDate` live in the `phi` sheet, not in analysis sheets.
+2. **Split / cohort** — `train` / `test`. **Validation = external only** (another centre, time, or device). Never carve a random slice of the same pool and call it validation. Never label the train set "Development set".
+3. **Outcome** — the endpoint column(s) used later; multiple outcome columns are allowed. `meta` marks each `outcome_candidate`; `settings.ini` `OUTCOME_COLS` remains the runtime selector and every selected outcome must be `meta`-marked. Do not recode an outcome after seeing test AUC.
 
 Optional but usual: site, timepoint, visit date, exclusion flag. Group-stratified impute also needs a group column ([`impute/`](impute/)).
 
 ## Workflow (decision nodes)
 
 1. **Identify** file, sheet, analysis unit and the three required columns.
-2. **Header pass**: header = raw first data row after dropping title/spacer rows; unique non-empty names; units recorded; normalise before judging (`\xa0`/spaces, full-width, peel units off the name, Chinese name wins on variants); never merge semantically different columns; name empty cells explicitly (`col_<i>`). Check the 22-column dictionary.
-3. **Missingness inventory before imputing**: columns with NA, total missing cells, block vs scattered; missing rate first, cause second (a fixable block layout is not missing data).
-4. **ID pass**: unique at the declared unit; duplicates stop and are resolved, never averaged; joins on ID (+timepoint), never row index; name alone is never a key.
-5. **Split / leakage pass**: split patients, not rows/lesions/slices; after the split, every data-dependent step fits on training only; validation means external.
+2. **Header pass**: header = raw first data row after dropping title/spacer rows; unique non-empty names; units recorded; normalise before judging (`\xa0`/spaces, full-width, peel units off the name, Chinese name wins on variants); never merge semantically different columns; name empty cells explicitly (`col_<i>`). Check the 22-column source dictionary and the Standard column dictionary v1. Store values in SI; record old → new unit conversion in `meta`.
+3. **Missingness inventory before imputing**: columns with NA, total missing cells, block vs scattered; missing rate first, cause second (a fixable block layout is not missing data). Categorical literal `Missing` is missing, not a category. The base layer does not drop columns; the analysis-entry layer drops columns with strictly >50% missing (train-based when `Split` exists, otherwise whole cohort; never `Patient_ID` / `Split` / `Group` / outcome / time; log in `meta` / `qc`).
+4. **ID pass**: unique at the declared unit; duplicates stop and are resolved, never averaged; joins on ID (+timepoint), never row index; a name alone is never a key. IDs are pseudonyms / `fuid`, and identity fields stay in `phi` (never in `cln` / `rad` / `qc` / `icc`).
+5. **Split / leakage pass**: split patients, not rows/lesions/slices; after the split, every data-dependent step fits on the train split only; validation means external.
 6. **Pre-stats structural hygiene review** (required before `stats-analysis`, on the analysis-ready clinical table): extend the missingness inventory already taken in step 3 — do not start a second missingness system; in the same pass, inventory implicit missing tokens such as 未查 / 空 / `.`. Check column format uniformity (one column, one dtype / unit / codebook: mixed number/text, mixed date formats, units written inside cells). Flag only structurally impossible values (negative age, a proportion >100%, impossible dates). Do not cite concrete laboratory reference intervals in base (no ALT / Hb cutoffs here; lab analyte range review is advanced + `{lib_root}\lab-ref-ranges\`). Write an evidence table into the workspace review ledger (column, issue type, n/examples, blocking or not). Do not silently impute, drop rows, or coerce types to tidy the table. Do not self-declare "QC passed".
 7. **Write the QC note** (shape, dtypes, missingness table, ID verdict, split verdict, hygiene evidence table + ledger pointer), then hand off the table + note to 00 S2. Fill/outliers → `impute/`; formal tests wait on 00 S2 (see `stats-analysis`).
 
@@ -55,6 +55,8 @@ Workspace review ledger (this is not the cleanup ledger below): keep it in the p
 ## Constraints (never)
 
 - **No LASSO / paper model fitting** here — preparation only.
+- No column drop at the clean-data base layer: the >50% missing-column drop happens at the analysis-entry layer per `references/main-workbook-format.md`; the base layer keeps the column and records its missingness.
+- Never treat the categorical literal `Missing` as a category when inventorying or imputing.
 - **No HIS login** and no hospital-system passwords, tokens, or VPN secrets in this pack or in table files.
 - Never invent or "repair" a missing value, ID, or cohort membership to make the table tidy.
 - Never overwrite a source export or collection sheet in place; write cleaning and derived fields to the analysis-ready workbook (or another owner-named file). Record exclusion reasons and counts, plus recodes, unit conversions, and missingness handling (`../stats-analysis/references/analysis-workflow.md` §2).
@@ -62,7 +64,7 @@ Workspace review ledger (this is not the cleanup ledger below): keep it in the p
 - Never self-declare that hygiene or QC has passed; 00 loads `02_data-processing/qc/pre-stats-table-hygiene.md` at Gate (S2). Specialists do not self-invoke `qc/`.
 - Do not re-review data already reviewed in the workspace hygiene ledger; after a manual correction, re-review only the corrected portion.
 - Never force a person onto every row; the person-ID column may legitimately be NULL in most sheets.
-- Never drop or fill columns on a modeller's NA threshold here; that decision belongs to the modelling pipeline.
+- Never drop or fill columns on a modeller's NA threshold here; the analysis-entry >50% drop belongs to the analysis layer, and large-area missingness (20–50%) still asks the owner before imputation (`impute/MODULE.md`).
 - Never treat imaging `data.md` as this fine id's body.
 - Formula recalc / error scan on a hand-built workbook goes to `{code_model_validation}\recalc_xlsx.py`, not a manual recheck.
 

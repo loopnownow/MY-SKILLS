@@ -24,10 +24,11 @@ Use the existing project-root workbook and that project's `ref/settings.ini`. Se
 
 - A source export or collection sheet is read-only. Do not overwrite it with cleaning. The root `{短码}.xlsx` is the analysis-ready workbook the console reads; keep a raw copy under `ref/` or `ref/data/` when one exists.
 - Record exclusions with reasons and counts so the sample flow can be checked against the results HTML.
-- Record derived variables, recodes, unit conversions, and missingness handling (where, how, n affected).
+- Record derived variables, recodes, unit conversions (values stored in SI; per-project old → new conversion recorded in `meta`: `unit_old`, `conversion_factor`, `conversion_offset`, `conversion_source`), and missingness handling (where, how, n affected). Categorical literal `Missing` is missing, not a category.
+- The analysis-entry layer drops columns with strictly >50% missing (compute on `train` when `Split` exists, otherwise the whole analysis cohort; never `Patient_ID` / `Split` / `Group` / outcome / time). Log dropped columns and missing rates in `meta` / `qc`; the source layer and library keep them. The `clean-data` base layer does not drop columns; 20–50% large-area missingness still asks the owner (`02_data-processing/base/clean-data/impute/MODULE.md`).
 - If the analysis data version changes, mark affected analyses as needing a rerun; do not leave 05 consuming stale HTML.
 
-Official data version is the release date of the root `{短码}.xlsx` (see `02_data-processing/base/clean-data/references/main-workbook-format.md`, release and snapshots). Keep the official filename stable; store dated snapshots under `ref/data/`; record the release and component as-of dates on a non-stat `changelog` sheet. Do not give clinical, multimodal, and QC separate version numbers, and do not put the date in the official root filename.
+Official data version is the release date of the root `{短码}.xlsx` (see `02_data-processing/base/clean-data/references/main-workbook-format.md`, release and snapshots). Keep the official filename stable; store dated snapshots under `ref/data/`; the non-stat `changelog` sheet records `release_date`, `sheets_changed`, `n`, `reason`, `snapshot`. Current component as-of dates (`clin_asof`, `imaging_asof`, `qc_asof`) and the workbook keys live in `meta` (per-column standard names, units, conversions, enums, roles, and `outcome_candidate`). Do not give clinical, multimodal, and QC separate version numbers, and do not put the date in the official root filename.
 
 - Do not invent a second directory tree or a standalone dataset-manifest database.
 
@@ -43,7 +44,7 @@ Model-specific fields must not be flattened to a generic estimate and P only. Wh
 - ROC / AUC: AUC and 95% CI, sensitivity, specificity, the threshold and how it was chosen.
 - Calibration: intercept, slope, and curve (Brier when used).
 - DCA: threshold range, net benefit, and the comparison strategies.
-- Validation: internal vs external, resampling or split rule, training / test n. `validation` remains an external set only.
+- Validation: internal vs external, resampling or split rule, train / test n. `validation` remains an external set only.
 - Radiomics / ML: feature-selection steps, split, leakage check, and (when reported) stability or tuning range.
 - Seed: write `SEED` in that project's `ref/settings.ini` `[repro]` and record it in the run receipt; official numbers must come from a run that used that ini seed (hard rule: `{RULES}/zones/zone-projects.md` console and `ref\settings.ini`).
 

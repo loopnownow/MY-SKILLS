@@ -4,8 +4,10 @@
 
 - [ ] Confirm input path and sheet name (`cln` / `rad` / single table)
 - [ ] Confirm group column (default `Group`) and levels (e.g. HC / SSD)
+- [ ] Recognise the categorical literal `Missing` and convert it to NA before previewing or imputing (not a category)
 - [ ] Preview missingness: column count, total missing cells, rates by variable and split, block vs scattered
-- [ ] If missingness is large-area (see MODULE.md analysis-time policy): **stop and ask the owner** — do not impute or drop yet
+- [ ] If missingness is large-area (20–50%; see MODULE.md analysis-time policy): **stop and ask the owner** — do not impute or drop yet
+- [ ] A column with strictly >50% missing is dropped at the analysis-entry layer (train-based when `Split` exists, otherwise whole cohort; log in `meta` / `qc`), never silently and never by complete-case fallback
 - [ ] If not large-area: plan imputation, the backup, and the record (impute_qc / receipt / Methods sentence)
 - [ ] Choose method (default `iterative`, alias `mice`; block missing may use `median`)
 - [ ] Plan backup path (default `<stem>_pre_impute.xlsx`)
@@ -44,7 +46,8 @@ Pick the one that matches what actually ran. They are not interchangeable.
 - Fill outcome-related missingness with the global mean across Group (unless the user explicitly asks)
 - Impute on the test set using information outside the training set (if train/test already split, **fit the imputer on train only** then transform test — current CLI is “whole table by group”; post-split needs an extra script)
 - Overwrite the only original file with no backup
-- Silently drop a high-missing column or switch the primary analysis to complete-case when missing values were found; large-area missingness must be asked first
+- Treat the literal `Missing` as an observed category instead of converting it to NA before imputation
+- Silently drop a high-missing column or switch the primary analysis to complete-case when missing values were found; 20–50% large-area missingness must be asked first, and >50% columns are dropped at the analysis-entry layer with a log
 - Write “multiple imputation” or “MICE” while the numbers came from a single completed table
 - Average AUCs across imputations and attach a Rubin-pooled CI to the average (Rubin's rules do not cover a pipelined metric; report the range instead)
 
@@ -53,4 +56,5 @@ Pick the one that matches what actually ran. They are not interchangeable.
 - Fill outcome-related missingness with the global mean across Group (unless the user explicitly asks)
 - Impute on the test set using information outside the training set (if train/test already split, **fit the imputer on train only** then transform test — current CLI is “whole table by group”; post-split needs an extra script)
 - Overwrite the only original file with no backup
-- Silently drop a high-missing column or switch the primary analysis to complete-case when missing values were found; large-area missingness must be asked first
+- Treat the literal `Missing` as an observed category instead of converting it to NA before imputation
+- Silently drop a high-missing column or switch the primary analysis to complete-case when missing values were found; 20–50% large-area missingness must be asked first, and >50% columns are dropped at the analysis-entry layer with a log

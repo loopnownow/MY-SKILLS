@@ -71,15 +71,16 @@ Pairwise is the same pagination case as multiple outcomes:
 
 Standing hook rules and the default-skip name list: `02_data-processing/base/stats-analysis/references/clin-column-roles.md`.
 
-Project-root main workbook path, default sheet names (`cln` / `rad` / `qc` / `icc`), and `INPUT` alignment: `02_data-processing/base/clean-data/references/main-workbook-format.md`.
+Project-root main workbook path, the 7-sheet set (`cln` / `rad` / `qc` / `icc` / `meta` / `phi` / `changelog`), and `INPUT` alignment: `02_data-processing/base/clean-data/references/main-workbook-format.md`. `meta` describes the data (`outcome_candidate`, units, conversions, reader); `phi` holds identity fields and is never a statistics-entry sheet (never in `settings.ini`, never read by the console or preview).
 
-- New projects: `LABEL_COL` defaults to that project's ID column (`CLIN_ID_COL` / `RAD_ID_COL`, which may be `Patient_ID` or `PatientId`). Do not default `LABEL_COL` to `Name`.
-- `CLIN_ID_COL` may be the same as `LABEL_COL` (this is the new-project default).
-- Both `Patient_ID` and `PatientId` are allowed ID names. DICOM-derived sheets may keep `PatientId`. The typo `Pateint_ID` is an ID alias; when found, correct the spelling on that project (do not batch-rename other projects in a skills-only change).
+- New projects use `Patient_ID` (correct spelling); `LABEL_COL` is retired and omitted from new docs / ini — the ID column is the label column. Do not default a label to `Name`.
+- `CLIN_ID_COL` is the ID and label column (the new-project default). The ID value is a pseudonym or `fuid`, never a name.
+- A legacy DICOM-derived sheet may keep `PatientId` until the owner names a migration; do not mix spellings inside one project. The typo `Pateint_ID` is an ID alias; when found, correct the spelling on that project (do not batch-rename other projects in a skills-only change).
 - Radiomics ID columns stay as aligned; do not rename the feature matrix.
 - Identity columns are not predictors: `CLIN_ID_COL`, `Patient_ID`, `PatientId`, `patient_id`, typo `Pateint_ID`, `File_ID`, `record_id`, and every column to the left of `record_id`.
-- Outcomes listed in `OUTCOME_COLS` are never used as predictors of each other. `Group` / `group`, sibling endpoints, and columns that define the grouping outcome are not predictors.
-- Clinical column roles, skip first: `SKIP_CLIN_FEATURES` (no Table 1, no nomogram) outranks `FORCE_REMOVE_FEATURES` (Table 1 yes, nomogram no). Overlap stays in skip. Implicit locked skip (system default; these names do not have to be copied into `SKIP_CLIN_FEATURES`) is: `CLIN_ID_COL`, `LABEL_COL`, the identity names above, `Group` / `group`, `OUTCOME_COLS`, name columns `PatientName` / `Name` / `name` (when they are name columns), and `StudyDate`. `Name` is skipped because it is a name column, not because `LABEL_COL` defaults to `Name`.
+- Under v1, identity numbers, `Name`, and `StudyDate` live only in `phi` and are never analysis columns; legacy workbooks that still carry them remain system-skipped.
+- Outcomes listed in `OUTCOME_COLS` are never used as predictors of each other. `Group` / `group`, sibling endpoints, and columns that define the grouping outcome are not predictors. Multiple outcome columns are allowed; `meta` marks `outcome_candidate`, `OUTCOME_COLS` remains the runtime selector, and a gate / consistency check must ensure every selected outcome is `meta`-marked.
+- Clinical column roles, skip first: `SKIP_CLIN_FEATURES` (no Table 1, no nomogram) outranks `FORCE_REMOVE_FEATURES` (Table 1 yes, nomogram no). Overlap stays in skip. Implicit locked skip (system default; these names do not have to be copied into `SKIP_CLIN_FEATURES`) is: `CLIN_ID_COL`, the identity names above, `Group` / `group`, `OUTCOME_COLS`, and any legacy `PatientName` / `Name` / `name` (when they are name columns) and `StudyDate`. Identity / `Name` / `StudyDate` are skipped because they are identifiers, and under v1 they live in `phi`.
 - Reader columns stay out of Table 1 and out of the model unless the owner names them in. When named in as comparators, use `READER_COLS`. Do not default to `FORCE_REMOVE_FEATURES` + `READER_COLS` (that would put them in Table 1). Putting a reader column into Table 1 is a separate owner request.
 - Labs that are merely unused in the manuscript are not routinely added to `SKIP_CLIN_FEATURES`; skip them only when the owner names them.
 - Clinical Table 1 types apply to every lab project / subproject: a raw column that is all numbers (including integer 0-6 such as `Reproductive_History`) is **continuous** by default. English labels and roman/ordinal tokens stay categorical. `CLIN_FORCE_CATEGORICAL` / `CLIN_FORCE_CONTINUOUS` override. `ORDINAL_MAX_LEVELS` does not reclassify raw integer columns as counts.
@@ -115,7 +116,7 @@ Validation modes keep the clinical meanings: default `lock_threshold` locks coef
 
 ## Missingness and HTML
 
-- Inventory missingness before the run. Impute and record, or stop and ask the owner if missingness is large-area (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy). Do not silently drop columns above a cutoff or switch the primary analysis to complete-case.
+- Inventory missingness before the run. The analysis-entry layer drops columns with strictly >50% missing (compute on `train` when `Split` exists, otherwise the whole analysis cohort; never drop `Patient_ID` / `Split` / `Group` / outcome / time; log the dropped columns and missing rates in `meta` / `qc`; the source layer and library keep them). Below that threshold, impute and record, or stop and ask the owner for 20–50% large-area missingness (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy). Categorical literal `Missing` is missing, not a category. Do not silently drop columns or switch the primary analysis to complete-case.
 - Results HTML: if a survival curve is drawn twice (sidebar + main), keep the **main** pane only.
 
 ## Run

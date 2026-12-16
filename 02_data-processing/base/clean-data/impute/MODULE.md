@@ -30,15 +30,15 @@ Do not copy these engines back into the skill tree, and do not treat a project-l
 
 Fill or flag missing cells on a clinical table without breaking the group structure, the observed decimals, or the leakage boundary; leave an auditable backup and a QC sheet.
 
-Out of scope: modelling, LASSO, AUC/calibration (`stats-analysis` / `model-evaluation`); drop-column policy (modelling pipeline); header and ID QC (parent).
+Out of scope: modelling, LASSO, AUC/calibration (`stats-analysis` / `model-evaluation`); the analysis-entry >50% missing-column drop (analysis layer); header and ID QC (parent).
 
 ## Input
 
-Minimum: one Excel/CSV table + a group column (cohort or split) + the intended use of the filled table. If the group column is missing, **ask**; a dummy group is a discouraged fallback. Never fill silently with a grand mean across outcome groups.
+Minimum: one Excel/CSV table + a group column (cohort or split) + the intended use of the filled table. If the group column is missing, **ask**; a dummy group is a discouraged fallback. Never fill silently with a grand mean across outcome groups. Categorical columns use the literal `Missing`; treat `Missing` as missing (convert it to NA) before inventorying or imputing — never as a category.
 
 ## Analysis-time policy
 
-When statistical analysis (the modelling pipeline, Table 1, models, or any reported estimate) finds missing values in the analysis table, do not ignore them, and do not silently switch the primary analysis to complete-case or drop a column so the run can proceed.
+When statistical analysis (the modelling pipeline, Table 1, models, or any reported estimate) finds missing values in the analysis table, do not ignore them, and do not silently switch the primary analysis to complete-case or drop a column so the run can proceed. The analysis-entry layer drops columns with strictly >50% missing (computed on `train` when `Split` exists, otherwise the whole cohort; never `Patient_ID` / `Split` / `Group` / outcome / time; logged in `meta` / `qc`). Columns that reach this pack are imputed only under the policy below; a >50% column is not imputed here.
 
 1. **Inventory first.** For each involved variable, record n, the missing count and rate, the split (train/test separately once a split exists), and whether the pattern is scattered or block. Do not invent values.
 
@@ -48,13 +48,13 @@ When statistical analysis (the modelling pipeline, Table 1, models, or any repor
    - block missingness (a whole modality missing, or a near-empty column);
    - missing values in the **outcome**, the **split** indicator, or an **ID** (IDs are never imputed).
 
-   Columns with more than 50% missing are large-area; ask.
+   Missingness between 20% and 50% is large-area and still asks the owner. A column with strictly >50% missing is dropped at the analysis-entry layer before imputation, not imputed; never drop it silently and never fall back to complete-case.
 
 3. **Otherwise, impute and record.** Use this pack's default method (`iterative`, unless the paper or the owner named another). Backup the original table; do not overwrite the only original. After a train/test split, fit the imputer on training only and leave complete test-set values unchanged. Write `impute_qc` or an equivalent receipt: variables, n_miss before/after, method, seed, whether the fit was train-only, and a Methods sentence that matches what actually ran (do not call a single fill "MICE" or "multiple imputation"); record the seed (default follows the project ini / 66666). Carry that record into the analysis run and, when a manuscript is updated, into Methods.
 
 ## Workflow (decision nodes)
 
-1. **Inspect**: shape, sheets, group levels and n, missingness pattern (block vs scattered), overwrite vs new file, backup. Apply the analysis-time policy above: if missingness is large-area, stop and ask; otherwise plan to impute and record. Detail: [`references/checklist.md`](references/checklist.md).
+1. **Inspect**: shape, sheets, group levels and n, missingness pattern (block vs scattered), overwrite vs new file, backup. Recognise the categorical literal `Missing` and convert it to NA before inventorying or imputing (do not treat it as a category). Apply the analysis-time policy above: if missingness is large-area, stop and ask; otherwise plan to impute and record. Detail: [`references/checklist.md`](references/checklist.md).
 2. **Decide single vs multiple** — this decides whether a CI is honest. Single fill for a completed table going into feature work; multiple imputation + Rubin pooling when a β/OR/HR/mean difference with CI is reported. `iterative` alone is single imputation; `mice` is its legacy alias and is **not** multiple imputation.
 3. **Pick the single-table method**: default `iterative`; `median` for fast / block-missing / interpretable; `missForest` only if the paper specified it; `mean` only for a symmetric near-normal univariate. Detail and knobs: [`references/methods.md`](references/methods.md).
 4. **Run** with an explicit group column (an explicitly named group always stratifies, whatever its name). CLI/Python entries: `{code_clean_data}\impute_excel.py`, `z_impute` in `{code_modules}\utils\u_impute.py`.
@@ -68,6 +68,7 @@ When statistical analysis (the modelling pipeline, Table 1, models, or any repor
 - Never round new values away from the observed decimal places (`align_decimals=True` default).
 - Never skip the backup (default `<stem>_pre_impute.xlsx`).
 - Never impute Name/ID, and never use the group column as a numeric feature.
+- Never treat the literal `Missing` as an observed category; convert it to NA before imputing. Never impute a column that the analysis-entry layer drops for strictly >50% missing.
 - Never silently drop a high-missing column or run a complete-case primary analysis when missing values were found during statistical analysis; ask if large-area, otherwise impute and record.
 - Never put other drop-column thresholds in this pack; residual modelling-only filters belong to the modelling pipeline and still must not silently drop large-area missingness.
 - **Leakage**: after a train/test split, fit the imputer on training and transform test. Do not impute the pooled table and then split; do not impute test rows from a model fitted on both.

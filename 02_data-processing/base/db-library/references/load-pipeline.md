@@ -24,7 +24,7 @@ Column definitions are in contract 1 of `{RULES}\database\db-build-contract.md`.
 - Multi-row header: `src_header_row` holds the starting row, `src_column` holds the concatenated sub-column (`行1|行2`).
 - Numeric column: `dtype` uses only `REAL` / `INTEGER`; a computable column must not be `TEXT` (current state: 1,037 columns store pure numbers as TEXT).
 - Unit: `unit` holds an externalized code and **must not be written into the column name** (current state: 194 column names embed a unit).
-- Enum: `enum_values` holds English (`M|F|U`); the Chinese mapping goes into `transform`, for example `enum(male:男/男性/M;female:女/女性/F;unknown:其它,U,-)`.
+- Enum: `enum_values` holds English (`Male|Female|Missing` for Sex; legacy DB-layer `M|F|U` stays for now and is mapped via `meta`); the Chinese mapping goes into `transform`, for example `enum(Male:男/男性/M;Female:女/女性/F;Missing:其它,U,-)`.
 - `expect_rows` is for closeout reconciliation and must not be estimated: count it from the source file.
 
 ### 1.2 `qc_codes.tsv` (family level, lands in `{RAW}\_lab\db-runtime\db5t\_work\<family>\`)
@@ -40,7 +40,7 @@ Column definitions are in contract 1 of `{RULES}\database\db-build-contract.md`.
 The initial word list of 16 codes (normalized from the 190 existing codes):
 
 ```
-VALUE_NORMALIZED  P2  clean  value-domain normalization (male→M)
+VALUE_NORMALIZED  P2  clean  value-domain normalization (male→Male; legacy M/F/U kept and mapped via meta)
 VALUE_DIRTY       P2  clean  cell holds a placeholder / formula / sentence (0, #VALUE!, see note)
 VALUE_CONFLICT    P1  manual two values differ for one variable in one person (halt the column)
 DATE_INVALID      P1  clean  date unparsable (halt the column)
@@ -144,7 +144,7 @@ leaving `id_number` empty; if `period_unit` is not passed explicitly it is read 
 - `kind` whitelist: `inpatient` / `outpatient` / `mrn` / `imaging` / `pathology` / `sample` / `study` / `other`.
 - Segment: `0xxxxx` person (real identity) / `8xxxxx` animal / `9xxxxx` placeholder (label_only). The 9 segment may share one number across several people and raises no conflict.
 - 姓名 enters `id.name` only and takes no part in dedupe (D41); `id.name_pinyin` may be written but is not a key.
-- `sex` normalizes to `M` / `F` / `U` (current state: 8 spellings mixed, 41,060 NULLs; NULL is allowed, mixed spelling is not); `birth_date` is ISO only, `YYYY-MM` allowed.
+- `sex` in new entry-layer tables uses `Male` / `Female` / `Missing`; legacy DB-layer `M` / `F` / `U` values are kept for now and mapped via `meta` (existing libraries are not mass-migrated). No mixed spelling; NULL is allowed. `birth_date` is ISO only, `YYYY-MM` allowed.
 - **PHI boundary**: zero PHI in a sub-library. The existing `姓名` / `电话` / `身份证` / `地址` columns in `clin` / `qc` enter `id` at load time and are then dropped, recorded as `qc(PHI_EXCLUDED)`.
 - Names and numbers are imported from the cleaned copy (`person.csv` holds only `family_uid`, no PHI):
 
