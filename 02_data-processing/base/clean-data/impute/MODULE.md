@@ -38,7 +38,7 @@ Minimum: one Excel/CSV table + a group column (cohort or split) + the intended u
 
 ## Analysis-time policy
 
-When statistical analysis (the modelling pipeline, Table 1, models, or any reported estimate) finds missing values in the analysis table, do not ignore them, and do not silently switch the primary analysis to complete-case or drop a column so the run can proceed. The analysis-entry layer drops columns with strictly >50% missing (computed on `train` when `Split` exists, otherwise the whole cohort; never `Patient_ID` / `Split` / `Group` / outcome / time; logged in `meta` / `qc`). Columns that reach this pack are imputed only under the policy below; a >50% column is not imputed here.
+When statistical analysis (the modelling pipeline, Table 1, models, or any reported estimate) finds missing values in the analysis table, do not ignore them, and do not silently switch the primary analysis to complete-case or drop a column so the run can proceed. The analysis-entry layer drops columns with strictly >50% missing (computed on `train` when `Split` exists, otherwise the whole cohort; never `Patient_ID` / `Split` / `Group` / outcome / time; the pipeline records the drop in `ref/qc_missingness_drop.json`, the release / QC step mirrors the dropped columns and rates into `meta` / `qc`, and the pipeline does not mutate the input workbook; gate D104). Columns that reach this pack are imputed only under the policy below; a >50% column is not imputed here.
 
 1. **Inventory first.** For each involved variable, record n, the missing count and rate, the split (train/test separately once a split exists), and whether the pattern is scattered or block. Do not invent values.
 
@@ -48,7 +48,7 @@ When statistical analysis (the modelling pipeline, Table 1, models, or any repor
    - block missingness (a whole modality missing, or a near-empty column);
    - missing values in the **outcome**, the **split** indicator, or an **ID** (IDs are never imputed).
 
-   Missingness between 20% and 50% is large-area and still asks the owner. A column with strictly >50% missing is dropped at the analysis-entry layer before imputation, not imputed; never drop it silently and never fall back to complete-case.
+   Missingness between 20% and 50% is large-area and still asks the owner. A column with strictly >50% missing is dropped at the analysis-entry layer before imputation, not imputed; never drop it silently and never fall back to complete-case. The drop is recorded in `ref/qc_missingness_drop.json` and mirrored into the workbook `meta` / `qc` by the release / QC step; the same columns are removed from the Cox source frame (`cox_source`) at analysis entry.
 
 3. **Otherwise, impute and record.** Use this pack's default method (`iterative`, unless the paper or the owner named another). Backup the original table; do not overwrite the only original. After a train/test split, fit the imputer on training only and leave complete test-set values unchanged. Write `impute_qc` or an equivalent receipt: variables, n_miss before/after, method, seed, whether the fit was train-only, and a Methods sentence that matches what actually ran (do not call a single fill "MICE" or "multiple imputation"); record the seed (default follows the project ini / 66666). Carry that record into the analysis run and, when a manuscript is updated, into Methods.
 

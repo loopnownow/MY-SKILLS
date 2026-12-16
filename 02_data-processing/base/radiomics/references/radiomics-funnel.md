@@ -9,7 +9,7 @@ marked `[lab default]` and their numbers stay authoritative in
 
 - rad matrix: one row per patient/lesion, ID in `RAD_ID_COL` (default `Patient_ID`), aligned to `cln`.
 - `y` ∈ {0,1} (Group / outcome column, `OUTCOME_BINARIZE` applied first).
-- Column roles: identity / `Name` / `StudyDate` live in `phi` and are never analysis columns or predictors; `LABEL_COL` is retired — the ID column is the label, and `meta` marks `outcome_candidate`.
+- Column roles: identity / `Name` / `StudyDate` live in `phi` and are never analysis columns or predictors (gate D101); `LABEL_COL` is retired — the ID column is the label, and `meta` marks `outcome_candidate` (the selected outcome must be a `scope=column` row with `outcome_candidate=true`, gate D102).
 - Exclusions run **first** (false-classification / `EXCLUDE_*`), before any alignment or statistics.
 
 ## 1. Decision tree (action codes)

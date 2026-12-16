@@ -7,7 +7,7 @@
 - [ ] Recognise the categorical literal `Missing` and convert it to NA before previewing or imputing (not a category)
 - [ ] Preview missingness: column count, total missing cells, rates by variable and split, block vs scattered
 - [ ] If missingness is large-area (20–50%; see MODULE.md analysis-time policy): **stop and ask the owner** — do not impute or drop yet
-- [ ] A column with strictly >50% missing is dropped at the analysis-entry layer (train-based when `Split` exists, otherwise whole cohort; log in `meta` / `qc`), never silently and never by complete-case fallback
+- [ ] A column with strictly >50% missing is dropped at the analysis-entry layer (train-based when `Split` exists, otherwise whole cohort; the pipeline keeps the receipt `ref/qc_missingness_drop.json` and does not mutate the input workbook; the release / QC step mirrors the dropped columns and rates into `meta` / `qc`; gate D104), never silently and never by complete-case fallback
 - [ ] If not large-area: plan imputation, the backup, and the record (impute_qc / receipt / Methods sentence)
 - [ ] Choose method (default `iterative`, alias `mice`; block missing may use `median`)
 - [ ] Plan backup path (default `<stem>_pre_impute.xlsx`)

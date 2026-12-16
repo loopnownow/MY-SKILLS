@@ -16,7 +16,7 @@ HIS / PACS login and query clients run only on the hospital machine and **must n
 
 ## Global regex rule tables
 
-The rule tables live in the global dictionary `{RAW}\Family\dict.db`. CJK is allowed **only** in extract-related tables (alias, pattern, enum source values, fixture text); business-table values stay ASCII.
+The rule tables live in the global dictionary `{RAW}\Family\dict.db`. CJK is allowed **only** in extract-related tables (alias, pattern, enum source values, fixture text); business-table values stay ASCII (gate D105).
 
 | Table | Role |
 |---|---|
@@ -47,7 +47,7 @@ docx/txt/pdf
   -> promote to `cln` with extract_apply
 ```
 
-- **Never direct-write to `cln`.** A value reaches the entry layer only through the staging / review / promote path.
+- **Never direct-write to `cln`.** A value reaches the entry layer only through the staging / review / promote path. Gate D103 covers extraction staging, the no-direct-`cln`-write rule, and fixture presence.
 - `extract_run` records the run id and snapshot sha; `extract_hit` records provenance (below); `extract_review` holds conflicts, unmapped enums, implausible values, and assay-dependent conversions.
 - `extract_apply` promotes only reviewed rows; the project `meta` records the run id, snapshot sha, conversions applied, and overrides.
 - `dict.decimals` controls rounding (0–2 per item; integer analytes / scales 0); do not force 1–2 decimals everywhere.
@@ -58,7 +58,7 @@ Every promoted value records: extract_run id, rule id, source document, source s
 
 ## Fixtures and exclusions
 
-- Every rule must carry **≥1 positive and ≥1 negative fixture** (`extract_fixture`). A rule without both does not run.
+- Every rule must carry **≥1 positive and ≥1 negative fixture** (`extract_fixture`). A rule without both does not run (gate D103).
 - Exclude reference ranges, mean±SD / CI, Table 1 aggregates, and 未查 / 未做 / not reported from extraction.
 - `<` / censored values are **not** written by default; only `allow_censored` (opt-in via `extract_override`) permits them. A tumor-marker detection limit is otherwise handled under the IHC / threshold rule, not as a fabricated numeric value.
 - **Fixtures are provisional.** Reports are expected under the family library subproject (`_DataBase\Family\<FAM>\<slug>` / its `__zip`); none were found in the last scan, so the initial fixture set is provisional until such reports are available.
@@ -116,7 +116,10 @@ Initial coverage is taken from `360ID.py` (found as `.../360ID.py`, not `360.py`
 Improve the regexes: use named groups, word / label boundaries (so `ER` does not hit `HER2`), escaped units, multi-line label anchors, and a positive + negative fixture per rule. Do **not** copy the reference script literally: ad-hoc per-marker regex duplicates, hard-coded drive paths, fixed `ANSI` encoding, and `list(set(...))` that loses order are not rule-table material.
 
 ## Bundled scripts
-- `{code_clean_data}\clinical-data-extraction\extract_patient_data.py` — patient info + lab markers
-- `{code_clean_data}\clinical-data-extraction\extract_docx.py` — batch docx extract
+- `{code_clean_data}\clinical-data-extraction\extract_pipeline.py` — rule-driven extract / review / promote CLI; reads the global rule tables, writes staging only, dry-run by default
+- `{code_clean_data}\clinical-data-extraction\extract_rules_seed.py` — initial rule + fixture seed
+- `{code_clean_data}\clinical-data-extraction\seed_extract_rules.py` — INSERT-only seeding script with backup/fixture gates
+- `{code_clean_data}\clinical-data-extraction\extract_patient_data.py` — legacy single-document txt template
+- `{code_clean_data}\clinical-data-extraction\extract_docx.py` — legacy batch docx template
 
-The scripts read the rule tables from the global dict and stage results; they do not write `cln` directly.
+The pipeline CLI reads the rule tables from the global dict and stages results; it does not write `cln` directly. The two legacy templates do not read the rule tables or stage.
