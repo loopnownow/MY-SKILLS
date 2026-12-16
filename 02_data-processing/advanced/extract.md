@@ -20,6 +20,7 @@ The rule tables live in the global dictionary `{RAW}\Family\dict.db`. CJK is all
 
 | Table | Role |
 |---|---|
+| `canonical_item` | standard v1 canonical definition: `canonical_id`, standard name, `unit_si`, `decimals`, `enum_id`, cluster, status, version, source; extraction meta aggregates project `dict` rows first and falls back here |
 | `item_alias` | canonical item id, standard name, aliases / surface variants (CJK allowed) |
 | `enum_set` | named enum domains: `sex = Male|Female|Missing`, `split = train|test`, `binary = Positive|Negative|Missing`, `smoking = Never|Former|Current|Missing` |
 | `enum_map` | source token → enum value |
@@ -30,6 +31,8 @@ The rule tables live in the global dictionary `{RAW}\Family\dict.db`. CJK is all
 | `ref_range` | reference intervals used to exclude reference-range text from extraction |
 
 The global `dict` also gains `cluster`, `decimals`, `full_name_en`, `unit_old`, `conversion`, `conversion_source`, and `status`; `canonical_id` is backfilled. The global dictionary is the authority for full names, units, decimals, and conversions. Project `meta` records only run id, snapshot sha, conversions, and overrides applied — not the regex.
+
+Ambiguous surface aliases are not auto-filled: renal `eGFR` is `lab.egfr` and pathology / molecular `EGFR` is `pth.egfr`; `NLR` / `PLR` are only the derived items `lab.nlr` / `lab.plr` (`role=derived`, `unit=ratio`, decimals 2), never the numerator / denominator cell counts. Decisions are recorded in `dict.status` / `description`.
 
 ## Extraction pipeline
 
@@ -50,6 +53,7 @@ docx/txt/pdf
 - **Never direct-write to `cln`.** A value reaches the entry layer only through the staging / review / promote path. Gate D103 covers extraction staging, the no-direct-`cln`-write rule, and fixture presence.
 - `extract_run` records the run id and snapshot sha; `extract_hit` records provenance (below); `extract_review` holds conflicts, unmapped enums, implausible values, and assay-dependent conversions.
 - `extract_apply` promotes only reviewed rows; the project `meta` records the run id, snapshot sha, conversions applied, and overrides.
+- The four staging tables are the optional schema-v1 module: `newdb.py --with-staging` creates them and writes `meta.staging_version`; existing libraries use the explicit migration / read-only check (`migrate_staging_v1.py`), not silent on-demand table creation.
 - `dict.decimals` controls rounding (0–2 per item; integer analytes / scales 0); do not force 1–2 decimals everywhere.
 
 ## Provenance
@@ -61,7 +65,8 @@ Every promoted value records: extract_run id, rule id, source document, source s
 - Every rule must carry **≥1 positive and ≥1 negative fixture** (`extract_fixture`). A rule without both does not run (gate D103).
 - Exclude reference ranges, mean±SD / CI, Table 1 aggregates, and 未查 / 未做 / not reported from extraction.
 - `<` / censored values are **not** written by default; only `allow_censored` (opt-in via `extract_override`) permits them. A tumor-marker detection limit is otherwise handled under the IHC / threshold rule, not as a fabricated numeric value.
-- **Fixtures are provisional.** Reports are expected under the family library subproject (`_DataBase\Family\<FAM>\<slug>` / its `__zip`); none were found in the last scan, so the initial fixture set is provisional until such reports are available.
+- **Fixtures cover current HIS layouts** (label / project code / value, HBsAg value + `(-)` + unit, template fields) and stay provisional for new report layouts until those reports are available.
+- **Rule v2** supports the HIS three-line layout for numeric rules; the admission front-sheet template fields (death patient autopsy, rescue `: times`, front-sheet options) have context guards. Unit conversion is explicit for kPa/mmHg, while assay-dependent insulin and HBsAg COI / S-CO units are staged for review.
 
 ## Value rules
 
@@ -117,7 +122,7 @@ Improve the regexes: use named groups, word / label boundaries (so `ER` does not
 
 ## Bundled scripts
 - `{code_clean_data}\clinical-data-extraction\extract_pipeline.py` — rule-driven extract / review / promote CLI; reads the global rule tables, writes staging only, dry-run by default
-- `{code_clean_data}\clinical-data-extraction\extract_rules_seed.py` — initial rule + fixture seed
+- `{code_clean_data}\clinical-data-extraction\extract_rules_seed.py` — rule + fixture seed (rule v2 HIS layouts, canonical item-backed metadata)
 - `{code_clean_data}\clinical-data-extraction\seed_extract_rules.py` — INSERT-only seeding script with backup/fixture gates
 - `{code_clean_data}\clinical-data-extraction\extract_patient_data.py` — legacy single-document txt template
 - `{code_clean_data}\clinical-data-extraction\extract_docx.py` — legacy batch docx template

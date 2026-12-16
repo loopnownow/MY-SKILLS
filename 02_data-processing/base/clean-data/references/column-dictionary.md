@@ -2,7 +2,7 @@
 
 Data companion to [MODULE.md](../MODULE.md): the 22 core source columns, measured alias table, value enums, the six per-sheet questions, and the header/missingness pathologies that were measured. The **Standard column dictionary v1** (one canonical analysis schema) is in §3. Gates stay in MODULE; this file is the reference data.
 
-The global dictionary `{RAW}\Family\dict.db` is the authority for full names (`full_name_en`), units, decimals, and conversions; entry-layer `meta` (one long table with `scope` / `name` / `value`) records the names and the project's application of them, and every selected outcome must be a `scope=column` row with `outcome_candidate=true` (gate D102).
+The global dictionary `{RAW}\Family\dict.db` is the authority for full names (`full_name_en`), units, decimals, and conversions; the `canonical_item` table is the standard v1 canonical definition layer for extraction items; entry-layer `meta` (one long table with `scope` / `name` / `value`) records the names and the project's application of them, and every selected outcome must be a `scope=column` row with `outcome_candidate=true` (gate D102).
 
 ## 1 Core 22 columns (four groups)
 
@@ -46,10 +46,10 @@ One canonical analysis schema, clustered by purpose. Entry-layer spelling keeps 
 |---|---|
 | `id_time` | Patient_ID, Name (phi), BirthDate (phi), StudyDate (phi), Split, Group, Subgroup |
 | `demog` | Age, Sex, BMI, Height, Weight, SBP, DBP, Education |
-| `history` | Smoking, Hypertension, Diabetes, Family_History, Diagnosis |
+| `history` | Smoking, Hypertension, Diabetes, Family_History, Diagnosis, Past_History, Personal_History, Blood_Viscosity, Fecal_Routine; binary flags: Critical_Illness, Resuscitation, Death, Auto_Discharge, COPD, Respiratory_Failure, Pulmonary_Hypertension, Atherosclerosis, CKD, Renal_Failure, Hepatorenal_Syndrome, Splenomegaly, Splenic_Infarction, Post_Splenectomy, Hepatic_Encephalopathy, Cognitive_Impairment, Anxiety, Epilepsy, Parkinson, Schizophrenia, GI_Bleeding, Ascites, Hyperlipidemia, Cirrhosis, Intestinal_Polyp, Intestinal_Obstruction, Colorectal_Cancer, Malignancy, Cholecystitis, Cholangitis, Anemia, Appendicitis, Ulcer, Urinary_Infection |
 | `lab_heme` | WBC, RBC, Hb, HCT, PLT, NEUT, LYMPH |
 | `lab_coag` | PT, APTT, INR, FIB, D_Dimer |
-| `lab_biochem` | ALT, AST, ALP, GGT, TBil, DBil, TP, ALB, Cr, Urea, BUN, UA, GLU, HbA1c, TC, TG, HDL-C, LDL-C, CRP, eGFR |
+| `lab_biochem` | ALT, AST, ALP, GGT, TBil, DBil, TP, ALB, Cr, Urea, BUN, UA, GLU, HbA1c, TC, TG, HDL-C, LDL-C, CRP, eGFR, Ammonia, TBA, Lactate, Insulin, Ferritin, HBsAg, PaO2, PaCO2 |
 | `lab_tumor` | AFP, CEA, CA125, CA153, CA199, CA724, HE4 |
 | `path` | Path_Dx, Path_Histology, Path_Grade, FIGO, TNM, LVI, Ki67, ER, PR, HER2, PD-L1, EGFR |
 | `scale` | MMSE, MoCA, GAD7, PHQ15 |
@@ -64,6 +64,7 @@ Canonical conflicts to keep distinct:
 - `eGFR` = `lab.egfr` (kidney point) vs `EGFR` = `pth.egfr` (pathology / molecular).
 - `NLR` = `lab.nlr`; `PLR` = `lab.plr`.
 - `BUN` (`lab.bun`) and `Urea` (`lab.urea`) are **not** merged.
+- Ambiguous surface aliases are not auto-filled; extraction rules use context labels for renal eGFR vs pathology EGFR, and NLR / PLR are derived items only.
 
 ## 4 Header normalisation (three actions, in order)
 
