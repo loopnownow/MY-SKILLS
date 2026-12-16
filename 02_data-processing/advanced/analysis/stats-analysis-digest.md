@@ -7,7 +7,7 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archiv
 - **Multivariable tables:** show all entered features, not only significant rows.
 - **DeLong:** paired model-comparison **p** columns live in `ROC summary — train & test`; drop meaningless `Thr source`. AUC **CI** stays 1000-bootstrap — DeLong is not the CI.
 - **Type inference (all lab sub-projects):** all-numeric column → continuous by default; English/roman/ordinal tokens stay categorical; override via `CLIN_FORCE_CATEGORICAL` / `CLIN_FORCE_CONTINUOUS`.
-- **Clinical column roles:** identity, name, `StudyDate`, `Group`, current and sibling `OUTCOME_COLS`, and outcome-defining columns are system-skipped (not predictors). New-project `LABEL_COL` defaults to the ID column, not `Name`. Reader columns stay out of Table 1 and the model unless the owner names them in. Unused manuscript labs are not routinely skipped. List: `pipeline.md` (IDs and columns) and `02_data-processing/base/stats-analysis/references/clin-column-roles.md`.
+- **Clinical column roles:** identity, `Group`, current and sibling `OUTCOME_COLS`, and outcome-defining columns are system-skipped (not predictors). Under standard v1, `Name` / `StudyDate` / identity numbers live in `phi` and are never analysis columns (`cln` / `rad` / `qc` / `icc`); `LABEL_COL` is retired — the ID column is the label. `meta` marks `outcome_candidate`, `OUTCOME_COLS` remains the runtime selector, and every selected outcome must be `meta`-marked. Reader columns stay out of Table 1 and the model unless the owner names them in. Unused manuscript labs are not routinely skipped. List: `pipeline.md` (IDs and columns) and `02_data-processing/base/stats-analysis/references/clin-column-roles.md`.
 - **Redundancy filter (optional, state it):** radiomics counterpart filter by `|r|` at a pre-specified cutoff (e.g. 0.75), greedily dropping the lower-variance member of each surviving pair; it is a **second** filter after ICC ≥ 0.75, not a substitute. If the cutoff differs from the lab default, write the number in Methods.
 
 ## process
@@ -19,6 +19,6 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archiv
 ## cautions
 - Nomogram axes must show original string labels (incl. merged multi-level), never 0/1/2/3 codes; FIGO stays Roman.
 - Do not change outcome / inclusion / cutoff / covariates / missingness “to make it run”.
-- When analysis finds missing values: impute and record, or stop and ask if missingness is large-area; do not silently complete-case or drop columns (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy).
+- When analysis finds missing values: the analysis-entry layer drops columns with strictly >50% missing (train-based when `Split` exists, otherwise whole cohort; never `Patient_ID` / `Split` / `Group` / outcome / time; log in `meta` / `qc`); below that, impute and record, or stop and ask for 20–50% large-area missingness; do not silently complete-case or drop columns (SSOT: `02_data-processing/base/clean-data/impute/MODULE.md`, analysis-time policy).
 - After an exclusion list fires, re-check denominators (n must drop in lockstep).
 - Algorithm library path is `{CODES}` (`GitHub\MY-CODES`) — **not** under `base/stats-analysis/`. Detail: `pipeline.md`, `../../qc/report-checks.md`.

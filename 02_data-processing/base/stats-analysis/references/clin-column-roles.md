@@ -2,7 +2,7 @@
 
 Standing hook list for lab clinical + radiomics statistics. Policy SSOT for short rules remains `02_data-processing/advanced/analysis/pipeline.md` (IDs and columns). This file names which columns hook to which keys.
 
-Workbook path, default sheet names (`cln` / `rad` / `qc` / `icc`), and `INPUT` alignment: `02_data-processing/base/clean-data/references/main-workbook-format.md`.
+Workbook path, default sheet names (`cln` / `rad` / `qc` / `icc`, plus the non-statistics `meta` / `phi` / `changelog`), and `INPUT` alignment: `02_data-processing/base/clean-data/references/main-workbook-format.md`.
 
 Do not treat disease-specific `CLIN_FORCE_*` lists, radiomics prefix-exclude lists, or one project's unused-lab skip list as library defaults. Those stay project configuration.
 
@@ -20,29 +20,28 @@ The names below are skipped by default. They do not have to be copied into `SKIP
 
 - The project's `CLIN_ID_COL` / `RAD_ID_COL` value
 - `Patient_ID`
-- `PatientId`
+- `PatientId` (legacy workbook spelling)
 - `patient_id`
 - `Pateint_ID` (spelling error of `Patient_ID`; still treated as an ID alias)
 - `File_ID`
 - `record_id`, and every column to the left of `record_id`
 - `subject_id` when it is the subject identifier
 
-Both `Patient_ID` and `PatientId` are allowed. DICOM-derived clinical sheets may keep `PatientId`. Do not force new projects onto a single spelling.
+New projects use `Patient_ID` (correct spelling); do not create `Pateint_ID`. The analysis value is a pseudonym or `fuid`, never a name. A legacy DICOM-derived sheet that already uses `PatientId` keeps it until the owner names a migration; do not mix both spellings inside one project. When `Pateint_ID` is found, correct the spelling on that project only.
 
-When `Pateint_ID` is found, correct the spelling on that project (`Patient_ID` or `PatientId`, whichever that sheet already uses). Do not batch-rename other projects in a skills-only change.
+### Name columns (v1: `phi` only; legacy skip)
 
-### Name columns (never predictors)
-
-Skipped because they are name columns, not because `LABEL_COL` defaults to `Name`:
+Under standard v1, `Name` lives in the `phi` sheet and is never an analysis column (`cln` / `rad` / `qc` / `icc`). If a legacy sheet still carries these columns, they stay system-skipped:
 
 - `PatientName`
 - `Name` / `name`, when the column is a name column (the usual case)
 
-If a sheet stores an identifier in a column literally named `Name`, it is still not a clinical predictor: treat it as an ID column (`CLIN_ID_COL` / `RAD_ID_COLS`), not as a Table 1 covariate.
+If a sheet stores an identifier in a column literally named `Name`, it is still not a clinical predictor: treat it as an ID column (`CLIN_ID_COL` / `RAD_ID_COLS`), not as a Table 1 covariate. Skipped because they are name columns, not because of any label default.
 
-### Date columns
+### Date columns (v1: `phi` only; legacy skip)
 
-- `StudyDate`
+- `StudyDate` lives in `phi` under v1, not in `cln`. Temporal analyses use derived intervals / durations in `cln` (for example `Time_to_Event` in months).
+- A legacy sheet that still carries `StudyDate` remains system-skipped.
 
 ### Group, endpoints, and outcome-defining columns (never predictors)
 
@@ -51,13 +50,13 @@ If a sheet stores an identifier in a column literally named `Name`, it is still 
 - Time-to-event columns for those endpoints (for example a recurrence-time column next to a recurrence label)
 - Columns that define the grouping outcome (leaving them in the model produces a circular AUC)
 
+Multiple outcome columns are allowed; `meta` marks each `outcome_candidate`. `settings.ini` `OUTCOME_COLS` remains the runtime selector, and a gate / consistency check must ensure every selected outcome is `meta`-marked. Outcomes are never predictors of each other or of another outcome.
+
 If an outcome-defining column should not appear in Table 1, it stays in this system skip (or is listed in `SKIP_CLIN_FEATURES`). If the owner wants it described in Table 1 but kept out of the model, use `FORCE_REMOVE_FEATURES`.
 
-### Display label
+### Label column
 
-- `LABEL_COL`
-
-New projects: `LABEL_COL` defaults to that project's ID column (`Patient_ID` or `PatientId`, or whatever `CLIN_ID_COL` actually is). Do not default `LABEL_COL` to `Name`.
+`LABEL_COL` is retired: the ID column is the label column. New docs and ini omit `LABEL_COL`; the code keeps a legacy read for compatibility only. Do not write a new `LABEL_COL` default and do not default it to `Name`.
 
 ## Owner-named skip
 
@@ -65,7 +64,7 @@ Add a column to `SKIP_CLIN_FEATURES` only when the owner names it. Labs that are
 
 ## Reader columns
 
-Reader / rater columns stay out of Table 1 and out of the model unless the owner names them in.
+Reader / rater columns stay out of Table 1 and out of the model unless the owner names them in. Manual / human-read values record `reader = doctor` in `meta`; instrument read = `instrument`; unknown = blank.
 
 When the owner names them in as comparators, hook them to `READER_COLS` (ROC / NRI / DCA only). Use `FORCE_CLIN_FOR_ROC` only when the owner also wants those comparator curves drawn.
 
@@ -85,8 +84,8 @@ Non-empty `FORCE_MODEL_FEATURES` is the sole clinical selection source (Selected
 
 Skills policy above is the intended behaviour. A later `进codes` ticket should align, without expanding the work here:
 
-- `modules/config/defaults.py`: do not default `LABEL_COL` to `Name`; new-project default is the ID column
-- `modules/stats/data_io.py` `_skip_nonfeature_cols`: implicit skip must include the name and date names listed above (`PatientName`, `Name` / `name` when they are name columns, `StudyDate`, identity aliases including `PatientId` and typo `Pateint_ID`) and must not treat `Name` as skipped only because it was the `LABEL_COL` default
-- `test/ref/settings.ini` should follow the same new-project defaults when that template is next edited under a codes ticket
+- `modules/config/defaults.py`: `LABEL_COL` is retired (legacy read only); new docs / ini omit it; do not default it to `Name`
+- `modules/stats/data_io.py` `_skip_nonfeature_cols`: implicit skip must include the identity names listed above (including `PatientId` and typo `Pateint_ID`), plus any legacy `PatientName` / `Name` / `name` / `StudyDate` still present; selected outcomes should be checked against `meta` `outcome_candidate`; `phi` / `meta` / `changelog` are not statistics-entry sheets and `phi` must never be read
+- `test/ref/settings.ini` should follow the same new-project defaults when that template is next edited under a codes ticket (`Split` values `train` / `test`; no `LABEL_COL`)
 
 Until that alignment lands, a project may still list these names in `SKIP_CLIN_FEATURES` as a defensive copy of the system list.

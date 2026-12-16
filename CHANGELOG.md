@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-16 t20261216a data standard v1: the entry workbook is the 7-sheet set `cln` / `rad` / `qc` / `icc` / `meta` / `phi` / `changelog`; `meta` holds per-column and workbook metadata (outcome candidates, units, decimals, reader), `phi` holds identity fields and is never a statistics sheet, `dict` is only the global `{RAW}\Family\dict.db`. Adds the `Patient_ID` / `uid` policy, value domains (Sex Male/Female/Missing, binary Positive/Negative/Missing, Split train/test), literal `Missing` handling before imputation, analysis-entry >50% missing drop, `LABEL_COL` retirement, the IHC any-plus rule, and the global regex-extraction rule table with initial coverage from 360ID.py. Skills updated; MY-RULES and MY-CODES aligned. No fine-id, routing, or version change. 327 passed / 1 skipped.
+
 - 2026-12-15 t20261215i live history guard: new `tests/test_history_policy.py` checks live skill docs for change-history wording and `t`-ids, preserving the six verify-refs manuals, INTAKE/CHANGELOG/license records, and tests; registered in `tests/README.md`. No skill content change. 327 passed / 1 skipped.
 
 - 2026-12-15 t20261215g history guard cleanup and lab-ste spec trim: removed remaining former/retired/absorbed guard wording and old-name/path notes from live skill docs; the lab-ste generator now builds `spec.html` from the spec and config only, and the generated page no longer carries a Date or a Changes section. Source/license attribution, data/evidence dates, thresholds, and routing triggers remain. No fine-id, routing, or version change. (#491)

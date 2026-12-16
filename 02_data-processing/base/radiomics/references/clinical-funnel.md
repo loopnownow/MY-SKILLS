@@ -6,9 +6,10 @@ which holds `clinical.py` / `selectors.py`). Threshold SSOT: `02_data-processing
 
 ## 0. Input contract
 
-- `clin` sheet, ID in `CLIN_ID_COL`, aligned to rad.
-- Column *role* is decided before *selection*: identity / name / `StudyDate` / `Group` /
-  `OUTCOME_COLS` and outcome-defining columns are never predictors.
+- `cln` sheet, ID in `CLIN_ID_COL`, aligned to rad.
+- Column *role* is decided before *selection*: identity, `Name`, `StudyDate` (these live in `phi`
+  and are never analysis columns), `Group`, `OUTCOME_COLS`, and outcome-defining columns are never
+  predictors. `meta` marks `outcome_candidate`; `OUTCOME_COLS` remains the runtime selector.
 
 ## 1. Column typing (before selection)
 
@@ -16,8 +17,9 @@ which holds `clinical.py` / `selectors.py`). Threshold SSOT: `02_data-processing
 C-TYPE  decide continuous vs categorical: non-empty level count ≤ ORDINAL_MAX_LEVELS [lab default 5] → categorical, else continuous.
         CLIN_FORCE_CONTINUOUS / CLIN_FORCE_CATEGORICAL override the default.
         All-numeric columns default to continuous; English labels / Roman numerals / ordinal tokens stay categorical.
-C-ROLE  implicit system skips (in effect even when not written into SKIP_CLIN_FEATURES): CLIN_ID_COL, LABEL_COL, identity columns,
-        Group/group, OUTCOME_COLS, name columns (PatientName/Name/name), StudyDate.
+C-ROLE  implicit system skips (in effect even when not written into SKIP_CLIN_FEATURES): CLIN_ID_COL, identity columns,
+        Group/group, OUTCOME_COLS, legacy name columns (PatientName/Name/name) and StudyDate in old workbooks
+        (`Name` / `StudyDate` live in `phi` under v1). LABEL_COL is retired: the ID column is the label.
 C-SKIP  SKIP_CLIN_FEATURES (out of Table1, out of the model) > FORCE_REMOVE_FEATURES (in Table1, out of the model).
         Overlaps stay in skip. Reader columns do not enter Table1 / the model unless the owner names them.
 ```
