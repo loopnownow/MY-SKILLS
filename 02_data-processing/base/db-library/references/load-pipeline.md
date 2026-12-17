@@ -206,7 +206,7 @@ when the source uses `NA` for missingness, it must be declared in `missing_rule`
 Rules:
 
 - Dry-run every group first: output 「目标列 × 源列 × 命中行数 × 失败行数」, and only `--apply` after a person has looked at it.
-- Every cell writes `src_id` + `src_row`; a merged row writes `merged_n`. Rows keep the source table's own order (`src_row` ascending, in practice its 「姓名」 order); the load neither sorts nor re-sequences an existing table, and a later addition appends at the end.
+- Every cell writes `src_id` + `src_row`; a merged row writes `merged_n`. Rows are sorted once by 「姓名」 at ingest (pinyin collation, ties by the patient key) and that order is frozen; the load neither re-sorts nor re-sequences an existing table afterwards, and a later addition appends at the end.
 - Multiple timepoints: several rows are allowed only when `period_unit` ∈ `followup_6m` / `peri_op`; a `singleton` library is one row per person, and a second row halts the column.
 - Two unequal values for one variable in one person → halt the column (contract 7); first come, first served is not allowed.
 

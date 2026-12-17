@@ -94,7 +94,7 @@ The following practices are written for the live db5t (the family library keeps 
 ## Bans
 
 - Never concatenate while skipping dedupe; never use mtime as the newness or dedupe criterion (migration refreshes mtime).
-- Never re-sort an ingested table: the merged main table keeps the source table's own row order (in practice ordered by 「姓名」), and after ingest no sample is moved. A later addition appends at the end, and sorting is a display-only step on a copy. Record `row_order = source order` (with the source table name when it is not 「姓名」 order) in the readme so a later writer does not sort.
+- Never re-sort an ingested table: at ingest the rows are sorted once by 「姓名」 (pinyin collation, ties by the patient key) and that order is then frozen; after ingest no sample is moved. A later addition appends at the end, and sorting is a display-only step on a copy. Record `row_order = 「姓名」 order, frozen at ingest` in the readme so a later writer does not sort.
 - Never overwrite / delete a source file; originals only move to `{DEL}` with an sha256 ledger.
 - Never load an original archive into the DB; an archive does not enter `_PHI` and does not stay in the leaf, it always goes to `Family\<family>\__zip\<leaf>\`.
 - Never unpack in place: unpack only into `{DEL}` staging, then move the whole tree to `{DEL}` after the check, leaving no unpacked copy in `_DataBase`.
