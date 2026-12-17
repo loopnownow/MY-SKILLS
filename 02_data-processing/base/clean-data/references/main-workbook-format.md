@@ -12,6 +12,7 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 - Archive by dated name into the `ref\` root or `ref\data\` (for example `wj2-20261205.xlsx`).
 - A dated archive of a source table marks only the date that original was received or exported; it is not the entry layer's formal release number.
 - Chinese or other source-language text may stay in the source table; when it must enter analysis, add a coded column or an English column at the entry layer; do not overwrite source-table cells.
+- Locating the source for a still-missing variable: climb the key ladder in [`identity-keys.md`](identity-keys.md) (study key first). A name, a date, an ID shape, or the folder a file sits in never proves a cohort. Value mapping for IHC → [`ihc-coding.md`](ihc-coding.md).
 - Exclusion reasons and counts must reconcile with the sample flow; derived variables, recodes, unit conversions, and missing-data handling must be recorded. When the data version changes, mark affected analyses for rerun. Do not build a second `raw/processed` scaffold or a standalone YAML manifest (`02_data-processing/base/stats-analysis/references/analysis-workflow.md` §2).
 
 ## 2 Entry layer
