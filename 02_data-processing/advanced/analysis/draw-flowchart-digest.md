@@ -3,7 +3,7 @@
 Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archived under `{doc_root}\harvest\`. **Not** a new registry fine-id. Cap stays in-repo `base/draw-flowchart`.
 
 ## elements
-- Figure 1 = enrollment / selection flow only (screen → include/exclude → enrolled → Training | Validation).
+- Figure 1 = enrollment / selection flow only (screen → include/exclude → enrolled → Training | Test).
 - Type A′ (split **before** resampling): `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py` — one more
   arithmetic level (arm − downsample = final cohort); same style, same caption.
 - Generate via `modules/` py (or skill scripts); do not hand-drag final art.

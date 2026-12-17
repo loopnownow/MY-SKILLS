@@ -24,7 +24,7 @@ Both generators live in `{CODES}\tools\draw-flowchart\`.
 
 | Type | When | Draw with |
 |---|---|---|
-| **A — published STROBE** (default) | Retrospective cohort / prediction patient selection | `{CODES}\tools\draw-flowchart\draw_strobe_flow.py`. Inclusion arrow IN, exclusion arrow OUT with `(n=k)`, Training Cohort / Validation Cohort, no pipeline row. See [references/patient-flow.md](references/patient-flow.md) and [references/style.md](references/style.md). |
+| **A — published STROBE** (default) | Retrospective cohort / prediction patient selection | `{CODES}\tools\draw-flowchart\draw_strobe_flow.py`. Inclusion arrow IN, exclusion arrow OUT with `(n=k)`, Training Cohort / Test Cohort, no pipeline row. See [references/patient-flow.md](references/patient-flow.md) and [references/style.md](references/style.md). |
 | **A′ — expanded STROBE** | Split **before** resampling: a class-imbalance downsample sits inside one arm | `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py`. Screened → pre-split arms → (downsample) → final cohorts → analyzed; same style as A. See [references/expanded-strobe.md](references/expanded-strobe.md). |
 | **B — study workflow** | Enrolment mixed with analysis steps | Rules only: [references/study-workflow.md](references/study-workflow.md). Do not extend `draw_strobe_flow`. |
 | **C — methods pipeline** | Radiomics-step / specimen-to-model cartoon | **Must not** call `draw_strobe_flow`. See [references/methods-pipeline.md](references/methods-pipeline.md). |
