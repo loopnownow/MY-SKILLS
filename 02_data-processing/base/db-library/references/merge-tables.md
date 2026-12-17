@@ -33,7 +33,7 @@ Archives are inventoried in the same round (`*.7z / *.zip / *.rar / *.tar.zst / 
 
 | Type | Criterion | Handling |
 |---|---|---|
-| Isomorphic vertical union | column names identical (or mappable), rows stack | header-driven parse → append vertically; add 「来源文件 / 源表」 columns |
+| Isomorphic vertical union | column names identical (or mappable), rows stack | header-driven parse → append vertically in source order (one block per source, never re-sorted); add 「来源文件 / 源表」 columns |
 | One workbook, many sheets / heterogeneous | one file, many sheets; or different columns but the same project | merge into the main table where possible; keep the rest as `NN_源_<表名>` unchanged |
 | One file, rename only | a standalone small table (thresholds, loci, statistics) | keep as `NN_源_*` unchanged, not in the main table |
 
@@ -53,6 +53,7 @@ When unsure, open the table and look at 3–5 rows + the header; do not guess fr
 
 - Sheet order: `00_说明` (convention / data sources / processing / check numbers / limitations) → `01_合并_<主题>` → `02..NN_源_<文件或表>` (kept unchanged) → `99_来源清单`.
 - `01_合并_*`: row 1 is the note (single, states the convention), row 2 is the header, data starts at row 3; the last three columns are `列序布局` / `来源文件` / `源表`.
+- **Row order**: the merged main table keeps the source table's own row order (in practice ordered by 「姓名」). Do not rebuild the order with our own collation (Python `sorted()`, an Excel sort, SQL `ORDER BY`): the CJK collation differs from the source's, and a re-sort breaks line-by-line comparison against the source and against every earlier snapshot. A later addition appends at the end. State the convention in `00_说明`: `row_order = source order`, plus the source table name when it is not 「姓名」 order.
 - `99_来源清单`: `文件 / 大小 / mtime / sha256_12 / 工作表 / 行数 / 列数 / 处理 / 目标sheet`.
 - A sheet kept unchanged keeps cell values only, and does **not** keep formulas / styles / column widths / merged cells (the 说明 section must say so; the original look comes from the `.Del` originals).
 - Filename `<项目名>_merged_YYYYMMDD.xlsx`; the project name = the leaf slug (with no leaf, the family name is the exception).
