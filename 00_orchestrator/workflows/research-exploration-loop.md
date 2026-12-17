@@ -106,7 +106,7 @@ Unlock re-call of upstream skills only on:
 
 When the missing work is **research content** (question / evidence / design / data need / planning brief), dispatch **03** on [`question-to-reference.md`](question-to-reference.md) at the right **R1-R5** stage. 00 still chooses entry and STOP; 03 fills the cards.
 
-Brainstorming or topic exploration always includes literature search: after R1 keywords, dispatch `lit-search` under R2 (then `lit-fulltext` for obtainable full text) unless a completed reusable evidence map already exists. Do not lock design on an un-searched brainstorm. Appraisal and the owner handoff for important missing full text: `03_research/base/lit-search/references/literature.md` § Appraisal during brainstorm / exploration.
+Brainstorming or topic exploration always includes literature search: after R1 keywords, dispatch `lit-search` under R2 (then `lit-fulltext` for obtainable full text) unless a completed reusable evidence map already exists. Do not lock design on an un-searched brainstorm. Appraisal and the owner handoff for important missing full text: `03_research/base/lit-search/references/literature.md` § Appraisal during brainstorm / exploration. Brainstorming must also ask the owner (look up first; four-block output + numbered questions): `question-to-reference.md` § R1 Brainstorming.
 
 
 | Gap type | Layer | Live fine ids / paths (examples) | Question answered |

@@ -90,7 +90,7 @@ main_constraint:
 
 ## Clarifying question rule
 
-Proceed with explicit assumptions when the user wants brainstorming or a rough plan.
+Proceed with explicit assumptions when the user wants a rough plan. Brainstorming (头脑风暴) must ask the owner — see `00_orchestrator/workflows/question-to-reference.md` § R1 Brainstorming.
 Ask before final wording when missing facts would otherwise fabricate:
 
 - sample size or patient/lesion/image unit
