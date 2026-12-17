@@ -13,7 +13,7 @@ White ground, black square boxes, Arial. Vertical spine.
 2. **Right inclusion**, horizontal arrow **IN** to the spine (arrowhead on the spine).
 3. **Right exclusion**, horizontal arrow **OUT** from the spine (arrowhead on the box). Each reason carries `(n=k)`.
 4. **Middle enrolled n** plus class counts (e.g. `35 POLE-mutant vs 103 non-POLE-mutant`).
-5. **Bottom split:** Training Cohort / Validation Cohort. Never "Development set".
+5. **Bottom split:** Training Cohort / Test Cohort (the manuscript's own wording wins when it differs). "Validation" is an external cohort.
 6. **No pipeline / analysis row.** MRI → habitat → LASSO does not belong on Figure 1.
 
 Caption: `Figure 1. Flowchart of patient selection and study design.`
@@ -27,7 +27,7 @@ screened: "Patients with [condition] between [dates] (n=N)"
 inclusion: ["...", "..."]
 exclusion: ["reason (n=k)", ...]   OR   [{reason, n}, ...]
 analyzed: "N patients enrolled ([A] vs [B])"
-splits: [{label: "Training Cohort", n}, {label: "Validation Cohort", n}]
+splits: [{label: "Training Cohort", n}, {label: "Test Cohort", n}]
 ```
 
 Parse n from text when the field is a sentence. Do not invent n.
@@ -61,7 +61,7 @@ Do not copy the laboratory auto-drawer:
 |---|---|
 | `spec.pop("inclusion")` — no inclusion box | Right inclusion, arrow IN |
 | Exclusion often without per-reason n | Each reason `(n=k)` |
-| Development / Validation | Training Cohort / Validation Cohort |
+| Development / Validation | Training Cohort / Test Cohort |
 | Bottom pipeline bar (imaging → processing → model) | No pipeline row |
 | **Curved / arced connector lines** | **Straight segments only** |
 | Caption mentions "analysis flowchart" / "lower row summarizes imaging" | `Figure 1. Flowchart of patient selection and study design.` |

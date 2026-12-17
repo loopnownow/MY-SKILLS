@@ -16,10 +16,11 @@ from pathlib import Path
 
 import yaml
 
-from tests.support import ONE, codes_root, require_resolved
+from tests.support import ONE, ROOT, codes_root, require_resolved
 
 EXPANDED_NAME = "draw_strobe_flow_expanded"
 BASE_NAME = "draw_strobe_flow"
+PACK = ROOT / "02_data-processing" / "base" / "draw-flowchart"
 
 
 def _resolve_scripts() -> Path | None:
@@ -243,7 +244,7 @@ class StraightConnectors(unittest.TestCase):
             "analyzed": "160 patients analyzed (70 vs 90)",
             "splits": [
                 {"label": "Training Cohort", "n": 110},
-                {"label": "Validation Cohort", "n": 50},
+                {"label": "Test Cohort", "n": 50},
             ],
         }
         paths = self._connectors(mod.draw_strobe_flow, spec)
@@ -268,6 +269,29 @@ class StraightConnectors(unittest.TestCase):
         self.assertGreater(_max_chord_deviation(bent), STRAIGHT_TOL_PX)
         straight = "M 0 0 Q 50 0 100 0"
         self.assertLess(_max_chord_deviation(straight), STRAIGHT_TOL_PX)
+
+
+# --- pack split-label contract ------------------------------------------------
+# The internal split is Training / Test; "validation" names an external cohort only
+# (05_manuscript/advanced/voice-portrait.md, 02_data-processing/qc/report-checks.md).
+
+
+class PackLabels(unittest.TestCase):
+    def test_pack_never_labels_an_internal_split_validation(self) -> None:
+        offenders = []
+        for path in sorted(PACK.rglob("*.md")):
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if "Validation Cohort" in line:
+                    offenders.append(f"{path.relative_to(ROOT).as_posix()}:{lineno}")
+        self.assertEqual(
+            offenders, [],
+            "internal split labelled 'Validation Cohort'; the pack splits are Training / Test",
+        )
+
+    def test_pack_style_names_the_test_cohort(self) -> None:
+        text = (PACK / "references" / "style.md").read_text(encoding="utf-8", errors="ignore")
+        self.assertIn("Test Cohort", text)
 
 
 if __name__ == "__main__":
