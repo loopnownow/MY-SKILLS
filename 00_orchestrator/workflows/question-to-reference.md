@@ -183,6 +183,24 @@ Reuse rule: completed card with intact sources → do not re-run that stage with
 - **STOP** if the question cannot be made testable after one clarify round.
 - Brainstorming (头脑风暴) is not complete at R1 alone. Once a keyword / PICO set exists, continue into R2 literature search in the same exploration. Do not lock R3 design on an un-searched brainstorm.
 
+#### R1 Brainstorming
+
+Look up first, then ask the owner. When the trigger is 头脑风暴 / brainstorm (or equivalent topic exploration):
+
+1. **Look up first.** Read project data, locked design notes, and literature as usual. Do not ask the owner for facts already on disk. Keep the literature-search requirement above.
+2. **Adjust from the conversation.** Read what the owner and agents already said on this question. Owner-settled primary endpoint, included population, inclusion/exclusion, priority line, and dropped directions are restated, not re-asked. Agent proposals the owner has not confirmed stay candidates. Re-adjust after each owner answer and after data changes.
+3. **What existing data can support.** Inspect the project root workbook `{短码}.xlsx` (sheets and columns), `ref/settings.ini` outcome and grouping keys, and existing results. Label each candidate direction: (a) doable from existing columns; (b) needs a field fill or recode; (c) not doable with the current format. Do not place the primary endpoint on a field absent from the workbook. Brainstorming judges feasibility only — no formal stats run and no data edits.
+4. **Supplement advice — separate supplementable from not.**
+   - **Supplementable:** the item already exists in this project's source tables, `ref/data`, the family library, or an export the owner can still provide, and it joins on an ID already used by the project. Name the column, the source, the join ID, and which direction / endpoint / inclusion-exclusion criterion it unlocks. Advice only — do not edit tables or fill values during brainstorming.
+   - **Not supplementable:** nowhere present, no joinable ID, or would need new collection or new scans. Suggest an on-table surrogate endpoint or grouping, a narrower population, or list the direction as one to drop. Missing whole columns are not filled by imputation. A column that exists with sparse cells may support a complete-case note; do not call that a completed fill.
+   - **Present but few events:** label **doable but underpowered**, not supplementable.
+5. **Ethics before population, inclusion/exclusion, and supplements.** Check the project's existing ethics in `{lib_root}/ethics/approvals-index.xlsx` and the approval PDF: approval date and the stated collection window (or validity / ethics period if that is all printed). Amended or extended approvals use the currently effective window. Date mismatch: report which side differs; do not change manuscript-face dates; do not back-fill approval dates from the manuscript; report missing dates, never invent; do not write the approval number in chat or memos. Prospective: start not earlier than the approval date. Retrospective: start may precede approval; end not later than the approval end. A source item whose aligned collection date falls outside the approval window, or that needs new collection or new scans, is **not** supplementable under current ethics — suggest a window change, an amended approval, or dropping the direction; the owner decides. Date rules point to `05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check (and `03_research/advanced/ethics.md`, `{RULES}/projects/project-fact-lookup.md`); do not invent a second date rule.
+6. **Separate literature inclusion/exclusion from subject inclusion/exclusion.** Do not treat the search scope as the enrollment criteria.
+7. **Fixed four-block output, then numbered questions.** Every brainstorm round delivers, in order: (1) candidate directions after conversation adjust; (2) what existing data can support; (3) supplement advice (supplementable vs not); (4) whether the ethics window covers the plan. Then ask the owner.
+8. **Must ask the owner.** Number the questions; each carries a recommended default. Cover: primary endpoint; included population; inclusion/exclusion (emphasize; map each proposed criterion to an existing data column and flag any that do not map); which line to prioritize; which directions to drop. Already settled items are restated, not re-asked. Attach supplement advice to the matching question.
+9. **Stay draft until the owner answers.** Do not lock design and do not write `design-lock` from an unanswered brainstorm.
+10. **R4 still stops** when a must-have field is absent and no owner-accepted substitute exists (see R4 below).
+
 ### R2 — Evidence & Mechanism Map (`lit-search` is a tool here only)
 
 ```text
