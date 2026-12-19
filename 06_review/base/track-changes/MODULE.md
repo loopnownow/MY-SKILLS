@@ -115,9 +115,9 @@ A revision round is not one file.
 - Response letters → `07_response/base/revise/`
 - Formatting contract → `05_manuscript/advanced/Aitor-format.md`
 
-## Reading archived manuscripts for harvest
+## Reading closed-out manuscripts in `paper\` for harvest
 
-When a `harvest` round targets `archived\<family>\<slug>\`:
+When a `harvest` round targets `{RAW}\<family>\<slug>\paper\` (`archived` retired 2026-12-19):
 
 | Source | Weight | What to count | What never leaves the machine |
 |---|---|---|---|
@@ -130,7 +130,7 @@ Output to `harvest/rounds/<round>/evidence/` as counts plus `sha256`; the fine-i
 three buckets only.
 
 Cautions: revision authors may include the reviewer or a co-author — record roles as `A` / `other`,
-not real names; archived trees are read-only (no saves back); a document with zero `w:ins` is not proof
+not real names; closed-out `paper\` trees are read-only (no saves back); a document with zero `w:ins` is not proof
 of "no changes" (edits may have been accepted already).
 
 More counting cautions:

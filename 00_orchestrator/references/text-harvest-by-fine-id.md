@@ -22,7 +22,7 @@
 | `calc-sample-size` | **LLM-derived** (formula / assumption set / worked example) | — | own archives |
 | `design-study` | **LLM-derived** | `{lib_root}\\references` method sections | our own published methods |
 | `draw-flowchart`, `plot-figures` | **our published Figure 1** (`{lib_root}\\references` full text) | — | — |
-| `track-changes` | **Owner comments and tracked changes** in our manuscripts / replies (author **A**; live or `archived`) | project `ref\\review` | — |
+| `track-changes` | **Owner comments and tracked changes** in our manuscripts / replies (author **A**; live stage or closeout `paper\`) | project `ref\\review` | — |
 
 **LLM-sourced drafts are not evidence of our practice.** Header must carry `evidence_type: AI hypothesis` and
 `ownership: Cap`; keep only "what the rule is / when it breaks"; never invent numbers, cutoffs, citations or

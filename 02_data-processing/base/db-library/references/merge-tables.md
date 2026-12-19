@@ -57,14 +57,14 @@ When unsure, open the table and look at 3–5 rows + the header; do not guess fr
 - `99_来源清单`: `文件 / 大小 / mtime / sha256_12 / 工作表 / 行数 / 列数 / 处理 / 目标sheet`.
 - A sheet kept unchanged keeps cell values only, and does **not** keep formulas / styles / column widths / merged cells (the 说明 section must say so; the original look comes from the `.Del` originals).
 - Filename `<项目名>_merged_YYYYMMDD.xlsx`; the project name = the leaf slug (with no leaf, the family name is the exception).
-- By default the merged workbook is **load middleware**: it goes into `Family\<family>\_PHI\<family>db`, and no readable copy is kept after loading (the Q5 default). Only on a user-named delivery does the live workbook stay in the leaf's five-file set, with the delivery convention stated in `目录说明.md`. The intermediate workbook lands in the batch staging together with the source tables, not in `_DataBase`.
+- By default the merged workbook is **load middleware**: it goes into `<family>\_PHI\<family>db`, and no readable copy is kept after loading (the Q5 default). Only on a user-named delivery does the live workbook stay in the leaf's five-file set, with the delivery convention stated in `目录说明.md`. The intermediate workbook lands in the batch staging together with the source tables, not in `_DataBase`.
 
 ## 6 Write to disk + audit trail
 
-1. The merged workbook goes into `Family\<family>\_PHI\<family>db` by default; a named-delivery live workbook stays in the leaf's five-file set, and no other loose table stays. Originals move to `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` (relative path preserved).
+1. The merged workbook goes into `<family>\_PHI\<family>db` by default; a named-delivery live workbook stays in the leaf's five-file set, and no other loose table stays. Originals move to `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` (relative path preserved).
 2. `*-MOVED-YYYYMMDD.tsv` columns: `from / to / bytes / sha256 / status`; after moving, re-check sha256 per file (report completion only at 100%).
 3. Append a 「## 散表归并（YYYY-MM-DD）」 section to the leaf / family `目录说明.md`: convention, recomputed file count / size, merged-workbook name / load destination, ledger pointer; the leaf closes out to the five-file set, and a not-loaded exception states its reason.
-4. `_index.csv` note: `YYYY-MM-DD 散表归并 → Family\<family>\_PHI\<family>db` (when there is a named-delivery copy, also note `<叶>/<项目>_merged_YYYYMMDD.xlsx`).
+4. `_index.csv` note: `YYYY-MM-DD 散表归并 → <family>\_PHI\<family>db` (when there is a named-delivery copy, also note `<叶>/<项目>_merged_YYYYMMDD.xlsx`).
 5. `structure_check.py` all gates PASS.
 
 **Three ledger formats (all TSV, no header; do not mix their column names)**:
@@ -90,4 +90,4 @@ The existing 「搬库台账」 columns are `kind rel_path dst size sha256 archi
 | OC root | 13 tables (10 ELISA + 2 metal + 1 clinical) | 6 sheets; 818 wells | 5 test items × 2 batches; main table `metal ion` ⊃ `Manganese, iron, calcium`; `Sheet2` differs from the main table in values (not merged) |
 | PCOS/zar_PCOS3D | 5 tables | 8 sheets; main table 119 rows | the two tables share row order (Age equal at 118/118; the BMI difference is rounding only) |
 
-The 77 tables of `MHE/ly_THESIS` are already loaded with the `MHE_AN` family library (`Family/MHE_AN/_PHI/MHE_ANdb`: 23 tables loaded / 12 items skipped; the original archives may still sit at `MHE_AN/_thesis/ly_THESIS/` in the live layout, target landing `__zip/thesis/<slug>/`, the entities not yet moved); loose pieces of the whole thesis (chromatograms / integrals / behavioral tests / immunohistochemistry mixed together) are bucketed by experiment type before any merge is discussed.
+The 77 tables of `MHE/ly_THESIS` are already loaded with the `MHE_AN` family library (`MHE_AN/_PHI/MHE_ANdb`: 23 tables loaded / 12 items skipped; the original archives may still sit at `MHE_AN/_thesis/ly_THESIS/` in the live layout, target landing `__zip/thesis/<slug>/`, the entities not yet moved); loose pieces of the whole thesis (chromatograms / integrals / behavioral tests / immunohistochemistry mixed together) are bucketed by experiment type before any merge is discussed.
