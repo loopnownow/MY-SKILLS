@@ -59,7 +59,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 
 ## DOCX typography
 
-**Times New Roman, 12 pt, black.** Line spacing **1.5**. Alignment **justified**. Direction **left to right**. Space before/after paragraph **0**. Space before/after text **0**. **Special paragraph format: none** (special format: none). Same typography for manuscript, comments shell, and response letter.
+**Times New Roman, 12 pt, black.** Line spacing **1.5**. Alignment **justified**. Direction **left to right**. Space before/after paragraph **0**. Space before/after text **0**. **Special paragraph format: none** (special format: none). Same typography for manuscript, comments shell, and response letter. **Page number: center-aligned in the footer on every page.** Use no other formatting (no background fills, borders, or custom styles) unless a named target journal explicitly requires it.
 
 **Exception — response-letter reply bodies are blue:** the author reply text under each `Response:` block in the response letter is **blue font** (RGB 0,0,255 or theme `Blue`); quoted reviewer comments stay black. Color overlay only — the font/spacing above still applies. Manuscript body and comments shell stay **black**. Rule SSOT: `07_response/advanced/response.md`. Do not make manuscript body blue.
 

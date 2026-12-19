@@ -8,6 +8,8 @@ The hard-gate SSOT is `{RULES}\projects\manuscript-docx.md` §1 版式 (do not c
 
 - Page: A4 `21.00×29.70cm`, `2.54cm` on all four sides.
 - Every paragraph (not just body text): `style='Normal'`, `align=JUSTIFY (3)`, `before=0 after=0 line=360 rule=auto jc=both`, `12.0pt Times New Roman #000000`. line=360 means 1.5 line spacing.
+- Page number: centered in the footer on every page, in the same 12 pt Times New Roman.
+- No other formatting: character spacing before/after 0, left-to-right direction, no background fills, borders, or custom styles unless a named target journal requires them.
 
 ## Style table (bold / italic)
 
