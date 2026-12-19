@@ -222,12 +222,12 @@ Three closeout checks: `Σ merged_n = Σ src.rows` (D96), dict coverage (D95), c
 
 ## 7b Stage 7: ship a preview first after building (let a person look before moving on)
 
-After each library is built, ship a read-only HTML page into the root directory first (`D:\MyProjects\<slug>-库预览.html`); continue to the next one only after a person has looked:
+Preview pages are no longer resident in `{RAW}`. Do not write `<slug>-库预览.html` into the leaf or the lab root. If the owner names a preview for this run, write it under `{DEL}\_DataBase\` and do not copy it back:
 
 ```
 python -B tools/db-library/db5t/preview.py --root {RAW} --family <FAM> --slug <slug> [--gates]
-# --out may be omitted: it defaults to <root>/<FAM>/<slug>/<slug>-库预览.html (the rebuildable preview page in the leaf)
-# the page must be regenerated whenever the library changes
+# default --out still lands in the live leaf; do not omit --out. Point --out under {DEL}\_DataBase\ only when a preview is named for this run.
+# do not regenerate preview pages into {RAW}
 ```
 
 The page always answers seven things: row and column counts of person / clin / id, `identity_grain` and `period_unit`,

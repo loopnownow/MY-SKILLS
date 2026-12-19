@@ -4,7 +4,7 @@ domain: "02_data-processing"
 trigger: ["散表", "合并", "去重", "_PHI", "SQLite", "入库", "台账", "REVOKED", "压缩档", "__zip", "解档", "家族库", "叶说明", "单库", "6t", "修库", "verify_db"]
 inputs: ["loose_tables", "family_tree", "share_archives"]
 outputs: ["merged_workbook", "family_db", "move_ledger", "archive_map"]
-quality_control: "three-layer dedupe; sha256 ledger; row conservation; live leaf five-file set; __zip hierarchy ≤2; structure_check all gates PASS; verify_db P0=0"
+quality_control: "three-layer dedupe; sha256 ledger; row conservation; live leaf four-file set; __zip hierarchy ≤2; structure_check all gates PASS; verify_db P0=0"
 owner: "02_data-processing/base/db-library/MODULE.md"
 ---
 
@@ -14,7 +14,7 @@ trigger is documentation only; not independently discoverable.
 
 Contract only for db-library: scope, phases, bans, verification, and pointers. Recipes live in
 [references/merge-tables.md](references/merge-tables.md) (loose-table merge), [references/build-db.md](references/build-db.md) (building a library),
-[references/single-lab-db.md](references/single-lab-db.md) (single-lab merge and core-6t), [references/db-fix.md](references/db-fix.md) (in-library repair), [references/load-pipeline.md](references/load-pipeline.md) (contract-driven build), [references/precheck.md](references/precheck.md) (pre-build self-check), [references/leaf-and-align.md](references/leaf-and-align.md) (leaf five-file set and lab alignment).
+[references/single-lab-db.md](references/single-lab-db.md) (single-lab merge and core-6t), [references/db-fix.md](references/db-fix.md) (in-library repair), [references/load-pipeline.md](references/load-pipeline.md) (contract-driven build), [references/precheck.md](references/precheck.md) (pre-build self-check), [references/leaf-and-align.md](references/leaf-and-align.md) (leaf four-file set and lab alignment).
 Path / ledger / gate rules live in `{RULES}\database\db-library-layout.md` (「家族桶落点」「家族库 `_PHI`」「散表归并与表格入库」「台账落点」); the build contract lives in `{RULES}\database\db-build-contract.md`. Do not restate them here.
 
 ## Scope
@@ -25,7 +25,7 @@ Path / ledger / gate rules live in `{RULES}\database\db-library-layout.md` (「�
 | three-type decision: isomorphic vertical union / one workbook, many sheets / one file, rename only | statistics, modeling, figures → `stats-analysis` / `model-evaluation` / `plot-figures` |
 | three-layer dedupe (file sha → whole-table duplicate or subset → row / entity) | imaging DICOM / NIfTI handling → `preprocess-imaging` |
 | merge into `<项目名>_merged_YYYYMMDD.xlsx` (load middleware by default / named delivery, not landing in the leaf root) | loading an original archive (`_PHI` holds the library + readme + rebuildable preview; archives always go to `__zip`) |
-| create `<family>\_PHI\<family>db` + `目录说明.md`; the leaf's live five-file set (`<slug>db` / live workbook / preview / `map.csv` / `目录说明.md`) | loading in-archive **non-table** items (they stay with the archive in `__zip`) |
+| create `<family>\_PHI\<family>db` + `目录说明.md`; the leaf's live four-file set (`<slug>db` / live workbook / `map.csv` / `目录说明.md`) | loading in-archive **non-table** items (they stay with the archive in `__zip`) |
 | single-lab merge (multiple family libraries → 1 library, core-6t structure) and in-library repair (entity / result tables / PHI remediation); the single-lab switch gate changed in the same batch | switching the library first and adding the gate later (bypassing the gate); semantic judgement inside a library replacing manual QC |
 | archive into `<family>\__zip\<leaf>\`; in-archive tables unpacked and loaded; the unpack tree checked then moved to `{DEL}` | changing the **semantics** of `_diseases.csv` / `_index.csv` (register facts only, in the existing format) |
 | in-leaf non-table raw packed per unit and collected into `__zip\<leaf>\` | deleting originals (deletion is banned; move to `{DEL}` only) |
@@ -37,7 +37,7 @@ Path / ledger / gate rules live in `{RULES}\database\db-library-layout.md` (「�
 2. **P1 decision**: set the handling type per project; pre-judge the three-layer dedupe; list the 「需开表核对」 items (version clusters, suspected duplicates).
 3. **P2 build (dry-run)**: write `out/` only, do not touch `_DataBase`; show the user the listing / sample first.
 4. **P3 verify**: row conservation, unique keys, missingness inventory, sha256 at 100%, `PRAGMA integrity_check`, sampled queries; for in-archive tables additionally check that the 「档名 + 成员」 mapping is traceable.
-5. **P4 write**: the library lands in `<family>\_PHI\<family>db`; archives move to `__zip\<leaf>\` (the original archive does not enter `_PHI` and does not stay in the leaf); the unpack tree is checked and then moved to `{DEL}`; originals move to `{DEL}\...\originals\<code>\<family>\<leaf>\` + ledger; the leaf closes out to the five-file set and `目录说明.md` records the archive→table mapping; `_index.csv` note.
+5. **P4 write**: the library lands in `<family>\_PHI\<family>db`; archives move to `__zip\<leaf>\` (the original archive does not enter `_PHI` and does not stay in the leaf); the unpack tree is checked and then moved to `{DEL}`; originals move to `{DEL}\...\originals\<code>\<family>\<leaf>\` + ledger; the leaf closes out to the four-file set and `目录说明.md` records the archive→table mapping; `_index.csv` note.
 6. **P5 closeout**: `cd {doc_root} && python -B test/structure_check.py` all gates PASS; batch report `<batch>-REPORT.md`.
 
 ## Contract-driven build (parallel to P0–P5)
@@ -98,7 +98,7 @@ The following practices are written for the live db5t (the family library keeps 
 - Never overwrite / delete a source file; originals only move to `{DEL}` with an sha256 ledger.
 - Never load an original archive into the DB; an archive does not enter `_PHI` and does not stay in the leaf, it always goes to `<family>\__zip\<leaf>\`.
 - Never unpack in place: unpack only into `{DEL}` staging, then move the whole tree to `{DEL}` after the check, leaving no unpacked copy in `_DataBase`.
-- No loose table / archive may stay in a leaf: after loading, the leaf's live five-file set is `<slug>db`, `<slug>.xlsx`, `<slug>-库预览.html`, `map.csv`, `目录说明.md`; a not-loaded exception (PHI roster, template, unparsable item) stays in the leaf with the reason stated in the readme, and no extra copy is kept.
+- No loose table / archive may stay in a leaf: after loading, the leaf's live four-file set is `<slug>db`, `<slug>.xlsx`, `map.csv`, `目录说明.md`. Library preview pages and `DB-QC-OVERVIEW.html` are not resident in `{RAW}` since 2026-12-19; they were moved to `{DEL}\_DataBase\` and must not be regenerated into the live library; a not-loaded exception (PHI roster, template, unparsable item) stays in the leaf with the reason stated in the readme, and no extra copy is kept.
 - Ordinary leaf hierarchy under `__zip` is ≤2: `__zip\<leaf>\<文件>`; level 1 holds only `<leaf>/` and `目录说明.md` (a family with no leaf may use `__zip\<family>/`, which must be registered as an exception). The thesis branch is the exception at `__zip\thesis\<slug>\<文件>`; do not create `_thesis`. Ethics material does not land in `_DataBase`.
 - Never flow items from `_DataBase` back into the project tree (the user convention: no backflow).
 - Without an explicit naming in the current round, never write to `_DataBase` (the master write gate); when unsure, stop and ask first.
@@ -138,7 +138,7 @@ The following practices are written for the live db5t (the family library keeps 
 - [ ] four single-lab migration verifications: `src` and `sheet` 1:1; blob SHA1 identical; every table's `(row_ix, item, num, text)` multiset differs by 0; compatibility-view counts match the old tables
 - [ ] 6 self-checks after a repair: `integrity_check` ok, `Σdoc.n_sheets == COUNT(sheet)`, dup + subset row count = `COUNT(sheet_dup)`, five orphan groups = 0, `dup_groups = 0`, `fact.entity_id` keys 100%
 - [ ] no `sqlite_stat1` and no ethics table in the library (D19); the exit / P0 / P1 / P2 of `verify_db --quiet` are recorded in the QC section of `目录说明.md`
-- [ ] the leaf's live five-file set (library / workbook / preview / `map.csv` / `目录说明.md`); not-loaded exceptions are stated in a fixed readme section (machine-decidable)
+- [ ] the leaf's live four-file set (library / workbook / `map.csv` / `目录说明.md`); not-loaded exceptions are stated in a fixed readme section (machine-decidable)
 - [ ] no archive in the leaf: no compressed archive at depth≥2 in the family bucket, compressed archives only in `__zip`
 - [ ] ordinary leaf hierarchy under `__zip` is ≤2 (`__zip\<leaf>\<文件>`); the thesis branch allows `__zip\thesis\<slug>\<文件>`; level 1 has no `ethics` / `raw` subfolder, and `_thesis` is not created again
 - [ ] ledger numbers align: `doc.rel_path` ↔ the ledger aligned row by row, an in-archive table carries the archive name + member; the `__zip` root `目录说明.md` item counts / MiB match the actual disk

@@ -5,7 +5,7 @@ Applies to: loading the table data of one / several short codes into a family SQ
 ## 1 Hard constraints
 
 - Ingest tables only (xlsx / xls / csv); an archive itself is **not loaded** (the original archive goes to `<family>\__zip\<leaf>\`, not into `_PHI`, not kept in the leaf), while **in-archive tables must be unpacked and loaded** (`doc.rel_path` carries the archive name + member); in-archive non-table items are not loaded; the unpack tree is checked per file by sha256 and then moved to `{DEL}` (no in-place unpacking).
-- After loading, the leaf's live five-file set (`<slug>db`, `<slug>.xlsx`, `<slug>-库预览.html`, `map.csv`, `目录说明.md`; a not-loaded exception states its reason); no loose tables / archives may stay.
+- After loading, the leaf's live four-file set (`<slug>db`, `<slug>.xlsx`, `map.csv`, `目录说明.md`; a not-loaded exception states its reason). Do not leave `<slug>-库预览.html` in the leaf; no loose tables / archives may stay.
 - Value fidelity is enough: no formulas / styles / column widths / merged cells are stored; the original look is recovered from the `{DEL}` originals.
 - The library sits in the same directory as `目录说明.md`; `_PHI` is a `_`-prefixed bucket and takes no part in S23, but `structure_check.py` all gates PASS still runs after a change.
 - Several short codes in one family share one library; do not split the library or a subdirectory by short code.
@@ -66,7 +66,7 @@ IDCOL = re.compile(r"^(医技号|样本编号|样本号|编号|case\s*no\.?|mid|
 python tools/db-library/build_code_db.py --family MHE_AN --code ly            # dry: build out/ only, do not touch the disk
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --apply    # + move originals to {DEL}, move archives to __zip, write the ledger
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --share-archives  # unpack in-archive tables and load them (G13 pending)
-python tools/db-library/build_code_db.py --family MHE_AN --code ly --strict-leaf     # leaf live five-file set gate (G13 pending)
+python tools/db-library/build_code_db.py --family MHE_AN --code ly --strict-leaf     # leaf live four-file set gate (G13 pending)
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --from-originals  # rebuild from {DEL}/originals
 python tools/db-library/verify_db.py --db "D:/MyProjects/_DataBase/MHE_AN/_PHI/MHE_ANdb"
 ```
@@ -88,7 +88,7 @@ In-service example: the 2026-11-09 one-shot closeout script for 16 families, `bu
 - [ ] `_PHI` root `目录说明.md`: convention / table structure / query examples / rebuild / limitations; the `## QC` section is complete (date / standard / conclusion / not-passed items / `- PHI：` / impact / next check / detail report path)
 - [ ] no `sqlite_stat1` and no ethics table in the library (D19); the exit / P0 / P1 / P2 of `verify_db --quiet` are recorded in the QC section
 - [ ] when a library was repaired, all 6 self-checks pass: `integrity_check`, `Σdoc.n_sheets == COUNT(sheet)`, dup + subset row count = `COUNT(sheet_dup)`, five orphan groups = 0, `dup_groups = 0`, `fact.entity_id` keys 100%
-- [ ] the relevant leaf / family `目录说明.md` gains a 「表格数据入库」 section, the leaf closes out to the five-file set with the reason for each not-loaded exception; the `__zip` root `目录说明.md` item counts / MiB match the actual disk; the `_index.csv` note is appended
+- [ ] the relevant leaf / family `目录说明.md` gains a 「表格数据入库」 section, the leaf closes out to the four-file set with the reason for each not-loaded exception; the `__zip` root `目录说明.md` item counts / MiB match the actual disk; the `_index.csv` note is appended
 - [ ] `structure_check.py` all gates PASS
 
 ## 7 The three `{DEL}` roots and the ledger
