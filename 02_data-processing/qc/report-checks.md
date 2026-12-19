@@ -146,6 +146,10 @@ Raw measurement tables → `02_data-processing/advanced/table-signals.md`.
 - See skill-library extract / scrutiny: https://github.com/lorenz-walthert/scrutiny
 - Flag means that cannot arise from integer sum / N at the reported decimals
 - Integer-sum models only; not every continuous physical mean
+- Skip GRIM when the reported mean is not from integer or fixed-step scores, when N is missing, or when the reported decimals cannot be recovered.
+- GRIMMER checks a reported SD against the same integer-sum and decimal conditions. Skip it when the variable is continuous and not quantized, or when SD or N is missing.
+- SPRITE looks for a discrete reconstruction consistent with the reported mean and SD. A feasible reconstruction does not show that the source data are real. Skip SPRITE when the scale bounds or the item count are unknown.
+- Write the skip reason. Do not treat a skipped check as a pass, and do not treat a failed applicability check as misconduct.
 
 #### NHST vs reported p
 - Upstream: https://github.com/hplisiecki/statcheck_python

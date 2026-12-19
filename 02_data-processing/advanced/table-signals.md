@@ -16,6 +16,15 @@ Raw measurement table QC signals: leading-digit distribution, terminal-digit pre
 - Lab reference-interval review → `02_data-processing/advanced/lab-ref-review.md` (Hook C / UU-4); not this file
 - No vendored checker scripts in this pack; Loopnow/Build may implement runners later
 
+## Applicability and calibration
+
+- Run a signal only when its own fit conditions hold. Record the method, the applicability judgment, and the skip reason when it is skipped.
+- Benford is not a general small-sample test. Prefer N >= 30 parseable leading digits, and only for measurements that span orders of magnitude.
+- A small sample does not get a universal threshold. If a threshold is not calibrated on this table's scale and grouping, report a descriptive signal only.
+- Between-group SD smoothness stays a draft heuristic. An uncalibrated CV-of-SDs cutoff is not an integrity conclusion.
+- A signal is not a misconduct finding and is not a fabrication probability.
+- Do not add a new module, and do not install an external detector, to run these checks.
+
 ## Upstream (links only)
 
 - https://github.com/milcent/benford_py
