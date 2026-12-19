@@ -34,7 +34,7 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 | `changelog` | whole-workbook release history | always at release |
 
 - New projects use this 7-sheet set. Historical projects are **not** mass-migrated; migrate one only when the owner names it. Gate D100 checks 7-sheet compliance (report-only initially).
-- `dict` is only the global dictionary `{RAW}\Family\dict.db` (test names, units, ranges, enums, regex, conversions). It is not a workbook sheet; do not add a `dict` sheet.
+- `dict` is only the global dictionary `{RAW}\dict.db` (test names, units, ranges, enums, regex, conversions). It is not a workbook sheet; do not add a `dict` sheet.
 - Crosswalk, merge notes, ledgers, and subset lists go under `ref/`, not as extra sheets. Do not add arbitrary sheets.
 - `meta`, `phi`, and `changelog` are not statistics-entry sheets: do not write their names into `settings.ini` as data-sheet keys. `phi` is never read by the console, preview, or analysis (see below).
 - When there is no radiomics and clinical plus quantitative parameters already sit in one sheet (for example `RawData` only), follow the sheet names already written in that project's ini; do not build empty `rad` / `cln` just to match the default.

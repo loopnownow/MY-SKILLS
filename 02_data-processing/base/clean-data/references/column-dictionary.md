@@ -2,7 +2,7 @@
 
 Data companion to [MODULE.md](../MODULE.md): the 22 core source columns, measured alias table, value enums, the six per-sheet questions, and the header/missingness pathologies that were measured. The **Standard column dictionary v1** (one canonical analysis schema) is in §3. Gates stay in MODULE; this file is the reference data.
 
-The global dictionary `{RAW}\Family\dict.db` is the authority for full names (`full_name_en`), units, decimals, and conversions; the `canonical_item` table is the standard v1 canonical definition layer for extraction items; entry-layer `meta` (one long table with `scope` / `name` / `value`) records the names and the project's application of them, and every selected outcome must be a `scope=column` row with `outcome_candidate=true` (gate D102).
+The global dictionary `{RAW}\dict.db` is the authority for full names (`full_name_en`), units, decimals, and conversions; the `canonical_item` table is the standard v1 canonical definition layer for extraction items; entry-layer `meta` (one long table with `scope` / `name` / `value`) records the names and the project's application of them, and every selected outcome must be a `scope=column` row with `outcome_candidate=true` (gate D102).
 
 ## 1 Core 22 columns (four groups)
 

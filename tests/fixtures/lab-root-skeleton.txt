@@ -64,15 +64,17 @@ test/DB-QC-STANDARD.md
 test/QC-REQUIREMENTS.md
 test/structure_check.py
 
-[_DataBase]
-Family/
 _grants/
+_reviews/
+_teach/
+_med/
+
+[_DataBase]
+dict.db
 _lab/db-runtime/acceptance-20261114/
 _lab/db-runtime/replay/
 _lab/doc-word/
 _lab/doc-word/03-research/grants/
-_reviews/
-Family/dict.db
 _lab/doc-word/03-research/grants/_digests/grant-fulltext-skeleton.md
 _lab/doc-word/03-research/grants/_digests/grant-index-digest.md
 
@@ -93,4 +95,3 @@ harvested/_by-function/ingest_downloads_20261205.py
 harvested/_by-function/ingest_fill_20261205.py
 
 [.Mem]
-README.md
