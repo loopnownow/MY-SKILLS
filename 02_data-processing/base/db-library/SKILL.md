@@ -4,7 +4,7 @@ domain: "02_data-processing"
 description: >
   _DataBase family library (SQLite) and loose-table merging: dedupe + align + merge
   same-project xlsx/xls/csv into <project>_merged_YYYYMMDD.xlsx, or load into
-  Family\<family>\_PHI\<family>db; archives to Family\<family>\__zip\<leaf>\ (in-archive tables
+  <family>\_PHI\<family>db; archives to <family>\__zip\<leaf>\ (in-archive tables
   unpacked into the db, non-table members stay with the archive; __zip hierarchy ≤2
   except the thesis branch __zip\thesis\<slug>\; no ethics/raw subfolders; do not
   create _thesis), live leaf keeps the five-file set (db, workbook, preview, map.csv, 目录说明.md), leaf raw packed per unit,
@@ -40,6 +40,6 @@ Hard pointers:
 
 ## Two kinds of family library
 
-- **Families with PHI:** one family, one `Family\<family>\_PHI\<family>db`; identity lands only in `id` / `id_number` on the library side (the project-workbook worksheet `phi` is the project-side exception in MY-RULES `My rule.md` §P1); PHI never sinks into a sub-library `Family\<family>\<slug>\<slug>db`. Only `{RAW}\<family>\` counts as a live path. A family library keeps no `dict` table; the format source of truth is `{RAW}\dict.db`.
+- **Families with PHI:** one family, one `<family>\_PHI\<family>db`; identity lands only in `id` / `id_number` on the library side (the project-workbook worksheet `phi` is the project-side exception in MY-RULES `My rule.md` §P1); PHI never sinks into a sub-library `<family>\<slug>\<slug>db`. Only `{RAW}\<family>\` counts as a live path. A family library keeps no `dict` table; the format source of truth is `{RAW}\dict.db`.
 - **Families without PHI:** do not create `id` / `id_number` identity tables; the family library keeps only `meta` / `ref_project` (no `dict`). Family-level registration uses a **family code** plus a `ref_project` mapping; a sub-library records the family code it belongs to in `meta.family_code`; cross-library references use the family code, not `family_uid`. `id` / `id_number` / `family_uid` and the D24 / D27 / D54 / D63 / D75 rules that depend on them constrain families with PHI only.
 - **`OTHERS` is treated as a family with PHI** (consistent with `{RULES}\database\db-library-layout.md`): `_PHI\OTHERSdb` keeps `id` / `id_number`, and PHI is not split into a sub-library; identity is not merged up to family level. Landing paths / library file naming / gates → `{RULES}\database\db-library-layout.md` (「家族桶落点」「家族库 `_PHI`」).

@@ -23,11 +23,11 @@ SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their st
 | Gate | Pass condition |
 |---|---|
 | Same-turn authorization | the owner named this round, this source, and this track set in the current turn |
-| Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
+| Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or closeout `paper\` tree (`{RAW}\<family>\<slug>\paper\`), or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
 | Not other closeout | no byte move, rename, delete, or warehouse ingest except the post-absorb 抽完即搬 of this round folder |
 | No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **A** comments and tracked changes may be harvested (marks only). Bot-named marks are not owner harvest. Do not rewrite existing `w:author` values |
 
-`archived` is read-only by default: extracting from the cold store also needs the same-turn name. A lifecycle
+The closeout `paper\` tree is read-only by default: extracting from it also needs the same-turn name (`archived` retired 2026-12-19). A lifecycle
 stage never triggers harvest by itself. Source and stage authority: `{RULES}\zones\zone-projects.md`
 「工作区关系：阶段 · 分流 · harvest · 冷库」.
 
@@ -223,7 +223,7 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
   (`harvest-rounds`) is aligned with the `{DEL}` working-directory policy in §8.
 - Task flow scheduling and the round review: 00 (`00_orchestrator/SKILL.md` §3). This body does not schedule.
 
-## 12 Zone cleanup how-to (desktop leftovers and archived `ref\tmp`)
+## 12 Zone cleanup how-to (desktop leftovers and closeout `paper\` leftovers)
 
 These are cleanup methods, not a reason to empty `{DEL}`, and not a substitute for 「进库」 / 「放 _Library」.
 
@@ -233,13 +233,13 @@ These are cleanup methods, not a reason to empty `{DEL}`, and not a substitute f
 2. Then copy the Desktop or Downloads leftover into `{DEL}\_by-function\<batch>\` and write a batch README ledger (date in CST, source, dest, bytes, sha256, keep copy, reason).
 3. Only after that confirmation, remove the leftover from Desktop or Downloads (this is not a deletion of `{DEL}`).
 4. Leave `desktop.ini`, a Downloads `备忘录` folder, and unmatched or unverified files in place.
-5. An ethics scan whose compact file is already in `{lib_root}\ethics\approvals\` is a leftover only: do not ingest it again as a new approval. If a distinct scan file must be kept in the library, use a distinguishing `-scan` suffix and do not overwrite the existing compact file. A grant-application leftover already filed under `{RAW}\_grants\<year>\` is likewise a leftover only.
+5. An ethics scan whose compact file is already in `{lib_root}\ethics\approvals\` is a leftover only: do not ingest it again as a new approval. If a distinct scan file must be kept in the library, use a distinguishing `-scan` suffix and do not overwrite the existing compact file. A grant-application leftover already filed under `{lib_root}\_grants\<year>\` is likewise a leftover only.
 6. Do not empty `{DEL}`.
 
-### Archived project `ref\tmp`
+### Closeout `paper\` leftovers
 
-1. Confirm the project is already under `archived\`, not a live stage (`drafting` / `pre-submit` / `reviewing` / `accepted`).
-2. Move only that project's `ref\tmp` leftovers. Do not touch live-stage `ref\tmp`.
+1. Confirm the project is already closed out under `{RAW}\<family>\<slug>\paper\`, not a live stage (`drafting` / `pre-submit` / `reviewing`). `accepted` / `archived` are retired.
+2. Move only that `paper\`'s leftovers that are not hard-keep (`FinalData_*.xlsx`, `ref\settings.ini`, `ARCHIVED.md`, `ref\refer\` `DOI_*.md` / `NOID_*.md` pointers). Do not touch live-stage `ref\tmp`.
 3. Keep relative paths, verify sha256, and record the batch in `MOVED.tsv` (and the summary table if one is being appended).
-4. Leave an empty `ref\tmp` container in the archived tree; do not delete the project structure.
+4. Do not leave an empty `ref\tmp` container in `paper\`; do not delete the project structure or any hard-keep file.
 5. Move, do not delete. Do not treat `_keep-do-not-purge` as a harvest drop, and do not empty `{DEL}`.

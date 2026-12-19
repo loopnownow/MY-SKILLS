@@ -1,6 +1,6 @@
 # Family library SOP (build-db)
 
-Applies to: loading the table data of one / several short codes into a family SQLite library. **Location `Family\<family>\_PHI\<family>db`, one library per family, originals into `{DEL}`** are RULES contracts (`{RULES}\database\db-library-layout.md`「家族库 `_PHI`」); this file covers only schema / algorithm / QA.
+Applies to: loading the table data of one / several short codes into a family SQLite library. **Location `<family>\_PHI\<family>db`, one library per family, originals into `{DEL}`** are RULES contracts (`{RULES}\database\db-library-layout.md`「家族库 `_PHI`」); this file covers only schema / algorithm / QA.
 
 ## 1 Hard constraints
 
@@ -68,7 +68,7 @@ python tools/db-library/build_code_db.py --family MHE_AN --code ly --apply    # 
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --share-archives  # unpack in-archive tables and load them (G13 pending)
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --strict-leaf     # leaf live five-file set gate (G13 pending)
 python tools/db-library/build_code_db.py --family MHE_AN --code ly --from-originals  # rebuild from {DEL}/originals
-python tools/db-library/verify_db.py --db "D:/MyProjects/_DataBase/Family/MHE_AN/_PHI/MHE_ANdb"
+python tools/db-library/verify_db.py --db "D:/MyProjects/_DataBase/MHE_AN/_PHI/MHE_ANdb"
 ```
 
 `--share-archives` / `--strict-leaf` belong to the pending G13 interface: `tools/db-library/` has neither switch yet, so until they land, follow the manual flow in MODULE.md, "Unpack → load → move the archive to `__zip` → move the unpack tree to `{DEL}` → record the archive → table mapping".

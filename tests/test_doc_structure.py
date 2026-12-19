@@ -243,7 +243,7 @@ class DocsMatchRegistry(unittest.TestCase):
         self.assertNotIn("archived", reg, "registry must not carry archived: bloat")
         self.assertFalse(reg.get("archived"), "archived must be empty/absent")
 class FiveFixes(unittest.TestCase):
-    def test_reseived_study_folder_alias_parses_as_accepted(self) -> None:
+    def test_reseived_study_folder_alias_parses_as_reviewing(self) -> None:
         state = yaml.safe_load(
             (ROOT / "00_orchestrator" / "templates" / "project-state.yaml").read_text(encoding="utf-8")
         )
@@ -251,8 +251,8 @@ class FiveFixes(unittest.TestCase):
         self.assertEqual(aliases["preparing"], "drafting")
         self.assertEqual(aliases["polishing"], "pre-submit")
         self.assertEqual(aliases["submitting"], "reviewing")
-        self.assertEqual(aliases["reseived"], "accepted")
-        self.assertEqual(aliases.get("received"), "accepted")
+        self.assertEqual(aliases["reseived"], "reviewing")  # accepted retired; read as reviewing
+        self.assertEqual(aliases.get("received"), "reviewing")
         self.assertNotIn("reseived", (state.get("pipeline") or {}).get("stage", ""))
         self.assertNotIn("preparing", (state.get("pipeline") or {}).get("stage", ""))
 

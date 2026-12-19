@@ -1,4 +1,4 @@
-# Copy to {lab_root}\<stage>\<project>\ref\project-state.yaml when starting a study (stage: drafting | pre-submit | reviewing | accepted).
+# Copy to {lab_root}\<stage>\<project>\ref\project-state.yaml when starting a study (stage: drafting | pre-submit | reviewing; accepted retired, read as reviewing).
 # study_folder_stage_aliases is the path-segment alias table. It is not pipeline.stage.
 # Already-written project folders may still use the alias. Read the alias as the live name. Do not rewrite those folders.
 study_folder_stage_aliases:
@@ -6,8 +6,8 @@ study_folder_stage_aliases:
   polishing: pre-submit
   submitting: reviewing
   in-review: reviewing
-  reseived: accepted
-  received: accepted
+  reseived: reviewing  # was accepted; accepted retired 2026-12-19
+  received: reviewing  # was accepted; accepted retired 2026-12-19
 # Do NOT put VAL_MODE, column names, FIG_PALETTE, GROUP_KEEP here — those stay in ref/settings.ini.
 # Leave unknown fields empty. Never invent ethics IDs, n, or AUC.
 
