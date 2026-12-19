@@ -220,21 +220,6 @@ DB5T_ROOT={RAW} DB5T_DICT={RAW}/dict.db \
 
 Three closeout checks: `Σ merged_n = Σ src.rows` (D96), dict coverage (D95), controlled qc codes (D94). All green counts as done; 「先把 P2 放着」 is not allowed.
 
-## 7b Stage 7: ship a preview first after building (let a person look before moving on)
-
-Preview pages are no longer resident in `{RAW}`. Do not write `<slug>-库预览.html` into the leaf or the lab root. If the owner names a preview for this run, write it under `{DEL}\_DataBase\` and do not copy it back:
-
-```
-python -B tools/db-library/db5t/preview.py --root {RAW} --family <FAM> --slug <slug> [--gates]
-# default --out still lands in the live leaf; do not omit --out. Point --out under {DEL}\_DataBase\ only when a preview is named for this run.
-# do not regenerate preview pages into {RAW}
-```
-
-The page always answers seven things: row and column counts of person / clin / id, `identity_grain` and `period_unit`,
-`src` registration (kind / sha256 / rows), the table list of both libraries, per-column clin dict role/dtype/unit + NULL row count + sample values,
-a clin sample, and the gate summary. Only `--gates` runs the gate in place (not by default, to avoid dragging 10 seconds behind every preview).
-The preview is a read-only artifact: it enters no library and changes no meta. It is not a substitute for the acceptance gate; the gate still stands on `gates.py` all green.
-
 ## 8 Conflict handling
 
 | Conflict type | Handling | Ledger |
@@ -260,7 +245,6 @@ Second pilot (2026-11-28) 「根数据从零建」: `MCI/sw_CI` (built from the 
 used `newdb --period-unit 1` → `fill` (`mint:MCI-900000` issued `MCI-900001…900098`, `const:` wrote `period_month=UNK` /
 `id_status=label_only`, `missing_rule=NA` turned 31 `NA` values into NULL) → `mkid --from-person`,
 final state person 98 / clin 98 / 38 columns / id 98 / id_number 0, gates all green (D97 cleared, D98's 1 item is a schema-native column name).
-Preview: `D:\MyProjects\sw_CI-库预览.html`.
 
 - **B: build `MM/zy_MM` from zero** (minimal: 185 rows / 47 columns / 1 sub-library / `_modules_lesion` 370 exam + 5,832 val). Run the whole flow through, accepting 「空库 → 契约 → 回填 → 全绿」.
 - **A: replay `EC/ybc_EC_clin`** (226 columns / 1,064 rows). Diff cell by cell against the live library; only two differences are allowed: D92's 1,291 registered dirty cells and D93's 71 registered out-of-range values. Unregistered differences must be 0.
@@ -275,9 +259,6 @@ DB5T_ROOT={RAW} python -B tools/db-library/db5t/gates.py <FAM>
 
 # sha backfill
 python -B tools/db-library/db5t/fix_sha.py <FAM|all>
-
-# whole-library overview
-python -B {doc_root}/test/db_overview.py --all --meta-only
 
 # structural self-check (37 items)
 python -B {doc_root}/test/structure_check.py
@@ -358,7 +339,6 @@ sqlite3 "<proj>" "ALTER TABLE clin DROP COLUMN bad_col;"
 # 3) record one qc row (first confirm the code is already in db5t/qc_codes.tsv; detail is all ASCII, Chinese goes into 目录说明.md)
 # 4) closeout (the order cannot be reversed)
 python -B tools/db-library/db5t/fix_sha.py <FAM>
-python -B tools/db-library/db5t/preview.py --family <FAM> --slug <slug> --gates
 DB5T_ROOT="<root>" python -B tools/db-library/db5t/gates.py <FAM>   # must be 0 violations
 ```
 

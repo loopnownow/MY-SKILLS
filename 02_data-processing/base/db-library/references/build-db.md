@@ -5,7 +5,7 @@ Applies to: loading the table data of one / several short codes into a family SQ
 ## 1 Hard constraints
 
 - Ingest tables only (xlsx / xls / csv); an archive itself is **not loaded** (the original archive goes to `<family>\__zip\<leaf>\`, not into `_PHI`, not kept in the leaf), while **in-archive tables must be unpacked and loaded** (`doc.rel_path` carries the archive name + member); in-archive non-table items are not loaded; the unpack tree is checked per file by sha256 and then moved to `{DEL}` (no in-place unpacking).
-- After loading, the leaf's live four-file set (`<slug>db`, `<slug>.xlsx`, `map.csv`, `目录说明.md`; a not-loaded exception states its reason). Do not leave `<slug>-库预览.html` in the leaf; no loose tables / archives may stay.
+- After loading, the leaf's live four-file set (`<slug>db`, `<slug>.xlsx`, `map.csv`, `目录说明.md`; a not-loaded exception states its reason). No loose tables / archives may stay.
 - Value fidelity is enough: no formulas / styles / column widths / merged cells are stored; the original look is recovered from the `{DEL}` originals.
 - The library sits in the same directory as `目录说明.md`; `_PHI` is a `_`-prefixed bucket and takes no part in S23, but `structure_check.py` all gates PASS still runs after a change.
 - Several short codes in one family share one library; do not split the library or a subdirectory by short code.
