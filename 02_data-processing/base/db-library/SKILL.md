@@ -7,7 +7,7 @@ description: >
   <family>\_PHI\<family>db; archives to <family>\__zip\<leaf>\ (in-archive tables
   unpacked into the db, non-table members stay with the archive; __zip hierarchy ≤2
   except the thesis branch __zip\thesis\<slug>\; no ethics/raw subfolders; do not
-  create _thesis), live leaf keeps the five-file set (db, workbook, preview, map.csv, 目录说明.md), leaf raw packed per unit,
+  create _thesis), live leaf keeps the four-file set (db, workbook, map.csv, 目录说明.md), leaf raw packed per unit,
   originals to {DEL} with sha256 ledger. Single-lab merge (multi-family → 1 lib,
   core-6t schema: 7 real tables + 5 read-only compat views) and in-place db repair
   (entity rebuild/drop, derived sheets, PHI pseudonymisation).
@@ -28,7 +28,7 @@ Recipes:
 - [references/db-fix.md](references/db-fix.md): in-library repair (hard rules, four repair classes, post-repair self-check, pseudonymisation discipline)
 - [references/load-pipeline.md](references/load-pipeline.md): new library (contract-driven): freeze `map.csv` / `qc_codes.tsv` / `schema.sql` first, then build the empty library, register sources, build identity, clean, backfill, close out. Hard constraints in `{RULES}\database\db-build-contract.md`, criteria in `{RULES}\database\db-gates.md` D93–D99 (not yet mechanized / report-only)
 - [references/precheck.md](references/precheck.md): 15 pre-build self-checks (column names and cohorts, merge conservation, PHI dual criterion, generated readme)
-- [references/leaf-and-align.md](references/leaf-and-align.md): the live five-file set inside a leaf, official-modality empty stubs and custom pairs, read-only lab-alignment scripts
+- [references/leaf-and-align.md](references/leaf-and-align.md): the live four-file set inside a leaf, official-modality empty stubs and custom pairs, read-only lab-alignment scripts
 - [references/db-ethics-purge-howto.md](references/db-ethics-purge-howto.md): moving ethics material out of a DB (not ingested; only index rows are touched, approval-letter entities are not deleted)
 - [references/leaf-dir-readme-skeleton.md](references/leaf-dir-readme-skeleton.md): leaf `目录说明.md` startup-contract skeleton (YAML head + sources/exceptions/pending)
 

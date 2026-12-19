@@ -57,13 +57,13 @@ When unsure, open the table and look at 3–5 rows + the header; do not guess fr
 - `99_来源清单`: `文件 / 大小 / mtime / sha256_12 / 工作表 / 行数 / 列数 / 处理 / 目标sheet`.
 - A sheet kept unchanged keeps cell values only, and does **not** keep formulas / styles / column widths / merged cells (the 说明 section must say so; the original look comes from the `.Del` originals).
 - Filename `<项目名>_merged_YYYYMMDD.xlsx`; the project name = the leaf slug (with no leaf, the family name is the exception).
-- By default the merged workbook is **load middleware**: it goes into `<family>\_PHI\<family>db`, and no readable copy is kept after loading (the Q5 default). Only on a user-named delivery does the live workbook stay in the leaf's five-file set, with the delivery convention stated in `目录说明.md`. The intermediate workbook lands in the batch staging together with the source tables, not in `_DataBase`.
+- By default the merged workbook is **load middleware**: it goes into `<family>\_PHI\<family>db`, and no readable copy is kept after loading (the Q5 default). Only on a user-named delivery does the live workbook stay in the leaf's four-file set, with the delivery convention stated in `目录说明.md`. The intermediate workbook lands in the batch staging together with the source tables, not in `_DataBase`.
 
 ## 6 Write to disk + audit trail
 
-1. The merged workbook goes into `<family>\_PHI\<family>db` by default; a named-delivery live workbook stays in the leaf's five-file set, and no other loose table stays. Originals move to `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` (relative path preserved).
+1. The merged workbook goes into `<family>\_PHI\<family>db` by default; a named-delivery live workbook stays in the leaf's four-file set, and no other loose table stays. Originals move to `{DEL}\_by-function\<batch>\originals\<code>\<family>\<leaf>\` (relative path preserved).
 2. `*-MOVED-YYYYMMDD.tsv` columns: `from / to / bytes / sha256 / status`; after moving, re-check sha256 per file (report completion only at 100%).
-3. Append a 「## 散表归并（YYYY-MM-DD）」 section to the leaf / family `目录说明.md`: convention, recomputed file count / size, merged-workbook name / load destination, ledger pointer; the leaf closes out to the five-file set, and a not-loaded exception states its reason.
+3. Append a 「## 散表归并（YYYY-MM-DD）」 section to the leaf / family `目录说明.md`: convention, recomputed file count / size, merged-workbook name / load destination, ledger pointer; the leaf closes out to the four-file set, and a not-loaded exception states its reason.
 4. `_index.csv` note: `YYYY-MM-DD 散表归并 → <family>\_PHI\<family>db` (when there is a named-delivery copy, also note `<叶>/<项目>_merged_YYYYMMDD.xlsx`).
 5. `structure_check.py` all gates PASS.
 
