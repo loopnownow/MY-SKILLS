@@ -30,6 +30,8 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
 Run **statement consistency first** (the manuscript agrees with itself), then **data consistency**. Check ids and writing actions are the list in `05_manuscript/qc/manuscript-local-qc.md`. Statistical definitions are in `02_data-processing/qc/report-checks.md`.
 
+When 02 has already written table signals or report checks, 06 reads that result. Keep each signal, its applicability note, and its skip reason. Do not rerun an inapplicable check, and do not turn a 02 signal into a misconduct verdict.
+
 **Data conflict:** annotate every locus. Do not invent *n*, *P*, *t*, cutoff, quartile, overlap count, or a corrected statistic. Do not pick which of two printed numbers is right. A back-calculation in the comment is labeled an estimate and does not enter the manuscript.
 
 ### Order
