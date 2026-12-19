@@ -256,7 +256,7 @@ First pilot (2026-11-28): 28 family libraries were retired as a whole (28/28 sha
 and `MM/zy_MM` was then rebuilt to person 250 / clin 185 / `_modules_us` 370 / us_value 5,832,
 compared cell by cell with the retired library at 0 key differences and only TEXT→REAL type upgrades, with gates `CHECK 全库汇总：全部通过` (D98's 1,775 items and D97's 1 column are report-only). Current acceptance follows the libraries on `{RAW}`.
 
-Second pilot (2026-11-28) 「根数据从零建」: `MCI/sw_CI` (built from the root `archived/MCI/sw_CI/FinalData_sw_CI.xlsx`, now at `{RAW}\MCI\sw_CI\paper\` since `archived` retired 2026-12-19; 98 rows×11 columns, with no prior library)
+Second pilot (2026-11-28) 「根数据从零建」: `MCI/sw_CI` (built from the root `archived/MCI/sw_CI/FinalData_sw_CI.xlsx`, now at `_DataBase/MCI/sw_CI/paper/` since `archived` retired 2026-12-19; 98 rows×11 columns, with no prior library)
 used `newdb --period-unit 1` → `fill` (`mint:MCI-900000` issued `MCI-900001…900098`, `const:` wrote `period_month=UNK` /
 `id_status=label_only`, `missing_rule=NA` turned 31 `NA` values into NULL) → `mkid --from-person`,
 final state person 98 / clin 98 / 38 columns / id 98 / id_number 0, gates all green (D97 cleared, D98's 1 item is a schema-native column name).
