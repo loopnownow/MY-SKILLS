@@ -26,7 +26,7 @@ slug: mlh_AKSK
 db: mlh_AKSKdb
 built_at: 2026-11-28T15:51:48+08:00
 schema_source: schema-v1.md (decompiled from schema.sql)
-dict_owner: {RAW}\Family\dict.db
+dict_owner: {RAW}\dict.db
 ---
 
 # mlh_AKSK

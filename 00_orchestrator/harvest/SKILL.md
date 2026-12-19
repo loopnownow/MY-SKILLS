@@ -23,7 +23,7 @@ SSOT (`{RULES}`, `{SKILLS}`, `{doc_root}`, `_DataBase`); harvest is not their st
 | Gate | Pass condition |
 |---|---|
 | Same-turn authorization | the owner named this round, this source, and this track set in the current turn |
-| Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase\Family` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
+| Source in scope | standing focuses: `{DEL}`, `{lib_root}` (schema, taxonomy, and fill-or-inventory how-to only; skip data bodies), `_DataBase` (family contracts, QC/how-to, readmes, schema notes, and reusable scripts; not only `_PHI` / `__zip` / leaf readme). Also a named project or archived tree, or downloads folder. Each source must be named. Still exclude identity DBs, dict rows, measured values, and PHI |
 | Not other closeout | no byte move, rename, delete, or warehouse ingest except the post-absorb 抽完即搬 of this round folder |
 | No PHI / PII | no patient identifiers, identifiable images, ethics annexes, or unpublished grant / manuscript bodies. Author **A** comments and tracked changes may be harvested (marks only). Bot-named marks are not owner harvest. Do not rewrite existing `w:author` values |
 

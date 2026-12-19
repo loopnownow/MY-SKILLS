@@ -6,7 +6,7 @@ Scripts park: `{DEL}\_keep-do-not-purge\_by-function\db-ethics-purge-20261113\` 
 **Policy convention:** ethics is not ingested into a DB: ethics applications, approval letters, informed consents, and review forms must not enter a family library.
 
 ## elements
-- Target DB: {RAW}\Family\OTHERS\_PHI\OTHERSdb (the instance path for the current round is authoritative)
+- Target DB: {RAW}\OTHERS\_PHI\OTHERSdb (the instance path for the current round is authoritative)
 - Identifying key: project.slug='ethics'
 - Cascading tables: doc / sheet / fact (cascaded by project_id / doc_ids)
 - Batch landing: {DEL}/_by-function/<batch>/ holds backup/ (whole-DB backup), dump/ (export of deleted rows), and the scripts themselves

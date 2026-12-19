@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Extract clinical data from txt/docx/pdf, labs, and pathology text already exported off the hospital machine. Use for lab extraction, pathology full text, clinical data extraction, discharge-summary extract. Extraction rules are **label-anchored regex rules stored in the global dictionary** `{RAW}\Family\dict.db`, not in project files; project `meta` records only the run id, snapshot sha, conversions, and overrides applied. Dash / 阴性 = `Negative`, not missing; 未查 / 未做 / blank = `Missing`. Do not invent labs. HIS login clients stay on the hospital machine, never in git.
+Extract clinical data from txt/docx/pdf, labs, and pathology text already exported off the hospital machine. Use for lab extraction, pathology full text, clinical data extraction, discharge-summary extract. Extraction rules are **label-anchored regex rules stored in the global dictionary** `{RAW}\dict.db`, not in project files; project `meta` records only the run id, snapshot sha, conversions, and overrides applied. Dash / 阴性 = `Negative`, not missing; 未查 / 未做 / blank = `Missing`. Do not invent labs. HIS login clients stay on the hospital machine, never in git.
 
 Advanced layer: `02_data-processing/advanced/extract.md`. Scripts stay under `{code_clean_data}\clinical-data-extraction\`, not in this repo.
 
@@ -16,7 +16,7 @@ HIS / PACS login and query clients run only on the hospital machine and **must n
 
 ## Global regex rule tables
 
-The rule tables live in the global dictionary `{RAW}\Family\dict.db`. CJK is allowed **only** in extract-related tables (alias, pattern, enum source values, fixture text); business-table values stay ASCII (gate D105).
+The rule tables live in the global dictionary `{RAW}\dict.db`. CJK is allowed **only** in extract-related tables (alias, pattern, enum source values, fixture text); business-table values stay ASCII (gate D105).
 
 | Table | Role |
 |---|---|
@@ -94,7 +94,7 @@ Every promoted value records: extract_run id, rule id, source document, source s
 HIS login automation must not live in A. Hospital-system clients stay on the hospital machine and are never committed to git. Do not add Selenium/HIS URLs, usernames, or passwords here. Feed this skill exported txt/docx/CSV only.
 
 ## Key rules
-1. **Rules in the global dict**: all marker aliases, enums, unit conversions, and regex rules live in `{RAW}\Family\dict.db` rule tables for easy add / remove; project files hold no regex.
+1. **Rules in the global dict**: all marker aliases, enums, unit conversions, and regex rules live in `{RAW}\dict.db` rule tables for easy add / remove; project files hold no regex.
 2. **Soft-coding**: paths, keywords, and output files as top-level config.
 3. **Units**: convert values to SI; record old → new conversion in `meta` (`unit_old`, `conversion_factor`, `conversion_offset`, `conversion_source`); do not silently convert assay-dependent units (D-dimer FEU/DDU, troponin, and similar) — send them to review.
 4. **Checkpoint resume**: after a query/extract interrupt, continue from the last position.

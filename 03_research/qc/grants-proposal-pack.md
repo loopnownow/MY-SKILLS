@@ -8,7 +8,7 @@
 
 | Task | Route |
 |---|---|
-| 研究计划 / 开题报告 / 科研项目申请书 (research plan / proposal defense report / research project application) | This pack pointer → application packet under `{RAW}\_grants\` (or owner-named path). Owner reviews of other people's manuscripts → `{RAW}\_reviews\` (not a 05/06 review workflow; do not route journal R&R here). |
+| 研究计划 / 开题报告 / 科研项目申请书 (research plan / proposal defense report / research project application) | This pack pointer → application packet under `{lib_root}\_grants\` (or owner-named path). Owner reviews of other people's manuscripts → `{lib_root}\_reviews\` (not a 05/06 review workflow; do not route journal R&R here). |
 | Journal manuscript / R&R | **Do not** use this file — stay on 05/06/07 gates |
 
 ## Thin standards (host-agnostic)
