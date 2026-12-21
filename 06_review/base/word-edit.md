@@ -8,7 +8,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 
 ## Revisions
 
-- Manuscript body revisions are landed by **Aitee (05)**. Lee (06) defaults to comments only and does not revise the body. Decidable issues become TC-fix comments for Aitee. Undecidable / missing facts: Chinese reason, then one English line starting with `Suggested ...` (or equivalent Suggested wording), and/or suggested literature (Victor supplies literature). Lee does not land manuscript edits; after the user chooses, Aitee applies Track Changes to the body.
+- Manuscript body revisions are landed by **Aitee (05)**. Lee (06) defaults to comments only and does not revise the body. Decidable issues become TC-fix comments for Aitee. Undecidable / missing facts: Chinese reason, then one English line starting with `Suggested ...` (or equivalent Suggested wording), and/or suggested literature (Victor supplies literature). Comment language for every Word comment, not only undecidable items, follows `peer-review/references/comment-delivery.md` §0.1. Lee does not land manuscript edits; after the user chooses, Aitee applies Track Changes to the body.
 - The revision modes below are how **Aitee lands edits**, not Lee's default for rewriting the paper.
 - Every change to a `.docx` uses **Track Changes**.
 - When modifying, polishing, or revising the manuscript for a reviewer response, changes made from reviewer comments or annotation comments use **Track Changes**. The revision author is the executing seat display name. Apply what can be applied with Track Changes. If an item cannot be changed, do not alter the body: leave an unresolved Word comment at that locus and give the suggested revised wording. Items still waiting for the owner stay pending and are not changed unilaterally. QC-only stays detect-and-comment and does not edit the body.
@@ -38,6 +38,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 ## Language and layout
 
 - Journal envelope: **English**. Owner-facing summary / internal notes / QC: **Chinese**.
+- Word comment text is **Chinese**; suggested content inside the comment is **English** (`peer-review/references/comment-delivery.md` §0.1).
 - **Forbid unilateral Word/PDF format changes.** Unless the owner names formatting this turn, revising an existing `.docx`/`.pdf` changes text only (Track Changes / comments). Do not change styles, font, size, alignment, indent, space before/after paragraph, space before/after text, line spacing, text direction, sections, margins, table geometry, or special format. Keep user hand-edited format too.
 - **Unified body typography** (manuscript, review shell, response letter): Times New Roman, 12 pt, 1.5 line spacing, space before/after paragraph 0, space before/after text 0, justified, left-to-right, **special format: none**. Structure detail: `05_manuscript/advanced/Aitor-format.md`.
 - New paragraphs that must carry format (user-named layout, or blank new draft): same unified typography; do not invent another style.

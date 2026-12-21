@@ -44,7 +44,7 @@ All manuscript Track Changes are owned by Aitee (05). Lee must not self-revise a
 
 Decidable issues: Lee annotates for Aitee to TC-fix and does not apply the body revisions as default.
 
-Undecidable / missing-fact issues: state the reason in a Chinese comment, then an English suggestion line that starts with `Suggested …` (or equivalent Suggested wording), and/or suggested literature. Invent or disclaimer language stays in the comment. Never put it in the manuscript body.
+Undecidable / missing-fact issues: state the reason in a Chinese comment, then an English suggestion line that starts with `Suggested …` (or equivalent Suggested wording), and/or suggested literature. Comment language for every Word comment, not only undecidable items, follows `06_review/base/peer-review/references/comment-delivery.md` §0.1. Invent or disclaimer language stays in the comment. Never put it in the manuscript body.
 
 Helper Word comments / Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`; never `Grok`, never yellow, never `A`). Author **A** is the owner only. Local DeepSeek / Cline manuscript edits use `DSH` / `Cline`, never `A`. Source tags such as `[self-review]` stay in the comment body; they are not the author field. Do not rewrite existing `w:author` values in manuscript docx files. Do not harvest bot-named comments as owner corrections.
 

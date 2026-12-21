@@ -232,7 +232,7 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
 Decidable issues: Lee annotates for Aitee to TC-fix. The note is concrete (locator, what is wrong, the word or sentence to change) so Aitee can apply Track Changes without guessing.
 
-Undecidable issues: a Chinese comment plus English suggested wording and/or suggested literature (see ownership-contract). Do not invent the missing fact. call/require 03 citation-verify — do not self-certify lit. After the user picks, Aitee applies Track Changes.
+Undecidable issues: a Chinese comment plus English suggested wording and/or suggested literature (see ownership-contract). Comment language for every Word comment, not only undecidable issues, follows `06_review/base/peer-review/references/comment-delivery.md` §0.1. Do not invent the missing fact. call/require 03 citation-verify — do not self-certify lit. After the user picks, Aitee applies Track Changes.
 
 ---
 
@@ -244,7 +244,7 @@ Journal English envelope stays in `review.md` (`Lines n-m:` + defect + Please…
 1. **位置** — line range, or `节 第n段第m句`, or Figure/Table id. Prefer precise patterns; coarse location-only wording (e.g. methods section alone) is should_fix.
 2. **问题** — what is wrong, one sentence. One problem only (no stacking multiple unrelated defects in one comment).
 3. **依据** — start with 依据; name a rule id and/or data source (结果页 / 术语表 / 课题锁定 / HTML / settings.ini).
-4. **修改建议** — lead with an action verb (补写 / 删除 / 改为 / 替换 / 拆分 / 合并 / 核对 / 补充数值 / 写明 / 统一 / 移至 / 重算 / 增加 / 标注 / 改用). Ban vague 酌情 / 适当 / 进一步完善 / 提升规范性 / 注意语言润色.
+4. **修改建议** — lead with an action verb (补写 / 删除 / 改为 / 替换 / 拆分 / 合并 / 核对 / 补充数值 / 写明 / 统一 / 移至 / 重算 / 增加 / 标注 / 改用). The explanation stays Chinese; the suggested wording itself is English (`06_review/base/peer-review/references/comment-delivery.md` §0.1). Ban vague 酌情 / 适当 / 进一步完善 / 提升规范性 / 注意语言润色.
 5. **严重度** — `must_fix` / `should_fix` / `hint`.
 
 **Severity crosswalk (mode and G-06 ↔ CM-01).** `pre-review` and G-06 grade Blocking / Major / Minor. The fifth slot grades `must_fix` / `should_fix` / `hint`. Judge G-06 with this map:
