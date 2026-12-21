@@ -11,6 +11,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 - Manuscript body revisions are landed by **Aitee (05)**. Lee (06) defaults to comments only and does not revise the body. Decidable issues become TC-fix comments for Aitee. Undecidable / missing facts: Chinese reason, then one English line starting with `Suggested ...` (or equivalent Suggested wording), and/or suggested literature (Victor supplies literature). Lee does not land manuscript edits; after the user chooses, Aitee applies Track Changes to the body.
 - The revision modes below are how **Aitee lands edits**, not Lee's default for rewriting the paper.
 - Every change to a `.docx` uses **Track Changes**.
+- When modifying, polishing, or revising the manuscript for a reviewer response, changes made from reviewer comments or annotation comments use **Track Changes**. The revision author is the executing seat display name. Apply what can be applied with Track Changes. If an item cannot be changed, do not alter the body: leave an unresolved Word comment at that locus and give the suggested revised wording. Items still waiting for the owner stay pending and are not changed unilaterally. QC-only stays detect-and-comment and does not edit the body.
 - **Prove it before delivering.** `python {CODES}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>` must exit `0`. Exit `1` means a span was overwritten without a revision; redo it. Mechanics → `06_review/base/track-changes/` (fine id `track-changes`).
 
 ## Revision grain

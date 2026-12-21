@@ -59,6 +59,9 @@ Workspace review ledger (this is not the cleanup ledger below): keep it in the p
 - Never treat the categorical literal `Missing` as a category when inventorying or imputing.
 - **No HIS login** and no hospital-system passwords, tokens, or VPN secrets in this pack or in table files.
 - Never invent or "repair" a missing value, ID, or cohort membership to make the table tidy.
+- Do not fabricate data. Do not invent an observed value, an ID, cohort membership, or a replacement number for an implausible or mismatched cell. If the source is absent, leave the cell empty and report the gap.
+- Missing values may be imputed, but only under [`impute/MODULE.md`](impute/MODULE.md): record every fill, do not change observed cells, ask the owner before imputing large-area missingness (20–50%), and do not impute a column with more than 50% missing (that drop belongs to the analysis-entry layer).
+- An assistant must not change a data value on its own. It may give a suggestion, state what is unreasonable, and state what needs attention.
 - Never report a variable or a source as absent before the key ladder in [`references/identity-keys.md`](references/identity-keys.md) is exhausted; when no shared key exists, report the missing key instead of substituting names or dates.
 - Never overwrite a source export or collection sheet in place; write cleaning and derived fields to the analysis-ready workbook (or another owner-named file). Record exclusion reasons and counts, plus recodes, unit conversions, and missingness handling (`../stats-analysis/references/analysis-workflow.md` §2).
 - Never silently impute, drop rows, or coerce types during the pre-stats hygiene review to tidy the table.
