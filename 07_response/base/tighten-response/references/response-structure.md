@@ -165,7 +165,7 @@ Do not use the cover letter to argue around unresolved reviewer concerns. If a m
 
 ## Marked manuscript changes
 
-When modifying manuscript text, work on a copy of the original manuscript and mark changed passages in red. For LaTeX manuscripts, wrap changed text in `\revised{...}` from `templates/revised-manuscript-redline.tex`. For non-LaTeX outputs, use a clear red-text convention appropriate to the target format and keep a clean version separate from the marked copy.
+When modifying manuscript text, work on a copy of the original manuscript and mark changed passages in red. For LaTeX manuscripts, wrap changed text in `\revised{...}` from `templates/revised-manuscript-redline.tex`. For non-LaTeX outputs, use a clear red-text convention appropriate to the target format; keep a clean version separate from the marked copy only when the owner names one this turn (`{RULES}\projects\manuscript-docx.md` §M5).
 
 In the response letter, after the direct answer, paste the revised manuscript text in italics. In LaTeX response files, use `\RevisedExcerpt{...}`.
 

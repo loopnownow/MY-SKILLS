@@ -48,7 +48,7 @@ Use this checklist before finalizing a response package or when auditing an exis
 
 ## Revision formatting
 
-- If manuscript text is edited, the changed text is marked in red on a backed-up/copy version of the original manuscript, with a clean copy kept separate when needed.
+- If manuscript text is edited, the changed text is marked in red on a backed-up/copy version of the original manuscript; a clean copy is kept separate only when the owner names one this turn.
 - In LaTeX marked manuscripts, changed text uses `\revised{...}` or an equivalent visible red-text macro.
 - If revised manuscript text is pasted into the response letter after the answer, that pasted text is italic.
 - In LaTeX response letters, pasted revised manuscript excerpts use `\RevisedExcerpt{...}` or another visible italic excerpt style.
