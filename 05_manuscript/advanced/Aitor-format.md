@@ -406,6 +406,8 @@ SCI full papers have **no disclaimer**. Ban (process-negation / disclaimer / CYA
 
 One scientific bound, **one place**. Do not restate the same hedge in Highlights, Abstract, Discussion, figure legend, and Conclusion.
 
+**Duplicated text is a QC target:** repeated words, phrases, sentences, and paragraphs anywhere in the manuscript (Abstract, body, legends, table notes) → `05_manuscript/qc/repeated-text.md` (QC-DUP). Keep one full statement of each idea; required technical terms and fixed section labels are not hits.
+
 ## Banned voice
 
 - `QC_MI_Warn`, `Habitat_Mode`, `Fusion_Channels`, `Align_Verify_NSeq`, “continued after mutual-information registration warnings…”
