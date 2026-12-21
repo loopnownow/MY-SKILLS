@@ -194,8 +194,8 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
   round is promoted or judged (gap, over-abstraction, wrong track, QC miss, candidate for a machine check),
   even if the folder is still on the harvest-park floor. A retro is written for the next owner reading the
   ledger, not for the current round.
-- **QC feeding back**: a miss that a script can decide becomes a gate in `{doc_root}\test\structure_check.py` plus a
-  `**SNN**` row in `{doc_root}\test\QC-REQUIREMENTS.md` with the incident it prevents; a miss that needs judgement stays a manual
+- **QC feeding back**: a miss that a script can decide becomes a gate in `{doc_root}\test\structure_check.py`, recorded in that
+  checker itself with the incident it prevents; a miss that needs judgement stays a manual
   gate. First instance: S29 `harvest-rounds`, 2026-11-14, prevents promoted rounds and dead round pointers from
   coming back into the live floor.
 - Propose at most one core behaviour change per PR; answer the four regression questions from `skills.md` §3.
@@ -218,8 +218,8 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 - Collection standard (disk SSOT): `HARVEST-STANDARD.md` under `{doc_skill_harvest}`.
 - Thin fine-id track card: `00_orchestrator/references/text-harvest-by-fine-id.md` (notes only; the files themselves land in `{DEL}`). Other tracks follow §3.
 - Rules gate: `{RULES}\core\skills.md` §3 and `{RULES}\zones\zone-docs.md` §3; source and stage authority: `{RULES}\zones\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」.
-- Library-shape gates: `{doc_root}\test\structure_check.py` with `{doc_root}\test\QC-REQUIREMENTS.md`; database
-  criteria: `{doc_root}\test\DB-QC-STANDARD.md`. Durable ledger: `{doc_root}\harvest\LEDGER.tsv`. S29
+- Library-shape gates: `{doc_root}\test\structure_check.py` with `{doc_root}\STRUCTURE.md`; database
+  criteria: `{RAW}\README.md`. Durable ledger: `{doc_root}\harvest\LEDGER.tsv`. S29
   (`harvest-rounds`) is aligned with the `{DEL}` working-directory policy in §8.
 - Task flow scheduling and the round review: 00 (`00_orchestrator/SKILL.md` §3). This body does not schedule.
 
