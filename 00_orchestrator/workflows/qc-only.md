@@ -13,6 +13,7 @@ Not a fine id and not a session-pick capability. Still the `qc/` layer under 00 
 - New comments stay unresolved on the live manuscript. Author = executing seat display name (Lee default for comments-only landing).
 - Where a rewrite can be suggested, the comment **must** include **suggested replacement text** (required for disclaimer / AL-5 hits; also for QC-RULE interpretive lead-ins when a rewrite can be named).
 - Optional one Chinese summary comment at the top (counts by prefix). It does not replace per-hit comments.
+- Comment language: comment text in Chinese, suggested replacement text in English (`06_review/base/peer-review/references/comment-delivery.md` §0.1).
 - Numbers go through QCS checklists, not the 06 review engine. `03_research/advanced/verify-refs.md` may load as a verify engine — comments only; do not edit the reference list.
 
 ## Comment ledger preflight
