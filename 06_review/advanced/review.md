@@ -259,7 +259,7 @@ Strip leading source tags like `[advanced]` before counting slots; tags stay at 
 
 **Example:**
 
-> [advanced] Methods 第 2 段第 1 句。未写连续入组。依据 ZH-TERM01 与结果页队列句。Add: Consecutive cases enrolled from January 2019 to December 2022.。must_fix。
+> [advanced] Methods 第 2 段第 1 句。未写连续入组。依据 ZH-TERM01 与结果页队列句。Add: Consecutive cases enrolled from January 2019 to December 2022。must_fix。
 
 **Bad:** 方法部分整体不够清晰，建议完善并提升规范性，同时注意语言润色。
 

@@ -295,7 +295,7 @@ Five fixed slots, and the order cannot change:
 ### CM-01 Five comment slots
 
 - **语言 / 场景：** zh; `review-comment-zh`.
-- **检测：** first strip the leading source tag with `source_tag_strip`, then split the slots on the Chinese full stop 「。」 with `comment_schema.slots`; an English period "." inside the English suggested content does not split a slot, so slot 4 ends with 「。」 like the other slots. Slot 1 matches `location_patterns`; matching only `location_coarse_patterns` is too coarse. Slot 3 starts with `basis_prefix` and must match `basis_source_patterns` (a rule ID or a data source). The first word of slot 4 is an English action verb in `action_verbs`, and slot 4 does not contain `vague_phrases`. Slot 5 is one of the three severity tiers. Slot 2: more full stops than `multi_problem.max_sentences`, or a `conjunction_re` hit, counts as one comment asking several questions.
+- **检测：** first strip the leading source tag with `source_tag_strip`, then split the slots on the Chinese full stop 「。」 with `comment_schema.slots`; an English period "." inside the English suggested content does not split a slot, so slot 4 ends with 「。」 like the other slots. Slot 1 matches `location_patterns`; matching only `location_coarse_patterns` is too coarse. Slot 3 starts with `basis_prefix` and must match `basis_source_patterns` (a rule ID or a data source). The first word of slot 4 is an English action verb in `action_verbs`; a colon right after that verb, as in `Add:`, is not part of the word, and slot 4 does not contain `vague_phrases`. Slot 5 is one of the three severity tiers. Slot 2: more full stops than `multi_problem.max_sentences`, or a `conjunction_re` hit, counts as one comment asking several questions.
 - **严重度：** a missing slot, wrong order, a location that matches neither table, a revision that cannot be executed, or one comment asking several questions is `must_fix`; too coarse a location is `should_fix`.
 - **正例 / 反例：** 见下。
 - **豁免：** added text inside quotation marks does not count toward sentence length. The Word author field is fixed by `word_author_field` and is not part of this rule's check. After the source tag is stripped, it does not take part in slot splitting.
@@ -304,7 +304,7 @@ Five fixed slots, and the order cannot change:
 
 **正例：**
 
-> Methods 第 2 段第 1 句。未写连续入组。依据 ZH-TERM01 与结果页队列句。Add: Consecutive cases enrolled from January 2019 to December 2022.。must_fix。
+> Methods 第 2 段第 1 句。未写连续入组。依据 ZH-TERM01 与结果页队列句。Add: Consecutive cases enrolled from January 2019 to December 2022。must_fix。
 
 **反例：**
 
