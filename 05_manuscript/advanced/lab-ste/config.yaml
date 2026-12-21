@@ -133,8 +133,8 @@ comment_schema:
     - 'settings\.ini'
     - '规则\s*[A-Z]+-[A-Z]*\d+'
     - '[A-Z]+-[A-Z]*\d+'
-  # Slot 4: the first word of the suggested revision must be an action verb
-  action_verbs: ["补写", "删除", "改为", "替换", "拆分", "合并", "核对", "补充数值", "写明", "统一", "移至", "重算", "增加", "标注", "改用"]
+  # Slot 4: the first word of the suggested revision must be an English action verb (comment explanation in Chinese, suggested content in English)
+  action_verbs: ["Add", "Delete", "Change", "Replace", "Split", "Merge", "Check", "Supply", "State", "Unify", "Move", "Recalculate", "Insert", "Mark", "Use"]
   # A hit in slot 4 makes the revision non-executable
   vague_phrases: ["酌情", "适当", "进一步完善", "提升规范性", "注意语言润色", "有待改进", "建议完善"]
   # Slot 2 asking several questions: more full stops than this value, or a coordinating-conjunction hit
