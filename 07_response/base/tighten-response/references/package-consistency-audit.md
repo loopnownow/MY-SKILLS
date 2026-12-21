@@ -20,9 +20,9 @@ rounds.
 `07-qa-checklist.md` asks whether the response is complete, honest, and well-toned. This file asks
 whether the shipped files actually agree with each other. Run both.
 
-The core rule: **a revision package is three coupled artifacts** — the marked manuscript, the clean
-manuscript, and the response letter. An edit to any one of them can silently invalidate the others.
-Never edit the manuscript without re-running the checks below.
+The core rule: **a revision package's files are coupled artifacts** — the marked manuscript, the
+response letter, and, when the owner names one, the clean manuscript. An edit to any one of them
+can silently invalidate the others. Never edit the manuscript without re-running the checks below.
 
 ## 1. The coupling rule
 
@@ -48,16 +48,18 @@ then pass the actual package paths:
 python {CODES}\tools\response-qc\check_package_consistency.py \
   --manuscript main.tex \
   --response response.tex \
-  --clean main-clean.tex \
-  --marked main-marked.tex \
   --substitution 'Table \ref{tab:x}=Table 1'
 ```
+
+When a clean copy exists (the owner named one this turn), add `--clean main-clean.tex
+--marked main-marked.tex` to also compare the clean and marked sources.
 
 The checker expands existing statically named `\\input` and `\\include` files, normalizes LaTeX and
 whitespace, checks the arguments of `\\RevisedExcerpt`, `\\revtext`, and `\\oldtext` against the
 manuscript, compares the number of `\\ReviewerComment` and `\\AuthorResponse` blocks, removes
-`\\deletedtext` / `\\deleted` passages from the marked copy, and confirms that clean and marked
-sources otherwise have the same text after revision markup is removed. Use repeated
+`\\deletedtext` / `\\deleted` passages from the marked copy, and, when `--clean` and
+`--marked` are supplied, confirms that clean and marked sources otherwise have the same text
+after revision markup is removed. Use repeated
 `--quote-macro NAME` arguments when a project defines a different quote macro and repeated
 `--substitution SOURCE=RENDERED` arguments for deliberate rendered substitutions. Use `--json` for
 machine-readable findings. A non-zero exit status means the package still contains a mechanical
@@ -165,12 +167,12 @@ Two wording patterns pass a normal read and still damage the response:
 
 ## 8. Compile and delivery gate
 
-- The marked and clean manuscripts must differ **only** in color. Verify with a full text diff of the
-  two PDFs, not by inspection.
-- Generate the clean copy by toggling the mark-up macro, never by hand-deleting markers.
+- When the owner names a clean copy, the marked and clean manuscripts must differ **only** in color.
+  Verify with a full text diff of the two PDFs, not by inspection.
+- Generate the requested clean copy by toggling the mark-up macro, never by hand-deleting markers.
 - Colored table or figure environments need their color removed separately from the mark-up macro.
-- Confirm the clean copy actually has no colored text by rendering the page with the most red and
-  checking it, since a text diff cannot see color.
+- Confirm the requested clean copy actually has no colored text by rendering the page with the most
+  red and checking it, since a text diff cannot see color.
 - Compile both files with the project's own engine; do not silently substitute one.
 - Zero compile errors, zero undefined citations, zero undefined references.
 - Bibliography entry count matches expectations after any citation change.
@@ -186,7 +188,7 @@ Run in this order; later steps depend on earlier ones being stable.
 4. Re-verify page and section references (section 5).
 5. Re-run the verbatim quote check (section 1).
 6. Etiquette and isolation pass (section 7).
-7. Generate the clean copy and run the delivery gate (section 8).
+7. Generate the clean copy only when the owner named one this turn, then run the delivery gate (section 8).
 8. Package.
 
 Steps 3 to 5 repeat after every subsequent edit, however small. An edit that removes one sentence

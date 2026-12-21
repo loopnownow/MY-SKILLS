@@ -57,7 +57,7 @@ Choose one of three; never change content silently:
 3. Apply the layout: change paragraph style, font, line spacing, and label bold/italic per the table above; do not change conclusions or numbers.
 4. Put every change through Word Track Changes, so each one is locatable in the revision layer.
 5. Acceptance: read paragraph and table counts back + revision counts + a per-paragraph `accepted` spot-check + one more render-and-compare.
-6. Deliver three items: the tracked version + the clean version + a change list (which item changed, and which instruction it follows).
+6. Deliver the tracked version and a change list (which item changed, and which instruction it follows); add the clean version only when the owner names it this turn (`{RULES}\projects\manuscript-docx.md` §M5).
 
 ## Cautions
 

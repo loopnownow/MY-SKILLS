@@ -78,17 +78,20 @@ A revision round is not one file.
 | File | Role |
 |---|---|
 | `Manuscript_<slug>_R<n>.<m>[_tracked].docx` | latest versioned copy at the project root (same token rule for V / P); `_tracked` = changes retained, the marked copy for the editor |
-| `Manuscript_<slug>_clean.docx` | accepted view of that same version: no revisions, no comments, no version number; the article file |
+| `Manuscript_<slug>_clean.docx` | accepted view of that same version (no revisions, no comments, no version number); generated only when the owner names a clean version this turn |
 | `Response to Reviewers` | point-by-point letter; body owned by `07_response/base/revise/` |
 | `_BLINDED` marked copy | only when the round is blind |
 
-1. Marked and clean come from the same round and the same source file. Continuing to edit the
-   clean copy and presenting it as marked is a false record, not a shortcut.
+1. A clean copy, when the owner names one, comes from the same round and the same source file.
+   Continuing to edit the clean copy and presenting it as marked is a false record, not a
+   shortcut.
 2. Project names: `Manuscript_<slug>_V<n>.docx`, `Response_<slug>_V<n>.docx`,
-   `Supplementary_<slug>_V1.docx`. The project root keeps exactly two manuscript files:
-   `Manuscript_<slug>_clean.docx` (latest, all revisions accepted, no marks, no version number)
-   and the latest versioned `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` =
-   marks kept). Older versioned copies, older tracked copies and root PDFs go to `ref/tmp/`
+   `Supplementary_<slug>_V1.docx`. The project root keeps the latest versioned
+   `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` = marks kept). A
+   `Manuscript_<slug>_clean.docx` (all revisions accepted, no marks, no version number) is
+   generated only when the owner names a clean version this turn (`{RULES}\projects\manuscript-docx.md` §M5);
+   when present it may sit beside the latest versioned copy and is not regenerated automatically.
+   Older versioned copies, older tracked copies and root PDFs go to `ref/tmp/`
    (kept, not deleted, not `{DEL}`); other superseded originals follow the `{DEL}` rule with the
    relative path kept.
 3. Renames run from an explicit plan (project, source name, target name, root or tmp). Dry-run by

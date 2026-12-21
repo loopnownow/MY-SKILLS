@@ -284,19 +284,19 @@ class RulesSectionReferencesResolve(unittest.TestCase):
             "§W9 must not resolve against My rule.md",
         )
         # A range must resolve at both endpoints.
-        good_range = "Rule: `{RULES}\\projects\\manuscript-docx.md` §M1–§M4."
+        good_range = "Rule: `{RULES}\\projects\\manuscript-docx.md` §M1–§M5."
         self.assertEqual(
             find_line_violations(
                 good_range, self.rules, self.headings, self.letters
             ),
             [],
         )
-        bad_range = "Rule: `{RULES}\\projects\\manuscript-docx.md` §M1–§M5."
+        bad_range = "Rule: `{RULES}\\projects\\manuscript-docx.md` §M1–§M6."
         self.assertTrue(
             find_line_violations(
                 bad_range, self.rules, self.headings, self.letters
             ),
-            "§M1–§M5 must fail at the missing endpoint",
+            "§M1–§M6 must fail at the missing endpoint",
         )
         # A legitimate skill-local section citation is not this gate's target.
         local = "See `05_manuscript/advanced/Aitor-format.md` § Page."
