@@ -24,6 +24,8 @@ Ledger default: project `ref/review/pre-stats-hygiene-ledger` (table or TSV; do 
 
 **PASS:** PTH-1–5 clean or commented, with `Evidence_required`.
 **FAIL:** a required check is missing, silent repair is found, or ledger re-review rules were broken → Loopnow / `clean-data`.
+
+When a data problem is found, stop before formal statistics and require one manual review by the owner. Do not require a default second manual review. The assistant must not change the value. The assistant may give a suggestion, explain what is unreasonable, and note what needs attention. Missing-value imputation stays under `clean-data` `impute/` and is not a silent correction of a flagged problem.
 **UNVERIFIABLE:** required evidence is missing — never a silent PASS.
 **NOT_APPLICABLE:** out of domain, with a one-line reason.
 
