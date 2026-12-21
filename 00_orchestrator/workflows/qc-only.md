@@ -36,7 +36,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, **read it first** and foll
 
 ## Comment prefixes
 
-Use these tags so owners can filter: `QC-AI`, `QC-DATA`, `QC-LIT`, `QC-DISC`, `QC-RULE`, `QC-LEAK`, `QC-FIG`, `QC-CAUSE`, `QC-DOCX`, `QC-REP`, `QC-JRN`, `QC-ETHICS`, `QC-SIS`, `QC-AUTH`, `QC-PHI`, `QC-FLOW`.
+Use these tags so owners can filter: `QC-AI`, `QC-DATA`, `QC-LIT`, `QC-DISC`, `QC-RULE`, `QC-DUP`, `QC-LEAK`, `QC-FIG`, `QC-CAUSE`, `QC-DOCX`, `QC-REP`, `QC-JRN`, `QC-ETHICS`, `QC-SIS`, `QC-AUTH`, `QC-PHI`, `QC-FLOW`.
 
 ## Default check pack (pointers only)
 
@@ -54,17 +54,18 @@ Run the full pack below. Bodies stay in the linked standards — do not restack 
 5. **QC-RULE — house hard constraints.** Body bans the full `always` set from `ban-terms.yaml` (not `only` alone); no underscore **characters** `_` in body (spaces instead); Results do not repeat in-table numbers; Discussion does not restate result values; write `P < 0.001` as the lower bound only; pipeline keys (`settings.ini`, `SEED`, `TRAIN_RATIO`, …) stay out of body.
    - **No interpretive lead-in in Results or Methods.** Results report findings only; Methods report what was done. Do not open or interleave Results/Methods with interpretive, limitation, or discussion hedging (e.g. *Because…*, *Given that…*, *These estimates should be regarded as…*, *should be interpreted as…*, exploratory caveats framed as judgment). Move interpretation, limitations, and “regard as exploratory” judgments to Discussion. Typical anti-example: *Because the internal test set contained only 19 events and the combined model included six parameters, these estimates are wide and should be regarded as exploratory.* Flag under QC-RULE even after `only` is removed — this is a sentence-role rule, not the ban-term rule. Comment with **suggested replacement text** when a rewrite can be named (e.g. keep the factual clause in Results; move the limitation sentence to Discussion). Do not leave an interpretive rewrite sitting in Results/Methods.
    - **Out of this entry:** Introduction five-paragraph map, Discussion inverted funnel, QCV scorecards.
-6. **QC-LEAK — placeholders / leakage.** TODO, TBD, prompt residue, and peers in `05_manuscript/qc/anti-leak-placeholders.md`.
-7. **QC-FIG — figure/table closure.** In-text Figure/Table numbers match real objects and do not skip; captions do not fight content; revised figures have a final asset under `ref\figures` when expected (`05_manuscript/qc/figure-qa-minima.md` and peers). Do **not** comment a figure or table solely because it omits an abbreviation expansion or the same explanatory note already listed once in this manuscript; a unique, not-yet-listed abbreviation or note still belongs on that display (lab house rule — not a claim that displays need not be independently readable, and not a rewrite of a named journal's caption rule).
-8. **QC-CAUSE — causal overclaim.** Observational designs: CN-5 in `05_manuscript/qc/claim-number-align.md`.
-9. **QC-DOCX — mechanical Word state.** Unaccepted Track Changes: report only; do not Accept All; do not delete existing comments (`06_review/base/word-edit.md`).
-10. **QC-REP — reporting guidelines.** `05_manuscript/qc/check-reporting/` + `05_manuscript/qc/reporting-guideline-route.md` (TRIPOD, CLAIM, …). Wrong study type → `NOT_APPLICABLE`; comments only.
-11. **QC-JRN — venue format.** If this run names no target journal and the project has none locked, mark `UNVERIFIABLE`, comment that no target journal is locked, invent no journal name, and do not reformat. When a target is locked, check length / abstract shape etc. — still comments only (`05_manuscript/qc/venue-compliance-minima.md`).
-12. **QC-ETHICS — ethics window vs manuscript dates.** Compare approval / permit window vs manuscript collection dates; report which side differs. Do not rewrite manuscript dates. Comments, chat, and CHANGELOG examples must not print permit numbers or filenames that embed them (`05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check).
-13. **QC-SIS — sister / cross manuscript.** Numbers or overlapping claims: `06_review/qc/cross-manuscript-qc.md` — comments only.
-14. **QC-AUTH — title-page vs roster.** `{lib_root}\authors\authors.xlsx`. On conflict keep the manuscript value, report it; invent no affiliation or email absent from the roster.
-15. **QC-PHI — identifiers.** Comment location and type; avoid pasting identifiable strings back into the comment or report (`G-PHI` / lab PHI rules).
-16. **QC-FLOW — flowchart n vs text.** Inclusion counts on the flowchart vs manuscript text: report diffs only; do not redraw the flowchart.
+6. **QC-DUP — repeated words / sentences / paragraphs.** Exact and near-exact duplicates anywhere in the manuscript (Abstract, body, figure legends, table notes): `05_manuscript/qc/repeated-text.md` (RT-1…RT-5). Comments at each locus with prefix `QC-DUP` and suggested replacement or deletion text when a rewrite can be named; do not edit the body. Required technical repeats (endpoint names, group labels, abbreviations, fixed headings, cross-references) and short fixed collocations are not hits.
+7. **QC-LEAK — placeholders / leakage.** TODO, TBD, prompt residue, and peers in `05_manuscript/qc/anti-leak-placeholders.md`.
+8. **QC-FIG — figure/table closure.** In-text Figure/Table numbers match real objects and do not skip; captions do not fight content; revised figures have a final asset under `ref\figures` when expected (`05_manuscript/qc/figure-qa-minima.md` and peers). Do **not** comment a figure or table solely because it omits an abbreviation expansion or the same explanatory note already listed once in this manuscript; a unique, not-yet-listed abbreviation or note still belongs on that display (lab house rule — not a claim that displays need not be independently readable, and not a rewrite of a named journal's caption rule).
+9. **QC-CAUSE — causal overclaim.** Observational designs: CN-5 in `05_manuscript/qc/claim-number-align.md`.
+10. **QC-DOCX — mechanical Word state.** Unaccepted Track Changes: report only; do not Accept All; do not delete existing comments (`06_review/base/word-edit.md`).
+11. **QC-REP — reporting guidelines.** `05_manuscript/qc/check-reporting/` + `05_manuscript/qc/reporting-guideline-route.md` (TRIPOD, CLAIM, …). Wrong study type → `NOT_APPLICABLE`; comments only.
+12. **QC-JRN — venue format.** If this run names no target journal and the project has none locked, mark `UNVERIFIABLE`, comment that no target journal is locked, invent no journal name, and do not reformat. When a target is locked, check length / abstract shape etc. — still comments only (`05_manuscript/qc/venue-compliance-minima.md`).
+13. **QC-ETHICS — ethics window vs manuscript dates.** Compare approval / permit window vs manuscript collection dates; report which side differs. Do not rewrite manuscript dates. Comments, chat, and CHANGELOG examples must not print permit numbers or filenames that embed them (`05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check).
+14. **QC-SIS — sister / cross manuscript.** Numbers or overlapping claims: `06_review/qc/cross-manuscript-qc.md` — comments only.
+15. **QC-AUTH — title-page vs roster.** `{lib_root}\authors\authors.xlsx`. On conflict keep the manuscript value, report it; invent no affiliation or email absent from the roster.
+16. **QC-PHI — identifiers.** Comment location and type; avoid pasting identifiable strings back into the comment or report (`G-PHI` / lab PHI rules).
+17. **QC-FLOW — flowchart n vs text.** Inclusion counts on the flowchart vs manuscript text: report diffs only; do not redraw the flowchart.
 
 ## Done
 

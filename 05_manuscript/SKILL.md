@@ -37,7 +37,7 @@ Base / advanced / qc roles: `00_orchestrator/references/base-vs-advanced-top-loo
 | Lab-STE (CM-01 ZH comments) | `05_manuscript/base/vocab/L3/lab-ste.md` (`05_manuscript/advanced/vocab/` = overrides only) |
 | Process — writing workflow (framework) | `base/write-paper/references/` (`intake-brief.md` writing-entry summary; `study-type.md` coarse constraints; `claim-map.md` pre-draft plan; `figure-table-plan.md` display-need plan; `method-experiment-align.md` two-way trace; `evidence.md` request card + judge; `citation-and-language.md` citation mechanics; `heading-source-comment.md`) |
 | Process — Aitor polish / I-D consumption | `advanced/process/` (`polisher-sections.md` de-AI; `evidence.md` Intro/Discussion quotas; `citation-and-language.md` language table) |
-| Manuscript QC checklists | `qc/manuscript-local-qc.md` (invoked only by 00) |
+| Manuscript QC checklists | `qc/manuscript-local-qc.md` (invoked only by 00); repeated-text standard `qc/repeated-text.md` |
 | Diff harvest | `{code_write_paper}\diff_harvest.py` |
 
 
@@ -67,7 +67,7 @@ Literature search/evidence retrieval for Introduction/Discussion is executed thr
 
 Write from evidence and supplied results. Missing info → Word comment (author = executing seat name); never yellow fill; never invent. Consume the project's executed `*-results.html` and its tables as the only number source; do not recompute or fill missing fields (`02_data-processing/base/stats-analysis/references/analysis-workflow.md`). Keep exploratory results labeled exploratory, not confirmatory.
 
-When writing or polishing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark each hit as a Word comment that includes suggested replacement text, and give the suggestion to CC; do not silently delete or rewrite.
+When writing or polishing, actively scan the body for process-negation / disclaimer / CYA / 不能解释为-class language (`05_manuscript/qc/anti-leak-placeholders.md` AL-5). Mark each hit as a Word comment that includes suggested replacement text, and give the suggestion to CC; do not silently delete or rewrite. Also scan for repeated words, phrases, sentences, and paragraphs (`05_manuscript/qc/repeated-text.md`).
 
 ## Lab voice (Aitor) — summary
 
