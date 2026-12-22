@@ -8,7 +8,7 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
 ## 0. Comments and conflicts
 
-- Word / manuscript-face comment **author field** is the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`). Author **A** is the owner only. Do not newly write **Adm**. Local DeepSeek / Cline use `DSH` / `Cline`, never **A**. No yellow highlight. Author field ≠ source tag. Source tags stay in the comment body; they are not the author field.
+- Word / manuscript-face comment **author field** is the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`). Author **A** is the owner only. Do not newly write **Adm**. Local DeepSeek uses `D`, never **A**. Older author marks already on a manuscript are read as MY-RULES says. No yellow highlight. Author field ≠ source tag. Source tags stay in the comment body; they are not the author field.
 - Source goes only in the comment **body prefix** (lead-in): which layer this judgment came from — not an envelope label.
   - **Format (live items):** `[source:in-pack-skill-id]`. Forbid source-only tags (bare `[Nature:]` / `[Scientific:]`). B uses v4 fine IDs: `[peer-review]`.
   - Examples: `[advanced]` · `[peer-review]` · `[Nature:simulate-reviewers]` · `[self-review]` · `[peer-review]` · `[lit-search]` (advanced / fine-ID tasks)
