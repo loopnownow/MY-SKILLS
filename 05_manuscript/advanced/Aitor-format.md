@@ -277,7 +277,7 @@ Do **not** compress Discussion by page quota (no “cut to 1.5 pages”). Length
 
 ## Blank SCI manuscript skeleton (SCI-manuscript-scaffold.docx)
 
-Fill-slot map for the blank manuscript at `{doc_root}\templates\SCI-manuscript-scaffold.docx`, for radiomics / clinical-plus-imaging prediction papers. This is **not** a second format: it is the slot checklist used to enrich that docx from corpus (Cline / agents). Page, typography, bans, quotas, bold marks, and the Methods fixed order above are unchanged and still govern. Spelling: **preprocessing**, **NRI/IDI** (never NIR). **Results subtitles follow the Methods order. Some Methods steps produce no Results; leave those without a Results subtitle.**
+Fill-slot map for the blank manuscript at `{doc_root}\templates\SCI-manuscript-scaffold.docx`, for radiomics / clinical-plus-imaging prediction papers. This is **not** a second format: it is the slot checklist used to enrich that docx from corpus (agents). Page, typography, bans, quotas, bold marks, and the Methods fixed order above are unchanged and still govern. Spelling: **preprocessing**, **NRI/IDI** (never NIR). **Results subtitles follow the Methods order. Some Methods steps produce no Results; leave those without a Results subtitle.**
 
 Placeholders are the only fill values allowed in the skeleton: `[PLACEHOLDER: …]`. Never bake a real IRB number, AUC, scanner serial, or DOI into this skill as a required value. Jinshan defaults already in the title-page table and the scanner pair in Methods may stay as defaults; every project-specific value stays a placeholder until verified against the source.
 
@@ -360,7 +360,7 @@ Write a bridge sentence between consecutive Contexts. No number may appear here 
 
 Data availability · Code availability · Acknowledgments · Funding · Conflict of interest · Author contributions. Each is a placeholder line until the project supplies the fact; keep the title-page defaults only where § Title page order lists them.
 
-### Corpus enrich note (Cline / agents)
+### Corpus enrich note (agents)
 
 When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized scaffolds only; write an optional `{doc_root}\templates\EXTRACT-LOG.md` beside the templates recording what each extract came from; do not hard-code one project's ethics, device, or results into the blank; keep Aitor-format typography and the bold marks above.
 

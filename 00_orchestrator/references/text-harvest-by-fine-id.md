@@ -11,7 +11,7 @@
 
 **Decide first:** classify H1–H4 before extracting; **H2 (data / PHI / third-party source / build output / profiles / single-use one-off patches / logs) is never harvested — it goes straight to `harvested`**. Objects: `{DEL}`, `{lib_root}`, `_DataBase` (scope: harvest skill §1); fine-id tracks use existing fine ids only; destination-class and 待定 tracks follow harvest skill §3; no mirror snapshots. Authority: `{RULES}\zones\zone-docs.md` §1 (H1–H4) + §3 (objects and layout).
 
-**Standing:** Word comments and tracked changes whose author is **A** are the owner's own marks and first-class harvest content. Harvest the marks (decisions, wording, traps), never the full manuscript body. Helper/agent marks use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`) or `DSH` / `Cline`; those are not the owner and are not this lane's primary source. Do not rewrite existing `w:author` values.
+**Standing:** Word comments and tracked changes whose author is **A** are the owner's own marks and first-class harvest content. Harvest the marks (decisions, wording, traps), never the full manuscript body. Helper/agent marks use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`) or `D`; those are not the owner and are not this lane's primary source. Older author marks already on a manuscript are read as MY-RULES says; existing `w:author` values are not rewritten.
 
 **Standing:** one-off scripts that have been used more than once for similar work are harvest objects (H1). Extract the reusable procedure, interface and traps, and propose them to MY-CODES; do not treat them as H2 merely because they were written as one-offs. A truly single-use patch remains H2.
 

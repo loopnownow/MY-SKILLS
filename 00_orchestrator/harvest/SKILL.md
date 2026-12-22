@@ -102,7 +102,7 @@ gets three buckets.
   round's evidence (aggregate, delta, moves plan, gate log).
 - Evidence types: user correction / failed rework / successful case / AI hypothesis. Success cases default into the bank; corrections and
   rework become candidates; AI hypotheses are recorded and never auto-promote.
-- Word comments and Track Changes by author **A** are the owner's marks and first-class harvest sources (user correction / successful case). Extract the marks only, never the full manuscript body. Do not harvest bot-named comments or Track Changes (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`, `DSH`, `Cline`) as owner corrections. Do not rewrite existing `w:author` values.
+- Word comments and Track Changes by author **A** are the owner's marks and first-class harvest sources (user correction / successful case). Extract the marks only, never the full manuscript body. Do not harvest bot-named comments or Track Changes (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`, `D`) as owner corrections. Older author marks already on a manuscript are read as MY-RULES says; existing `w:author` values are not rewritten.
 - LLM-sourced lanes mark `evidence_type: AI hypothesis` and `ownership: Cap`, keep only what the rule is and when it breaks,
   and never invent numbers, cutoffs, citations or DOIs. Figure-derived lanes record layout parameters and criteria
   only, never the image, and cite the source DOI.

@@ -30,10 +30,10 @@ Consequences, so this is not re-litigated:
 
 ## Dispatch
 
-- One task → one executor (this line is authoritative). Short tasks Aitor can finish locally: do not hand to local DSH / Cline.
+- One task → one executor (this line is authoritative). Short tasks Aitor can finish locally: do not hand to local DSH.
 - Wall-clock estimate and sub-agent policy → `{RULES}\core\execution.md` §4. Write-disk authorization and three-repo merge → `{RULES}\My rule.md` §2 / §6 (§S2). No gate is relaxed here.
-- Coding / scripts / `MY-CODES` default to **Loopnow** (02). Local DSH / Cline are not the default coding seat; they take tidying / extraction / form-fill / local IDE work when the owner says 「交给 DS / DeepSeek / Cline」 or approves their use.
-- Aitee and Lee generally do not call local DSH / Cline. Any seat using local DSH or Cline needs prior user approval. Bots may call local DSH and Cline.
+- Coding / scripts / `MY-CODES` default to **Loopnow** (02). Local DSH is not the default coding seat; it takes tidying / extraction / form-fill / local IDE work when the owner says 「交给 DS / DeepSeek」 or approves its use.
+- Aitee and Lee generally do not call local DSH. Any seat using local DSH needs prior user approval. Bots may call local DSH.
 - External-pack watch: `00_orchestrator/references/handoff-monitor.md` (only for that task window).
 
 ## Word Track Changes
@@ -46,7 +46,7 @@ Decidable issues: Lee annotates for Aitee to TC-fix and does not apply the body 
 
 Undecidable / missing-fact issues: state the reason in a Chinese comment, then an English suggestion line that starts with `Suggested …` (or equivalent Suggested wording), and/or suggested literature. Comment language for every Word comment, not only undecidable items, follows `06_review/base/peer-review/references/comment-delivery.md` §0.1. Invent or disclaimer language stays in the comment. Never put it in the manuscript body.
 
-Helper Word comments / Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`; never `Grok`, never yellow, never `A`). Author **A** is the owner only. Local DeepSeek / Cline manuscript edits use `DSH` / `Cline`, never `A`. Source tags such as `[self-review]` stay in the comment body; they are not the author field. Do not rewrite existing `w:author` values in manuscript docx files. Do not harvest bot-named comments as owner corrections.
+Helper Word comments / Track Changes use the executing seat's display name (`Aitor`, `Bai`, `Loopnow`, `Aitee`, `Victor`, `Lee`; never `Grok`, never yellow, never `A`). Author **A** is the owner only. Local DeepSeek manuscript edits use `D`, never `A`. Older author marks already on a manuscript are read as MY-RULES says. Source tags such as `[self-review]` stay in the comment body; they are not the author field. Do not rewrite existing `w:author` values in manuscript docx files. Do not harvest bot-named comments as owner corrections.
 
 **Verify, do not assume.** Before a `.docx` is delivered, run the tracked-changes gate:
 `python {CODES}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>`.
@@ -71,6 +71,6 @@ When the owner asks to search, look up, locate, or inventory materials in the la
 
 Victor returns: exact paths, short Chinese summary, and approval numbers / filenames when ethics-related. Treat `{doc_ethics}` as PHI-capable: summarize in chat, do not paste identifiers into public channels or GitHub.
 
-**Does not replace:** Victor (web/literature search); Aitee (manuscript Track Changes); Lee (re-review marks); Loopnow (stats/figures/scripts/coding). Local DSH / Cline take work when the owner says 「交给 DS / DeepSeek / Cline」 or approves their use (tidying / extraction / form-fill / IDE work), never as the script or coding default. Live project folders under `{lab_root}\` outside `{doc_root}` stay with the seat that owns that workstream.
+**Does not replace:** Victor (web/literature search); Aitee (manuscript Track Changes); Lee (re-review marks); Loopnow (stats/figures/scripts/coding). Local DSH takes work when the owner says 「交给 DS / DeepSeek」 or approves its use (tidying / extraction / form-fill / IDE work), never as the script or coding default. Live project folders under `{lab_root}\` outside `{doc_root}` stay with the seat that owns that workstream.
 
 Procedure: `03_research/advanced/docs-db.md`.
