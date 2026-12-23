@@ -12,7 +12,7 @@ Data year changes every year. These rules do not, unless the user says so.
 - Rank inside a layer by **MJF/MFI match** (highest) → **submitted / review-invite whitelist boost** (`whitelist-submitted.csv`) → **BMC/Medicine/MDPI pattern boost** → **JESI/JEI ease** → capacity signal; omit graylist unless asked (log volume as weak tie-breaker). See `jesi-model.md`. Do not bake concrete IF numbers into this policy file.
 - **Similar-article check, round 2:** round 1 ranks by the existing criteria and does not search. Round 2 searches each candidate journal for similar articles from the last 3-5 years. No similar article → lower it inside its layer. Cite found articles (title, year, DOI/link); never invent them. Full rule: `SKILL.md` step 4 "Similar-article round".
 - **No fixed scoring weights** as durable policy — Gemini/JESI numeric weights are initial defaults only and must be overridable by user constraints (speed vs Q1 vs APC).
-- Layer 1 (Q1 IF>10) only if asked. Layer 4 (Q3) is **default on**. Comprehensive/general medical journals may be recommended when fit is reasonable.
+- Layer 1 (Q1 IF>10) only if asked. Layer 4 (Q3) is **default on**. Prefer comprehensive / general medical journals; list a specialty journal only when the specialty match is reasonable.
 - Two phases: no AIM / author instructions / APC until the user confirms the shortlist (candidate journals).
 - Best quartile = best among that journal's medical-related categories.
 - External journal-recommender tools are **query/candidate providers only**, not the top-level decision maker; do not adopt them as skills.

@@ -43,7 +43,7 @@ Order of tables (v1.16)
 3. 层4, Q3: **10 titles** → **default on** (broader Q3 pool)
 4. 层2补, Q1, 5≤IF≤10: **10 titles if opted in** → **Challenge**; **ask before each use**; **default OFF**
 
-Note: default table order is 层2 → 层3 → 层4. 层2补 is Challenge/optional stretch. **Comprehensive/general medical journals** may be listed when manuscript fit is reasonable (not specialty-only).
+Note: default table order is 层2 → 层3 → 层4. 层2补 is Challenge/optional stretch. Prefer comprehensive / general medical journals; list a specialty journal only when the specialty match is reasonable.
 
 Tier labels must be driven by **Journal Ease (JEI/JESI) × MJF × PAI × Practicality − Risk**, not IF/CAS alone.
 
@@ -86,7 +86,7 @@ Details: `modules.md`, formulas: `jesi-model.md`, sources: `query-sources.md`, p
 
 ## Two phases
 
-**Phase 1:** tables for 层2 + 层3 + 层4 (**10 rows each** by default); **ask before each run** whether to add 层2补 (**default OFF**); columns: checkbox | journal full name | 2025 JIF | annual volume | acceptance rate | desk-reject rate | review rate | match reason | 稿件匹配度 | 投稿易投指数(may carry a missing marker). No layer/strategy column (titles carry layer; checkboxes keep data-layer/data-tier). Always show rate columns (blank if unknown). JESI always from available metrics; mark partial with in-cell `*` + `缺:…` (`jesi-model.md`). No curated submission-ease index. No confidence/ISO/JIF quartile/JCI quartile columns. Comprehensive/general medical titles OK when match is reasonable. No live AIM/fee lookup. Prefer HTML delivery. Do not write yearly metrics/rates into `data/2026/submission-urls.csv`.
+**Phase 1:** tables for 层2 + 层3 + 层4 (**10 rows each** by default); **ask before each run** whether to add 层2补 (**default OFF**); columns: checkbox | journal full name | 2025 JIF | annual volume | acceptance rate | desk-reject rate | review rate | match reason | 稿件匹配度 | 投稿易投指数(may carry a missing marker). No layer/strategy column (titles carry layer; checkboxes keep data-layer/data-tier). Always show rate columns (blank if unknown). JESI always from available metrics; mark partial with in-cell `*` + `缺:…` (`jesi-model.md`). No curated submission-ease index. No confidence/ISO/JIF quartile/JCI quartile columns. Prefer comprehensive / general medical journals; list a specialty journal only when the specialty match is reasonable. No live AIM/fee lookup. Prefer HTML delivery. Do not write yearly metrics/rates into `data/2026/submission-urls.csv`.
 
 **Phase 2:** only confirmed titles (`aim-author-checklist.md`). **User delivery HTML = per-paper short table** with columns only: journal full name｜JCR quartile｜impact factor｜annual volume｜submission URL/author instructions. Put portal + author-instruction **full URLs** in the last column (visible URL text). **Omit** ISO, OA, confidence, per-journal detail, APC from that short table. Quartile/IF/volume display-only; persist portal URLs to `data/2026/submission-urls.csv` (URL fields only). Optionally log outcomes later to `submission-prior.jsonl`.
 
