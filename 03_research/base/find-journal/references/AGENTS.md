@@ -3,7 +3,7 @@
 Authority order: `SKILL.md` -> `03_research/base/find-journal/rules/policy.md` -> `03_research/base/find-journal/rules/recommendation-workflow.md` -> this file.
 If this file conflicts with `SKILL.md` / `policy.md`, **follow SKILL/policy**.
 
-Aligned with **SKILL.md metadata.version 1.18** (10/10/10 + layer-4 default + general journals allowed).
+Aligned with **SKILL.md metadata.version 1.18** (10/10/10 + layer-4 default + comprehensive/general journals preferred).
 Runtime pools are one table; per-project journal notes live in `ref/citation`.
 
 ## Data locations (single source)
@@ -29,14 +29,14 @@ Owner: **Victor** - `03_research`. Bai owns the journal-selection advancement af
    - 层3 - Q2 - `layer=3-Q2` (safer/steady; 10 journals)
    - 层4 - Q3 - `layer=4-Q3` (**default on**; 10 journals)
    - 层2补 - Q1 and 5 <= IF <= 10 - `layer=2补-Q1且IF5到10` (Challenge; opt-in only)
-3. Do **not** use layer 1 (IF>10) unless the user asks. Comprehensive / general medical journals OK when match is reasonable.
+3. Do **not** use layer 1 (IF>10) unless the user asks. Prefer comprehensive / general medical journals; list a specialty journal only when the specialty match is reasonable.
 4. Rank inside a layer by: 稿件匹配度 (MJF/MFI, highest) -> BMC/Medicine whitelist -> 投稿易投指数 (JESI/JEI) -> capacity signal (annual volume, weak tie-breaker). Use dynamic weights when user constraints differ (speed / Q1 / APC); no fixed weights as policy. Do not use a curated submission-ease index in ranking/JDI.
    - Similar-article check, round 2: round 1 ranks first and does not search. In round 2, no similar article in the last 3-5 years -> lower it inside its layer; write 「近年未见类似文章，已降级」. Full rule: `SKILL.md` step 4 "Similar-article round".
 5. Phase-1 columns: checkbox | journal full name | 2025 JIF | annual volume | acceptance rate | desk-reject rate | review rate | match reason | 稿件匹配度 | 投稿易投指数(may carry a missing marker)
    - No layer/strategy column (layer in section titles; keep data-layer/data-tier on checkboxes). Chinese score headers; always show rate columns (blank/`-` if unknown). Do **not** show confidence / ISO / JIF quartile / JCI quartile.
    - JESI: always from available A/R/P + MJF; partial scores marked in-cell (`*` + `缺:...`); never invent rates. See `jesi-model.md`.
    - JIF / volume / rates are display-only; never persist them into `data/2026/submission-urls.csv`.
-   - Per-layer default count: 10. Specialty preferred; comprehensive/general journals allowed when fit is reasonable.
+   - Per-layer default count: 10. Prefer comprehensive / general medical journals; list a specialty journal only when the specialty match is reasonable.
 6. No AIM / author instructions / APC in phase 1. Then ask the user to circle the candidate journals.
 7. Phase 2 only after confirmation - see `03_research/base/find-journal/rules/aim-author-checklist.md`.
    - User HTML short table: journal full name | JCR quartile | impact factor | annual volume | submission URL/author instructions.
