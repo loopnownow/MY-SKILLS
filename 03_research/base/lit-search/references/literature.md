@@ -65,6 +65,14 @@ After retrieval, appraise each item on these axes (qualitative; do not invent a 
 
 Other paywalled or otherwise unavailable items stay as abstracts on the record. Do not hand the owner the entire `manual_needed.txt` list.
 
+### Comparator contrast during brainstorm
+
+- **Closest comparator papers.** Brainstorming must find the most relevant literature: at least 1-2 papers. Using the existing `direct` tier, evidence level, and year, choose the studies closest to this question's population, endpoint, and methods. If only one paper is truly close, use that one; do not fill the count with background literature. A current diagnostic standard or guideline that decides the endpoint is kept separately and does not count toward these 1-2 comparator studies.
+- **Full text before contrast.** Download the full text before comparing. Check `D:\MyProjects\_Library\references` first, then open access. If the full text cannot be downloaded, tell 城城 the title, DOI or PMID, and why that paper is the most relevant. When only the abstract is available, mark the contrast as unfinished, and do not write abstract conclusions as verified differences.
+- **Sci-Hub.** Sci-Hub may be used for one article only after 城城 explicitly approves that article. Without that approval, do not download from Sci-Hub automatically and do not script it. Land an obtained PDF in the literature library under the existing intake rules; the project keeps only a `DOI_*.md` pointer and does not keep a PDF copy.
+- **Candidate highlights from the full text.** From the full text, write the differences from the closest studies, the improvements, and the gap filled, as candidate highlights of the current article. Each item names which paper and which place in the full text supports it. Do not invent a difference that the full text does not state.
+- **Highlights in the four-block output.** Put these highlights into the existing four-block brainstorm output as part of the candidate directions. Still ask 城城 numbered questions, each with a recommended default. Until 城城 answers, the directions stay draft: do not lock design and do not write `design-lock`.
+
 ## High-impact journal seed map
 
 When a user asks for frontiers or a publishable topic, start with a current search, then
