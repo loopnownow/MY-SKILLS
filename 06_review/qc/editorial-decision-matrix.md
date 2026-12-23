@@ -13,6 +13,7 @@ Inspired by ARS topology/checklists (short original text; no ARS copy).
 | **Reject** (or reject-and-resubmit advice) | Fatal design/ethics/irreparable reporting; or unresolved after re-review budget | Escalate / user; stage not done |
 
 Do **not** invent a numeric cutoff (e.g. "score < X = reject"). Record decision + Blocking/Major/Minor item ids.
+**Fatal-if-unfixed** is an alias of **Blocking**, not a new decision tier; record such an item as Blocking. Item scores (for example a manuscript scorecard or a comment-quality score) may be recorded, but a total-score threshold must not auto-reject; the decision follows the criteria in the table above.
 
 **PASS (G-06):** decision recorded; inventable items asked; cross-manuscript annotate-only; G-LIT not skipped.
 **FAIL:** silent edit, missing decision, or response letter treated as G-06 → rollback **06** / route response to **07**.

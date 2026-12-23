@@ -38,3 +38,12 @@ Buckets: grant-review 40 · journal-review 25 · projects 50 · thesis-review 1.
 
 - Envelope: `../review.md`
 - Former harvest draft (parked): `{DEL}\_by-project\skill-harvest-prune-20261101\drafts\06-review-habits-candidates.md`
+
+## Added review habits (2026-12-23)
+
+> Additive, from the review conversations in the owner's Claude history. Same scope as the bullets above: an optional checklist for `peer-review` / `self-review` / `simulate-reviewers`. Does not change the `review.md` envelope, the comment-delivery rules, or QC-only (detect and comment only, no appraisal).
+
+1. **Optional theme lenses.** When comments are organized by theme rather than by manuscript section, six lenses may be used as optional check angles: diagnostic and clinical validity; mechanism gaps; confounding and design; statistical rigor; interpretation errors; reporting and transparency. They carry no count quota; do not invent issues to fill a lens or to reach a target number of comments.
+2. **Summary-level editorial disposition.** An English review delivery must end with a summary-level editorial disposition: the Major count plus an Accept / Minor revision / Major revision / Reject tendency. A missing overall disposition is a comment-quality defect.
+3. **Tone of other-paper English comments.** English review comments on another paper prefer a terse, data-anchored shape: name the fault, then state the requirement. This does not constrain the Chinese explanatory text of QC Word comments, which follows `../../base/peer-review/references/comment-delivery.md` §0.1.
+4. **Scoring existing comments.** If existing Word comments are scored, score only the four comment-quality dimensions: Precision & Actionability; Structural Clarity (including whether Fatal-if-unfixed / Blocking items are marked); Constructive Tone; Editorial Value. Keep this score separate from the manuscript scientific scorecard (innovation/value, design/methods, statistics/consistency, discussion closure, ethics); do not merge the two into one score.
