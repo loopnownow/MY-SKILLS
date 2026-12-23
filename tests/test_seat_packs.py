@@ -108,6 +108,7 @@ REQUIRED_IDS = (
 # 2026-11-14: voice/structure checks moved out of the QCS file into the QCV report
 # (05_manuscript/qc/style-qc/), so only the science classes remain here.
 WRITING_ONLY_IDS = (
+    "citation_coverage_quota",
     "no_causal_overclaim_observational",
 )
 REQUIRED_CLASSES = (

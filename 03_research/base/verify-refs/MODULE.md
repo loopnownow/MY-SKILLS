@@ -16,7 +16,7 @@ Thin contract for verify-refs (DOI-first integrity): scope, bans, phase names, a
 
 Every reference that reaches a manuscript, grant or response must resolve to a real record whose metadata matches the record. verify-refs finds, validates, formats and audits citations; it does not write prose around them.
 
-Out of scope: literature selection and synthesis (`lit-search`), OA full-text retrieval (`lit-fulltext`), and reference-list house style (05 base `write-paper`).
+Out of scope: literature selection and synthesis (`lit-search`), OA full-text retrieval (`lit-fulltext`), reference-list house style (05 base `write-paper`), and citation coverage/quota (`05_manuscript/qc/citation-coverage.md`; G-LIT PASS is not citation coverage).
 
 ## Input
 
@@ -29,7 +29,7 @@ Minimum: a DOI / PMID / arXiv ID, a `.bib` file, or a reference list to audit. I
 3. **Integrity pass** (same pass as metadata validation): retraction / correction / expression-of-concern scan, plus the library pointer layer (entity, `references/index.csv` row and `DOI_<doi>.md` pointer must agree): `references/retraction-audit.md`, `references/library-pointer-sync.md`. Gate: `05_manuscript/qc/refs-verified.md`.
 4. **Format BibTeX** deterministically: `references/bibtex_formatting.md`; script arguments in `references/script_reference.md`.
 5. **Validate** every entry (resolve, completeness, duplicates): `references/citation_validation.md`.
-6. **Hand off**: claim→ref table and a strong-claim spot-check go to `03_research/advanced/verify-refs.md`; a missed citation is a 05 prose repair, not a verify-refs rewrite.
+6. **Hand off**: claim→ref table and a strong-claim spot-check go to `03_research/advanced/verify-refs.md`; a missed citation is a 05 prose repair, not a verify-refs rewrite. The table covers every literature claim in Introduction and Discussion, including uncited claims (`ref = none`; `match = fail` unless it is a study finding or an explicit author recommendation); do not silently omit them.
 
 ## Constraints (never)
 

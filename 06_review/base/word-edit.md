@@ -4,7 +4,7 @@ Ownership: see `00_orchestrator/references/ownership-contract.md`.
 
 ## Comment ledger preflight
 
-If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting or landing Track Changes. Follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」 (idempotent; no second same-meaning comment; contradictions not decided by the agent; `不改` / `已改` handling as in that contract). Update the ledger when library edits land; do not treat Word Resolve/clear as ledger close.
+If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting or landing Track Changes. Follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」 (idempotent; no second same-meaning comment; contradictions not decided by the agent; `不改` / `已改` handling as in that contract). Update the ledger when library edits land; record Word state in its `word_state` field; do not treat Word Resolve/clear as ledger close.
 
 ## Revisions
 
@@ -12,7 +12,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 - The revision modes below are how **Aitee lands edits**, not Lee's default for rewriting the paper.
 - Every change to a `.docx` uses **Track Changes**.
 - When modifying, polishing, or revising the manuscript for a reviewer response, changes made from reviewer comments or annotation comments use **Track Changes**. The revision author is the executing seat display name. Apply what can be applied with Track Changes. If an item cannot be changed, do not alter the body: leave an unresolved Word comment at that locus and give the suggested revised wording. Items still waiting for the owner stay pending and are not changed unilaterally. QC-only stays detect-and-comment and does not edit the body.
-- **Prove it before delivering.** `python {CODES}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>` must exit `0`. Exit `1` means a span was overwritten without a revision; redo it. Mechanics → `06_review/base/track-changes/` (fine id `track-changes`).
+- **Prove it before delivering.** `python {CODES}\tools\office\validate.py <edited.docx> --original <pre-edit.docx> --author <executing-seat-name>` must exit `0`. Exit `1` means a span was overwritten without a revision; redo it. For a pre-existing `comments.xml` paraId ID-constraint error, use the Known comment-ID issue in `06_review/base/track-changes/MODULE.md`; it is not a silent-overwrite finding. Mechanics → `06_review/base/track-changes/` (fine id `track-changes`).
 
 ## Revision grain
 
@@ -31,7 +31,7 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, read it before commenting 
 
 ## Comments after revision
 
-- After revisions that address comments are finished, mark each addressed comment with Word's **Resolve / 解决** mark. Do not delete the comment.
+- After revisions that address **reviewer/annotation** comments are finished, mark each addressed comment with Word's **Resolve / 解决** mark. Do not delete the comment. **QC comments from the just-finished QC pass stay unresolved by default** (`{RULES}\core\execution.md` §4); only CC's explicit cleanup authorization may resolve them, recorded as `word_state` in the comment-ledger.
 - Unaddressed or still-pending comments (`待裁断`) stay unresolved.
 - This is about comments. It is not Accept/Reject of Track Changes.
 
