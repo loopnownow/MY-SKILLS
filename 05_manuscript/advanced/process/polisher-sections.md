@@ -286,7 +286,7 @@ For each piece of submitted text:
 Search and claim-to-DOI for I/D: `evidence.md`. Counts and settled paragraphs: `Aitor-format.md` (do not copy here).
 
 - Vancouver/NLM style (numbered, order of appearance)
-- No reference inflation — Introductions: follow Aitor (10-15), not a second quota
+- No reference inflation — Introductions: follow Aitor (20-25), not a second quota
 - Self-citation: functional only (*"as previously described [X]"*)
 - Every factual claim in Introduction and Discussion must be cited
 - Funding: grant number + granting body always explicit
