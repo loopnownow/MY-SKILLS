@@ -20,6 +20,7 @@ QC **standards** (pass/fail + fail→rollback station) are the table below. Repo
 | `figure-stats-legend.md` | **G-05** / Integrity · pre-06 — legend minima by plot type |
 | `figure-qa-minima.md` | **G-05** — image-integrity + pre-submission figure pass/fail |
 | `refs-verified.md` | **G-05** / Integrity · pre-06 · DOI-first + Crossref Critical/Warning/Info axes (compose citation-audit-gate) |
+| `citation-coverage.md` | **G-05** / Integrity · pre-06 — Introduction/Discussion house citation coverage; G-LIT is separate |
 | `venue-compliance-minima.md` | **G-05** — venue Final Compliance Checklist (pass/fail) |
 | `venue-currency.md` | **G-05** / find-journal — verify official URL + date before template trust |
 | `data-code-availability.md` | **G-05** / Integrity · pre-06 — Data/Code Availability statement gate |

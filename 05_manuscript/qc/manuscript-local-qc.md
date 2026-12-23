@@ -67,6 +67,8 @@ checks:
     class: citation_hygiene
   - id: year_volume_from_source
     class: citation_hygiene
+  - id: citation_coverage_quota
+    class: citation_hygiene
   - id: no_causal_overclaim_observational
     class: claim_semantics
 ---
@@ -182,6 +184,10 @@ A DOI, author list, year, or volume copied from another manuscript is not verifi
 #### year_volume_from_source
 
 A year or volume correction is applied only after the source confirms it. An unverified "correction" stays a comment.
+
+#### citation_coverage_quota
+
+Run `05_manuscript/qc/citation-coverage.md` on the accepted manuscript: Introduction 20-25 references; Discussion 20-25 **new** references (unique refs cited in Discussion but not cited in Introduction). Under-quota or Discussion new refs = 0 is at least Major / explicit owner-waiver; an unlocked target journal is not an automatic waiver. Do not delete genuine references or add unverified references only to fill the quota. G-LIT is a separate check of cited-claim support.
 
 #### no_causal_overclaim_observational
 

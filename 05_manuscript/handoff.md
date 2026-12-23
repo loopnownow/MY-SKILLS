@@ -34,9 +34,8 @@ Use `00_orchestrator/templates/handoff.yaml` for formal handoffs.
 
 ## Track Changes
 - Aitee owns TC on manuscript body; Lee marks decidable fixes; 05 applies after user pick on undecidable issues (`00_orchestrator/references/ownership-contract.md`).
-- After those revisions are finished, mark addressed comments with Word's Resolve / 解决 mark; do not delete them. Pending / 待裁断 comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/base/word-edit.md`).
+- After those revisions are finished, mark addressed **reviewer/annotation** comments with Word's Resolve / 解决 mark; do not delete them. **QC comments from the just-finished QC pass stay unresolved by default** (`{RULES}\core\execution.md` §4); only CC's explicit cleanup authorization may resolve them, recorded in the comment-ledger `word_state` field. Pending / 待裁断 comments stay unresolved. This is about comments, not Accept/Reject of Track Changes (`06_review/base/word-edit.md`).
 
 ## Filename stems (standing)
 
 Manuscript / Comments / Response / Supplementary share `<Stem>_<project-slug>_` + `V…` or `R…` (proofs optional `P`); e.g. `Manuscript_lxf_PP_V1.1.docx` (pre-submit), `Manuscript_lxf_PP_R1.1.docx` (revision after comments). Version aligns across the set. Rules SSOT → `{RULES}\projects\project-ref-layout.md`; detail → `Aitor-format.md` Filename.
-

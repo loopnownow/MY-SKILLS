@@ -52,6 +52,8 @@ and the caller must go back and redo it as a revision. This is a hard gate, not 
 Without `--original` only structural checks run (well-formed XML, namespace prefixes, unique IDs,
 relationship targets, whitespace preservation, `w:del`/`w:ins` nesting, comment markers).
 
+**Known comment-ID issue:** Word-created `comments.xml` paragraphs can carry `w14:paraId >= 0x80000000`; `validate.py` then reports a pre-existing comments.xml ID-constraint error even when `RedliningValidator` passes. Do not delete comments to silence it. Record it as pre-existing, distinguish it from a silent-overwrite finding, and handle it after the comment state is final (a controlled repair or a clean/submission copy the owner names).
+
 ## Workflow
 
 1. **Keep the original.** The pre-edit file is `*-org.docx` and stays in the project
@@ -109,7 +111,7 @@ A revision round is not one file.
 4. Do not restyle. Fonts, spacing, margins and table geometry change only when the owner names them
    this turn.
 5. No new files to hold an intermediate — unpack into a `{DEL}` scratch directory and remove it.
-6. After revisions that address comments are finished, mark each addressed comment with Word's Resolve / 解决 mark. Do not delete the comment on the tracked file. Unaddressed or pending (`待裁断`) comments stay unresolved. This is a comment state, not Accept/Reject of `w:ins` / `w:del`. Workflow → `06_review/base/word-edit.md`.
+6. After revisions that address **reviewer/annotation** comments are finished, mark each addressed comment with Word's Resolve / 解决 mark. Do not delete the comment on the tracked file. **QC comments from the just-finished QC pass stay unresolved by default** (`{RULES}\core\execution.md` §4); only CC's explicit cleanup authorization may resolve them, recorded in the comment-ledger `word_state` field. Unaddressed or pending (`待裁断`) comments stay unresolved. This is a comment state, not Accept/Reject of `w:ins` / `w:del`. Workflow → `06_review/base/word-edit.md`.
 
 ## Handoffs
 

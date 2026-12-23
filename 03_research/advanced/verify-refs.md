@@ -30,7 +30,7 @@ No manuscript prose. Return a claim→ref table and a spot-check note.
 
 ## Steps
 
-1. **Claim→ref table.** One row for every literature claim in the Introduction and Discussion. Methods stay uncited. Element 6 of the Introduction and the Discussion's first paragraph stay uncited (`Aitor-format.md`).
+1. **Claim→ref table.** One row for every literature claim in the Introduction and Discussion, including a literature claim with no citation (`ref = none`; `match = fail` unless it is a study finding or an explicit author recommendation). Methods stay uncited. Element 6 of the Introduction and the Discussion's first paragraph stay uncited (`Aitor-format.md`).
 2. **Spot-check strong claims against the source.** Population, modality, direction of effect, author list, year, volume, DOI. A string copied from a sister manuscript is not a check. A year or volume "correction" counts only after the source confirms it.
 3. **Fail the row** when the sentence asserts something the cited work does not claim, when consecutive sentences cite the same paper without a new claim, or when the DOI or author list was not read against the work. Do not invent a PMID or DOI.
 4. **Hand back.** Fails return to 05 for wording (Accept / Weaken / Delete) or stay as 06 comments with the G-LIT dual plan. When a comment needs a substitute or supporting ref, Victor supplies suggested literature. Ownership: see `00_orchestrator/references/ownership-contract.md`. 00 may still decide whether a further substitute-ref search runs. 00 does not waive this verify pass.
@@ -39,3 +39,4 @@ No manuscript prose. Return a claim→ref table and a spot-check note.
 
 - New Introduction search → `intro-evidence-pack.md`
 - Number conflicts inside the cohort → `02_data-processing/qc/report-checks.md` and `05_manuscript/qc/manuscript-local-qc.md` (annotate only; do not invent the number)
+- Citation coverage/quota → `05_manuscript/qc/citation-coverage.md` (G-05; a G-LIT PASS does not satisfy it)

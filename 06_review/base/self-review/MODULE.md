@@ -32,6 +32,11 @@ Contract only: this pack states scope, bans, and pointers. The generic review en
 2. Scan leakage, split, validation, overclaim, reporting gaps. Then run
    [reviewer-nits.md](references/reviewer-nits.md) for the reviewer-language classes (design
    naming, executable inclusion, statistics as reported, reproducibility, format nits).
+   House reference quotas are part of this scan: an unmet Introduction/Discussion quota
+   (including Discussion new refs = 0) or an uncited literature claim is at least Major /
+   explicit owner-waiver, not an optional advisory merely because the target journal is
+   not locked. Do not pad with unverified references; point to
+   `05_manuscript/qc/citation-coverage.md`.
 3. Output Blocking / Major / Minor with a concrete fix each.
 4. Do not invent rescue experiments. Prose rewrite → `write-paper`.
 5. For number fidelity vs primary tables → [paper-claim-audit.md](references/paper-claim-audit.md). After first full draft, prefer a fresh session with manuscript + library full text + verified Evidence Pack; also check citation support, association-vs-causation, and missing counterexamples (`06_review/base/review-isolation.md` § Post-draft independent audit).

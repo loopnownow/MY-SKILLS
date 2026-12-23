@@ -9,6 +9,8 @@
 
 Every citation: **exists**, **metadata correct**, **context-appropriate** (supports the surrounding claim).
 
+Citation **coverage/quota** — how many references the Introduction and Discussion contain, and how many new references the Discussion adds — is not this gate. Use `05_manuscript/qc/citation-coverage.md` (G-05); a G-LIT PASS does not satisfy it.
+
 ## When
 
 - After bibliography/claim→ref table stable (not on half-draft placeholders).
