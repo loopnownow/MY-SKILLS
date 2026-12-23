@@ -4,7 +4,7 @@
 
 Gap discovery from live packs → `05_manuscript/base/write-paper/references/evidence.md` (Part A — Evidence Request) (A 05 judges; 03 searches).
 
-Quotas and IMRAD locks live only in `Aitor-format.md` (do not copy): Intro ≤800 words, 10-15 refs, last paragraph no citations; Discussion ≤800 words, 10-15 **new** refs (no overlap with Intro), first paragraph no citations and no result numbers; Methods no citations. Scoring: `05_manuscript/qc/style-qc/scorecards.md`.
+Quotas and IMRAD locks live only in `Aitor-format.md` (do not copy): Intro ≤800 words, 20-25 refs, last paragraph no citations; Discussion ≤800 words, 20-25 **new** refs (no overlap with Intro), first paragraph no citations and no result numbers; Methods no citations. Scoring: `05_manuscript/qc/style-qc/scorecards.md`.
 
 ### When to load
 
@@ -59,7 +59,7 @@ Every literature claim is covered by a citation in its own sentence or by the sa
 - Last paragraph: aim and hypothesis, **no** citations, endpoint name identical to Methods
 - Reporting standards not named in the Introduction
 - Intro vs Discussion reference lists do not overlap
-- New writing: within 10-15 / 10-15 new. Checking an already-written manuscript: do **not** delete genuine refs to hit quota; note over-quota only
+- New writing: within 20-25 / 20-25 new. Checking an already-written manuscript: do **not** delete genuine refs to hit quota, and do **not** add refs only to fill the quota; comment both over-quota and under-quota
 - Scarcity claims backed by a logged search
 - Discussion first paragraph: **no** citations, **no** result numbers
 - Methods still citation-free

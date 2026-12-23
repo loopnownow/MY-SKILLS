@@ -43,7 +43,7 @@ Seven dimensions, 0-10 each, total 70. Start every dimension at 10, apply the de
 | FLU-3 | 2 | More than 10% of sentences outside 10-30 words | 1 per 10%, max 3 | `05_manuscript/advanced/Aitor-format.md` § Introduction (≤800 words) |
 | FLU-4 | 2 | IMRAD body laid out as one sentence per line or one sentence per paragraph | 2 | `05_manuscript/advanced/voice-portrait.md` "Paragraph lock" |
 | CIT-1 | 3 | A literature claim with no citation in its sentence or its same-source group | 1 per 2 claims | `05_manuscript/advanced/process/evidence.md` § Claim coverage |
-| CIT-2 | 3 | More than 15 references without a recorded ranking, or an incomplete entry (volume, pages, DOI) | 1 | `05_manuscript/advanced/Aitor-format.md` § Citation (quota) |
+| CIT-2 | 3 | More than 25 references without a recorded ranking, fewer than 20 Introduction references on a check of an already-written manuscript, or an incomplete entry (volume, pages, DOI) | 1 | `05_manuscript/advanced/Aitor-format.md` § Citation (quota) |
 | CIT-3 | 3 | Numbers verified below L2, or a guideline definition or appraisal verified below L3 | 1 | `05_manuscript/advanced/process/evidence.md` § Verification levels |
 | CIT-4 | 3 | No retraction and correction check on the reference list | 1 | `05_manuscript/base/write-paper/references/citation-and-language.md` § Citation hygiene |
 | CIT-5 | 3 | Introduction opening paragraph has no citation although a verified source for that claim exists | 2 | `05_manuscript/advanced/Aitor-format.md` § Introduction (beat 1) |
@@ -112,7 +112,7 @@ Five content beats + loop + craft, 0-10 each, total 70. Start at 10, deduct, flo
 | D-KEY-1 | 1 | First Discussion paragraph has citations or result numbers | 2 | `05_manuscript/advanced/Aitor-format.md` § Discussion (item 1) |
 | D-KEY-2 | 1 | Key findings omit a load-bearing Intro aim with no deferral | 2 | `05_manuscript/advanced/Aitor-format.md` § Discussion (item 1, aim answered) |
 | D-LIT-1 | 2 | No comparison to prior work for a load-bearing finding | 1.5 | `05_manuscript/advanced/Aitor-format.md` § Discussion (item 2) |
-| D-LIT-2 | 2 | Discussion reuses Introduction references as the only "new" lit without appraisal | 1 | `05_manuscript/advanced/Aitor-format.md` § Citation (10-15 new refs) |
+| D-LIT-2 | 2 | Discussion reuses Introduction references as the only "new" lit without appraisal | 1 | `05_manuscript/advanced/Aitor-format.md` § Citation (20-25 new refs) |
 | D-MECH-1 | 3 | Observational association worded as *causes* / *proves* / *demonstrates that X leads to* | 2 | `05_manuscript/advanced/voice-portrait.md` § 2 (voice) and `05_manuscript/advanced/process/citation-and-language.md` § Language |
 | D-CLIN-1 | 4 | Missing clinical use-case, or disclaimer stack in body | 1.5 | `05_manuscript/advanced/Aitor-format.md` § Discussion (item 3); AL-5 comment rule |
 | D-LIM-1 | 5 | Limitations not its own paragraph, or ends with tool-readiness CYA | 1.5 | `05_manuscript/advanced/Aitor-format.md` § Discussion (item 4) |

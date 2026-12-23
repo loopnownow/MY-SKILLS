@@ -146,9 +146,9 @@ Methods still opens with Ethics even if ethics is on the title page.
 - Do not cite every sentence. Shared source on neighbouring sentences: cite once.
 - Do not reuse an earlier number after a later number has entered.
 - No `[1-3]` clusters.
-- Introduction ≤800 words (Chinese Introduction ≤800 characters), 10-15 refs. **Last paragraph (aim / hypothesis): no citations.**
-- Discussion ≤800 words (Chinese Discussion ≤800 characters), 10-15 **new** refs (no overlap with Introduction). **First paragraph: no citations.**
-- Those 10-15 / 10-15-new quotas apply when **writing new** Introduction / Discussion. When **checking an already-written** manuscript, do **not** delete genuine references to hit the quota; note over-quota only.
+- Introduction ≤800 words (Chinese Introduction ≤800 characters), 20-25 refs. **Last paragraph (aim / hypothesis): no citations.**
+- Discussion ≤800 words (Chinese Discussion ≤800 characters), 20-25 **new** refs (no overlap with Introduction). **First paragraph: no citations.**
+- Those 20-25 / 20-25-new quotas apply when **writing new** Introduction / Discussion. When **checking an already-written** manuscript, do **not** delete genuine references to hit the quota, and do **not** add references only to fill the quota. QC comments both when the count is over the quota and when it is under the quota (Introduction fewer than 20; Discussion fewer than 20 new refs).
 - When **revising an existing** manuscript, reorder in-text Vancouver numbers to appearance order against the reference list. If the reference list contains a duplicate entry, replace that duplicate with an already-verified substitute (author = executing seat name). This duplicate-list exception only.
 - **Methods: no citations.**
 - References: flush left, **no hanging indent**.
