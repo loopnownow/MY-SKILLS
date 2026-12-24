@@ -11,6 +11,7 @@
 
 - [ ] Response letter set carries **every** reviewer/editor comment of the round (no omitted item, no file-pointer substitute for the comment body)
 - [ ] Original reviewer/editor comments kept **complete and verbatim** (no simplify / no paraphrase / no rewrite / no silent fix)
+- [ ] 回复信必须 100% 复制原有内容，禁止修改原有内容（包括增加、修改、删减）；不得插入自拟子标题，不得重复粘贴原文。判断分段时不要只看 Word 的段落标记；同一 Word 段落里用手动换行分开的几条独立意见，按原文的几段写入，条与条之间不保留手动换行，也不另加空行
 - [ ] No invented subheadings
 - [ ] No invented letter format (shell/template only)
 - [ ] Edits via Track Changes; word/sentence units; no large-block overwrite

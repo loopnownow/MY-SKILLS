@@ -8,7 +8,7 @@
 Salutation (venue / portal; do not invent)
 ├─ Opening (≤1 para): thanks + what changed this round + how marked
 ├─ Reviewer 1
-│   ├─ Comment N: <verbatim full comment>
+│   ├─ <verbatim full comment, copied 100% from the original; do not add Comment N or other labels>
 │   │   ├─ Response: accept / partial / decline with reason
 │   │   └─ Change: where (section/page/line/table/figure + quoted revised text)
 │   └─ …
