@@ -54,7 +54,7 @@ Journal selection → 03 `find-journal`; format after the journal is chosen → 
 
 ## Figures
 
-**Figures → `02_data-processing`** (live `plot-figures` / `draw-flowchart`, + `02_data-processing/advanced/analysis/figures.md`). 05 plans why a display is needed (`base/write-paper/references/figure-table-plan.md`) and writes captions and body callouts; it does not own the figure pack.
+**Figures → `02_data-processing`** (live `plot-figures`, + `02_data-processing/advanced/analysis/figures.md`). 05 plans why a display is needed (`base/write-paper/references/figure-table-plan.md`) and writes captions and body callouts; it does not own the figure pack.
 
 ## Literature
 

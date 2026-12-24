@@ -1,9 +1,9 @@
 ---
 name: "plot-figures"
 domain: "02_data-processing"
-trigger: ["作图", "ROC图", "校准", "DCA图", "Kaplan-Meier"]
+trigger: ["作图", "ROC图", "校准", "DCA图", "Kaplan-Meier", "STROBE", "流程图", "patient flow", "入组图"]
 inputs: ["results_tables", "png_from_pipeline"]
-outputs: ["publication_figure", "legend"]
+outputs: ["publication_figure", "legend", "flow_figure"]
 tools: ["matplotlib", "palette"]
 quality_control: "CI and n match supplied results; colorblind-safe"
 owner: "02_data-processing/base/plot-figures/MODULE.md"
@@ -11,7 +11,7 @@ owner: "02_data-processing/base/plot-figures/MODULE.md"
 
 trigger is documentation only; not independently discoverable.
 
-# Statistical and imaging-panel figures
+# Statistical, imaging-panel and flowchart figures
 
 Contract only for plot-figures: scope, bans, phase names, and pointers. The house working method and the revision authority live in `02_data-processing/advanced/analysis/plot-figures-digest.md`; pack data (`references/`) stays beside it as data.
 
@@ -20,7 +20,7 @@ palettes, honest axes, and the chart types imaging-AI reviewers expect (ROC, cal
 decision-curve, forest/SROC, Kaplan-Meier, Bland-Altman), plus **de-identified** annotated
 imaging panels.
 
-**STROBE / patient-selection Figure 1 belongs in `draw-flowchart`**, not here.
+This pack also draws **flowcharts**: the study-workflow / patient-selection Figure 1 (default type A), expanded STROBE (type B) and methods-pipeline cartoons (type C). See "Flowcharts" below.
 
 ## Core stance
 
@@ -34,7 +34,7 @@ imaging panels.
 
 - Statistical figures: ROC, calibration, DCA, forest, SROC, KM, Bland-Altman, box/violin, heatmaps.
 - Imaging panels: montages, arrows/insets, windowing labels.
-- **Not** enrolment flowcharts — those are `draw-flowchart`.
+- Flowcharts: study-workflow / patient-flow Figure 1 (default type A), expanded STROBE (type B), methods-pipeline cartoons (type C).
 
 ## When to open extra files
 
@@ -56,13 +56,17 @@ imaging panels.
 | [references/common_issues.md](references/common_issues.md) | Frequent render bugs |
 | [references/figure-asset-package.md](references/figure-asset-package.md) | Shipping a figure set: final vs raw library, inventory sheet, gaps and suspect files |
 
-Patient-flow / study-workflow (default type A) / expanded STROBE (type B) / methods-pipeline cartoons → `../draw-flowchart/`.
+| [references/patient-flow.md](references/patient-flow.md) | Type A study-workflow Figure 1 (default), enrolment n-audit, analysis row under the split |
+| [references/expanded-strobe.md](references/expanded-strobe.md) | Type B expanded STROBE (Methods-named pre-split + downsample), n-audit |
+| [references/style.md](references/style.md) | Flowchart box geometry (white, black squares, Arial, arrows IN/OUT, straight edges) |
+| [references/methods-pipeline.md](references/methods-pipeline.md) | Type C methods pipeline cartoon |
+| `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py` | Draw type B (`--json` `--out`; `--no-audit` only for documented historical n mismatches) |
 
 ## Workflow
 
 0. Confirm the target venue before sizing (column widths and panel-letter case differ).
 1. For full sets, open `figure-intent-and-render-qa.md` and build the intent table.
-2. Pick the chart for the message (`chart-types.md`). Patient selection → `draw-flowchart`.
+2. Pick the chart for the message (`chart-types.md`). Patient selection → the flowchart rules below (`references/patient-flow.md`).
 3. Start the script with the rcParams preamble (`api.md`).
 4. Build panels; add CI, n, units; label via helpers — never hardcode `chr(65+i)` per script.
 5. Imaging panels: de-identify, windowing, scale bar.
@@ -113,7 +117,7 @@ Do not vendor a one-off assembly script, and do not copy unpublished manuscript 
 ## Handoffs
 
 - Statistic behind the plot → `stats-analysis` / `model-evaluation`
-- Checklist item (STROBE flow) → `draw-flowchart` and `05_manuscript/qc/check-reporting/`
+- Checklist item (STROBE flow) → `references/patient-flow.md` and `05_manuscript/qc/check-reporting/`
 - Captions / display-item plan → `write-paper` (`05_manuscript/advanced/venue/nature-family-shape.md`)
 - Harsh read before submission → `self-review`
 
@@ -124,3 +128,37 @@ Principles extracted from cross-package research (not a fine id; rule reference 
 | File | Open when |
 |---|---|
 | `references/radiology-figures.md` | Radiology-family figure conventions (panel labels, size, legends); pair with `references/nature-figure-spec.md` when the target is a Nature-portfolio venue |
+
+## Flowcharts (Figure 1 types A / B / C)
+
+Flowchart scope, bans and pointers, drawn by plot-figures. The house working method and the revision authority live in `02_data-processing/advanced/analysis/plot-figures-digest.md` (flowchart section); flowchart pack data (`references/patient-flow.md`, `style.md`, `expanded-strobe.md`, `methods-pipeline.md`) stays beside this pack as data. Runtime scripts live in `{code_figures}` (= `{CODES}\tools\draw-flowchart`).
+
+Enrolment-plus-analysis study flowcharts (default), expanded pre-split STROBE, and methods-pipeline cartoons.
+Statistical plots and imaging panels are covered by the sections above.
+
+`{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py` draws **type B only** (pre-split arms + downsample; Methods must name that design). Neither invents n.
+
+`{CODES}\tools\draw-flowchart\draw_strobe_flow.py` still draws the **retired enrolment-only** layout that stops at Training Cohort / Test Cohort. It is **not** the default type A drawer. Do not call it for new Figure 1 work. Extending or replacing it so default A can continue below the split is a future `{CODES}` change — out of scope for this skill revision.
+
+### Figure 1 types (do not mix)
+
+| Type | When | Draw with |
+|---|---|---|
+| **A — study workflow** (default) | Retrospective cohort / prediction Figure 1: STROBE enrolment spine, then analysis steps under the train/test split when the study figure has them | Rules only: [references/patient-flow.md](references/patient-flow.md) and [references/style.md](references/style.md). Hand-written matplotlib (straight edges) is allowed until a dedicated drawer exists. **Do not** call `draw_strobe_flow.py` (stops at Training/Test). **Do not** call `draw_strobe_flow_expanded.py` unless the paper is type B. |
+| **B — expanded STROBE** | Only when Methods name a split **before** resampling / a class-imbalance downsample inside one arm | `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py`. Screened → pre-split arms → (downsample) → final cohorts → analyzed. See [references/expanded-strobe.md](references/expanded-strobe.md). |
+| **C — methods pipeline** | Radiomics-step / specimen-to-model cartoon | **Must not** call `draw_strobe_flow` or the expanded drawer. See [references/methods-pipeline.md](references/methods-pipeline.md). |
+
+Do **not** merge A / B / C into one type. CONSORT randomisation arms are **not** the default. Draw CONSORT only for an actual RCT.
+
+The former default "published STROBE that ends at Training Cohort / Test Cohort with no analysis row" is **retired** as a named Figure 1 type. When the published figure has analysis steps under the split (univariate/multivariate → nomogram; test-arm Validation arrow into the nomogram), draw them as default type A — do not stop at the split.
+
+Edges are straight segments, and a right-angle elbow is allowed. No arcs or curves.
+Applies to every flowchart type. The old published Validation arrow, down from the
+Test Cohort and then left into the assessment box, is a right-angle elbow. Hand-written matplotlib must not pass a non-zero `connectionstyle`
+(`arc3,rad=…`); the shipped generators draw straight edges already. Gate: the
+`StraightConnectors` class in `tests/test_draw_flowchart_scripts.py` measures each
+control point's perpendicular distance from its chord. Details: [references/style.md](references/style.md).
+
+Enrolment n-audit (type A and type B): `screened − Σ exclusion n = analyzed` and `Σ split n = analyzed` (type B adds arm/downsample equations — see expanded-strobe). Historical printed figures that fail arithmetic may use `--no-audit` on the expanded drawer only when that mismatch is documented.
+
+Caption: `Figure 1. Flowchart of patient selection and study design.`

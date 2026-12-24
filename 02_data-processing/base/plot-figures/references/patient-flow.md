@@ -19,7 +19,7 @@ White ground, black square boxes, Arial. Vertical spine. Shared geometry:
 5. **Bottom split:** Training Cohort / Test Cohort (the manuscript's own wording wins when it differs). Never name the internal split a Validation set; "Validation" may label an **arrow** from the test arm into a model-assessment box. An external cohort may still use the word Validation.
 6. **When the study figure has analysis steps, continue below the split** — do **not** stop at Training / Test:
    - Under the Training Cohort: analysis boxes in order (example from a published prediction Figure 1: `Univariate and multivariate analysis` → `Nomogram` with child boxes `Discrimination` / `Calibration` / `Usefulness`).
-   - From the Test Cohort: a **straight** arrow (often leftward) labeled `Validation` into the nomogram / assessment box.
+   - From the Test Cohort: an arrow labeled `Validation` into the nomogram / assessment box. It may be a straight line (often leftward) or the old published right angle, down and then left.
 7. Do not paste specimen photos, CT slices, heatmaps, or LASSO path plots into this figure (type C or `plot-figures` imaging panels).
 
 Caption: `Figure 1. Flowchart of patient selection and study design.`
@@ -43,7 +43,7 @@ Parse n from text when the field is a sentence. Do not invent n. Spell **Usefuln
 ## Draw with
 
 No dedicated `{CODES}` drawer for default type A yet. Hand-written matplotlib (or
-PowerPoint) from these rules is allowed. **Straight segments only** — see [style.md](style.md).
+PowerPoint) from these rules is allowed. Straight segments and right-angle elbows are allowed; arcs and curves are not — see [style.md](style.md).
 
 **Do not call** `{CODES}\tools\draw-flowchart\draw_strobe_flow.py` for type A. That
 script still draws the retired enrolment-only layout that stops at Training/Test.
@@ -81,6 +81,6 @@ Do not fold this variant into every prediction paper. Encode it only when the ma
 | Stop at Training / Test when the study figure has analysis steps | Continue under Training; Validation arrow from Test into the assessment box |
 | Call `draw_strobe_flow.py` for new Figure 1 | Hand matplotlib / future dedicated drawer |
 | Glue a methods bar (MRI → LASSO) under the spine to fake type C | Type C is a separate figure ([methods-pipeline.md](methods-pipeline.md)) |
-| Curved / arced connectors | Straight segments only |
+| Curved / arced connectors | Straight segments, or a right-angle elbow |
 | Internal split named a Validation set | Training Cohort / Test Cohort; "Validation" only as arrow text or an external cohort |
 | Invented n | Parseable n; enrolment audit must close |

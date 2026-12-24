@@ -7,13 +7,14 @@ still keep 激发词, including old names; those are not ids.
 from __future__ import annotations
 
 RETIRED_FINE_IDS: dict[str, str] = {
+    "draw-flowchart": "plot-figures",
     "analyze-stats": "stats-analysis",
     "imaging-io": "preprocess-imaging",
     "meta-analysis": "stats-analysis",
     "02-tables": "clean-data",
     "02-imaging-qc": "preprocess-imaging",
     "02-radiomics-habitat": "stats-analysis",
-    "04-fig-flow": "draw-flowchart",
+    "04-fig-flow": "plot-figures",
     "04-fig-plot": "plot-figures",
     "02-imaging-io": "preprocess-imaging",
     "04-stats-models": "stats-analysis",
@@ -24,7 +25,7 @@ RETIRED_FINE_IDS: dict[str, str] = {
     "response-tone-polisher": "tighten-response",
     "nature-figure": "plot-figures",
     "scikit-survival": "stats-analysis",
-    "make-figures": "draw-flowchart",
+    "make-figures": "plot-figures",
     "fig-plot": "plot-figures",
     "ma-scout": "stats-analysis",
     "pydicom": "preprocess-imaging",

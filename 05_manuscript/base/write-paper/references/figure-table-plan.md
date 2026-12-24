@@ -10,7 +10,7 @@ After the Claim Map exists, decide which main-text figures and tables are actual
 ## Seat split
 
 - **05** decides why a display is needed and which claim it serves, then writes the caption and the body callout.
-- **02** generates the display from the locked data and statistical plan (`plot-figures`, `draw-flowchart`, and `02_data-processing/advanced/analysis/figures.md`). 05 does not copy those production rules here, and it does not redraw the figure pack.
+- **02** generates the display from the locked data and statistical plan (`plot-figures`, and `02_data-processing/advanced/analysis/figures.md`). 05 does not copy those production rules here, and it does not redraw the figure pack.
 
 ## When to load
 
@@ -53,7 +53,7 @@ Status `awaiting data` means the display is needed but the real output is not in
 |---|---|---|
 | Upstream | `05_manuscript/base/write-paper/references/claim-map.md` | Which claims need a visible display; do not copy that map here |
 | Entry | `05_manuscript/base/write-paper/MODULE.md` | Load this plan after the Claim Map, before a 02 display request |
-| Production | `02_data-processing` (`plot-figures` / `draw-flowchart`) | How to generate the display correctly from the data |
+| Production | `02_data-processing` (`plot-figures`) | How to generate the display correctly from the data |
 | Later QC | `05_manuscript/qc/figure-qa-minima.md`, `figure-stats-legend.md`, `claim-number-align.md` | Legend, number, and callout checks after the display exists; this file does not emit those verdicts |
 
 Study-type wording constraints stay in `05_manuscript/base/write-paper/references/study-type.md`. This plan does not restack those rules.

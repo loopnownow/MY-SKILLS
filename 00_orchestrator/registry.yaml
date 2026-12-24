@@ -13,7 +13,7 @@
 
 meta:
   version: '5.11'
-  fine_id_count_canonical: 23
+  fine_id_count_canonical: 22
   coarse_id_count: 5
 
 empty_fine_ids: notify-then-research-confirm
@@ -187,18 +187,8 @@ fine_ids:
   note: 'Runnable half: prospective (survival/two-prop/two-mean), retrospective
     (single-AUC precision, correlated-AUC approximation), high-dimensional (EPV, Riley criterion 1).
     Riley criteria 2-4 and a true DeLong variance decomposition are NOT implemented.'
-- id: draw-flowchart
-  label: Patient flow diagram
-  source: my-skills
-  path: 02_data-processing/base/draw-flowchart/
-  a_domain: 02_data-processing
-  sub_domain: analysis
-  code:
-  - '{CODES}\tools\draw-flowchart'
-  - '{CODES}\modules\flowfigure'
-  status: LIVE
 - id: plot-figures
-  label: Stats plots and imaging panels
+  label: Stats plots, imaging panels and flowcharts
   source: my-skills
   path: 02_data-processing/base/plot-figures/
   a_domain: 02_data-processing
@@ -207,6 +197,8 @@ fine_ids:
   - '{CODES}\modules\stats\figure_panels.py'
   - '{CODES}\modules\config\style.py'
   - '{CODES}\tools\visualization\gen_visualization.py'
+  - '{CODES}\tools\draw-flowchart'
+  - '{CODES}\modules\flowfigure'
   status: LIVE
 - id: radiomics
   label: Radiomics feature funnel and RadScore

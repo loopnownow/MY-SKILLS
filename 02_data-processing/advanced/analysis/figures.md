@@ -3,7 +3,7 @@
 ## Standing defaults
 
 - **In-figure text = Arial** (dual track with body Times New Roman). See `plot-figures-digest.md`.
-- **Flowchart (Figure 1) = PDF preferred** — `draw-flowchart-digest.md` + `02_data-processing/base/draw-flowchart/references/style.md`.
+- **Flowchart (Figure 1) = PDF preferred** — `plot-figures-digest.md` (flowchart section) + `02_data-processing/base/plot-figures/references/style.md`.
 
 ## Part A — Lab palettes
 

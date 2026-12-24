@@ -127,7 +127,7 @@ Record the change object, before, after, and reason. Only re-run affected nodes.
 
 | Upstream change | Must recheck | Usually no automatic redo | Typical seats / fine ids |
 |---|---|---|---|
-| Inclusion or exclusion | Sample flow, baseline, analyses, models, results, abstract, discussion; amend design-lock | Layout-only typography | 03 `design-study`; 02 `clean-data` / `stats-analysis` / `draw-flowchart`; 05 `write-paper`; **G-FACT** / **G-STATS** |
+| Inclusion or exclusion | Sample flow, baseline, analyses, models, results, abstract, discussion; amend design-lock | Layout-only typography | 03 `design-study`; 02 `clean-data` / `stats-analysis` / `plot-figures`; 05 `write-paper`; **G-FACT** / **G-STATS** |
 | Primary endpoint | Event definition, statistical plan, models, results, conclusions, abstract; amend design-lock | Unrelated figure polish | 03 `design-study`; 02 `stats-analysis`; 05 `write-paper`; **G-FACT** / **G-STATS** |
 | Cutoff | Grouping, sensitivity analyses, models, tables and figures, interpretation | Reference formatting | 02 `stats-analysis`; 05 `write-paper`; **G-FACT** |
 | Covariates | Model estimates, diagnostics, result tables, discussion | Data import, if raw data are unchanged | 02 `stats-analysis`; 05 `write-paper` |

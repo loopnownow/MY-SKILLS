@@ -26,7 +26,7 @@ This repo treats prose as SSOT and keeps no runnable code besides its tests. Cod
 
 ## Repo contract
 
-Capability bodies live in-repo under `NN_slug/base/`; `advanced/` holds the revision layer (voice, habits, confirmed methods); `qc/` holds gate standards. The non-routable `check-reporting` body is at `05_manuscript/qc/check-reporting/`. A fine id uses one in-repo path. The `figure-engine` skill does not exist: figures are the live fine ids `draw-flowchart` and `plot-figures`.
+Capability bodies live in-repo under `NN_slug/base/`; `advanced/` holds the revision layer (voice, habits, confirmed methods); `qc/` holds gate standards. The non-routable `check-reporting` body is at `05_manuscript/qc/check-reporting/`. A fine id uses one in-repo path. The `figure-engine` skill does not exist: figures are the live fine id `plot-figures`.
 
 Paths under the six seat roots (`00_orchestrator`, `02_data-processing`, `03_research`, `05_manuscript`, `06_review`, `07_response`) are at most five parts from the repo root, except `NN_slug/base/**`.
 
