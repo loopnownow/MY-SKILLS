@@ -27,6 +27,14 @@ Contract only: the generic letter envelope and per-chapter templates are `refere
 
 The user is a reviewer of **another** group's paper and needs a submittable English review.
 
+## Optional exhibit audit (PDF/HTML other-paper inputs)
+
+When the other paper is supplied as a PDF or HTML page, inventory its figures and tables before
+writing comments with [`03_research/advanced/exhibit-audit.md`](../../../03_research/advanced/exhibit-audit.md).
+Check that every body-cited exhibit has an entry, inspect suspect or failed items, and do not reuse
+published images. Missing exhibits can be silent; see the audit's cautions. This is an optional
+reading/QA aid, not a new input contract.
+
 ## Workflow
 
 1. Identify study type (DTA / prediction / radiomics / other).

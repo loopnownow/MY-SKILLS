@@ -65,6 +65,7 @@ Only after the owner accepts `ref/design-lock.md` may route continue to statisti
 |---|---|
 | `advanced/verify-refs.md` | Claim-ref table; required before 05 done and inside 06 |
 | `advanced/intro-evidence-pack.md` | 05 Introduction cards -> Evidence Pack |
+| `advanced/exhibit-audit.md` | Figures/tables of an OA full text or other-paper PDF/HTML; method-only audit before evidence reading or review |
 | `advanced/journal-selection.md` | Topic / fit SOP |
 | live `lit-search` | Generic retrieval (first-pass) |
 | live `verify-refs` | **Post-QC 03-triggered** verify |
