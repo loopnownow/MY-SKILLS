@@ -33,7 +33,6 @@ CODE_FINE_IDS = {
     "calc-sample-size",
     "radiomics",
     "plot-figures",
-    "draw-flowchart",
     "verify-refs",
     "track-changes",
     "fill-protocol",
@@ -93,8 +92,7 @@ class SubDomainSplit(unittest.TestCase):
             "model-evaluation",
             "radiomics",
             "plot-figures",
-            "draw-flowchart",
-        },
+                },
     }
 
     def _packs(self) -> list[dict]:

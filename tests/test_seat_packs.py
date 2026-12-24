@@ -232,7 +232,6 @@ class ArchitectureSsot(unittest.TestCase):
             "{doc_root}",
             "registry / index / session-pick",
             "ask-each-run",
-            "draw-flowchart",
             "plot-figures",
             "figure-engine",
         ):
@@ -336,12 +335,12 @@ class DeAiAndFigures(unittest.TestCase):
     def test_sci_manuscript_paths(self) -> None:
         sop = read("00_orchestrator/workflows/sci-manuscript.md")
         self.assertIn("05_manuscript/base/vocab/L1/ban-phrases.md", sop)
-        self.assertIn("draw-flowchart", sop)
+        self.assertNotIn("draw-flowchart", sop)
         self.assertIn("plot-figures", sop)
         self.assertNotIn("04-fig-flow", sop)
         self.assertNotIn("de-ai/forbidden-phrases.md", sop)
         stats_skill = read("02_data-processing/SKILL.md")
-        self.assertIn("draw-flowchart", stats_skill)
+        self.assertNotIn("draw-flowchart", stats_skill)
         self.assertNotIn("04-figure-engine", stats_skill)
 class OrchestratorLoop(unittest.TestCase):
     def test_intent_chain_qc_in_skill(self) -> None:
@@ -587,7 +586,7 @@ class Routing(unittest.TestCase):
         five = lab_rules_read("05_manuscript", "SKILL.md")
         self.assertIn("02_data-processing", five)
         self.assertIn("plot-figures", five)
-        self.assertIn("draw-flowchart", five)
+        self.assertNotIn("draw-flowchart", five)
         self.assertNotIn("04-fig-flow", five)
         self.assertNotIn("bundles/figure-engine", five)
 

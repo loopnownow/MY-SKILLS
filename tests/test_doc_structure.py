@@ -105,7 +105,7 @@ class ModuleHeaderTests(unittest.TestCase):
         self.assertIn("write-paper", text)
         self.assertNotIn("id: humanize", text)  # absorbed retired -> advanced De-AI
         self.assertNotIn("05_manuscript/advanced/ (De-AI; absorbed retired humanize)/", text)
-        self.assertIn("draw-flowchart", text)
+        self.assertNotIn("id: draw-flowchart", text)
         self.assertNotIn("04-explainability", text)
         self.assertNotIn("05-de-ai", text)
         self.assertNotIn("Imbad0202/academic-research-skills", text)
@@ -162,7 +162,7 @@ class ModuleHeaderTests(unittest.TestCase):
         self.assertEqual(b_paths, [], msg=str(b_paths))
         self.assertEqual(len(a_paths), len(set(a_paths)), msg=str(a_paths))
         self.assertGreaterEqual(len(a_paths), 20)
-        self.assertIn("02_data-processing/base/draw-flowchart/", a_paths)
+        self.assertIn("02_data-processing/base/plot-figures/", a_paths)
         self.assertIn("03_research/base/design-study/", a_paths)
         self.assertIn("02_data-processing/base/clean-data/", a_paths)
         self.assertIn("02_data-processing/base/stats-analysis/", a_paths)

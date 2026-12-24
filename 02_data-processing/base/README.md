@@ -2,7 +2,7 @@
 
 Thin contracts for 02 (data processing + analysis). No domain-level SKILL.md. The advanced revision authority and house habits live in `02_data-processing/advanced/` (per-pack digest or the analysis pipeline files); each pack keeps its prose data (`references/`) beside it. Generic protocol belongs in base references or MY-CODES docs.
 
-**Two sub-domains, one base layer.** The 9 packs split into a preprocessing half and an analysis half.
+**Two sub-domains, one base layer.** The 8 packs split into a preprocessing half and an analysis half.
 The split is a tag on the pack, not a second directory tree: physical relocation into `advanced/` is
 rejected because `advanced/` is the personal/house-revision layer
 ([`00_orchestrator/references/base-vs-advanced-top-loops.md`](../../00_orchestrator/references/base-vs-advanced-top-loops.md)),
@@ -11,7 +11,7 @@ not a capability-body container.
 | Sub-domain | Packs | What it answers |
 |---|---|---|
 | `preprocessing` | `clean-data`, `db-library`, `preprocess-imaging` | raw -> analysis-ready, with traceable QC |
-| `analysis` | `stats-analysis`, `calc-sample-size`, `model-evaluation`, `radiomics`, `plot-figures`, `draw-flowchart` | analysis-ready -> valid numbers and publication figures |
+| `analysis` | `stats-analysis`, `calc-sample-size`, `model-evaluation`, `radiomics`, `plot-figures` | analysis-ready -> valid numbers and publication figures |
 
 **Script direction is one-way: `tools/` -> `modules/`.** A capability body never imports from `tools/`;
 `tools/` may import `modules/`. Runnable scripts therefore land in exactly two places:
@@ -35,8 +35,7 @@ Do not vendor patient-table or modeling engines here.
 | `analysis` | `calc-sample-size` | `calc-sample-size/` | Sample size / power | `{code_data_processing}\stats-analysis\calc_sample_size.py` + `{code_modules}` |
 | `analysis` | `model-evaluation` | `model-evaluation/` | Calibration / DCA / external validation + leakage gates | `{code_model_validation}` |
 | `analysis` | `radiomics` | `radiomics/` | Radiomics/clinical/Combined modeling funnels -> RadScore | `{code_modules}\stats` |
-| `analysis` | `plot-figures` | `plot-figures/` | Statistical plots / imaging panels | `{code_modules}\stats` + `{code_modules}\config` |
-| `analysis` | `draw-flowchart` | `draw-flowchart/` | STROBE / patient-flow | `{code_data_processing}\draw-flowchart` + `{code_modules}\flowfigure` |
+| `analysis` | `plot-figures` | `plot-figures/` | Statistical plots / imaging panels; STROBE / patient-flow Figure 1 | `{code_modules}\stats` + `{code_modules}\config`; flowcharts `{code_data_processing}\draw-flowchart` + `{code_modules}\flowfigure` |
 
 Runnable helpers for skill-prose tasks (for example a flowchart drawer or a citation validator)
 live in `{CODES}\tools\<group>\`. Anything that touches patient tables belongs in `stats-analysis`.

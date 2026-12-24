@@ -7,7 +7,7 @@ description: >
  02_data-processing/advanced/.
  Triggers: Excel/CSV 清洗, DICOM/NIfTI, radiomics prep, 特征提取, 编码/coding, leakage/泄漏,
  stats/统计, AUC, DeLong, 校准/calibration, DCA, KM/Cox, 样本量/calc-sample-size, 出图/plot-figures,
- 流程图/draw-flowchart, VAL_MODE.
+ 流程图/plot-figures, VAL_MODE.
  Literature -> 03. Writing -> 05. Review -> 06. Response -> 07.
 ---
 
@@ -72,12 +72,11 @@ A base pack that grows a long procedure has drifted: the procedure belongs in `0
 - `stats-analysis` -- test selection / assumptions / Bayesian notes (`02_data-processing/base/stats-analysis/`)
 - `calc-sample-size` -- sample size / power (`02_data-processing/base/calc-sample-size/`)
 - `model-evaluation` -- calibration / DCA / external validation + leakage gates (`02_data-processing/base/model-evaluation/`)
-- `draw-flowchart` -- study-workflow / patient-flow Figure 1 (`02_data-processing/base/draw-flowchart/`)
-- `plot-figures` -- statistical plots / imaging panels (`02_data-processing/base/plot-figures/`)
+- `plot-figures` -- statistical plots / imaging panels, and study-workflow / patient-flow Figure 1 flowcharts (`02_data-processing/base/plot-figures/`)
 - `radiomics` -- radiomics feature-selection funnel → RadScore → Table2 → `VAL_MODE` (`02_data-processing/base/radiomics/`); hosts the clinical-selection and Combined/nomogram funnels
 - Radiomics/habitat **prep** (imaging side) -- via `preprocess-imaging` / `stats-analysis`; modeling uses `radiomics`
 
-Neither `plot-figures` nor `draw-flowchart` may be duplicated as a second figure stack inside 05.
+`plot-figures` may not be duplicated as a second figure stack inside 05.
 
 ## Precedence
 
@@ -105,7 +104,7 @@ Before stats, the project-root main workbook must match that project's `settings
 2. Define outcome, predictors, estimand, population, time origin.
 3. Match model to design/outcome; fit on training only.
 4. Report effect + 95% CI + P when appropriate.
-5. Generate figures here (live `plot-figures` / `draw-flowchart`, + `advanced/analysis/figures.md`). Caption prose -> `05_manuscript`. Figure 1 labels follow `05_manuscript/advanced/Aitor-format.md` over the live fig-flow Validation Cohort default.
+5. Generate figures here (live `plot-figures`, + `advanced/analysis/figures.md`). Caption prose -> `05_manuscript`. Figure 1 labels follow `05_manuscript/advanced/Aitor-format.md` over the live fig-flow Validation Cohort default.
 
 ## Coding conventions
 

@@ -20,7 +20,7 @@ from tests.support import ONE, ROOT, codes_root, require_resolved
 
 EXPANDED_NAME = "draw_strobe_flow_expanded"
 BASE_NAME = "draw_strobe_flow"
-PACK = ROOT / "02_data-processing" / "base" / "draw-flowchart"
+PACK = ROOT / "02_data-processing" / "base" / "plot-figures"
 
 
 def _resolve_scripts() -> Path | None:

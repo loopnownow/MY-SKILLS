@@ -317,7 +317,6 @@ class AdvancedNamingAndFigureEngine(unittest.TestCase):
     def test_architecture_figures_via_live_fine_ids(self) -> None:
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("no live figure engine", text)
-        self.assertIn("draw-flowchart", text)
         self.assertIn("plot-figures", text)
         self.assertIn("figure-engine", text)  # named as absent skill
 

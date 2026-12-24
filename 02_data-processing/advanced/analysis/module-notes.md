@@ -20,4 +20,4 @@ description: "Lab imaging biostatistics index for 02_data-processing. General st
 | Thin digest: model-evaluation | `model-evaluation-digest.md` |
 | Thin digest: calc-sample-size | `calc-sample-size-digest.md` |
 | Thin digest: radiomics | `radiomics-digest.md` |
-| Thin digest: draw-flowchart / plot-figures | `draw-flowchart-digest.md` / `plot-figures-digest.md` |
+| Thin digest: plot-figures (incl. flowcharts) | `plot-figures-digest.md` |

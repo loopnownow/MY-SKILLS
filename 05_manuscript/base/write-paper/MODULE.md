@@ -78,7 +78,7 @@ Discussion), plus venue house style and article shape once a journal family is k
 | Results | [radiology-writing/results.md](radiology-writing/results.md); alignment: `05_manuscript/base/write-paper/references/method-experiment-align.md` |
 | Discussion | [radiology-writing/discussion.md](radiology-writing/discussion.md) |
 | Citation gate | [radiology-citation/claim-verification-gate.md](radiology-citation/claim-verification-gate.md) |
-| Figures | need / claim: `05_manuscript/base/write-paper/references/figure-table-plan.md`; production: patient-flow → `draw-flowchart`; plots → `plot-figures` |
+| Figures | need / claim: `05_manuscript/base/write-paper/references/figure-table-plan.md`; production: patient-flow and plots → `plot-figures` |
 
 ## Contract vs pack data
 

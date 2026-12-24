@@ -128,7 +128,7 @@ class NoRetiredSeat04(unittest.TestCase):
     def test_folder_is_gone(self) -> None:
         self.assertFalse((ROOT / "04_analysis").exists(), "04_analysis retired into 02_data-processing")
         self.assertTrue((ROOT / "02_data-processing" / "SKILL.md").is_file())
-        for pack in ("stats-analysis", "plot-figures", "draw-flowchart", "calc-sample-size"):
+        for pack in ("stats-analysis", "plot-figures", "calc-sample-size"):
             self.assertTrue((ROOT / "02_data-processing" / "base" / pack).is_dir(), pack)
             self.assertTrue(
                 (ROOT / "02_data-processing" / "advanced" / "analysis" / "route.md").is_file()

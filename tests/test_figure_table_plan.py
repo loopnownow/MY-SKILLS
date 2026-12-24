@@ -31,7 +31,6 @@ class FigureTablePlanContract(unittest.TestCase):
             "locked",
             "do not invent",
             "plot-figures",
-            "draw-flowchart",
             "claim-map.md",
             "not a qc gate",
             "why a display is needed",
