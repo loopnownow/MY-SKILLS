@@ -25,18 +25,20 @@ Type B (Methods-named pre-split + downsample): [expanded-strobe.md](expanded-str
 
 ## Connectors (edges)
 
-- **Straight lines only.** Every edge runs as a straight segment from the edge of one
-  box to the edge of the next. **No arcs, no curves, no elbow/orthogonal routing.**
-- **Edges do not bend.** A connection that looks like it needs routing means the boxes
-  are placed wrong — move the box, do not bend the line.
+- **Straight segments, and right-angle elbows are allowed.** An edge may run as one
+  straight segment, or as a right-angle elbow made of straight segments. **No arcs
+  and no curves.**
+- **Edges do not curve.** A right-angle elbow is allowed. A curve is not.
 - Arrowheads point along the straight segment into the target box (IN on the spine,
   OUT onto the exclusion box). A straight edge may still be drawn with
   `FancyArrowPatch`, which emits a quadratic bezier whose control point sits on the
   chord — that is a straight line and is allowed. What is banned is **any non-zero
   curvature** (`connectionstyle="arc3,rad=…"` or equivalent).
 - Long spine edges stay vertical; inclusion/exclusion edges stay horizontal. The
-  Test → nomogram Validation arrow is a straight segment (often leftward). If a
-  straight edge would cross a box, fix the layout instead of curving around it.
+  Test → nomogram Validation arrow may be a straight segment (often leftward) or
+  the old published right angle: down from the Test Cohort, then left into the
+  assessment box. If an edge would cross a box, fix the layout instead of curving
+  around it.
 
 ## Text
 

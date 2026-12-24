@@ -152,8 +152,9 @@ Do **not** merge A / B / C into one type. CONSORT randomisation arms are **not**
 
 The former default "published STROBE that ends at Training Cohort / Test Cohort with no analysis row" is **retired** as a named Figure 1 type. When the published figure has analysis steps under the split (univariate/multivariate → nomogram; test-arm Validation arrow into the nomogram), draw them as default type A — do not stop at the split.
 
-Edges are **straight segments** — no arcs, curves, or elbow routing. Applies to every
-flowchart type. Hand-written matplotlib must not pass a non-zero `connectionstyle`
+Edges are straight segments, and a right-angle elbow is allowed. No arcs or curves.
+Applies to every flowchart type. The old published Validation arrow, down from the
+Test Cohort and then left into the assessment box, is a right-angle elbow. Hand-written matplotlib must not pass a non-zero `connectionstyle`
 (`arc3,rad=…`); the shipped generators draw straight edges already. Gate: the
 `StraightConnectors` class in `tests/test_draw_flowchart_scripts.py` measures each
 control point's perpendicular distance from its chord. Details: [references/style.md](references/style.md).

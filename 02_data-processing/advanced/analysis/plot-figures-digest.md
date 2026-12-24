@@ -35,9 +35,10 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archiv
 
 ### cautions
 - Do not bold the enrolled-n box; do not restack inclusion criteria as a second figure.
-- Connectors are **straight lines**. No arc/curve/elbow routing, and no non-zero
-  `connectionstyle="arc3,rad=…"` in a hand-written matplotlib script. A curved edge
-  means the boxes are misplaced — move the box, do not bend the line.
+- Connectors are straight segments, and a right-angle elbow is allowed. No arcs or
+  curves, and no non-zero `connectionstyle="arc3,rad=…"` in a hand-written
+  matplotlib script. The old published Validation arrow is a right angle: down
+  from the Test Cohort, then left into the assessment box.
 - Development/Validation (or Training/Test) must connect with edges to children; when analysis steps exist, Training must connect down into them.
 - Re-run script / redraw after data change; do not hand-edit the PDF/PNG as SSOT.
 - Published figures used only as layout references: record parameters and cite the source DOI; do not copy or re-render the image.
