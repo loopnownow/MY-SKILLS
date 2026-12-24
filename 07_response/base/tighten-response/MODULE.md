@@ -29,6 +29,8 @@ Read [manifest.yaml](manifest.yaml). Then read every file listed under `always_l
 - `static/core/stance.md` — the editor-facing purpose, the default stance, the red lines, and the source hierarchy that apply to every response job.
 - `static/core/workflow.md` — accepted inputs, the revision correspondence workflow, and the output package format.
 
+Editing an existing response letter, including `tone-polish`, uses Track Changes; see `07_response/advanced/response.md` Hard rules and `{RULES}\projects\manuscript-docx.md` (after §M1).
+
 ### 2. No content axis — identify mode and language inline
 
 Unlike nature-writing or nature-figure, nature-response has no fragment axis. Its variation is identified at runtime, not by loading different content bodies:
