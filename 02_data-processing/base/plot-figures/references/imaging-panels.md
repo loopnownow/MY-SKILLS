@@ -64,5 +64,5 @@ that images are de-identified. (Prose → `write-paper`.)
 Annotated imaging montages are **not** STROBE diagrams. Default study-workflow
 Figure 1 (type A), Methods-named expanded STROBE (type B), and methods-pipeline cartoons
 (type C) are flowcharts drawn by `plot-figures`. `patient-flow.md` and `methods-pipeline.md`
-live beside this file in `references/`. Do not call `draw_strobe_flow.py` for new
-default Figure 1 work.
+live beside this file in `references/`. `draw_strobe_flow.py` is retired and removed.
+Default Figure 1 (type A) is drawn by `python -m modules.flowfigure.cli`.

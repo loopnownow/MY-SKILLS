@@ -233,7 +233,12 @@ class StraightConnectors(unittest.TestCase):
         return paths
 
     def test_legacy_strobe_edges_are_straight(self) -> None:
-        mod = _load(BASE_NAME)
+        codes = codes_root()
+        if codes is None or not (codes / "modules" / "flowfigure" / "cli.py").is_file():
+            self.skipTest("MY-CODES modules/flowfigure/cli.py missing")
+        if str(codes) not in sys.path:
+            sys.path.insert(0, str(codes))
+        from modules.flowfigure import cli as flow_cli
         spec = {
             "screened": "Screened patients (n = 200)",
             "inclusion": ["Criterion one", "Criterion two"],
@@ -247,11 +252,11 @@ class StraightConnectors(unittest.TestCase):
                 {"label": "Test Cohort", "n": 50},
             ],
         }
-        paths = self._connectors(mod.draw_strobe_flow, spec)
+        paths = self._connectors(flow_cli.render_spec, spec)
         for d in paths:
             self.assertLess(
                 _max_chord_deviation(d), STRAIGHT_TOL_PX,
-                "legacy draw_strobe_flow connector is curved; draw edges with a plain line",
+                "default type A connector is curved; draw edges with a plain line",
             )
 
     def test_type_b_expanded_edges_are_straight(self) -> None:
