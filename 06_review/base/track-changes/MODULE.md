@@ -108,6 +108,7 @@ A revision round is not one file.
 2. Word or sentence grain. Never rewrap a whole paragraph in one `w:ins`.
 3. If the owner already edited that span, ask before touching it again — do not revert their text
    (`My rule.md` §W2 "城城已改先问").
+   Owner deletion traces: if the owner wants a hand-edit deletion to stay marked, Track Changes stays on during that hand edit and the file is saved that way. Turning Track Changes on only after the deletion does not recreate the mark. Keep any owner deletion (`w:del`, author `A`) still present in the file; do not accept, reject, or clear it, and do not re-mark a deletion that left no trace (`{RULES}\projects\manuscript-docx.md` §M2).
 4. Do not restyle. Fonts, spacing, margins and table geometry change only when the owner names them
    this turn.
 5. No new files to hold an intermediate — unpack into a `{DEL}` scratch directory and remove it.
