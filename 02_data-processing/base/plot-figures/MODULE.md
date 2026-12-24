@@ -138,7 +138,7 @@ Statistical plots and imaging panels are covered by the sections above.
 
 `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py` draws **type B only** (pre-split arms + downsample; Methods must name that design). Neither invents n.
 
-`{CODES}\tools\draw-flowchart\draw_strobe_flow.py` is **retired and removed**. Default type A is drawn by `python -m modules.flowfigure.cli --json spec.json --out Figure1_flow.png` (from `{CODES}`). That entry draws the enrolment spine and, when the spec has `analysis_under_training`, the analysis steps under Training Cohort, with a Validation arrow from Test Cohort that may be straight or a right-angle elbow.
+draw_strobe_flow.py is **retired and removed**. Default type A is drawn by `python -m modules.flowfigure.cli --json spec.json --out Figure1_flow.png` (from `{CODES}`). That entry draws the enrolment spine and, when the spec has `analysis_under_training`, the analysis steps under Training Cohort, with a Validation arrow from Test Cohort that may be straight or a right-angle elbow.
 
 ### Figure 1 types (do not mix)
 

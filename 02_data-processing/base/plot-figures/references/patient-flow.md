@@ -45,7 +45,7 @@ Parse n from text when the field is a sentence. Do not invent n. Spell **Usefuln
 Default type A is drawn by `python -m modules.flowfigure.cli --json spec.json --out Figure1_flow.png` from `{CODES}`. Hand-written matplotlib (or
 PowerPoint) from these rules is allowed only when that entry cannot express the figure. Straight segments and right-angle elbows are allowed; arcs and curves are not — see [style.md](style.md).
 
-`{CODES}\tools\draw-flowchart\draw_strobe_flow.py` is retired and removed. Draw
+draw_strobe_flow.py is retired and removed. Draw
 type A with `python -m modules.flowfigure.cli`.
 
 **Do not call** `draw_strobe_flow_expanded.py` unless the paper is type B
