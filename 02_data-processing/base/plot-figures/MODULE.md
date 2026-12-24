@@ -138,13 +138,13 @@ Statistical plots and imaging panels are covered by the sections above.
 
 `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py` draws **type B only** (pre-split arms + downsample; Methods must name that design). Neither invents n.
 
-`{CODES}\tools\draw-flowchart\draw_strobe_flow.py` still draws the **retired enrolment-only** layout that stops at Training Cohort / Test Cohort. It is **not** the default type A drawer. Do not call it for new Figure 1 work. Extending or replacing it so default A can continue below the split is a future `{CODES}` change — out of scope for this skill revision.
+draw_strobe_flow.py is **retired and removed**. Default type A is drawn by `python -m modules.flowfigure.cli --json spec.json --out Figure1_flow.png` (from `{CODES}`). That entry draws the enrolment spine and, when the spec has `analysis_under_training`, the analysis steps under Training Cohort, with a Validation arrow from Test Cohort that may be straight or a right-angle elbow.
 
 ### Figure 1 types (do not mix)
 
 | Type | When | Draw with |
 |---|---|---|
-| **A — study workflow** (default) | Retrospective cohort / prediction Figure 1: STROBE enrolment spine, then analysis steps under the train/test split when the study figure has them | Rules only: [references/patient-flow.md](references/patient-flow.md) and [references/style.md](references/style.md). Hand-written matplotlib (straight edges) is allowed until a dedicated drawer exists. **Do not** call `draw_strobe_flow.py` (stops at Training/Test). **Do not** call `draw_strobe_flow_expanded.py` unless the paper is type B. |
+| **A — study workflow** (default) | Retrospective cohort / prediction Figure 1: STROBE enrolment spine, then analysis steps under the train/test split when the study figure has them | Rules only: [references/patient-flow.md](references/patient-flow.md) and [references/style.md](references/style.md). Draw with `python -m modules.flowfigure.cli --json spec.json --out Figure1_flow.png`. `draw_strobe_flow.py` is retired and removed. **Do not** call `draw_strobe_flow_expanded.py` unless the paper is type B. |
 | **B — expanded STROBE** | Only when Methods name a split **before** resampling / a class-imbalance downsample inside one arm | `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py`. Screened → pre-split arms → (downsample) → final cohorts → analyzed. See [references/expanded-strobe.md](references/expanded-strobe.md). |
 | **C — methods pipeline** | Radiomics-step / specimen-to-model cartoon | **Must not** call `draw_strobe_flow` or the expanded drawer. See [references/methods-pipeline.md](references/methods-pipeline.md). |
 

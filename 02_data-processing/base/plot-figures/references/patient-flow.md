@@ -42,13 +42,11 @@ Parse n from text when the field is a sentence. Do not invent n. Spell **Usefuln
 
 ## Draw with
 
-No dedicated `{CODES}` drawer for default type A yet. Hand-written matplotlib (or
-PowerPoint) from these rules is allowed. Straight segments and right-angle elbows are allowed; arcs and curves are not — see [style.md](style.md).
+Default type A is drawn by `python -m modules.flowfigure.cli --json spec.json --out Figure1_flow.png` from `{CODES}`. Hand-written matplotlib (or
+PowerPoint) from these rules is allowed only when that entry cannot express the figure. Straight segments and right-angle elbows are allowed; arcs and curves are not — see [style.md](style.md).
 
-**Do not call** `{CODES}\tools\draw-flowchart\draw_strobe_flow.py` for type A. That
-script still draws the retired enrolment-only layout that stops at Training/Test.
-**Do not** extend it in this skill pack; replacing or extending it is a future
-`{CODES}` change.
+draw_strobe_flow.py is retired and removed. Draw
+type A with `python -m modules.flowfigure.cli`.
 
 **Do not call** `draw_strobe_flow_expanded.py` unless the paper is type B
 ([expanded-strobe.md](expanded-strobe.md)).
@@ -79,7 +77,7 @@ Do not fold this variant into every prediction paper. Encode it only when the ma
 | Banned | Required |
 |---|---|
 | Stop at Training / Test when the study figure has analysis steps | Continue under Training; Validation arrow from Test into the assessment box |
-| Call `draw_strobe_flow.py` for new Figure 1 | Hand matplotlib / future dedicated drawer |
+| Call the retired `draw_strobe_flow.py` | `python -m modules.flowfigure.cli` |
 | Glue a methods bar (MRI → LASSO) under the spine to fake type C | Type C is a separate figure ([methods-pipeline.md](methods-pipeline.md)) |
 | Curved / arced connectors | Straight segments, or a right-angle elbow |
 | Internal split named a Validation set | Training Cohort / Test Cohort; "Validation" only as arrow text or an external cohort |

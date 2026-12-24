@@ -2,10 +2,10 @@
 
 Radiomics-step cartoons, mechanism panels, animal/cell pipelines, and "how the model was built" figures.
 
-**Do not call** `{CODES}\tools\draw-flowchart\draw_strobe_flow.py` or
-`draw_strobe_flow_expanded.py`. The first still draws a retired enrolment-only
-layout; the second draws type B only. Passing a `pipeline` list into either is
-rejected or out of scope.
+**Do not call** `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py`, and do
+not use `python -m modules.flowfigure.cli` for type C. `draw_strobe_flow.py` is
+retired and removed. The expanded script draws type B only. A `pipeline` list is
+out of scope for those drawers.
 
 Type C is a different figure: boxes for MRI / segmentation / feature extraction / LASSO / nomogram, or cell → mouse → MRS. It has no screened-n audit and no inclusion/exclusion arrows.
 

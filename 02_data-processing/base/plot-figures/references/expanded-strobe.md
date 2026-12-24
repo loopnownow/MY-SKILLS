@@ -22,7 +22,7 @@ If Methods do **not** name that design, use default type A.
 
 Draw with `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py --json spec.json --out Figure1_flow.pdf`.
 Do not drive type A or C from it, and do not put a pipeline row in the spec.
-Do **not** call `draw_strobe_flow.py` (retired enrolment-only drawer).
+`draw_strobe_flow.py` is retired and removed. Default type A uses `python -m modules.flowfigure.cli`.
 
 ## Spec
 

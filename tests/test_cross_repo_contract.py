@@ -200,11 +200,18 @@ class CrossRepoContract(unittest.TestCase):
             "code_figures must be MY-CODES tools/draw-flowchart (t1521u P3-A)",
         )
         codes = _require_sibling(self, "MY-CODES")
-        for name in ("draw_strobe_flow.py", "draw_strobe_flow_expanded.py"):
-            self.assertTrue(
-                (codes / "tools" / "draw-flowchart" / name).is_file(),
-                f"code_figures/{name} missing",
-            )
+        self.assertTrue(
+            (codes / "tools" / "draw-flowchart" / "draw_strobe_flow_expanded.py").is_file(),
+            "code_figures/draw_strobe_flow_expanded.py missing",
+        )
+        self.assertFalse(
+            (codes / "tools" / "draw-flowchart" / "draw_strobe_flow.py").is_file(),
+            "retired code_figures/draw_strobe_flow.py is still present",
+        )
+        self.assertTrue(
+            (codes / "modules" / "flowfigure" / "cli.py").is_file(),
+            "modules/flowfigure/cli.py missing; default type A is drawn by python -m modules.flowfigure.cli",
+        )
         stats = codes
         prov = (stats / "modules" / "provenance.py").read_text(encoding="utf-8")
         self.assertIn("RAD_MODULES_STRICT", prov)
