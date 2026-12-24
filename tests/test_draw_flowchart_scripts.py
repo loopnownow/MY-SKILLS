@@ -232,7 +232,7 @@ class StraightConnectors(unittest.TestCase):
         self.assertGreaterEqual(len(paths), 1, "no stroked connector paths found")
         return paths
 
-    def test_type_a_edges_are_straight(self) -> None:
+    def test_legacy_strobe_edges_are_straight(self) -> None:
         mod = _load(BASE_NAME)
         spec = {
             "screened": "Screened patients (n = 200)",
@@ -251,16 +251,16 @@ class StraightConnectors(unittest.TestCase):
         for d in paths:
             self.assertLess(
                 _max_chord_deviation(d), STRAIGHT_TOL_PX,
-                "type A connector is curved; draw edges with a plain line",
+                "legacy draw_strobe_flow connector is curved; draw edges with a plain line",
             )
 
-    def test_type_a_prime_edges_are_straight(self) -> None:
+    def test_type_b_expanded_edges_are_straight(self) -> None:
         mod = _load(EXPANDED_NAME)
         paths = self._connectors(mod.draw_expanded_strobe, SPEC)
         for d in paths:
             self.assertLess(
                 _max_chord_deviation(d), STRAIGHT_TOL_PX,
-                "type A' connector is curved; draw edges with a plain line",
+                "type B expanded connector is curved; draw edges with a plain line",
             )
 
     def test_gate_flags_a_real_arc(self) -> None:

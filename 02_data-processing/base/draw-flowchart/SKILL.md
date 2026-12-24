@@ -1,7 +1,7 @@
 ---
 name: "draw-flowchart"
 domain: "02_data-processing"
-description: STROBE / patient-flow figures.
+description: Study-workflow / patient-flow Figure 1 (default type A), expanded STROBE (type B), methods-pipeline cartoons.
 owner: "02_data-processing/base/draw-flowchart/MODULE.md"
 ---
 

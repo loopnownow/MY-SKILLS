@@ -61,7 +61,8 @@ that images are de-identified. (Prose → `write-paper`.)
 
 ## Not a patient-flow figure
 
-Annotated imaging montages are **not** STROBE diagrams. Enrolment / patient-selection
-(type A), study-workflow (type B), and methods-pipeline cartoons (type C) belong in
-`draw-flowchart`. `patient-flow.md`, `methods-pipeline.md`, and `{CODES}\tools\draw-flowchart\draw_strobe_flow.py`
-live there — they are not local to plot-figures.
+Annotated imaging montages are **not** STROBE diagrams. Default study-workflow
+Figure 1 (type A), Methods-named expanded STROBE (type B), and methods-pipeline cartoons
+(type C) belong in `draw-flowchart`. `patient-flow.md` and `methods-pipeline.md` live
+there — they are not local to plot-figures. Do not call `draw_strobe_flow.py` for new
+default Figure 1 work.

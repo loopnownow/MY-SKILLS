@@ -56,7 +56,7 @@ imaging panels.
 | [references/common_issues.md](references/common_issues.md) | Frequent render bugs |
 | [references/figure-asset-package.md](references/figure-asset-package.md) | Shipping a figure set: final vs raw library, inventory sheet, gaps and suspect files |
 
-Patient-flow / STROBE / study-workflow / methods-pipeline cartoons → `../draw-flowchart/`.
+Patient-flow / study-workflow (default type A) / expanded STROBE (type B) / methods-pipeline cartoons → `../draw-flowchart/`.
 
 ## Workflow
 

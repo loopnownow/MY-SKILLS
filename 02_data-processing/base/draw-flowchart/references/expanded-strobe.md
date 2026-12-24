@@ -1,4 +1,11 @@
-# Type A′ — expanded STROBE (pre-split cohorts + downsample)
+# Type B — expanded STROBE (pre-split cohorts + downsample)
+
+Only when **Methods name** a split **before** resampling / a class-imbalance
+downsample inside one arm. **Not** the default Figure 1. Default type A is the
+study-workflow layout in [patient-flow.md](patient-flow.md).
+
+This used to be labelled type A′. The letter **B** now means this Methods-named
+expanded layout.
 
 Same visual contract as type A ([style.md](style.md)): white ground, 1 pt black square
 boxes, Arial, **straight** arrows on a spine, PDF preferred, 16 cm page width, same
@@ -11,9 +18,11 @@ screened ─▶ pre-split arm 1 ─▶ (downsample) ─▶ final cohort 1 ┐
 
 Use it when the study splits **before** resampling: a class-imbalance downsample is
 applied inside one arm, so `screened → analyzed` does not close without the dropped n.
+If Methods do **not** name that design, use default type A.
 
 Draw with `{CODES}\tools\draw-flowchart\draw_strobe_flow_expanded.py --json spec.json --out Figure1_flow.pdf`.
-Do not drive type B or C from it, and do not put a pipeline row in the spec.
+Do not drive type A or C from it, and do not put a pipeline row in the spec.
+Do **not** call `draw_strobe_flow.py` (retired enrolment-only drawer).
 
 ## Spec
 
@@ -38,8 +47,8 @@ Do not drive type B or C from it, and do not put a pipeline row in the spec.
 
 | Key | Meaning |
 |---|---|
-| `layout` | Must be `expanded-split-downsample` when present; any other value is refused (type A lives in `draw_strobe_flow`). |
-| `presplit` / `arms` | Dict of arms (insertion order = left → right) or list. `n`, `pp`, `non_pp` parse from text as in type A. `label` defaults from the dict key. |
+| `layout` | Must be `expanded-split-downsample` when present; any other value is refused (enrolment-only legacy drawer is `draw_strobe_flow`, not this script). |
+| `presplit` / `arms` | Dict of arms (insertion order = left → right) or list. `n`, `pp`, `non_pp` parse from text as in enrolment type A. `label` defaults from the dict key. |
 | `downsample` | One dict, or a list with `arm` (index or label) for several arms. `n` is the number **removed**; `class` is `non_pp` (default) or `pp`. `reason` becomes the box text. |
 | `splits` / `cohorts` | One entry per pre-split arm, **paired by index**. |
 | `analyzed` | Text of the bottom box; the trailing/phrase n is parsed for the audit. |
@@ -48,6 +57,11 @@ Do not drive type B or C from it, and do not put a pipeline row in the spec.
 
 Project numbers and sentences belong in the project's own `ref/*.json`; the script
 must stay free of group constants.
+
+Type B does not by itself add the default type A analysis row under Training. If the
+same paper also needs univariate → nomogram under Training, draw that as default
+type A content in one Figure 1 — do not mix types by gluing an analysis bar onto the
+expanded drawer output.
 
 ## n-audit (fail-closed)
 
