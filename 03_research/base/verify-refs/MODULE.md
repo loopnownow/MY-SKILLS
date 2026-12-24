@@ -28,12 +28,13 @@ Minimum: a DOI / PMID / arXiv ID, a `.bib` file, or a reference list to audit. I
 2. **Extract metadata** from the record (not from memory), then cross-check fields: `references/metadata_extraction.md`, `references/doi-crossref-field-audit.md`.
 3. **Integrity pass** (same pass as metadata validation): retraction / correction / expression-of-concern scan, plus the library pointer layer (entity, `references/index.csv` row and `DOI_<doi>.md` pointer must agree): `references/retraction-audit.md`, `references/library-pointer-sync.md`. Gate: `05_manuscript/qc/refs-verified.md`.
 4. **Format BibTeX** deterministically: `references/bibtex_formatting.md`; script arguments in `references/script_reference.md`.
-5. **Validate** every entry (resolve, completeness, duplicates): `references/citation_validation.md`.
+5. **Validate** every entry (resolve, completeness, duplicates) and the manuscript's numbered reference list, not only a `.bib`: `references/citation_validation.md`. One work keeps one reference number; the same DOI, PMID, or normalized title under two numbers is a failure, not an advisory. Remove the duplicate entry and renumber the remaining list and every in-text citation; re-check first-appearance order.
 6. **Hand off**: claim→ref table and a strong-claim spot-check go to `03_research/advanced/verify-refs.md`; a missed citation is a 05 prose repair, not a verify-refs rewrite. The table covers every literature claim in Introduction and Discussion, including uncited claims (`ref = none`; `match = fail` unless it is a study finding or an explicit author recommendation); do not silently omit them.
 
 ## Constraints (never)
 
 - Never invent or "fill in" a DOI, year, volume, page range or author list. A missing field stays missing and is reported.
+- A discovered reference defect (duplicate, wrong metadata, broken DOI, citation-number collision) is fixed in the same revision round, not left as an advisory. Return a manuscript renumbering to 05 for Track Changes; if a new source is needed, run the 03 verify path.
 - Never cite a retracted or expression-of-concern record without flagging it.
 - Never bypass a paywall. Sci-Hub only after 城城 explicitly approves that one article (OA retrieval belongs to `lit-fulltext`).
 - Never rename or correct a DOI in only one layer: entity filename, index row and project pointer move together in one operation (`references/library-pointer-sync.md`).

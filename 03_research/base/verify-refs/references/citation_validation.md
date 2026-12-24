@@ -369,6 +369,14 @@ url = {bit.ly/...}  % URL shortener (not permanent)
 - Same first author + year + similar title
 - Likely duplicate
 
+**Numbered manuscript reference lists:**
+- Duplicate detection applies to the manuscript reference list, not only a `.bib` file
+- Extract the numbered entries and every in-text citation marker
+- Same DOI or PMID under two numbers = exact duplicate; same normalized title or first-author/year = likely duplicate
+- Keep one number, remove the duplicate entry, and renumber the remaining list and all in-text citations
+- Re-check that first appearances run 1..N without gaps
+- A duplicate is fixed in the same revision round, not left as an advisory
+
 **Automated detection**:
 ```bash
 python {CODES}\tools\verify-refs\validate_citations.py references.bib
@@ -829,4 +837,3 @@ Follow workflow:
 3. Fix errors
 4. Re-validate
 5. Submit
-

@@ -30,6 +30,7 @@ No manuscript prose. Return a claim→ref table and a spot-check note.
 
 ## Steps
 
+0. **Reference-list uniqueness.** Before the claim→ref table, extract the manuscript's numbered reference list and all in-text citation markers. Group entries by DOI, PMID, and normalized title/first author/year. The same work at two numbers is a **FAIL**, not an advisory. Keep one number, remove the duplicate entry, and renumber the remaining list and every in-text citation; verify the first-appearance order remains 1..N with no gaps. Return the renumbering to 05 for Track Changes. A reference defect found during 05/06/07 review is returned here and closed in the same revision round unless CC explicitly defers it.
 1. **Claim→ref table.** One row for every literature claim in the Introduction and Discussion, including a literature claim with no citation (`ref = none`; `match = fail` unless it is a study finding or an explicit author recommendation). Methods stay uncited. Element 6 of the Introduction and the Discussion's first paragraph stay uncited (`Aitor-format.md`).
 2. **Spot-check strong claims against the source.** Population, modality, direction of effect, author list, year, volume, DOI. A string copied from a sister manuscript is not a check. A year or volume "correction" counts only after the source confirms it.
 3. **Fail the row** when the sentence asserts something the cited work does not claim, when consecutive sentences cite the same paper without a new claim, or when the DOI or author list was not read against the work. Do not invent a PMID or DOI.

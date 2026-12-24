@@ -69,6 +69,8 @@ checks:
     class: citation_hygiene
   - id: citation_coverage_quota
     class: citation_hygiene
+  - id: duplicate_reference_entry
+    class: citation_hygiene
   - id: no_causal_overclaim_observational
     class: claim_semantics
 ---
@@ -188,6 +190,10 @@ A year or volume correction is applied only after the source confirms it. An unv
 #### citation_coverage_quota
 
 Run `05_manuscript/qc/citation-coverage.md` on the accepted manuscript: Introduction 20-25 references; Discussion 20-25 **new** references (unique refs cited in Discussion but not cited in Introduction). Under-quota or Discussion new refs = 0 is at least Major / explicit owner-waiver; an unlocked target journal is not an automatic waiver. Do not delete genuine references or add unverified references only to fill the quota. G-LIT is a separate check of cited-claim support.
+
+#### duplicate_reference_entry
+
+The manuscript's numbered reference list has one number per work. The same DOI, PMID, or normalized title under two numbers is a failure: keep one entry, remove the duplicate, renumber the remaining list and every in-text citation, and verify first-appearance order 1..N. A duplicate found at any stage is fixed in the same revision round, not reported and left open.
 
 #### no_causal_overclaim_observational
 

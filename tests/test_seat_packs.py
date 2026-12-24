@@ -109,6 +109,7 @@ REQUIRED_IDS = (
 # (05_manuscript/qc/style-qc/), so only the science classes remain here.
 WRITING_ONLY_IDS = (
     "citation_coverage_quota",
+    "duplicate_reference_entry",
     "no_causal_overclaim_observational",
 )
 REQUIRED_CLASSES = (
