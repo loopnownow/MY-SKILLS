@@ -1,15 +1,17 @@
-# Type A STROBE — visual spec
+# Type A / B — shared visual spec
 
-How the boxes look. Rules and spec: `patient-flow.md`. Gold standard: 2023 BJR POLE Fig.1.
+How the boxes look. Default Figure 1 rules: [patient-flow.md](patient-flow.md).
+Type B (Methods-named pre-split + downsample): [expanded-strobe.md](expanded-strobe.md).
 
-## Layout (top → bottom)
+## Layout (top → bottom) — enrolment spine
 
 1. Screened / identified cohort `(n=N)`.
 2. Right-hand **Inclusion criteria**; horizontal arrow **IN** to the spine (arrowhead on the spine).
 3. Right-hand **Exclusion criteria**; horizontal arrow **OUT**; each reason `(n=k)`.
 4. Enrolled / analyzed n plus class counts.
-5. Training Cohort | Test Cohort (written sizes). Never "Development set"; "Validation" is an external cohort.
-6. Stop. No pipeline / analysis row.
+5. Training Cohort | Test Cohort (written sizes). Never "Development set"; never name the internal split a Validation set. "Validation" may label an arrow from the test arm into a model-assessment box; an external cohort may still use the word Validation.
+6. **Default type A:** when the study figure has analysis steps, **continue below the split** (analysis under Training; Validation arrow from Test). Do not say the default ends at Training / Test with no analysis row.
+7. Type B adds pre-split arms and optional downsample boxes per [expanded-strobe.md](expanded-strobe.md); it does not replace the type A analysis row rule for ordinary prediction papers.
 
 ## Geometry
 
@@ -18,6 +20,7 @@ How the boxes look. Rules and spec: `patient-flow.md`. Gold standard: 2023 BJR P
 - Inclusion sits above exclusion on the right of the stem between screened and enrolled.
 - With a criteria column and no enrolled / arms node, the cohort row sits below the exclusion box: the spine advances past the criteria column.
 - Split boxes on one line when possible; equal height.
+- Analysis boxes under Training stack vertically; nomogram child boxes (Discrimination / Calibration / Usefulness) may sit on one line under the nomogram parent.
 - Arial (or Calibri / Helvetica / DejaVu Sans). No grey, no rounded corners.
 
 ## Connectors (edges)
@@ -31,19 +34,21 @@ How the boxes look. Rules and spec: `patient-flow.md`. Gold standard: 2023 BJR P
   `FancyArrowPatch`, which emits a quadratic bezier whose control point sits on the
   chord — that is a straight line and is allowed. What is banned is **any non-zero
   curvature** (`connectionstyle="arc3,rad=…"` or equivalent).
-- Long spine edges stay vertical; inclusion/exclusion edges stay horizontal. If a
+- Long spine edges stay vertical; inclusion/exclusion edges stay horizontal. The
+  Test → nomogram Validation arrow is a straight segment (often leftward). If a
   straight edge would cross a box, fix the layout instead of curving around it.
 
 ## Text
 
 - English for English SCI papers.
 - Inclusion and exclusion copied from Methods; trim length, not meaning.
-- Split labels include `n =`. Default labels: Training Cohort / Test Cohort (the manuscript's own wording wins when it differs); "Validation" only for an external cohort.
+- Split labels include `n =`. Default labels: Training Cohort / Test Cohort (the manuscript's own wording wins when it differs).
+- Spell **Usefulness**, not Usfullness.
 - No *P*, AUC, or ethics identifiers inside boxes.
 
 ## Export
 
-- No overlapping boxes or edges. The renderer is fail-closed: `{CODES}\modules\flowfigure\layout.py` raises `OverlapError` when two boxes overlap by more than 1e-3 in, so an overlapping layout never reaches export.
+- No overlapping boxes or edges. The renderer is fail-closed: `{CODES}\modules\flowfigure\layout.py` raises `OverlapError` when two boxes overlap by more than 1e-3 in, so an overlapping layout never reaches export (applies when a `{CODES}` drawer is used).
 
 - **PDF preferred** (primary deliverable). PNG 300 dpi / SVG only as secondary if the caller asks.
 - Font in boxes: **Arial** 12 pt (figure dual-track; body remains Times New Roman).
