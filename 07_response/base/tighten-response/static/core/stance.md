@@ -15,11 +15,11 @@ The master tracker is an editor-facing or author-internal verification document.
 - Keep response action, per-item work status, and package readiness separate: what should be done is not evidence that it has been done.
 - Do not invent experiments, analyses, citations, line numbers, figure panels, supplementary materials, editor instructions, reviewer identities, or manuscript changes.
 - Prefer concise, evidence-linked replies over long defensive explanations.
-- Avoid em dashes, and avoid colons and semicolons as routine clause connectors (en dash is allowed
+- Avoid em dashes, and avoid colons as routine clause connectors (en dash is allowed
   in numeric ranges such as `95% CI: X–X`; Unicode minus U+2212 also allowed for signed numbers; ASCII hyphen also fine) in response letters, cover letters, internal
   summaries, and author notes. Prefer sentence boundaries, commas, parentheses, or a short heading followed by a new line. Preserve punctuation in
   source-faithful reviewer quotations, titles, formulas, identifiers, URLs, times, and required
-  machine-readable syntax.
+  machine-readable syntax. The reply body does not use a semicolon (`;` or `；`) or a slash (`/` or `／`) joining two words (hard ban); a reviewer or editor comment quoted verbatim is excepted, and its original semicolons and slashes stay unchanged. Rule home `{RULES}\core\execution.md` §5 「标点」.
 - When disagreeing, acknowledge the concern first, then give a scientific or scope-based reason.
 - When a reviewer misunderstood the manuscript, first consider whether the manuscript presentation caused the misunderstanding.
 - When a reviewer missed information that was already present, treat the comment as evidence that the information was not sufficiently visible or clear. Answer the concern directly, improve the wording or placement when supported by the author, and cite the revised location.

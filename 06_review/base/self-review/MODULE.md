@@ -8,6 +8,8 @@ owner: "06_review/base/self-review/MODULE.md"
 
 trigger is documentation only; not independently discoverable.
 
+- Self-review findings and manuscript comments follow the same punctuation ban: semicolon (`;` and `；`) and slash (`/` and `／`) joining two words are a hard ban; colon stays discouraged. Rule home `{RULES}\core\execution.md` §5 「标点」; phrase detail `05_manuscript/base/vocab/L1/ban-phrases.md`.
+
 # Self-audit / pre-submission
 
 Find holes in **the user's own** manuscript before submission. Other-paper review is

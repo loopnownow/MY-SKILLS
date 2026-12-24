@@ -118,7 +118,7 @@ R1-m1 [writing-clarity]
 ## Style rules
 
 - Keep tone formal, direct, and evidence-based.
-- Avoid em dashes, and avoid colons and semicolons as routine clause connectors in running prose (en dash allowed in numeric ranges such as `95% CI: X–X`, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine; rule home `05_manuscript/base/vocab/L1/ban-phrases.md`). Prefer sentences, commas, parentheses, or a short label followed by a new line. Keep necessary hyphens in compound terms and concern IDs. Preserve punctuation in faithful source text, formulas, identifiers, URLs, times, and required machine-readable syntax.
+- Avoid em dashes, and avoid colons as routine clause connectors in running prose (en dash allowed in numeric ranges such as `95% CI: X–X`, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine; rule home `05_manuscript/base/vocab/L1/ban-phrases.md`). Prefer sentences, commas, parentheses, or a short label followed by a new line. Keep necessary hyphens in compound terms and concern IDs. Preserve punctuation in faithful source text, formulas, identifiers, URLs, times, and required machine-readable syntax. Semicolon (`;` and full-width `；`) and slash (`/` and `／`) joining two words are a **hard ban** in review text we write, including simulate-reviewers, peer-review, self-review, and manuscript comments; use a period, comma, or parentheses, and write *and* or *or*, or write the two words. Rule home `{RULES}\core\execution.md` §5 「标点」.
 - Make the scientific criticism as direct as the evidence warrants, but never use ridicule,
   hostility, insinuation, or exaggerated language as a substitute for severity.
 - Do not write as the authors.

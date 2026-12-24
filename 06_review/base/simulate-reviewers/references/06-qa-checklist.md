@@ -72,7 +72,7 @@
 
 ## Style checks
 
-- Reviewer reports and synthesis avoid em dashes, and avoid colons and semicolons as routine clause connectors (en dash allowed in numeric ranges, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine), when a sentence boundary, comma, parentheses, or a short label followed by a new line would be clearer.
+- Reviewer reports and synthesis avoid em dashes, and avoid colons as routine clause connectors (en dash allowed in numeric ranges, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine), when a sentence boundary, comma, parentheses, or a short label followed by a new line would be clearer. Semicolon (`;` and full-width `；`) and slash (`/` and `／`) joining two words are a **hard ban** in review text we write, including simulate-reviewers, peer-review, self-review, and manuscript comments; use a period, comma, or parentheses, and write *and* or *or*, or write the two words. Rule home `{RULES}\core\execution.md` §5 「标点」.
 - Necessary hyphens in compound terms and stable IDs such as `R1-M1` remain intact.
 - Source-faithful titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax are not altered merely to remove punctuation.
 
