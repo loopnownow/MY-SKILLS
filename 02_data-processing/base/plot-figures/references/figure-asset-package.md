@@ -42,3 +42,24 @@ One row per figure or panel: `图 | 目录 | 文件数 | 大小 | 置信 | 文�
 2. Every junction resolves and the canonical library still exists under its original name.
 3. The inventory sheet is current: row count, sizes, confidence marks.
 4. Gap and suspect rows are shown to the user, not resolved silently.
+
+## 5. Visual contact sheet and status roll-up (optional QA)
+
+For a small or medium final set, assemble one contact sheet from `01_终版/` with a labelled
+thumbnail per figure or panel, and inspect it before delivery. It catches a swapped panel, a
+duplicate file, a wrong version, or a cropped label that the inventory sheet alone cannot show.
+
+Roll the set status up in the same QA pass:
+
+| Status | Meaning in this pack |
+|---|---|
+| `ok` | Confidence A; text/figure match holds. |
+| `suspect` | Confidence B or `[可疑]`; visual lock required. |
+| `failed` | File exists but cannot be rendered or opened, or the panel content is missing. |
+| `missing` | `⚠ 缺`; no candidate file. |
+
+- The contact sheet is a QA artifact, not a submission file; keep it outside `01_终版/` (QA/ref folder).
+- Do not promote B to A from a thumbnail; resolve the visual lock first.
+- Status is a QA flag, not a scientific verdict.
+- Borrowed pattern: the contact-sheet plus explicit-status contract of Sunrich-HT/figure-extractor
+  (MIT, reviewed 2026-12-24); no dependency is added.

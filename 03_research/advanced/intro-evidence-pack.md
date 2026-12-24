@@ -13,6 +13,9 @@ One card set per endpoint: `guideline_definition`, `missing_prior_result`, `rela
 3. Read the full text. Record the definition and where it sits (section, figure, or table), the recommendation and its level of evidence, and what the guideline leaves open (low evidence, postoperative-only information, insufficient data, not recommended outside trials).
 4. Return the open issue as a candidate gap. 05 decides whether it is the gap.
 
+When the fact sits in a figure or table, inventory the exhibits with
+[`exhibit-audit.md`](exhibit-audit.md) before relying on the locus.
+
 ## Prior results
 
 One source per class: `mri_accuracy`, `radiomics_endpoint`, `habitat_or_nearest`. Prefer systematic reviews or multicenter validation. Record design, n, effect with CI, validation type, endpoint definition, and region of interest. Include one weaker or limited result if one exists.
