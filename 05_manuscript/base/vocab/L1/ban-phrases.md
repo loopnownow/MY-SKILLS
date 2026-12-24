@@ -37,6 +37,8 @@
 | attenuated | reduced / lower / decreased |
 | disentangled / disentangle* | separated / distinguished / isolated / teased apart (plain wording) |
 | only | drop the adverb, or name the restriction (limited to / restricted to / n patients); not only X but also Y → X and Y |
+| Semicolon `;` (U+003B) and full-width `；` (U+FF1B) in the manuscript body, including the abstract, figure titles, figure legends, and table notes | Period, comma, or parentheses |
+| Slash `/` (U+002F) and full-width `／` (U+FF0F) joining two words, such as `and/or`, `male/female`, `training/test` | *and* or *or*, or write the two words |
 
 | novel | (drop, or name what changed) |
 | notably | delete; state the fact |
@@ -120,7 +122,24 @@ Prefer rewrite; do not fail a style gate on a single hit.
 | Avoid / minimize | Prefer | Keep when |
 |------------------|--------|-----------|
 | Colon (:) as a mid-sentence or rhetorical hinge (The point: X.) | Period, or two short sentences | Title-page / abstract **labels** (Objective: Methods: Corresponding author:), 95% CI: X-X, Highlights / Abbreviations labels (bold through the colon) |
-| Semicolon (;) joining clauses | Period; one fact per sentence | Rare list separators inside parentheses when a period would break the list |
+
+## Semicolon and slash (hard ban)
+
+Rule home: `{RULES}\core\execution.md` §5 「标点」. Scope: manuscript body, including the abstract, figure titles, figure legends, and table notes. The same ban covers review text we write (simulate-reviewers, peer-review, self-review, and manuscript comments) and the reply body of a response letter.
+
+- Semicolon `;` (U+003B) and full-width `；` (U+FF1B): **hard ban**. Use a period, comma, or parentheses.
+- Slash `/` (U+002F) and full-width `／` (U+FF0F) joining two words, such as `and/or`, `male/female`, `training/test`: **hard ban**. Write *and* or *or*, or write the two words.
+- Backslash `\` is not part of this ban.
+- Colon stays **discourage** (not recommended), not a hard ban.
+
+Exceptions, kept as written:
+
+- A reviewer or editor comment quoted verbatim in a response letter stays 100% unchanged. A semicolon or slash in that quoted text is not changed or deleted.
+- A semicolon or slash already present in faithfully quoted source text, a reference title, or a formula stays. A semicolon already present in an identifier or a URL stays. A slash in a URL, a DOI, or a file path stays.
+- A slash in a unit or a rate stays, such as `g/L`, `mg/L`, `mL/min`.
+- A semicolon between the year and the volume in a reference entry stays, such as `2022;101(5):524-531`. This is reference formatting, not a clause break in prose.
+- When the target journal explicitly requires a semicolon between keywords, the keyword line keeps that separator. When the journal has no such requirement, keywords do not use a semicolon.
+- Do not retrospectively edit an old manuscript, an old review, or an old response letter that is already written, unless 城城 names that item in the current turn.
 
 ## Keep (discipline-specific)
 

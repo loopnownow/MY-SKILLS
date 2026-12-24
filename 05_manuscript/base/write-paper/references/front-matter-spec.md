@@ -42,8 +42,8 @@ finding → incremental or comparative value → later endpoint or clinical use.
 
 - Abbreviations list: alphabetical; include a term only if it appears **at least twice**
   in the body; expand at first use in the body.
-- Keywords: 5-8 terms, lowercase unless a proper noun; use the venue's separator (semicolon
-  by default) and do not repeat title words mechanically.
+- Keywords: 5-8 terms, lowercase unless a proper noun; use the venue's separator and do not repeat title words mechanically.
+  Use a semicolon between keywords only when the target journal explicitly requires that separator; when the journal has no such requirement, keywords do not use a semicolon (rule home `{RULES}\core\execution.md` §5 「标点」).
 
 ## Ethics slots are read, not reconstructed
 

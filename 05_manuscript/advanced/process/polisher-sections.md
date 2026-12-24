@@ -132,7 +132,7 @@ Group sizes: always parenthetical — *(n = 158)*; two groups in running text: `
 
 **Metabolomics / metabolite lists:**
 - Full chemical name at first mention + abbreviation: *"γ-aminobutyric acid (GABA)"*
-- Lists embedded in prose with semicolons, not bullet points:
+- Lists embedded in prose with commas, not semicolons (hard ban) and not bullet points:
   - ✓ *"…were significantly increased, and that of myo-inositol, taurine, leucine, isoleucine, arginine, and citrulline were significantly decreased…"*
   - ✗ bullet lists
 

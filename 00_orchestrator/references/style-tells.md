@@ -11,7 +11,7 @@ The machine-readable lists live in ONE place: `05_manuscript/base/vocab/L1/ban-t
 1. **vocabulary** -- ALWAYS-flag words, plus LIMITED words (fine once, damning when repeated)
 2. **constructions** -- "not just X, but Y", "more than just", "that's where X comes in",
    stacked hedges ("may potentially"), self-answering questions ("The result?")
-3. **dash cadence** -- any em-dash (U+2014) fails (prefer parentheses). En-dash (U+2013) is allowed for numeric ranges, CIs and page spans (`0.80–0.93`, `5–10 mm`); Unicode minus (U+2212) is allowed for signed numbers / difference spans; ASCII hyphen `-` stays fine too. Colon/semicolon: discourage in running prose (see ban-phrases.md)
+3. **dash cadence** -- any em-dash (U+2014) fails (prefer parentheses). En-dash (U+2013) is allowed for numeric ranges, CIs and page spans (`0.80–0.93`, `5–10 mm`); Unicode minus (U+2212) is allowed for signed numbers / difference spans; ASCII hyphen `-` stays fine too. Colon: discourage in running prose. Semicolon, and slash joining two words: hard ban (see ban-phrases.md; rule home `{RULES}\core\execution.md` §5 「标点」)
 4. **rule-of-three rhythm** -- more than 3 lowercase triples ("faster, smarter, and better");
    parenthetical covariate lists and acronym lists are ignored
 

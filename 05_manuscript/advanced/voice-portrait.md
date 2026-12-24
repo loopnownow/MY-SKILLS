@@ -111,4 +111,5 @@ This file is the **L2 writing slice** only (how paragraphs and set wording are p
 
 ### Punctuation that affect wording
 - **Hard ban:** em-dash (— / spaced `--`) — replace with **parentheses**; `≈` — write `about` / exact. En-dash (U+2013) is **allowed** for ranges, CIs and page spans (`5–10 mm`, `0.80–0.93`); ASCII hyphen stays fine. Unicode minus (U+2212) is **allowed** for signed numbers / difference spans (`−0.32`, `Q3−Q1`). See `Aitor-format.md` and `05_manuscript/base/vocab/L1/ban-phrases.md`.
-- **Discourage (not recommended):** colon and semicolon in running prose (label colons such as `Objective:` / `95% CI:` stay).
+- **Discourage (not recommended):** colon in running prose (label colons such as `Objective:` / `95% CI:` stay).
+- **Hard ban:** semicolon (`;`, U+003B, and full-width `；`, U+FF1B), and slash (`/`, U+002F, and full-width `／`, U+FF0F) joining two words such as `and/or`, `male/female`, `training/test`. Use a period, comma, or parentheses; write *and* or *or*, or write the two words. Exceptions and scope: `{RULES}\core\execution.md` §5 「标点」 and `05_manuscript/base/vocab/L1/ban-phrases.md`.

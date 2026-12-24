@@ -10,7 +10,7 @@
 - Flag unsupported claims, technical defects, evidence-chain breaks, and barriers for non-specialist readers.
 - Split opinions into `Major Concerns` and `Minor Comments`; mark Majors that block the core argument with `Blocking Yes`.
 - Keep sharp opinions direct, professional, and evidence-backed; keep minor issues concrete and actionable; do not invent issues to pad the count.
-- Prefer short clauses, commas, semicolons, parentheses, or short labels on their own line over dashes or colons as sentence glue; stable numbering, required hyphens, and immutable source formatting stay untouched.
+- Prefer short clauses, commas, parentheses, or short labels on their own line over dashes or colons as sentence glue. Do not use a semicolon (`;` or `；`) or a slash (`/` or `／`) joining two words (hard ban; rule home `{RULES}\core\execution.md` §5 「标点」). Stable numbering, required hyphens, and immutable source formatting stay untouched.
 - Cover an internal 12-axis technical checklist and bind every substantive comment to a claim pointer and a verifiable evidence locus.
 - Cross-check terminology, units, numeric precision, Methods counts, and table support inside the manuscript; separate language issues from contradictions that weaken credibility.
 - After all three reviewer reports are frozen, run an independent forensic consistency audit (arithmetic identities, metric bounds, aggregation level, body-vs-table contradictions, duplicate rows, dispersion anomalies, data provenance, reproducibility bar). Audit results do not feed back to reviewers and do not rewrite frozen reports.

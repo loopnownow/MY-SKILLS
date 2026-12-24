@@ -48,7 +48,7 @@ Minimum: the manuscript material + the journal criteria + the requested reviewer
 - Never omit technical failings the supplied evidence cannot establish, and never create concerns to fill a quota.
 - Never downgrade a core evidence/validity/ethics/integrity problem to Minor, or upgrade a local presentation issue to sound severe.
 - Never label a numerical anomaly a confirmed error without arithmetic proof or source data; never hide a confirmed internal contradiction no reviewer raised.
-- Punctuation: avoid em dashes, and avoid colons/semicolons as routine clause connectors (en dash allowed in numeric ranges such as `95% CI: X–X`; Unicode minus U+2212 allowed for signed numbers; ASCII hyphen fine); rule home `05_manuscript/base/vocab/L1/ban-phrases.md`. Preserve punctuation in titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax.
+- Punctuation: avoid em dashes, and avoid colons as routine clause connectors (en dash allowed in numeric ranges such as `95% CI: X–X`; Unicode minus U+2212 allowed for signed numbers; ASCII hyphen fine); rule home `05_manuscript/base/vocab/L1/ban-phrases.md`. Semicolon (`;` and full-width `；`) and slash (`/` and `／`) joining two words are a **hard ban** in review text we write, including simulate-reviewers, peer-review, self-review, and manuscript comments; use a period, comma, or parentheses, and write *and* or *or*, or write the two words. Rule home `{RULES}\core\execution.md` §5 「标点」. Preserve punctuation in titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax.
 
 ## Output and handoff
 

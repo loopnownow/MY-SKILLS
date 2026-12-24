@@ -78,8 +78,8 @@ Use this checklist before finalizing a response package or when auditing an exis
 
 ## Tone
 
-- No em dash, and no avoidable colon or semicolon, is used as a routine sentence connector (en dash allowed in numeric ranges, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine). Source-faithful
-  reviewer quotations and required identifiers or syntax are unchanged.
+- No em dash, and no avoidable colon, is used as a routine sentence connector (en dash allowed in numeric ranges, Unicode minus U+2212 also allowed for signed numbers, ASCII hyphen also fine). Source-faithful
+  reviewer quotations and required identifiers or syntax are unchanged. The reply body does not use a semicolon (`;` or `；`) or a slash (`/` or `／`) joining two words (hard ban); a reviewer or editor comment quoted verbatim is excepted, and its original semicolons and slashes stay unchanged. Rule home `{RULES}\core\execution.md` §5 「标点」.
 - No accusations of reviewer incompetence, bias, or misunderstanding unless the user is explicitly preparing an appeal and supplies evidence.
 - No excessive apologies.
 - No repetitive empty thanks.

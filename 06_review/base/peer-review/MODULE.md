@@ -13,6 +13,8 @@ Checklist (AI + public-data/imaging): [references/ai-public-data-imaging-checkli
 
 trigger is documentation only; not independently discoverable.
 
+- Punctuation of review text we write, including manuscript comments: semicolon (`;` and `；`) and slash (`/` and `／`) joining two words are a hard ban; colon stays discouraged. Rule home `{RULES}\core\execution.md` §5 「标点」; phrase detail `05_manuscript/base/vocab/L1/ban-phrases.md`.
+
 # Other-paper peer review
 
 Write an English review of **someone else's** manuscript. This pack is **other-paper only**.
