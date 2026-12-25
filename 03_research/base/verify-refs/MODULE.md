@@ -10,7 +10,7 @@ owner: "03_research/base/verify-refs/MODULE.md"
 
 Citation authenticity check + BibTeX format/write.
 
-Thin contract for verify-refs (DOI-first integrity): scope, bans, phase names, and pointers. The house working method and the revision authority live in `03_research/advanced/`; this file does not restate a procedure. Pack data (`references/`) stays beside it as data. Source: Scientific `skills/citation-management/` (MIT); source line: `references/api_contracts.md`.
+Thin contract for verify-refs (DOI-first integrity): scope, bans, phase names, and pointers. The house working method and the revision authority live in `03_research/advanced/`; this file does not restate a procedure. Pack data (`references/`) stays beside it as data.
 
 ## Mission
 
@@ -57,6 +57,6 @@ Minimum: a DOI / PMID / arXiv ID, a `.bib` file, or a reference list to audit. I
 | `references/doi-crossref-field-audit.md` | DOI-first field audit (P1) |
 | `references/retraction-audit.md`, `references/library-pointer-sync.md` | integrity pass and pointer layer |
 | `references/best_practices.md`, `references/example_workflows.md` | quality rules / end-to-end examples |
-| `references/api_contracts.md` | upstream API contracts and the MIT source note |
+| `references/api_contracts.md` | citation API request, response, and paging contracts |
 
 Lit-bank verification keys and tokens: [references/lit-bank-verify.md](references/lit-bank-verify.md).
