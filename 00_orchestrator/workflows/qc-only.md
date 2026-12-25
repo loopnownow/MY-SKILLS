@@ -38,6 +38,43 @@ If `{project}\ref\review\comment-ledger.xlsx` exists, **read it first** and foll
 
 Use these tags so owners can filter: `QC-AI`, `QC-DATA`, `QC-LIT`, `QC-DISC`, `QC-RULE`, `QC-DUP`, `QC-LEAK`, `QC-FIG`, `QC-CAUSE`, `QC-DOCX`, `QC-REP`, `QC-JRN`, `QC-ETHICS`, `QC-SIS`, `QC-AUTH`, `QC-PHI`, `QC-FLOW`.
 
+## Lean QC after an owner hand edit
+
+This is a branch of this entry. It is not a fine id.
+
+**Entry**
+
+- When 城城 says 「我手动修改了……QC」, run lean QC. Check only the parts that were changed.
+- A bare 「QC」, or a named 「全量 QC」, still runs the 17-item full pack below.
+- Do not open a new fine id.
+
+**How to mark the changed parts**
+
+- Revisions still present on the manuscript, including insertions and deletions by author A, count as changes.
+- If those revisions were accepted or removed, compare read-only with the version the assistant last landed, or with the previous version in `ref\tmp`. Use the comparison only to find the changes. Do not write the comparison base back, and do not apply revision marks again (`{RULES}\projects\manuscript-docx.md` §M2).
+- If no comparison base can be found, say that the changed range cannot be marked, and ask 城城 whether to run full QC instead. Do not widen the scope on your own.
+
+**Priority: data and results**
+
+- Check counts, groups, percentages, AUC, confidence intervals, P values, and cutoffs written in a changed place against that project's main data, `settings.ini`, and the official results. Official results are the result files landed by MY-CODES.
+- Check whether a conclusion in a changed place is supported by those results, and whether its direction, scope, or strength is overstated. Causal wording in an observational study is included.
+- When a number or a result statement changed, also check every place that repeats that number in the abstract, body, tables, figures, flowchart, and response letter, even if that place was not itself edited.
+- Comment when subgroup counts do not add up, or when a percentage or a before-and-after difference does not match.
+
+**Secondary wording checks**
+
+Other wording checks come after data and results, and only for problems that the changed place itself brings in: typos, banned terms, semicolons and slashes, and leftover placeholders in the change. If the response letter was also hand-edited, check the changed reply text, and check that the reviewer comments are still 100% verbatim. Do not rank these wording checks above data and results.
+
+**Out of scope**
+
+Do not check whole-manuscript items that were not changed and were not pulled in by this change, including the eight Introduction beats, the Discussion inverted funnel, word limits, reference quotas, reporting guidelines, sister manuscripts, the author roster, and the ethics time window, unless this change touches that structure or that count.
+
+**Boundaries**
+
+- Lean QC still only writes comments. Do not edit the body, do not accept revisions, and do not restore old comments that 城城 deleted.
+- When data do not match, only comment, and state that the item awaits one manual review by 城城. The comment may say what is unreasonable and may suggest a handling. Do not change a value, and do not invent a replacement number.
+- Text that 城城 has just hand-edited does not automatically enter revision after lean QC. Give the comments to 城城 first. This limit applies only to lean QC after an owner hand edit. It does not cancel the standing rule that a full QC is followed by a revision (`{RULES}\core\execution.md`, 「QC 以后都要修改」).
+
 ## Default check pack (pointers only)
 
 Run the full pack below. Bodies stay in the linked standards — do not restack them here.
