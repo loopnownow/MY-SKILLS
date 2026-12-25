@@ -1,7 +1,7 @@
 # Figure stats legend minima (05 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-05 / Integrity · pre-06.
-**Distill of:** Yuan1z `nature-statistics` → `figure-statistics` (Apache-2.0). Original short minima; no Nature prose dump.
+Original short minima; no Nature prose dump.
 
 ## Per quantitative panel (PASS required when panel supports a claim)
 
@@ -33,5 +33,3 @@
 
 **PASS:** applicable rows clean or Word-commented with owner.
 **FAIL:** silent missing `n`/spread/test on claim-bearing panels → rollback **05** (prose/legend) or **02** (analysis).
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-statistics` (Apache-2.0).*

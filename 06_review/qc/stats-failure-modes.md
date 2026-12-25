@@ -1,7 +1,7 @@
 # Stats failure-mode taxonomy (06 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-06 / Integrity · pre-06 (composition with G-FACT when numbers cited).
-**Distill of:** Yuan1z `nature-statistics` → `common-failure-modes` + severity from `reviewer-checklist` (Apache-2.0). Original short taxonomy; state risk + rollback, do not accuse authors.
+Original short taxonomy; state risk + rollback, do not accuse authors.
 
 ## Severity
 
@@ -51,5 +51,3 @@ Lab-ref soft-check contract (detect only; **never** auto-edit manuscript numbers
 
 **PASS:** no open P0 on central claims; P1 commented or fixed.
 **FAIL:** open P0 on central claim → rollback **02**/**05**; compose with **G-FACT** if arithmetic/lineage also broken.
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-statistics` (Apache-2.0).*

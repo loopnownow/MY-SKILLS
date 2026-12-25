@@ -3,7 +3,6 @@
 **Owner:** `00_orchestrator` at G-LIT / G-LIT / Integrity · pre-06.
 **Seat:** Victor (03) runs verify; Aitee (05) wording; Lee (06) may require G-LIT inside review.
 **Compose existing:** `refs-verified.md` (RV-*), `03_research/advanced/verify-refs.md` (G-LIT/2). Do not replace them — this gate adds three-axis + six-state emit.
-**Distill of:** ARIS `citation-audit`.
 
 ## Purpose
 
@@ -65,4 +64,4 @@ If this round newly created or changed citations and the matching IMRAD heading 
 - `details.per_entry[]` with axis_failures
 - Cross-link RV-1…4 and G-LIT claim→ref table in summary
 
-*Attribution: ARIS citation-audit (wanshuiyin/Auto-claude-code-research-in-sleep); lab G-LIT / refs-verified remain authoritative for radiology workflow.*
+*Lab G-LIT / refs-verified remain authoritative for radiology workflow.*

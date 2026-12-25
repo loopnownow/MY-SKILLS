@@ -35,6 +35,4 @@ scanners", "adjusted for X"). landscape -> name the concrete thing. Never "fix" 
 - **Report, do not rewrite.** Hits become Word comments (author = executing seat name, source tag `style-lint`); the user decides.
 
 ## Provenance
-Mechanism and part of the term catalogue adapted from ItsssssJack/SlopMonster (MIT), which is itself
-built on Wikipedia "Signs of AI writing" (WikiProject AI Cleanup). Full upstream MIT text:
-see repository root `NOTICE` (SlopMonster section). Do not truncate the grant language here.
+Full license text: see repository root `NOTICE`. Do not truncate the grant language here.

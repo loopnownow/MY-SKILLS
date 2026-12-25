@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at G-05 / Integrity · pre-06 (manuscript gate only).
 **Ethics forms stay with Bai** (`03_research/base/fill-protocol/`); this file does not own IRB/portal forms.
-**Distill of:** Yuan1z `nature-data` availability audit shape (Apache-2.0). Pass/fail only.
+Pass/fail only.
 
 ## Standard
 
@@ -16,5 +16,3 @@
 
 **PASS:** DA-1-5 clean or Word-commented.
 **FAIL:** missing statement or unsupported "upon request" for shareable data → **comment / rollback 05**.
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-data` (Apache-2.0).*

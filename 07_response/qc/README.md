@@ -11,6 +11,6 @@
 
 Capability routing (not qc self-certify): `07_response/base/routing.md` (decision-type × task-mode; Aitee owns 07).
 
-### Soft pointer (ARIS P1)
+### Soft pointer
 
 Text-only resubmit whitelist / failure ledger (not a 07 self-certify gate): `07_response/qc/resubmit-edit-whitelist.md`. Response letters remain Aitee **07** (`07_response/base/routing.md`); do not put resubmit standards under `advanced/`.

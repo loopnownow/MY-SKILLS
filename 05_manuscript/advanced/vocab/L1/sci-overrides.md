@@ -1,4 +1,4 @@
-# L1 SCI overrides (source: stop-slop-core)
+# L1 SCI overrides
 
 **Load after L1 ban words/patterns.**
 

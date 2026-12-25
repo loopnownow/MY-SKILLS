@@ -1,6 +1,6 @@
 # Lab modules deep code QC — reusable rules
 
-Subtitle: also covers a light **Code QC Core** for research data-processing scripts (R / Python / MATLAB / shell; raw → analysis-ready), adapted from stable awesome-copilot-style principles for medical research.
+Subtitle: also covers a light **Code QC Core** for research data-processing scripts (R / Python / MATLAB / shell; raw → analysis-ready).
 
 Source: Deep Code QC Report (`modules.zip` / `{code_modules}`) + Code QC Core
 Home: `02_data-processing/qc/coding-qc.md`

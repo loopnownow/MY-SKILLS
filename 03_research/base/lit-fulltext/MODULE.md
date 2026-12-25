@@ -7,10 +7,7 @@ owner: "03_research/base/lit-fulltext/MODULE.md"
 ---
 
 Batch open-access full-text retrieval for a DOI/PMID worklist from `lit-search` / `verify-refs`.
-Source: Aperivue `medsci-skills/skills/fulltext-retrieval`.
 Seat: `03_research`. Path: `03_research/base/lit-fulltext/`.
-
-> **Source**: [https://github.com/Aperivue/medsci-skills/tree/main/skills/fulltext-retrieval](https://github.com/Aperivue/medsci-skills/tree/main/skills/fulltext-retrieval)
 
 # lit-fulltext
 

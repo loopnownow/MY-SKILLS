@@ -1,8 +1,7 @@
 # Reporting guideline route (05 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-05 / Integrity · pre-06. Capability bodies other than `05_manuscript/qc/check-reporting/` stay in `05_manuscript/advanced/` and `base/`.
-Inspired by ARS topology/checklists (short original text; no ARS copy).
-**Router metadata:** `05_manuscript/qc/reporting-guidelines-router.json` (K-Dense peer-review catalog, MIT — ids / study_types / official URLs only; **no checklist item text**).
+**Router metadata:** `05_manuscript/qc/reporting-guidelines-router.json` (ids / study_types / official URLs only; **no checklist item text**).
 
 ## How G-05 / Integrity · pre-06 use this
 
@@ -52,5 +51,3 @@ Record: `guideline_chosen:` (TRIPOD[+AI] | STARD[+AI] | STROBE | PRISMA | other+
 
 **PASS:** RG-1 done + applicable RG-2-5 clean or Word-commented with owner.
 **FAIL:** missing guideline choice or silent skip of applicable subset → rollback station **05** (or escalate if ambiguous).
-
-*Attribution: short must-check original; extended id→URL table metadata from K-Dense-AI/scientific-agent-skills `peer-review` (MIT).*

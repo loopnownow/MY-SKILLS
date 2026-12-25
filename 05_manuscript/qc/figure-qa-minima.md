@@ -1,7 +1,7 @@
 # Figure QA minima (05 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-05 / Integrity · pre-06.
-**Distill of:** Yuan1z `nature-figure` → `qa-contract` pre-submission + image-integrity + stats-legend minima (Apache-2.0). Short pass/fail only; no gallery/scripts.
+Short pass/fail only; no gallery/scripts.
 
 ## Pre-submission (pass/fail)
 
@@ -27,5 +27,3 @@
 
 **PASS:** FQ-* + applicable II-* clean or commented.
 **FAIL:** missing integrity disclosure on image panels, or claim panels without legend minima → rollback **05**.
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-figure` (Apache-2.0).*

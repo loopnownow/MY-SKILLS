@@ -1,7 +1,6 @@
 # Assurance verdicts (00 qc · standards only)
 
 **Owner:** domain seat (canonical under `06_review/qc/assurance-verdicts.md`); 00 calls only. at Gate / Integrity compositions.
-**Distill of:** ARIS `skills/shared-references/assurance-contract.md` + `acceptance-gate.md` (wanshuiyin/Auto-claude-code-research-in-sleep). Lab rewrite — not a clone.
 **Chain index:** `06_review/qc/assurance-audit-chain.md`.
 
 ## Two axes (do not conflate)
@@ -59,7 +58,7 @@ One-liner: **a loop may DRIVE; it must not ACQUIT.**
 - Same-family interim review → label `provisional`; do not present as submission-ready yes.
 - Human / recorded stop remains mandatory at Integrity FAIL and before `stage: done` (see `gates.md`).
 
-## Soft pointers (ARIS P1 · no new G-* ids)
+## Soft pointers (no new G-* ids)
 
 - **Stage map W1→W3** (IDEA / EXPERIMENT / NARRATIVE / paper → seats): `research-stage-artifacts.md`.
 - **Review loop + REVIEW_STATE resume**: `06_review/qc/review-loop-state.md` (Lee seat; compose `assurance-audit-chain.md`).
@@ -71,4 +70,4 @@ One-liner: **a loop may DRIVE; it must not ACQUIT.**
 - **G-LIT** / **G-LIT**: compose layer 4 (`citation-audit-gate.md` + `refs-verified.md`).
 - **G-06** / Lee pre-review: layer 5 (`kill-argument-preflight.md`) before external / Bai when assurance ≥ conference-ready.
 
-*Attribution: distilled from ARIS assurance-contract + acceptance-gate (wanshuiyin/Auto-claude-code-research-in-sleep). Host-agnostic; no MCP/Codex lock-in.*
+*Host-agnostic; no MCP/Codex lock-in.*

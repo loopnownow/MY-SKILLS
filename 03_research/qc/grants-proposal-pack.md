@@ -2,7 +2,7 @@
 
 **Owner:** domain seat (canonical under `03_research/qc/grants-proposal-pack.md`); 00 calls only..
 **Purpose:** Point at a **separate** grants / proposal defense / proposal writing pack when the task is funding or opening-report drafting, **not** 05/06 paper QC.
-**Distill of:** Yuan1z `nature-proposal-writer` / `researchwrite` principles (MIT). **No** state-machine runtime, **no** MCP, **no** score-threshold product absorb.
+**No** state-machine runtime, **no** MCP, **no** score-threshold product absorb.
 
 ## When
 
@@ -30,4 +30,4 @@
 **PASS:** GP-1-5 acknowledged for proposal tasks.
 **NOT_APPLICABLE:** ordinary manuscript / review runs.
 
-*Attribution: nature-proposal-writer (MIT). Prefer project `ref/` layout for ledgers.*
+*Prefer project `ref/` layout for ledgers.*

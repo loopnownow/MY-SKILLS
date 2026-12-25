@@ -1,7 +1,7 @@
 # Research stage map (W1→W3 · standards only)
 
 **Owner:** domain seat (canonical under `03_research/qc/research-stage-artifacts.md`); 00 calls only, at long research / exploration loops.
-**Distill of:** ARIS `research-pipeline` + `acceptance-gate` / `resumable-runs` (wanshuiyin/Auto-claude-code-research-in-sleep). Host-agnostic rewrite — **do not** install ARIS runtime, Codex MCP, or `verify_paper_audits.sh`.
+Host-agnostic rewrite — **do not** install ARIS runtime, Codex MCP, or `verify_paper_audits.sh`.
 **Compose:** `assurance-verdicts.md` (effort vs assurance; who may ACCEPT) · `06_review/qc/assurance-audit-chain.md` · seats in `../../00_orchestrator/references/ownership-contract.md`.
 
 ## Stage map → lab seats
@@ -51,4 +51,4 @@ Persist ordered phases with status. Resume walks to the first **non-terminal** p
 **PASS:** stage artifacts named; seats match ownership-contract; no self-ACCEPT on Type-B.
 **FAIL:** missing contract artifact or executor self-acquittal → rollback responsible seat / 00 recovery.
 
-*Attribution: ARIS research-pipeline + resumable-runs + acceptance-gate; lab seats + gates remain authoritative.*
+*Lab seats + gates remain authoritative.*

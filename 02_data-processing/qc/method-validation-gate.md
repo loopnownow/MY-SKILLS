@@ -2,9 +2,9 @@
 
 **Owner:** `00_orchestrator` at Gate → 02 **only when** the packet validates / verifies / transfers an analytical procedure (HPLC, LC-MS, qPCR, ligand-binding, etc.).
 **Default for this lab:** **NOT_APPLICABLE** for radiology nomogram / radiomics / imaging-ML manuscripts that do not claim assay validation.
-**Distill of:** K-Dense `analytical-method-validation` framework-selection + anti-pattern headings (MIT). **No** ICH/USP/CLSI clause text paste; **no** invented acceptance numbers; **no** validation scripts absorb.
+**No** ICH/USP/CLSI clause text paste; **no** invented acceptance numbers; **no** validation scripts absorb.
 
-## Hard rules (from upstream, kept)
+## Hard rules
 
 1. Name the **governing framework** before designing checks (ICH Q2(R2) vs M10 vs USP/CLSI/ISO) — do not blend.
 2. Acceptance criteria are stated **before** seeing validation data (post-hoc criteria → FAIL comment).
@@ -23,9 +23,9 @@
 
 ## Clinical-reports boundary (related)
 
-If the request is a **clinical case / CSR / safety** scaffold: use de-identified / aggregate inputs only; mark DRAFT; never diagnose or invent results. Prefer ethics / qualified-review path over this AMV gate. Source headings: K-Dense `clinical-reports` (MIT) — no runtime.
+If the request is a **clinical case / CSR / safety** scaffold: use de-identified / aggregate inputs only; mark DRAFT; never diagnose or invent results. Prefer ethics / qualified-review path over this AMV gate. No runtime.
 
 **PASS:** AMV-1-6 clean or commented when domain-gated in.
 **FAIL / NOT_APPLICABLE:** wrong domain → emit `NOT_APPLICABLE` with one-line reason (do not silent-skip at submission if AMV was claimed).
 
-*Attribution: K-Dense analytical-method-validation + clinical-reports boundaries (MIT). No CDS; no invented RI / acceptance thresholds.*
+*No CDS; no invented RI / acceptance thresholds.*

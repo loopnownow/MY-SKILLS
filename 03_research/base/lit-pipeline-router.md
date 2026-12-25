@@ -1,7 +1,7 @@
 # Lit pipeline router (03 capability · thin)
 
 **Owner:** Victor / `03_research`. Not a cron product; thin pointer only.
-**Inspired by:** Yuan1z `nature-literature-pipeline` / `nature-academic-search` / `nature-paper-card` (Apache-2.0 / MIT frontmatter where noted). Short original router; no Feishu/Telegram delivery layer.
+Short original router; no Feishu/Telegram delivery layer.
 
 ## Pattern
 
@@ -22,5 +22,3 @@ multi-source search  →  score / filter  →  card / deep-read  →  archive no
 - Full cron / messaging delivery product
 - AutoResearchClaw pipeline orchestration
 - PRISMA-trAIce full engine (systematic review only as a **router row** via reporting-guideline router)
-
-*Attribution: pattern distilled from Yuan1z0825/nature-skills literature skills (Apache-2.0; lit-pipeline MIT in upstream frontmatter).*

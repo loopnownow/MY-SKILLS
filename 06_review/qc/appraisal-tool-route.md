@@ -1,7 +1,7 @@
 # Appraisal tool route (06 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-06 when formal RoB / certainty appraisal applies.
-**Distill of:** K-Dense `scientific-critical-thinking` framework **routing** (MIT). Router only — **no** full Cochrane/GRADE essay text.
+Router only — **no** full Cochrane/GRADE essay text.
 
 ## When appraisal applies
 
@@ -28,5 +28,3 @@ Use this file when the task is evidence appraisal, systematic-review support, or
 
 **PASS:** AT-1-3 when appraisal is in scope; else `NOT_APPLICABLE`.
 **FAIL:** wrong tool or checklist-item dump → rollback **06** (re-route).
-
-*Attribution: routing distilled from K-Dense-AI/scientific-agent-skills `scientific-critical-thinking` (MIT).*

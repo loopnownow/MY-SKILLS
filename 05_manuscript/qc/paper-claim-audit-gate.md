@@ -54,4 +54,4 @@ Does the manuscript **report** numbers/comparisons/scope **truthfully** at displ
 - Schema: `06_review/qc/assurance-verdicts.md`
 - Full medical checklist stays in the capability file above — this gate only adds six-state emit + wiring.
 
-*Attribution: ARIS paper-claim-audit (wanshuiyin/Auto-claude-code-research-in-sleep) + lab medical adaptation already in base.*
+*Lab medical adaptation already in base.*

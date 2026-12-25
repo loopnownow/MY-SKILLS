@@ -1,7 +1,6 @@
 # Editorial decision matrix (06 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-06. Lee annotates; does not silently rewrite body.
-Inspired by ARS topology/checklists (short original text; no ARS copy).
 
 ## Decisions (no hard total-score threshold)
 
