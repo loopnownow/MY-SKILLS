@@ -7,16 +7,14 @@ apply to any prose — typographic (25), rhythmic (26), and syntactic (27); 22-2
 response-to-reviewers (R2R) letter patterns.
 
 Sources (grounding differs by pattern — treat accordingly):
-- Patterns 1-18: matsuikentaro1/humanizer_academic (English 18 patterns) + Wikipedia,
-  "Signs of AI writing". Inherited lists — the thresholds they carry (em-dash per 1000 words,
+- Patterns 1-18: inherited lists — the thresholds they carry (em-dash per 1000 words,
   overall density) are conventional, not measured on a medical-manuscript bank.
 - Patterns 19-21, 22-24: observed in this user's own circulation and rebuttal rounds
   (senior-MA-reviewer comments; machine-drafted response letters).
 - Pattern 25: observed in a co-author's track-changed edits of AI-drafted prose.
 - Patterns 26-27: a prose-rhythm (26) and a prose-structure (27) tell, found when a
   native-fluent reader flagged AI-drafted argumentative prose that had already cleared the
-  lexical and typographic sweeps. Pattern 27's antithesis rewrite test (M2) is adapted from
-  the SNL-UCSB paper-writing skill's `gate_mechanical.md` (MIT-licensed).
+  lexical and typographic sweeps.
 - Adapted for radiology/medical imaging context
 
 **How to read the GOOD columns.** A GOOD rewrite only removes or rephrases what the BAD text
@@ -541,9 +539,7 @@ not trip it.
 negative half and rewrite the clause in the positive. If a fact disappears the contrast was
 functional — keep it; if nothing disappears it was decoration — cut it. Judge by the
 manuscript's overall rate, not instance by instance, and keep two or three for emphasis.
-Rewrite clefts in plain subject-verb order ("What matters is X" → "X matters"). The
-negative-form test is adapted from the SNL-UCSB paper-writing skill's `gate_mechanical.md`
-(MIT-licensed).
+Rewrite clefts in plain subject-verb order ("What matters is X" → "X matters").
 
 
 ---

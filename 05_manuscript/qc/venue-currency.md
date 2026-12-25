@@ -1,7 +1,6 @@
 # Venue currency rule (05 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-05 / find-journal runs.
-**Distill of:** K-Dense `venue-templates` mandatory currency rule (MIT).
 
 ## Rule
 
@@ -20,5 +19,3 @@ Never present a generic scaffold as an official venue template.
 **FAIL:** stale or unsourced template claim → rollback **03 find-journal / 05 write-paper**.
 
 Pairs with `venue-compliance-minima.md` VC-2.
-
-*Attribution: distilled from K-Dense-AI/scientific-agent-skills `venue-templates` (MIT).*

@@ -86,4 +86,4 @@ This route supplies design-level constraints (what wording and distinctions the 
 - Changing 00 gate composition or 02 figure production
 - Pasting EQUATOR / TRIPOD / CLAIM item bodies into the manuscript or this file
 
-*The idea of routing writing constraints by research type is noted as a method reference to [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill); the classes, constraints, and wording here were written in this seat. See `NOTICE`.*
+*The classes, constraints, and wording here were written in this seat. See `NOTICE`.*

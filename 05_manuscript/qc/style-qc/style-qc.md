@@ -127,4 +127,4 @@ The following questions require a human reading. A detector may surface a candid
 
 Tag such candidates for review. Do not pretend they were machine-decided.
 
-*Covers Abstract / Introduction / Methods scope, numerical density, evaluative modifiers, tense/voice-by-section, Results table duplication, and Discussion number restatement inside this Style QC (not a second scoring system, no CV thresholds). P < 0.001 floor. Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*
+*Covers Abstract / Introduction / Methods scope, numerical density, evaluative modifiers, tense/voice-by-section, Results table duplication, and Discussion number restatement inside this Style QC (not a second scoring system, no CV thresholds). P < 0.001 floor. See `NOTICE`.*

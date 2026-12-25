@@ -4,7 +4,6 @@ File role: rule reference (not a fine id).
 Purpose: record design principles found in cross-package research that are worth borrowing
 without adopting the whole package. Stack these as gate rules on top of the fig-plot
 (make-figures) flow; do not call any external package.
-Source: Scientific (K-Dense) scientific-visualization SKILL.md
 
 ## External principle reference for figure production
 

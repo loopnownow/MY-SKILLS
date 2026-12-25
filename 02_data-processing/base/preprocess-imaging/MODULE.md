@@ -154,8 +154,6 @@ Scanner-parameter registry (methods vs DICOM inventory): [scanner-registry.md](r
 
 Clinical Excel/CSV (headers, missingness, ID, cohort) - `clean-data`.
 
-Backup sources (not vendored): Scientific `pydicom` / `bids` / `imaging-data-commons`.
-
 ## Handoffs
 
 - Clinical Excel/CSV - `clean-data`

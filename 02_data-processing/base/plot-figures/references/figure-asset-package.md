@@ -61,5 +61,4 @@ Roll the set status up in the same QA pass:
 - The contact sheet is a QA artifact, not a submission file; keep it outside `01_终版/` (QA/ref folder).
 - Do not promote B to A from a thumbnail; resolve the visual lock first.
 - Status is a QA flag, not a scientific verdict.
-- Borrowed pattern: the contact-sheet plus explicit-status contract of Sunrich-HT/figure-extractor
-  (MIT, reviewed 2026-12-24); no dependency is added.
+- No dependency is added.

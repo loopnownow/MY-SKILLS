@@ -2,7 +2,6 @@
 
 File role: rule reference (not a fine id).
 Purpose: record design principles found in cross-package research that are worth borrowing without adopting the whole package.
-Source: Nature (Yuan1z0825/nature-skills) nature-reviewer SKILL.md
 
 ## External principle reference for the review step
 

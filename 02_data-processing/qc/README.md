@@ -11,8 +11,8 @@ First-pass stats/figures stay in `base/` (contracts) and `advanced/analysis/` (p
 | `experiment-log-minima.md` | Experiment/acquisition log hygiene (no guess; ID + raw locus; no Feishu runtime) |
 | `report-checks.md` | Report / stats consistency standards used with **G-FACT** / pre-submit classes |
 | `html-results.md` | **G-STATS** — HTML results pass criteria extracted from `00_orchestrator/gates.md` |
-| `ml-experiment-checklist.md` | ML ablation / baseline / seed minima (AutoResearchClaw distill; domain-gated) |
-| `uncertainty-units-minima.md` | Units / ± meaning / plausibility soft-checks (K-Dense distill; no runtime) |
+| `ml-experiment-checklist.md` | ML ablation / baseline / seed minima (domain-gated) |
+| `uncertainty-units-minima.md` | Units / ± meaning / plausibility soft-checks (no runtime) |
 | `method-validation-gate.md` | Analytical method-validation pass/fail (domain-gated; default `NOT_APPLICABLE` for imaging-ML) |
 | `pre-stats-table-hygiene.md` | **00 S2**, after `clean-data` / before `stats-analysis` — structural hygiene on clinical tables (no new gate id; lab RI is advanced + Hook C) |
 

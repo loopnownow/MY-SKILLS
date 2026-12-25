@@ -187,7 +187,7 @@ At `assurance: submission`, mandatory layers must emit `PASS | WARN | FAIL | BLO
 Executor must not self-judge integrity (Type-B). Compose with G-FACT / G-LIT / Integrity · pre-06; do not invent gate ids.
 
 
-### Research stage map + review-loop state (soft · ARIS P1)
+### Research stage map + review-loop state (soft)
 
 Host-agnostic process standards only — do **not** install ARIS runtime / Codex MCP / `verify_paper_audits.sh`.
 

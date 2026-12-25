@@ -143,7 +143,6 @@ Raw measurement tables → `02_data-processing/advanced/table-signals.md`.
 ### Checks
 
 #### GRIM / Table 1 mean vs N
-- See skill-library extract / scrutiny: https://github.com/lorenz-walthert/scrutiny
 - Flag means that cannot arise from integer sum / N at the reported decimals
 - Integer-sum models only; not every continuous physical mean
 - Skip GRIM when the reported mean is not from integer or fixed-step scores, when N is missing, or when the reported decimals cannot be recovered.
@@ -152,7 +151,6 @@ Raw measurement tables → `02_data-processing/advanced/table-signals.md`.
 - Write the skip reason. Do not treat a skipped check as a pass, and do not treat a failed applicability check as misconduct.
 
 #### NHST vs reported p
-- Upstream: https://github.com/hplisiecki/statcheck_python
 - Consistency error: statistic and p disagree
 - Decision error: significance call flips after recompute
 

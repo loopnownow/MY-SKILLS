@@ -1,7 +1,7 @@
 # Venue compliance minima (05 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-05 (pre-submit). Capability: `03_research/base/find-journal/` + `05_manuscript/base/write-paper/`.
-**Distill of:** K-Dense `venue-templates` Final Compliance Checklist (MIT). Pass/fail lines only; **no** bundled LaTeX/BST.
+Pass/fail lines only; **no** bundled LaTeX/BST.
 
 ## Checklist
 
@@ -22,5 +22,3 @@
 **FAIL:** missing currency note or identity-leak risk → rollback **05** (and/or 03 find-journal re-check).
 
 Find-journal pointer: `03_research/base/find-journal/` (journal selection); house style: `05_manuscript/base/write-paper/`.
-
-*Attribution: distilled from K-Dense-AI/scientific-agent-skills `venue-templates` (MIT).*

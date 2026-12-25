@@ -1,12 +1,6 @@
 {
   "schema_version": "1.0-myskills",
   "notice": "Selection router only (id / study_types / official URL). Not a merit score. Do not paste EQUATOR checklist item text. Verify official source and venue policy before use.",
-  "upstream": {
-    "repo": "https://github.com/K-Dense-AI/scientific-agent-skills",
-    "path": "skills/peer-review/assets/reporting_guidelines.json",
-    "license": "MIT",
-    "reviewed_on_upstream": "2026-10-01"
-  },
   "guidelines": [
     {
       "id": "ARRIVE-2.0",

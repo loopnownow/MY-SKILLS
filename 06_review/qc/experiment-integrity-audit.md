@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at Integrity · pre-06 / G-FACT compose.
 **Seat:** Lee (06) collects paths; **independent reviewer** judges. Loopnow (02) repairs eval/stats code. Executor must **not** self-acquit.
-**Distill of:** ARIS `experiment-audit` + `experiment-integrity.md`. Clinical/imaging analogue for radiomics/prediction studies.
+Clinical/imaging analogue for radiomics/prediction studies.
 **Do not duplicate:** numeric arithmetic layers → `forensic-consistency.md`; stats P0 taxonomy → `stats-failure-modes.md`.
 
 ## Purpose
@@ -55,4 +55,4 @@ Is the evaluation honest? No fake GT, no phantom metrics, no self-normalized sco
 - Fields per `06_review/qc/assurance-verdicts.md`
 - `reason_code` examples: `real_gt_ok` | `proxy_undeclared` | `phantom_metric` | `no_raw_evidence` | `no_eval`
 
-*Attribution: ARIS experiment-audit / experiment-integrity (wanshuiyin/Auto-claude-code-research-in-sleep). Host-agnostic checklist.*
+*Host-agnostic checklist.*

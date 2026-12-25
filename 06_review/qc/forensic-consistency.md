@@ -1,7 +1,7 @@
 # Forensic consistency gates (06 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-06 / Integrity · pre-06 (compose with **G-FACT** when numbers cited).
-**Distill of:** Yuan1z `nature-reviewer` → `forensic-consistency-audit` layers (Apache-2.0). Pass/fail gates only; not a fourth reviewer essay.
+Pass/fail gates only; not a fourth reviewer essay.
 
 ## When
 
@@ -40,5 +40,3 @@ Lab-ref soft-check contract (detect only; **never** auto-edit manuscript numbers
 
 **PASS:** layers 1-3 clean on cited numbers; 4-6 clean or commented.
 **FAIL:** `confirmed_internal_error` on a central claim → block next node until 02/05 clears.
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-reviewer` (Apache-2.0).*

@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at Gate → 02 / 05 when quantitative measurements carry units or ± uncertainty.
 **Compose:** `02_data-processing/qc/report-checks.md` (radiology reporting style) + `05_manuscript/qc/claim-number-align.md`.
-**Distill of:** K-Dense `uncertainty-and-units` reporting / failure headings (MIT). **No** pint / uncertainties CLI / Monte Carlo runtime absorb — checklist only.
+**No** pint / uncertainties CLI / Monte Carlo runtime absorb — checklist only.
 
 ## Domain gate
 
@@ -20,5 +20,3 @@ Run when manuscript or HTML reports physical/lab units, ± intervals, or convert
 
 **PASS:** UU-1-5 clean or commented.
 **FAIL:** unit mismatch on a central number → HARD with **G-FACT**.
-
-*Attribution: K-Dense-AI scientific-agent-skills `uncertainty-and-units` (MIT); distill headings only.*

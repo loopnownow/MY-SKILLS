@@ -25,21 +25,10 @@ Raw measurement table QC signals: leading-digit distribution, terminal-digit pre
 - A signal is not a misconduct finding and is not a fabrication probability.
 - Do not add a new module, and do not install an external detector, to run these checks.
 
-## Upstream (links only)
-
-- https://github.com/milcent/benford_py
-- https://github.com/lorenz-walthert/scrutiny
-- https://github.com/ekzhu/datasketch
-
----
-
 ## First-digit distribution (Benford)
 
 ### Use
 Signal when multi-order-of-magnitude continuous measurements diverge from expected leading-digit frequencies.
-
-### Upstream
-https://github.com/milcent/benford_py
 
 ### Fit
 - Counts/concentrations spanning orders of magnitude
@@ -60,9 +49,6 @@ https://github.com/milcent/benford_py
 
 ### Use
 Check whether trailing decimals over-use 0/5 or avoid other digits (manual entry pattern).
-
-### Upstream
-https://github.com/lorenz-walthert/scrutiny
 
 ### Fit
 - Values with enough decimal places from semi-manual entry
@@ -102,10 +88,6 @@ Flag when several group SDs look unusually alike / under-noisy.
 
 ### Use
 Fast screen for highly similar row blocks in large measurement tables.
-
-### Upstream
-- https://github.com/ekzhu/datasketch
-- https://github.com/dedupeio/dedupe
 
 ### Fit
 Large assay tables or multi-batch concatenations.

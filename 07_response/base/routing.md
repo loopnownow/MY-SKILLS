@@ -1,7 +1,7 @@
 # Response routing table (07 capability · short)
 
 **Owner:** Aitee / `07_response` (final authority). Lee does **not** draft responses.
-**Distill of:** Yuan1z `nature-response` decision-type × task-mode shape (Apache-2.0). Short table only; bodies stay in `revise/` / `tighten-response/`.
+Short table only; bodies stay in `revise/` / `tighten-response/`.
 
 ## Decision-type × default posture
 
@@ -34,5 +34,3 @@
 - R&R verification uses 07 drafts as author_claim input: `06_review/qc/rr-re-review.md` + `00_orchestrator/templates/rr-traceability.md`.
 
 Detailed intake: `tighten-response/references/intake-and-routing.md`.
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-response` (Apache-2.0).*

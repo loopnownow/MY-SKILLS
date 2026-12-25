@@ -1,7 +1,7 @@
 # Review release gates (06 qc · standards only)
 
 **Owner:** `00_orchestrator` at G-06 / before releasing a review packet.
-**Distill of:** Yuan1z `nature-reviewer` → `qa-checklist` isolation / grounding / severity / final release rule (Apache-2.0). Short gates only.
+Short gates only.
 
 ## Isolation
 
@@ -38,5 +38,3 @@ Do **not** release when:
 
 **PASS:** RL-* clean + forensic central errors disclosed if any.
 **FAIL:** any release-rule hit → hold packet; local rework at 06 (or 02/05 if fact-lineage).
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-reviewer` (Apache-2.0).*

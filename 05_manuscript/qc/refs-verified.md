@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at G-05 / Integrity · pre-06.
 **Capability:** `03_research/base/verify-refs/references/doi-crossref-field-audit.md` (Victor).
-**Distill of:** Yuan1z `nature-ref-verifier` gate shape (Apache-2.0). Pass/fail only.
+Pass/fail only.
 **Compose:** `citation-audit-gate.md` (Layer 4 existence+metadata+context) — this file owns **field-verify** severity; citation-audit owns claim-context KEEP/FIX/REPLACE/REMOVE.
 
 ## Standard
@@ -30,5 +30,3 @@ DOI-first: resolve Crossref `works/<DOI>` before title+author fallback. Non-Cros
 
 **PASS:** RV-1-5 clean or commented.
 **FAIL:** Critical unresolved refs or an unresolved reference-list duplicate → rollback **before G-05 done / Integrity · pre-06** (03 re-audit; 05 does not self-certify lit).
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-ref-verifier` (Apache-2.0).*

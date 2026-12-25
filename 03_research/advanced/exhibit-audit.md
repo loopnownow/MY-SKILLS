@@ -2,9 +2,7 @@
 
 **Owner:** `03_research` (method reference; not a fine id).
 
-**Source:** the inventory, contact-sheet and explicit-status pattern is adapted from
-[Sunrich-HT/figure-extractor](https://github.com/Sunrich-HT/figure-extractor) (MIT, reviewed
-2026-12-24). This note installs no tool and adds no dependency. In a spot check the reviewed
+This note installs no tool and adds no dependency. In a spot check the reviewed
 extractor missed figures whose caption was split from its label (for example a bare `FIGURE 1`
 line) and figures whose caption opened with a panel letter (`Figure 1 (a)`), so the crosswalk
 below is required. Treat the extractor's output as an aid, never as the complete exhibit list.

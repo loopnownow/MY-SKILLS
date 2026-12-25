@@ -91,4 +91,4 @@ Do not force every cell on every row. Introduction background usually needs a ve
 - New fine ids, new gates, or changes to 00 gate composition or 02 figure production
 - Restating the QC checklists in this file
 
-*Method reference (abstract rewrite; no source-skill text, paper excerpts, or templates copied): [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*
+*Abstract rewrite; no source-skill text, paper excerpts, or templates copied. See `NOTICE`.*

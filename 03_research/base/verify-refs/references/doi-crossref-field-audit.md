@@ -1,7 +1,7 @@
 # DOI-first Crossref field audit (capability · short)
 
 **Owner:** Victor / `03_research/base/verify-refs`. Extends Vancouver + DOI spotcheck; does **not** replace `03_research/advanced/verify-refs.md` (claim→ref).
-**Distill of:** Yuan1z `nature-ref-verifier` workflow (Apache-2.0). Short original steps; no Zotero sync scripts.
+Short original steps; no Zotero sync scripts.
 
 ## When
 
@@ -33,5 +33,3 @@ Any Critical or unresolved `Needs fix` without Word comment → FAIL `05_manuscr
 - G-LIT / claim→ref: `03_research/advanced/verify-refs.md`
 - Style: `05_manuscript/qc/style-spotcheck.md`
 - Broader metadata tools: this pack's `MODULE.md` / scripts (optional)
-
-*Attribution: distilled from Yuan1z0825/nature-skills `nature-ref-verifier` (Apache-2.0).*

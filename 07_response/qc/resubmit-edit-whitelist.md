@@ -2,7 +2,7 @@
 
 **Owner:** domain seat (canonical under `07_response/qc/resubmit-edit-whitelist.md`); 00 calls only. when a **text-only / venue-resubmit** microedit mode is declared (not a full rewrite).
 **Seats:** Aitee (05) applies allowed prose/TeX microedits; Victor (03) if cite changes are explicitly whitelisted; Lee (06) re-marks; Bai portal. Response letters stay **07**.
-**Distill of:** ARIS `resubmit-pipeline` edit-whitelist + master ledger idea. Host-agnostic — **no** ARIS runtime / Overleaf lock-in.
+Host-agnostic — **no** ARIS runtime / Overleaf lock-in.
 **Compose:** `assurance-verdicts.md` · `05_manuscript/qc/venue-compliance-minima.md` · `venue-currency.md` · assurance layers via `06_review/qc/assurance-audit-chain.md`.
 
 ## When
@@ -51,4 +51,4 @@ At `assurance: submission`, keep a master ledger (e.g. `RESUBMIT_REPORT.md` / `.
 - Review loop: `06_review/qc/review-loop-state.md`
 - 07 response (if letter needed): `07_response/` — not this whitelist
 
-*Attribution: ARIS resubmit-pipeline edit-whitelist + ledger; lab gates/seats authoritative.*
+*Lab gates/seats authoritative.*

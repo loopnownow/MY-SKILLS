@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at Gate → 02 / G-STATS when the analysis is an ML / ablation / benchmark packet.
 **Domain gate:** Use when the project trains or compares models (radiomics ML, deep learning, classical ML). **NOT_APPLICABLE** for pure biostat / nomogram-only RAD runs without model ablations.
-**Distill of:** aiming-lab/AutoResearchClaw `experimental-design` + short `hypothesis-formulation` axes (MIT). Host-agnostic pass/fail only — **no** AutoResearchClaw pipeline / MCP / 23-stage runtime.
+Host-agnostic pass/fail only — **no** AutoResearchClaw pipeline / MCP / 23-stage runtime.
 
 ## Soft vs hard
 
@@ -35,4 +35,4 @@
 **PASS:** ML-ED-1-5 clean or commented; ML-H when hypotheses present.
 **FAIL:** training-as-test, missing primary split, or central ablation claim without control → rollback **02**.
 
-*Attribution: AutoResearchClaw builtin experiment skills (MIT); lab G-STATS / G-FACT remain authoritative.*
+*Lab G-STATS / G-FACT remain authoritative.*

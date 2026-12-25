@@ -65,4 +65,4 @@ Study-type wording constraints stay in `05_manuscript/base/write-paper/reference
 - Changing 00 gate composition or editing 02 production rules
 - A required catalogue of “must-have” figures for each study type
 
-*Display planning (why a figure or table is needed, not how to draw it). Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*
+*Display planning (why a figure or table is needed, not how to draw it). See `NOTICE`.*

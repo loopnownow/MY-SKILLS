@@ -2,7 +2,6 @@
 
 **Owner:** `00_orchestrator` (composes **G-FACT** / Integrity · pre-06).
 **Seat:** Aitee (05) drafts claim language; **independent reviewer** judges support. Loopnow (02) if more experiments needed. Victor (03) if claim needs lit framing.
-**Distill of:** ARIS `result-to-claim` + `evidence-precheck.md`.
 **Link, don’t duplicate:** number alignment → `claim-number-align.md`; forensic arithmetic → `06_review/qc/forensic-consistency.md`; method-experiment trace → `05_manuscript/base/write-paper/references/method-experiment-align.md` (not this gate).
 
 ## Purpose
@@ -56,5 +55,3 @@ Does the **scientific claim** follow from the reported result (scope, direction,
 - `RESULT_TO_CLAIM.json` (+ optional `CLAIMS_FROM_RESULTS.md`)
 - Per-claim: `id`, `claim_supported`, `confidence`, `integrity_status`, `missing_evidence`
 - Overall `verdict` uses six-state schema in `06_review/qc/assurance-verdicts.md`
-
-*Attribution: ARIS result-to-claim / evidence-precheck (wanshuiyin/Auto-claude-code-research-in-sleep).*

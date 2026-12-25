@@ -68,4 +68,4 @@ Do not copy the production or gate checklists here. Split, leakage, and train-on
 - Copying study-type, Claim Map, result-to-claim, or 02 checklist bodies
 - Changing 00 gate composition or editing 02 production rules
 
-*Two-way method-experiment trace (aim to methods to results to interpretation bounds, not a new gate). Method reference: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill). See `NOTICE`.*
+*Two-way method-experiment trace (aim to methods to results to interpretation bounds, not a new gate). See `NOTICE`.*

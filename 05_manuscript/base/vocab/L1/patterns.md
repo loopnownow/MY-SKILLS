@@ -24,7 +24,7 @@ When de-AI flags conflict with manuscript house style: Methods stay **passive**;
 
 ### Words and phrases to replace
 
-Words are organized into three tiers based on how reliably they signal AI-generated text. This tiered approach — adapted from [brandonwise/humanizer](https://github.com/brandonwise/humanizer)'s vocabulary research — reduces false positives on words that are fine in isolation but suspicious in clusters.
+Words are organized into three tiers based on how reliably they signal AI-generated text. This tiered approach reduces false positives on words that are fine in isolation but suspicious in clusters.
 
 - **Adverbs (new writing and polish):** cut decorative *-ly* softeners/intensifiers. Do **not** ban statistical *significantly* when it is p-value language.
 - **Commentary voice:** body must not tell the reader how not to read the paper (*they should not be summarized as*; *is not reported as*; *should not be read as*; *given this extent*; *should not be described as*; rhetorical *rather than* / *but not by*). Observational contrast may still use *associated with*. Do not blanket-ban factual *rather than* / *but not by* (e.g. *but not by sex*). Detail: `05_manuscript/base/vocab/L1/ban-phrases.md`.
