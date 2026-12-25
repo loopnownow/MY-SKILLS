@@ -5,7 +5,7 @@ Purpose: record design principles found in cross-package research that are worth
 
 ## External principle reference for the review step
 
-### Principle: multi-reviewer blind isolation (from Nature nature-reviewer)
+### Principle: multi-reviewer blind isolation
 
 When the same manuscript needs multiple independent review viewpoints simulated or produced (e.g. practicing different angles, or synthesizing multi-round opinions into a meta-review), obey:
 
