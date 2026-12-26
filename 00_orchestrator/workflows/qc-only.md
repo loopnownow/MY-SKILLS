@@ -41,6 +41,7 @@ Use these tags so owners can filter: `QC-AI`, `QC-DATA`, `QC-LIT`, `QC-DISC`, `Q
 ## Lean QC after an owner hand edit
 
 This is a branch of this entry. It is not a fine id.
+It is not the pre-submission quick QC (`pre-submit-qc.md`): lean QC checks only the parts CC hand-edited, while pre-submit quick QC checks the manuscript about to be submitted and the submission files.
 
 **Entry**
 
