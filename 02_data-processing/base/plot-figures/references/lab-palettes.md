@@ -62,3 +62,16 @@ Palettes: **20**
 - **bmj** (BMJ): the BMJ family colours. Blue, gold, and magenta contrast clearly; suits clinical comparison curves.
 - **uchicago** (UChicago): the UChicago academic palette. Mostly maroon, grey, and gold; low saturation, for formal settings.
 - **gray** (灰度): pure grayscale. No information lost in black-and-white print or photocopy; pair it with line styles to separate curves.
+
+## Choice by target count (Agent or bot using MY-CODES)
+
+When an Agent or bot draws figures with MY-CODES, choose one palette at random, and let the target count decide the candidate pool. The target count is the number of groups, curves, or models that need different colours in the same figure. If the figures of one manuscript differ in this count, use the largest count.
+
+1. **Already settled: do not draw again.** If the project `ref\settings.ini` already names `FIG_PALETTE`, or the manuscript already has figures, or this is a revision or an added figure, keep the existing set. `npg` stays the set for revisions and for keeping colours from jumping.
+2. **Not yet settled: narrow the pool by the target count, then draw one set at random from that pool.**
+   - 1 to 5 targets: the 19 colour sets, that is the 20 sets without `gray`. `set1` is in this pool. Use main colours only.
+   - 6 to 10 targets: only `aaas` and `d3`. When the main colours are not enough, use the aux colours as well.
+   - More than 10 targets: do not invent colours, and do not give two targets the same colour. Separate them by line style or marker, and tell 城城.
+3. `gray` is not in the random pool. Use it only when 城城 asks for black-and-white print. Continuous and diverging colour ramps, for example viridis and RdBu, are not part of this random categorical choice.
+4. **Draw once per manuscript.** After the draw, write the chosen set to `FIG_PALETTE` in that project's `ref\settings.ini`, and record the target count and the chosen set name. Later figures, redraws, and QC of the same manuscript use this same set. Do not draw again for each figure.
+5. **Scope.** This replaces only the case where an Agent or bot draws with MY-CODES and the palette is not yet locked. If 城城 names a set, use the named set. The MY-CODES default `npg` stays unchanged. The side that draws the figure passes the chosen set name to `FIG_PALETTE`.
