@@ -83,6 +83,8 @@ This reuses the `gates.md` rule “same defect ≤3 rounds, then unresolved and 
 
 **Style** (console-internal vs journal submission; extra composite panels or not) and **palette** (twenty console `lab-palettes` vs the ten publication extensions) are unrelated and freely combinable. If both are unknown, one combined ask is fine; if either is already fixed for the project (e.g. submission style), ask only for the missing one — do not re-ask what is settled. Extra/reworked figures in the same task reuse both choices; do not re-ask per figure — same habit as the `00_orchestrator` Plan card “ask once, do not re-ask”.
 
+Exception: when an Agent or bot draws with MY-CODES and the palette is not yet locked, do not ask for the palette first, and choose it by target count as set out in “Choice by target count” in `02_data-processing/base/plot-figures/references/lab-palettes.md`.
+
 ---
 
 ### Part C — Imaging montage workflow (de-identify → grid → layered delivery)
