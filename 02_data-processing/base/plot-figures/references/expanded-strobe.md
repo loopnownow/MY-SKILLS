@@ -10,6 +10,7 @@ expanded layout.
 Same visual contract as type A ([style.md](style.md)): white ground, 1 pt black square
 boxes, Arial, **straight** arrows on a spine, PDF preferred, 16 cm page width, same
 caption. Only the cohort arithmetic is one level deeper.
+Figure 1 shows **exclusion criteria only**; do not draw inclusion criteria.
 
 ```
 screened ─▶ pre-split arm 1 ─▶ (downsample) ─▶ final cohort 1 ┐
@@ -30,7 +31,6 @@ Do not drive type A or C from it, and do not put a pipeline row in the spec.
 {
   "layout": "expanded-split-downsample",
   "screened": "Patients with [condition] between [dates] (n=458)",
-  "inclusion": ["criterion 1", "criterion 2"],
   "presplit": {
     "training": {"n": 320, "pp": 37, "non_pp": 283},
     "test":     {"n": 138, "pp": 16, "non_pp": 122}
