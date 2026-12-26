@@ -16,7 +16,7 @@ Pass/fail lines only; **no** bundled LaTeX/BST.
 | VC-7 | Figures/tables legible at print size | 05 |
 | VC-8 | References / appendices / supplements follow **current** venue rules | 03 / 05 |
 | VC-9 | PDF / source package compiles or exports cleanly when applicable | 05 |
-| VC-10 | Submission-portal preview reviewed before final submit (Bai portal; not this gate's job to click) | user / Bai |
+| VC-10 | Submission-portal preview reviewed before final submit: View Submission PDF (downloaded and opened) plus any checking results (e.g. View Reference Checking Results); Bai pre-submit quick QC (`00_orchestrator/workflows/pre-submit-qc.md`); agents never click the final Submit / Approve themselves | user / Bai |
 
 **PASS:** VC-1-10 clean or Word-commented.
 **FAIL:** missing currency note or identity-leak risk → rollback **05** (and/or 03 find-journal re-check).
