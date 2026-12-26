@@ -9,7 +9,10 @@
 - [ ] If missingness is large-area (20–50%; see MODULE.md analysis-time policy): **stop and ask the owner** — do not impute or drop yet
 - [ ] A column with strictly >50% missing is dropped at the analysis-entry layer (train-based when `Split` exists, otherwise whole cohort; the pipeline keeps the receipt `ref/qc_missingness_drop.json` and does not mutate the input workbook; the release / QC step mirrors the dropped columns and rates into `meta` / `qc`; gate D104), never silently and never by complete-case fallback
 - [ ] If not large-area: plan imputation, the backup, and the record (impute_qc / receipt / Methods sentence)
-- [ ] Choose method (default `iterative`, alias `mice`; block missing may use `median`)
+- [ ] Choose method by variable type, inside the named group: normal continuous uses single `iterative`, and multiple imputation + Rubin pooling only when a CI is reported; skewed or outlier-bearing continuous uses `knn` by default, or `missForest` when nonlinearity or interaction is obvious; unordered categorical uses logistic regression if binary, or multinomial logistic if three or more levels; longitudinal uses linear interpolation between the two adjacent observed visits of the same patient
+- [ ] If it is unclear whether a continuous variable is normal or skewed / with outliers, ask the owner
+- [ ] For a skewed or outlier-bearing continuous variable, omit within-group outliers from the fit (above group mean + 3 SD, or below group mean − 2 SD) and leave those observed outliers unchanged
+- [ ] Block missing still asks the owner first; `median` stays available for the uses already named
 - [ ] Plan backup path (default `<stem>_pre_impute.xlsx`)
 
 ## During run
