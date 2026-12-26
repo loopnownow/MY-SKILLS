@@ -17,6 +17,21 @@ Triggers: 投稿前快速 QC / 快速 QC / pre-submit quick QC / 投稿前检查
 - The journal's latest checklist and author instructions. If the checklist is missing or unclear, ask CC; do not assume journal requirements.
 - The portal preview: use **View Submission** (it downloads the assembled PDF into the Downloads folder or the configured download path; open and inspect that downloaded PDF) and every additional checking option the portal offers (for example **View Reference Checking Results**).
 
+## Modification records before the check
+
+Before this check starts, read this project's modification records. Use them only to check whether an error that was already corrected, or a fact that was already confirmed, has appeared again. This entry's check scope stays as it is.
+
+For this check, the modification records are the ones this project already keeps: `ref\manuscript-revision.md`, the round changelogs under `ref\review\`, an existing `ref\review\comment-ledger.xlsx`, and the changelog inside a data workbook together with the `fill_qc` entries that record a manual confirmation. Do not build a new master table.
+
+- If a record says an error was already corrected, and the current manuscript, table, figure, or response letter has gone back to that error, report it.
+- If a record says 城城 confirmed the item by hand, the confirmation governs. When the current content matches the confirmation, do not treat it as an error only because it differs from an older draft, a protocol, or a result file.
+- If the ledger already decided `不改`, do not raise it again unless 城城 names it again or the data changed.
+- If there is no record, or the record does not say what the earlier error was, say that there is no record to compare against, and run the checks that this entry already has. Do not invent history, and do not add to the records during QC.
+- Still check only. Quick QC still reports only and adds no comments. Do not edit the body, do not change data, and do not roll back. Do not open a new fine id.
+- After reading the records, recheck only the earlier problems that belong to the submission checks, including tracked-change traces, AI traces, disclaimers, the title page, the checklist, personnel information, figures, and tables. Do not reopen full QC here for earlier scientific-content problems.
+
+The existing comment-ledger contract stays in force. This section adds the regression check against the modification records; it does not replace that contract.
+
 ## Checks
 
 1. **Unaccepted revisions and comments.** The submission manuscript must carry no unaccepted insertions or deletions and no comments left over. Report only; never Accept All or delete comments.
