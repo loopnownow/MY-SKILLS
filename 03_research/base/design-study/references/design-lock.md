@@ -70,7 +70,7 @@ Paraphrase the named guideline. Map each criterion to a data field when a table 
 
 ## 6. Statistical path
 
-Write from actual variables in the data table(s). Do not invent n.
+Write from actual variables in the data table(s). Do not invent n. In `Missingness`, report missing n (%) for every column (not only the pipeline's >50% drop receipt). Any column with <100% completeness is an owner decision with a recommended handling; complete-case is not assumed. A single-cell missing that conflicts with a legacy coded value or another source field must be flagged for the owner to resolve.
 
 - Endpoint:
 - Grouping / comparator:
