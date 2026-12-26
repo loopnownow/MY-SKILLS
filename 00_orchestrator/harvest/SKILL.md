@@ -63,7 +63,7 @@ Live `{doc_root}` destination folders (do not invent a fine id to match them):
 |---|---|
 | `ethics` | durable ethics entries (for example approved filings) |
 | `glossary` | durable glossary / writing-corpus entries |
-| `authors` | destination class name kept. Manuscript personnel from a title page is written to `{mem_root}\人员.xlsx` sheet `工作单`, not to `{lib_root}\authors\authors.xlsx`. `{lib_root}\authors\` stays, and its graduate-student sheet remains the library copy of the training roster |
+| `authors` | destination class name kept. Manuscript personnel from a title page is written to `{mem_root}\人员.xlsx` sheet `工作单`, not to `{lib_root}\authors\authors.xlsx`. `{lib_root}\authors\authors.xlsx` stays, and its graduate-student sheet remains the library copy of the training roster |
 | `journals` | journal pool and submission priors |
 | `lab-ref-ranges` | laboratory reference ranges |
 | `lit-bank` | bibliographic bank |
