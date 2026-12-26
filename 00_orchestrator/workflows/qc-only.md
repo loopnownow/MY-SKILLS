@@ -20,6 +20,29 @@ Not a fine id and not a session-pick capability. Still the `qc/` layer under 00 
 
 If `{project}\ref\review\comment-ledger.xlsx` exists, **read it first** and follow `{RULES}\projects\project-ref-layout.md` 「审稿意见台账（comment-ledger）」: idempotent rows, no duplicate same-meaning comments, contradictions stay for the owner (do not pick a side into the body or close the other side), already-`不改` items stay untouched unless re-named or data changed, already-`已改` items are checked only for regression. Do not restate the whole contract here.
 
+## Modification records before QC
+
+Before the full pack or the lean branch starts, read this project's modification records. Use them only to check whether an error that was already corrected, or a fact that was already confirmed, has appeared again. The check scope of each mode stays as it is.
+
+Modification records are the records this project already keeps. Do not build a new master table:
+
+- `ref\manuscript-revision.md`
+- round changelogs under `ref\review\`
+- an existing `ref\review\comment-ledger.xlsx`
+- the changelog inside a data workbook, and `fill_qc` entries that record a manual confirmation
+
+Shared by the full pack and the lean branch:
+
+- If a record says an error was already corrected, and the current manuscript, table, figure, or response letter has gone back to that error, report it.
+- If a record says 城城 confirmed the item by hand, the confirmation governs. When the current content matches the confirmation, do not treat it as an error only because it differs from an older draft, a protocol, or a result file.
+- If the ledger already decided `不改`, do not raise it again unless 城城 names it again or the data changed.
+- If there is no record, or the record does not say what the earlier error was, say that there is no record to compare against, and run the checks that this mode already has. Do not invent history, and do not add to the records during QC.
+- Still check only. Full QC and lean QC only write comments. Do not edit the body, do not change data, and do not roll back. Do not open a new fine id.
+
+**Full pack.** After reading the records above, for every item that was corrected or confirmed, check the whole manuscript, tables, figures, and the response letter for the earlier error appearing again. The existing 17 items still run.
+
+The existing comment-ledger contract stays in force. This section adds the regression check against the modification records; it does not replace that contract.
+
 ## Comment policy (fail-only)
 
 - Write unresolved Word comments **only** for unreasonable / non-compliant hits.
@@ -69,6 +92,13 @@ Other wording checks come after data and results, and only for problems that the
 **Out of scope**
 
 Do not check whole-manuscript items that were not changed and were not pulled in by this change, including the eight Introduction beats, the Discussion inverted funnel, word limits, reference quotas, reporting guidelines, sister manuscripts, the author roster, and the ethics time window, unless this change touches that structure or that count.
+
+**Modification records**
+
+- Before lean QC starts, read the modification records named in "Modification records before QC".
+- Lean QC still checks only the parts 城城 hand-edited, and the repeated numbers that this change pulls in.
+- Read the records to see whether this hand edit put back an error that was already corrected, or changed content that was already confirmed.
+- Do not use the records to widen an old problem that this hand edit did not touch into a full QC.
 
 **Boundaries**
 
