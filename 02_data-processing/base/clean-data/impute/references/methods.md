@@ -6,9 +6,10 @@
 |--------|--------------|-----------|------|
 | `median` | ~0.2 s | Within-group median | Block missing (whole modality gone), need speed, interpretability |
 | `mean` | ~0.2 s | Within-group mean | Near-symmetric continuous variables |
-| `iterative` | ~seconds | IterativeImputer + BayesianRidge | **Default**; joint modeling of continuous features |
+| `iterative` | ~seconds | IterativeImputer + BayesianRidge | **Default for a normal continuous variable**, single fill; joint modeling of continuous features |
 | `mice` | = `iterative` | Legacy alias — **single** chained imputation, not MICE / Rubin pooling | Name only if the Methods section really says MICE |
-| `missForest` | tens of seconds-minutes | IterativeImputer + RandomForest | Strong nonlinearity/interactions; when the paper method name requires it |
+| `missForest` | tens of seconds-minutes | IterativeImputer + RandomForest | Skewed or outlier-bearing continuous variable when nonlinearity or interaction is obvious; also when the paper method name requires it |
+| `knn` | — | KNNImputer, within the named group | **Default** for a skewed or outlier-bearing continuous variable, unless nonlinearity or interaction is obvious |
 
 ## missForest speed knobs
 
@@ -37,11 +38,21 @@ Ultra-fast (quality second):
 
 Prefer `median` or `iterative`. missForest gains little on “whole modality missing” and is slow.
 
+## Method by variable type
+
+- **Normal continuous.** Single fill: `iterative`. Multiple imputation + Rubin pooling only when a reported estimate needs a CI.
+- **Skewed continuous, or continuous with outliers.** Look at the distribution and the outliers first. If unsure which class the variable belongs to, ask the owner. Default `knn`. Use `missForest` when nonlinearity or interaction is obvious. Fit inside the named group.
+- **Outliers omitted from the fit.** Within the named group, an outlier is an observed value greater than the group mean + 3 SD, or less than the group mean − 2 SD. Omit those values from the imputation fit. Do not delete them and do not change them in the table. Restore every observed cell, including outliers, after the fill.
+- **Unordered categorical.** Binary: logistic regression imputation. Three or more levels: multinomial logistic imputation. Do not use nearest-round decoding of a continuous fill.
+- **Time series or longitudinal.** Same patient, same named group, linear interpolation only between the two adjacent observed visits. No interpolation across patients. No forward fill or backward fill unless the owner names it. Ask if the patient column or the visit order is missing.
+
 ## Categorical variables
 
 - Default: impute numeric columns only.
-- When needed: `--include-categorical` or `include_categorical=True` (encode → impute → nearest-round decode).
+- Unordered categorical missing values use logistic regression imputation when the column has two levels, and multinomial logistic imputation when it has three or more levels.
+- Do not decode an imputed category by rounding a continuous value to the nearest code.
 - ID-like columns (almost all unique) are skipped automatically.
+- Fit the categorical imputation inside the named group.
 
 ## Decimal alignment (on by default)
 
