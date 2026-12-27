@@ -58,6 +58,13 @@ Always state which assumptions were checked and what was done if they failed. Mi
 violations with n > 30 per group may still support a parametric test; otherwise use the
 non-parametric alternative or Welch variants. Assumption theory and remedy tables are general statistical knowledge and are not restated here; ask a statistician before departing from the pre-specified plan.
 
+## Model-to-effect-size wording
+
+- Logistic regression, including cross-sectional and case-control designs, reports odds ratios (OR). Use higher/lower odds wording, not risk, relative risk, risk ratio, RR, risk of, increased risk, or risk percentages.
+- Cox regression reports hazard ratios (HR).
+- Risk ratios (RR) are allowed only for a cohort study or trial that truly estimates risk with a defined time denominator or risk set. Cross-sectional and denominator-free studies must not use risk wording or present OR as RR.
+- Keep the effect measure and wording consistent across the Abstract, Results, Discussion, Conclusion, table notes, figure legends, figure text, and internal reports. Never relabel OR as RR. Hard gate: `{RULES}\projects\manuscript-docx.md` §M6. Report-only scan: `{CODES}\tools\checks\check_effect_size_wording.py`.
+
 The checker lives in `{CODES}\tools\stats-analysis\`.
 
 Import the helper from `{CODES}\tools\stats-analysis\assumption_checks.py` (module name `assumption_checks`).

@@ -291,12 +291,12 @@ class RulesSectionReferencesResolve(unittest.TestCase):
             ),
             [],
         )
-        bad_range = "Rule: `{RULES}\\projects\\manuscript-docx.md` §M1–§M6."
+        bad_range = "Rule: `{RULES}\\projects\\manuscript-docx.md` §M1–§M7."
         self.assertTrue(
             find_line_violations(
                 bad_range, self.rules, self.headings, self.letters
             ),
-            "§M1–§M6 must fail at the missing endpoint",
+            "§M1–§M7 must fail at the missing endpoint",
         )
         # A legitimate skill-local section citation is not this gate's target.
         local = "See `05_manuscript/advanced/Aitor-format.md` § Page."
