@@ -56,6 +56,9 @@ Use this to systematically review an academic paper, check items one by one, and
 - [ ] Units and abbreviations defined on first use?
 - [ ] No unexplained acronyms in abstract or figures?
 
+## 11. Upload files and internal wording
+- [ ] Do all upload files (clean manuscript, cover letter, Additional file or supplementary material, figures, pasted submission text) contain submission wording only, with no `TODO`, `TBD`, `placeholder`, internal note, `待确认`, `待 CC`, `未核实`, or other non-submission wording? Tracked-file comments and internal `ref\review\` records are not upload files.
+
 ## Issue log
 
 | ID | Section | Issue | Severity | Suggested fix |
