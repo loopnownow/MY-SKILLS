@@ -105,6 +105,8 @@ always:
     pattern: disentangl(?:e|es|ed|ing)
   - probe: only
     pattern: only
+  - probe: e.g.
+    pattern: 'e\.g'
 
 limited:
   - probe: foster

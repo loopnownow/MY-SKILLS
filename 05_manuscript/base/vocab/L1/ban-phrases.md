@@ -39,6 +39,7 @@
 | only | drop the adverb, or name the restriction (limited to / restricted to / n patients); not only X but also Y → X and Y |
 | Semicolon `;` (U+003B) and full-width `；` (U+FF1B) in the manuscript body, including the abstract, figure titles, figure legends, and table notes | Period, comma, or parentheses |
 | Slash `/` (U+002F) and full-width `／` (U+FF0F) joining two words, such as `and/or`, `male/female`, `training/test` | *and* or *or*, or write the two words |
+| `e.g.`, `e.g`, `E.g.`, and a comma immediately after, such as `e.g.,` (not `i.e.`) | `including`. `modalities, e.g., MRI and CT` becomes `modalities, including MRI and CT`; `(e.g., MRI)` becomes `(including MRI)`. If `including` does not fit, rewrite the sentence so `including` fits. Do not keep `e.g.`, and do not change it to `for example` |
 
 | novel | (drop, or name what changed) |
 | notably | delete; state the fact |
@@ -140,6 +141,24 @@ Exceptions, kept as written:
 - A semicolon between the year and the volume in a reference entry stays, such as `2022;101(5):524-531`. This is reference formatting, not a clause break in prose.
 - When the target journal explicitly requires a semicolon between keywords, the keyword line keeps that separator. When the journal has no such requirement, keywords do not use a semicolon.
 - Do not retrospectively edit an old manuscript, an old review, or an old response letter that is already written, unless 城城 names that item in the current turn.
+
+## e.g. (hard ban)
+
+Rule home: `{RULES}\core\execution.md` §5 「标点」. `e.g.` is an AI-banned wording. Examples use `including` instead. Machine source: `ban-terms.yaml` (`always`, probe `e.g.`).
+
+- Match `e.g.`, `e.g`, `E.g.`, and a comma immediately after, such as `e.g.,`. `i.e.` is not part of this ban, because it means "that is", not an example.
+- Replace an example use with `including`. `modalities, e.g., MRI and CT` becomes `modalities, including MRI and CT`. Parenthetical `(e.g., MRI)` becomes `(including MRI)`.
+- If `including` does not fit, rewrite the sentence so `including` fits. Do not keep `e.g.`, and do not change it to `for example`.
+- Scope is the same as the semicolon and slash ban: manuscript body, including the abstract, figure titles, figure legends, and table notes; review text we write (simulate-reviewers, peer-review, self-review, and manuscript comments); and the reply body of a response letter.
+
+Exceptions, kept as written:
+
+- A reviewer or editor comment quoted verbatim in a response letter stays unchanged, including any `e.g.` in it.
+- `e.g.` already present in faithfully quoted source text or a reference title stays.
+- `e.g.` used as an example marker inside rules and skills prose stays.
+- Do not retrospectively edit an already written old manuscript, unless 城城 names that item in the current turn.
+
+QC only detects `e.g.` and writes a comment. QC itself does not rewrite the manuscript in the QC step.
 
 ## Keep (discipline-specific)
 
