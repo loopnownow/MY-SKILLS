@@ -101,7 +101,7 @@ Five content beats + loop + craft, 0-10 each, total 70. Start at 10, deduct, flo
 | 2 | Literature contrast | Each load-bearing finding is compared to representative prior work, with agreement or disagreement explained? |
 | 3 | Mechanism | Any mechanism claim is hedged and not presented as proven causality from an observational design? |
 | 4 | Clinical application | One short use-case sentence; no disclaimer / CYA stack in body? |
-| 5 | Limitations | Own paragraph; facts only; label circularity First when a predictor is part of the endpoint? Prefer no literature citations in Limitations? Ordinals (`First` / `Second` / `Third` …) sequential, complete, and in the actual sentence order, with the count matching the limitation sentences? |
+| 5 | Limitations | Own paragraph; facts only; at most five items in the fixed order of `05_manuscript/advanced/Aitor-format.md` § Discussion item 4 (item 1 study design and generalizability, items 2-3 data selection bias, items 4-5 methodological bias; no invented filler item, and no later category moved into an earlier one); label circularity, when a predictor is part of the endpoint, in item 4 or 5 rather than First? Prefer no literature citations in Limitations? Ordinals (`First` / `Second` / `Third` …) sequential, complete, and in the actual sentence order, with the count matching the limitation sentences? |
 | 6 | Intro loop | Every Intro aim/hypothesis has a matching Discussion response (finding, limitation, or explicit deferral)? |
 | 7 | Craft | No listing cadence; sentences mostly 10-30 words; Conclusion echoes objective without AUC/CI/*n*? |
 

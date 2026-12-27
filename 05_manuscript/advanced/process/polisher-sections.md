@@ -171,12 +171,11 @@ Do **not** compress Discussion by page count. Structure and word band win over �
 - DCA framing: *"Decision curve analysis showed that the radiomics nomogram provided a greater net benefit than…"*
 
 **¶5 — Limitations**
-- Always present. Never defensive. Standard 3-5 items:
-  1. Retrospective design / selection bias
-  2. Single-center cohort / limited generalizability
-  3. Relatively small sample size
-  4. Need for external multicenter validation
-  5. (If applicable) manual ROI segmentation variability
+- Always present. Never defensive. At most 5 items, in this fixed order (`05_manuscript/advanced/Aitor-format.md` § Discussion, item 4):
+  1. Study design and generalizability: single-center, retrospective, and lack of validation in other centers or other populations, combined into this one item; write only those that are true for this study
+  2-3. Data selection bias, at most two items (including case-mix bias from inclusion and exclusion, a single label source, disease spectrum or prevalence different from the target population)
+  4-5. Methodological bias, at most two items (including manual ROI segmentation differences, feature-selection or model-selection bias, overlap between a predictor and the endpoint)
+- If a category has no writable fact, leave it unwritten; do not invent an item to fill the count, and do not move a later category forward into an earlier category. If one category has more than two candidates, keep the two with the largest impact. Do not repeat the sample-size or power calculation in Limitations.
 - Template: *"This study has several limitations. First,… Second,… Third,… Future research should [focus on / explore / validate]…"* — **"Future research should…" is the bank-dominant closer (18/96, vs. "Future studies should…" at 9/96, vs. any "warrant(ed)" phrasing at 14/96 total across all uses, not just closers)**. Prefer "Future research/studies should…" over "…are warranted…" as the default closing move. Counts: `05_manuscript/advanced/vocab/L2/preferred-bank.md` §5.
 
 **¶6 / Conclusion (separate section)**
