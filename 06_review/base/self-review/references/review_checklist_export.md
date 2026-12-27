@@ -25,6 +25,7 @@ Use this to systematically review an academic paper, check items one by one, and
 - [ ] Are figures and tables clear with complete labels?
 - [ ] Are negative / null results reported rather than omitted?
 - [ ] Do figure and table numbers match in-text citations?
+- [ ] Are effect sizes matched to the model and design: odds ratios (OR) with higher/lower odds wording for logistic regression (no risk, relative risk, risk ratio, RR, risk of, increased risk, or risk percentages), hazard ratios (HR) for Cox models, and risk ratios (RR) only for cohort studies or trials with an estimable risk denominator? Check the same wording across the Abstract, Results, Discussion, Conclusion, table notes, figure legends, and figure text.
 
 ## 5. Discussion
 - [ ] Are main findings summarized without overclaiming?
