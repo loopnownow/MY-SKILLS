@@ -12,6 +12,8 @@ Visualization is rendered locally from the repository's own IR. It is not a skil
 
 Pointer only. Final / intermediate / report / QC / manuscript / table drop points → `{RULES}\zones\zone-projects.md`「文件落点」. Project `ref/` map → `{RULES}\projects\project-ref-layout.md`. Write-disk authorization and the new-file / new-folder limits → `{RULES}\My rule.md` §2. Reporting levels → `{RULES}\core\execution.md` §5.
 
+任务完成消息不带完整地址，正文 → `{RULES}\core\execution.md` §5。
+
 ## closeout (paper landing)
 
 Pointer only. **Relations / harvest authorization / divert map** → `{RULES}\zones\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」 (harvest ≠ closeout; harvest needs same-turn owner auth from drafting / pre-submit / reviewing / `{RAW}\<family>\<slug>\paper\` / `.Del`; closeout does not replace harvest; harvest does not replace disk moves).
