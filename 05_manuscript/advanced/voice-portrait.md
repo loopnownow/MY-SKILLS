@@ -34,7 +34,7 @@ This portrait does **not** replace `Aitor-format.md`. On conflict, locks above +
 |---|---|
 | Abstract | Objective / Methods / Results / Conclusion |
 | Discussion order | Main findings → prior literature → mechanism (hedged) → clinical meaning → Limitations → Conclusion |
-| Limitations | Own paragraph; First… Second…; last item often needs prospective / multicenter validation wording when true |
+| Limitations | Own paragraph; at most five items, First… Fifth; fixed order in `Aitor-format.md` § Discussion item 4 (item 1 study design and generalizability, including lack of validation in other centers or populations when true; items 2-3 data selection bias; items 4-5 methodological bias) |
 | Closer | Prefer `Future research/studies should…`; avoid `…are warranted…` as default |
 | Refs placement | After Conclusion, before Tables (full paper) |
 | Aim openers | `This study aimed to…` / `The aim of this study was to…` |

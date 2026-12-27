@@ -272,7 +272,7 @@ Do **not** compress Discussion by page quota (no “cut to 1.5 pages”). Length
 1. Key findings — **no citations**; do not restate this study's result values (means ± SD, versus pairs, AUCs). A comparative conclusion (who is higher/lower, or no statistically significant difference) is enough; direction and significance may stay.
 2. One block per finding — new literature; still no copied AUCs from this study.
 3. Clinical application — **one** short use-case sentence. No disclaimer stack (*It is not a replacement… A high score should not…*).
-4. **Limitations: its own paragraph**, First… Second… Put label circularity **First** when a predictor is part of the endpoint. Facts only. No closer *rather than a ready clinical tool*. Prefer **no citations** in Limitations; a needed literature contrast belongs in the earlier literature-contrast block, not here. Check the ordinals: `First` / `Second` / `Third` … must be sequential, complete, and in the actual sentence order; the count of ordinals must match the number of limitation sentences.
+4. **Limitations: its own paragraph**, at most five items, numbered `First` through `Fifth`, in a fixed order. Item 1 covers study design and generalizability: single-center, retrospective, and lack of validation in other centers or other populations are combined into this one item; write only those of the three that are true for this study, and do not add one that is not true. Item 1 may state the lack of validation in other centers or other populations, but the exact sentences `No validation set was available` and `A validation set is required` stay in a Word comment only and do not enter Limitations. Items 2 and 3 cover data selection bias, at most two items, including case-mix bias from inclusion and exclusion, a single label source, and a disease spectrum or prevalence that differs from the target population; write only facts that can be checked in this manuscript. Items 4 and 5 cover methodological bias, at most two items, including manual segmentation differences, bias from feature selection or model selection, and overlap between a predictor and the endpoint. When a predictor is part of the endpoint, label circularity goes in item 4 or 5, not First. If a category has no writable fact, leave that category unwritten: do not invent an item to fill the count, and do not move a later category forward into an earlier category; the total remains at most five. If one category has more than two candidate biases, keep only the two with the largest impact. Do not repeat the sample-size or power calculation in Limitations. Facts only. No closer *rather than a ready clinical tool*. Prefer **no citations** in Limitations; a needed literature contrast belongs in the earlier literature-contrast block, not here. Check the ordinals: `First` / `Second` / `Third` … must be sequential, complete, and in the actual sentence order; the count of ordinals must match the number of limitation sentences.
 5. **Conclusion** — 2-3 sentences; echo the objective; **no AUC / CI / *n***. If no external cohort exists, *A validation set is required* / *No validation set was available* go in a **Word comment only** — never in Conclusion, Limitations, Highlights, or Figure 1.
 
 ---
@@ -353,7 +353,7 @@ The inverted funnel in § Discussion is the **voice and QC rule** (word band ≤
 3. **Context 3** (second modality).
 4. **ROC comparison** paragraph.
 5. **Clinical utility** (DCA, NRI/IDI, nomogram) against the literature.
-6. **Limitations** (at most five items; prefer no citations; ordinals `First… Second…` sequential and in sentence order).
+6. **Limitations** (at most five items; fixed order in § Discussion item 4: item 1 study design and generalizability, items 2-3 data selection bias, items 4-5 methodological bias; prefer no citations; ordinals `First… Second…` sequential and in sentence order).
 7. **Conclusion**.
 
 Write a bridge sentence between consecutive Contexts. No number may appear here that is absent from Results.
@@ -493,7 +493,7 @@ Do **not** take later-polish files as license to fuse sentences, add em-dashes, 
 - Methods: no `[n]`; no seed; `Python 3.13`
 - Sample size: α, β, *p*, *n*, adequacy — once in Methods; do not re-elaborate elsewhere
 - Discussion / Conclusion: no result numbers
-- Limitations own paragraph; no disclaimer closer; prefer no citations there; `First… Second…` ordinals sequential and in sentence order
+- Limitations own paragraph; at most five items in the fixed order of § Discussion item 4; no disclaimer closer; prefer no citations there; `First… Second…` ordinals sequential and in sentence order
 - No disclaimer / no repeated hedge
 - `95% CI: X-X`; one fact per sentence
 - Incremental *improved* only with same-sentence DeLong caveat

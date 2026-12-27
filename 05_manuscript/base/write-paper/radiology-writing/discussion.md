@@ -13,11 +13,21 @@ _Radiology_ expects a structured Discussion, not a re-listing of Results.
    why; what is genuinely added (bounded — avoid "first" unless verifiable).
 3. **Mechanism / interpretation.** What the result means clinically/biologically; for
    radiogenomics, bound association vs mechanism.
-4. **Limitations.** Honest and specific: retrospective, single-centre, sample size,
-   prevalence/spectrum, label noise, scanner generalisability, lack of external validation,
-   multiplicity. Pair each limitation with its impact (and any mitigation). Prefer no
-   literature citations here. Number the items `First` / `Second` / `Third` … in sentence order
-   (house form: `05_manuscript/advanced/Aitor-format.md` § Discussion).
+4. **Limitations.** Honest and specific, in its own paragraph, with at most five items in a
+   fixed order. Item 1 covers study design and generalizability: single-center, retrospective,
+   and lack of validation in other centers or other populations are combined into this one
+   item; write only those that are true for this study. Items 2 and 3 cover data selection
+   bias, at most two items, including case-mix bias from inclusion and exclusion, a single
+   label source, and prevalence or spectrum differences from the target population. Items 4
+   and 5 cover methodological bias, at most two items, including manual segmentation
+   differences, feature-selection or model-selection bias, label noise, and overlap between a
+   predictor and the endpoint (label circularity). If a category has no writable fact, leave
+   it unwritten; do not invent an item, and do not move a later category into an earlier one.
+   If one category has more than two candidates, keep the two with the largest impact. Do not
+   repeat the sample-size or power calculation here. Pair each limitation with its impact (and
+   any mitigation). Prefer no literature citations here. Number the items `First` / `Second` /
+   `Third` … in sentence order (house form: `05_manuscript/advanced/Aitor-format.md`
+   § Discussion, item 4).
 5. **Conclusion / implication.** One or two sentences: what this enables and the next
    validation step. Bounded; no hype; no clinical-deployment claim beyond the evidence.
 
