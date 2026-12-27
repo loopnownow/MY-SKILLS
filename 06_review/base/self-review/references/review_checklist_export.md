@@ -57,7 +57,7 @@ Use this to systematically review an academic paper, check items one by one, and
 - [ ] No unexplained acronyms in abstract or figures?
 
 ## 11. Upload files and internal wording
-- [ ] Do all upload files (clean manuscript, cover letter, Additional file or supplementary material, figures, pasted submission text) contain submission wording only, with no `TODO`, `TBD`, `placeholder`, internal note, `待确认`, `待 CC`, `未核实`, or other non-submission wording? Tracked-file comments and internal `ref\review\` records are not upload files.
+- [ ] Do all upload files (clean manuscript, cover letter, Additional file or supplementary material, figures, pasted submission text) contain submission wording only, with no `TODO`, `TBD`, `placeholder`, internal note, `待确认`, `待 CC`, `未核实`, or other non-submission wording? Tracked-file comments and internal `ref\review\` records are not upload files. Run the upload-file four checks in `00_orchestrator/workflows/pre-submit-qc.md` with `{CODES}\tools\checks\check_submission_hygiene.py` for wording, comments, revisions, and AI use.
 
 ## Issue log
 
