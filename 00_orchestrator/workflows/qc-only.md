@@ -91,7 +91,13 @@ Other wording checks come after data and results, and only for problems that the
 
 **Out of scope**
 
-Do not check whole-manuscript items that were not changed and were not pulled in by this change, including the eight Introduction beats, the Discussion inverted funnel, word limits, reference quotas, reporting guidelines, sister manuscripts, the author roster, and the ethics time window, unless this change touches that structure or that count.
+Do not check whole-manuscript items that were not changed and were not pulled in by this change, including the eight Introduction beats, the Discussion inverted funnel, word limits, reference quotas, reporting guidelines, sister manuscripts, the author roster, and the ethics time window, unless this change touches that structure or that count. The same-family exclusion comparison is the exception in the next paragraph.
+
+**Same-family exclusion comparison**
+
+- Run the same-family exclusion comparison (QC-SIS, `06_review/qc/cross-manuscript-qc.md`) only when the hand edit touched inclusion or exclusion, sample size, an exclusion list, or the analysis data.
+- When the hand edit did not touch those, do not run this horizontal comparison.
+- Still comments only. Do not copy exclusions from one project to another, and do not change data.
 
 **Modification records**
 
@@ -135,7 +141,7 @@ Run the full pack below. Bodies stay in the linked standards — do not restack 
 11. **QC-REP — reporting guidelines.** `05_manuscript/qc/check-reporting/` + `05_manuscript/qc/reporting-guideline-route.md` (TRIPOD, CLAIM, …). Wrong study type → `NOT_APPLICABLE`; comments only.
 12. **QC-JRN — venue format.** If this run names no target journal and the project has none locked, mark `UNVERIFIABLE`, comment that no target journal is locked, invent no journal name, and do not reformat. When a target is locked, check length / abstract shape etc. — still comments only (`05_manuscript/qc/venue-compliance-minima.md`).
 13. **QC-ETHICS — ethics window vs manuscript dates.** Compare approval / permit window vs manuscript collection dates; report which side differs. Do not rewrite manuscript dates. Comments, chat, and CHANGELOG examples must not print permit numbers or filenames that embed them (`05_manuscript/base/write-paper/SKILL.md` § Ethics collection-window check).
-14. **QC-SIS — sister / cross manuscript.** Numbers or overlapping claims: `06_review/qc/cross-manuscript-qc.md` — comments only.
+14. **QC-SIS — sister / cross manuscript.** Numbers or overlapping claims: `06_review/qc/cross-manuscript-qc.md` — comments only. Also compare exclusions across projects of the same family that used the same batch of data: same-family exclusion comparison in `06_review/qc/cross-manuscript-qc.md`. Family code is the `family` value in `_diseases.csv`, not the author short code in front of the project name. Comments only; do not copy exclusions between projects and do not change data. Not a new fine id.
 15. **QC-AUTH — title-page vs roster.** `{mem_root}\人员.xlsx` sheet `工作单`. Compare the title page with that sheet. On conflict keep the manuscript value, report it; do not rewrite the manuscript to match the roster, and do not rewrite the personnel table. Invent no affiliation or email absent from the roster. When the table has a `投稿电话` value for an author and the portal author Phone field was compared, report any difference between the portal Phone and `投稿电话` (the institutional public phone of that author's 单位地址). QC remains comments only. Reading `{mem_root}\人员.xlsx` still requires 城城 to name it in the current turn. Do not read sheet `工作单` columns F–K.
 16. **QC-PHI — identifiers.** Comment location and type; avoid pasting identifiable strings back into the comment or report (`G-PHI` / lab PHI rules).
 17. **QC-FLOW — flowchart n vs text.** Inclusion counts on the flowchart vs manuscript text: report diffs only; do not redraw the flowchart.
