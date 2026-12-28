@@ -6,7 +6,7 @@ Scope: how to fill and check journal submission portals without violating lab ga
 
 - CC clicks the final Submit / Approve. Agents and bots must never click it themselves, even with CC's go-ahead in the conversation; stop at the ready-to-submit state.
 - Never type passwords or bypass login or captcha. If the session expires or a captcha or payment page appears, hand the browser to CC (for example with `browser_handoff`). Never copy phone, address, ID, or other PII from internal personnel tables into the portal or chat; P1 applies.
-- Payment and billing fields (invoice recipient, billing phone, fee acknowledgement checkboxes) belong to CC. Never tick the article-processing-fee acknowledgement or pay on CC's behalf.
+- Payment and billing fields (invoice recipient, billing phone, fee acknowledgement checkboxes) belong to CC. Never tick the article-processing-fee acknowledgement or pay on CC's behalf, even when the portal marks that acknowledgement as a required field; if it blocks progress, stop and hand off to CC.
 - Keep all portal upload files — clean manuscript docx/PDF, cover letters, supplementary files, and figure files — flat directly in `ref\submission-<short>\`. Do not use a `figures/` subfolder as the upload source; subfolders are for source, historical, or working files only. Upload directly from the current project's submission folder root: never create temporary upload copies and never stage files in another project, Downloads, desktop, or a temporary folder. If the OS file dialog opens at a stale path, navigate to the current submission folder and verify the path, selected filename, and pointer/focus before uploading.
 
 ## Portal field checks
@@ -30,6 +30,17 @@ Scope: how to fill and check journal submission portals without violating lab ga
 - If a saved field has a related field elsewhere (for example an author contact phone and a billing phone), re-read both after saving; one may update from the other.
 - If a value does not persist after save, reopen the section and inspect the stored value; a validation error may remain from an earlier attempt. Some formats fail validation without an obvious cause (for example, a hyphen in a phone field that accepts only 6–14 digits).
 - If a click is intercepted by a lingering modal overlay or the page state looks stale, reload the portal page and re-check the saved state before retrying.
+
+## ScholarOne / Sage-style portals
+
+- Account setup may be split across sections. The institution picker, credential creation, and email verification belong to CC; hand off at those points and resume after CC confirms.
+- A new submission usually moves through a step wizard (article type and abstract, files, attributes, authors, details and comments, review). Save each step and confirm it is recorded before moving on; the review step collects every step's answers and files before the final Submit.
+- The submitting author's ORCID may be required and must be authorized by that author through ORCID; co-author ORCID is usually optional. A co-author who has no portal account may require an account-creation interaction that automation cannot complete; ask CC to perform it and then continue filling the new author record.
+- The file-type list on the upload step may have no cover-letter category, while a later details/comments step offers a cover-letter text field and/or file upload. Check the whole wizard before concluding the cover letter cannot be supplied; upload the prepared cover letter from the submission folder root when that field exists.
+- Portal-only factual questions (whether this journal was submitted before, whether the work is under consideration or published elsewhere, funding, conflicts of interest, statistics and power calculations, native-English check, null or negative results, third-party submission, special collection, editorial-board membership) may have no sentence in the manuscript to copy. Answer only from the manuscript or confirmed facts; if the answer is unknown or is a personal warranty, record the question and ask CC before saving, never invent an answer.
+- Figures, tables, references, and word counts come from the final clean manuscript. Do not carry over counts from an older draft or a rough estimate.
+- Files tagged as Research Data may be published openly (for example on Figshare under a CC BY licence) if the paper is accepted. Before using that category for a checklist, ethics approval, or similar document, confirm with CC that the file may be published under that licence.
+- After the review step, some portals require opening a generated proof before Submit becomes available. Open it, check the assembled content against the uploaded files, and record that it was viewed. If the PDF viewer cannot be read, an HTML proof can be used for content checking; state which form was inspected. Verify any suspected wording difference against the clean manuscript before calling it an error, because an HTML proof can drop characters at line breaks.
 
 ## Frontiers-specific notes
 
