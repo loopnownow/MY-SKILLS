@@ -31,5 +31,6 @@ Scope: how to fill and check journal submission portals without violating lab ga
 - Frontiers provides no View Submission assembled PDF; use the Preview / confirmation page next to Submit.
 - Phone fields accept digits only (6–14 digits). A hyphen can trigger "Please enter a valid phone number with 6 to 14 digits" even when the number is correct.
 - Authors: the account owner's phone is required under Authors; the billing phone is a Payment field and belongs to CC.
+- Author Phone fields: use the institutional public phone of the corresponding author's affiliation (the hospital or department switchboard published on the institution's official page), not a personal mobile; authors in one institution share the same value. Keep the source traceable, store it in the project's submission metadata file as `Phone (institutional)`, and never invent a number.
 - The page may show a submission-quality percentage and suggested actions; report them, but they are not blocking unless they indicate a required field is incomplete.
 - Optional institutional email or affiliation suggestions must not lead to invented data.
