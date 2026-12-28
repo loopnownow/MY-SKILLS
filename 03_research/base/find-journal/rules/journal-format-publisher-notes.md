@@ -30,6 +30,20 @@ Both live under `link.springer.com/journal/<number>`, both use numbered Vancouve
 
 Because both families otherwise look similar (same publisher, similar reference style, similar declarations concept), the abstract structure and the "Declarations" vs. "Statements and Declarations" heading are the fastest tells for which one you're actually dealing with — check both early.
 
+## SAGE — Journal of International Medical Research (JIMR)
+
+Observed 2026-12-28 for the Observational Study type; re-check the journal's current author instructions before each submission because limits and fees change.
+
+- ScholarOne submission; article type Observational Study.
+- Structured abstract 200-300 words with Objective / Methods / Results / Conclusions labels; main text 3,000-5,000 words.
+- Figures and tables together at most 5; references at most 50; keywords at least 5.
+- State STROBE adherence in Methods and upload the completed STROBE checklist as Research Data; upload the ethics approval copy as Research Data as well. Uploaded Research Data files may be published on Figshare under a CC BY licence if the paper is accepted.
+- The ethics sentence in Methods and the Ethical considerations statement give the full committee name and institution, location, approval number, and approval date.
+- Declarations heading: `Statements and Declarations`, with subheadings Ethical considerations, Consent to participate, Consent for publication, Declaration of conflicting interest, Funding statement, Data availability, Author contributions, and Acknowledgements.
+- Figures at 300 dpi.
+- APC for the Observational Study type: USD 3,400 from 2026-01-01, payable after acceptance.
+- Review model per guidelines: single-anonymized. A portal confirmation about anonymized text and a separate title page is generic; record how it was answered and flag any mismatch to CC.
+
 ## General
 
 - When a journal's own guidelines are silent on something (e.g. exact abstract word cap), don't assert a number — say what you found and what's unconfirmed, and let the user decide or check the submission portal directly.
