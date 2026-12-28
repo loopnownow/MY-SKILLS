@@ -13,6 +13,8 @@ owner: "05_manuscript/base/write-paper/MODULE.md"
 
 **Hard rule (format):** do not change the source manuscript's layout when writing; new-draft body defaults live in Rules. SSOT → `{RULES}\projects\manuscript-docx.md` §1 版式 (do not change the source manuscript layout + new-draft body defaults). Practice stays in `05_manuscript/advanced/Aitor-format.md` and `journal-format-compliance/references/house-style-defaults.md`.
 
+**Hard rule (naming):** use standard scientific names for data sets (`External data set` / `Internal data set`; `external training set` / `internal training set` / `validation set` / `test set` as the context requires), defined once at first mention and used consistently. Never use internal project codes, dataset short names, file names, folder names, local paths, or file extensions (`ePIC`, `iPIC`, `_V1`, `_clean`, `.xlsx`, `ref\…`) in the manuscript, tables, figure legends, or supplementary files; keep the internal-code-to-wording mapping in project internal docs. Official public database names, accession numbers, URLs/DOIs, software and instrument models, and units keep their original form. Rule SSOT → `{RULES}\projects\manuscript-docx.md` §M7.
+
 Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 
 Venue shape is in this pack (MODULE mode `venue-shape`): `05_manuscript/advanced/venue/journal-family-writing-style.md`, `05_manuscript/advanced/venue/nature-family-shape.md`, `radiology-polishing/`, `references/journal-patterns-2023-2026.md`. Not a handoff. Not journal selection.
