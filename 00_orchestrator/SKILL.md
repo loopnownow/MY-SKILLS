@@ -26,6 +26,7 @@ It does not duplicate research, statistical, imaging, writing, or discovery rule
 **Standing delivery:** [`references/standing-delivery.md`](references/standing-delivery.md).
 **Project `ref/` layout:** [`references/project-ref-layout.md`](references/project-ref-layout.md).
 **External executor monitoring:** [`references/handoff-monitor.md`](references/handoff-monitor.md).
+**Submission portal mechanics:** [`references/submission-portal.md`](references/submission-portal.md).
 
 ## 0 Index & registry
 

@@ -1,0 +1,35 @@
+# Submission portal mechanics (00 reference)
+
+Scope: how to fill and check journal submission portals without violating lab gates. Use with [`../workflows/pre-submit-qc.md`](../workflows/pre-submit-qc.md). Hard rules remain in `{RULES}\My rule.md` and `{RULES}\core\execution.md`.
+
+## Global gates
+
+- CC clicks the final Submit / Approve. Agents and bots must never click it themselves, even with CC's go-ahead in the conversation; stop at the ready-to-submit state.
+- Never type passwords or bypass login or captcha. If the session expires or a captcha or payment page appears, hand the browser to CC (for example with `browser_handoff`). Never copy phone, address, ID, or other PII from internal personnel tables into the portal or chat; P1 applies.
+- Payment and billing fields (invoice recipient, billing phone, fee acknowledgement checkboxes) belong to CC. Never tick the article-processing-fee acknowledgement or pay on CC's behalf.
+- Before selecting files in an OS file dialog, change the remembered folder to the current `ref\submission-<short>\` (including its figures subfolder). Do not upload from a stale path.
+
+## Portal field checks
+
+- Compare portal fields with the manuscript title page and metadata: author order, name spelling and case, corresponding author, affiliations and department, emails/ORCID, CRediT, title, running title, keywords, scope statement, abstract, methods, figures, and statements.
+- CRediT: use the manuscript's Author contributions text. Do not infer or assign roles from nothing. If the manuscript only says "All authors contributed ..." with no per-author detail, ask CC to confirm the CRediT mapping instead of deciding it yourself.
+- Institutional affiliation pickers may show the hospital or university but omit a department that appears in the manuscript. Report the difference to CC; do not silently accept or invent a department.
+- System-generated statements (Ethics, Data availability, Funding, COI, Generative AI) may differ in wording from the manuscript. Quote the exact portal text and ask CC to accept or adjust.
+- Optional suggestions (for example "Add institutional emails") are optional. Report them; never invent an email or another missing value.
+- Portal defaults per CC: Country/Region = China; reviewer recommendation fields stay blank (no suggested or excluded reviewers unless CC names them); the handling-editor field stays at the portal default. If the portal pre-selects handling editors and requires at least one, keep the preset instead of clearing it.
+- "Generative AI disclosure" is a portal field. For a no-AI submission it displays "No Generative AI was used in the preparation of this manuscript." It is not a manuscript sentence; all four AI-use places must agree.
+- Treat the Preview / confirmation page as a form, not a PDF: inspect it field by field.
+
+## Saving and persistence
+
+- After saving a section, refresh or reopen the portal URL and confirm its status is Completed. Do not trust a transient view.
+- If a value does not persist after save, reopen the section and inspect the stored value; a validation error may remain from an earlier attempt. Some formats fail validation without an obvious cause (for example, a hyphen in a phone field that accepts only 6–14 digits).
+- If a click is intercepted by a lingering modal overlay or the page state looks stale, reload the portal page and re-check the saved state before retrying.
+
+## Frontiers-specific notes
+
+- Frontiers provides no View Submission assembled PDF; use the Preview / confirmation page next to Submit.
+- Phone fields accept digits only (6–14 digits). A hyphen can trigger "Please enter a valid phone number with 6 to 14 digits" even when the number is correct.
+- Authors: the account owner's phone is required under Authors; the billing phone is a Payment field and belongs to CC.
+- The page may show a submission-quality percentage and suggested actions; report them, but they are not blocking unless they indicate a required field is incomplete.
+- Optional institutional email or affiliation suggestions must not lead to invented data.
