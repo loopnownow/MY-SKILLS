@@ -30,10 +30,10 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 | `qc` | extraction / preprocessing QC | when repeatability or extraction QC exists |
 | `icc` | ICC results | when intra / inter ICC exists |
 | `meta` | per-project data description (column metadata + workbook keys) | always for a new project |
-| `phi` | sensitive identity fields | when the project holds identity fields |
+| `phi` | sensitive identity fields (fixed 20-column sheet; the family `_PHI` library remains the identity source) | always on current project workbooks |
 | `changelog` | whole-workbook release history | always at release |
 
-- New projects use this 7-sheet set. Historical projects are **not** mass-migrated; migrate one only when the owner names it. Gate D100 checks 7-sheet compliance (report-only initially).
+- New projects use this 7-sheet set. Per CC 2026-12-28, all current project workbooks carry the fixed `phi` sheet (see below), while the family `<family>\_PHI\<family>db` remains the identity source; adding `phi` alone does not make a historical workbook a v1 seven-sheet contract workbook. Other historical sheet migrations remain one at a time only when the owner names them. Gate D100 checks 7-sheet compliance (report-only initially).
 - `dict` is only the global dictionary `{RAW}\dict.db` (test names, units, ranges, enums, regex, conversions). It is not a workbook sheet; do not add a `dict` sheet.
 - Crosswalk, merge notes, ledgers, and subset lists go under `ref/`, not as extra sheets. Do not add arbitrary sheets.
 - `meta`, `phi`, and `changelog` are not statistics-entry sheets: do not write their names into `settings.ini` as data-sheet keys. `phi` is never read by the console, preview, or analysis (see below).
@@ -65,11 +65,12 @@ Treat the standard main workbook as the **statistics entry**, not a bound volume
 
 ### `phi` sheet (sensitive fields)
 
-- `phi` has the same `Patient_ID` key plus a `uid` column (`fuid` or project pseudonym), `Name`, `Name_Suffix`, `BirthDate`, `StudyDate`, `Phone`, `ID_Card`, `Address`, and identity numbers (outpatient, inpatient, pathology, imaging, sample, physical-exam, MRN).
+- The fixed `phi` worksheet has these 20 columns in this order: `Patient_ID`, `uid`, `Name`, `Name_Suffix`, `Sex`, `BirthDate`, `StudyDate`, `Phone`, `ID_Card`, `Address`, `Outpatient_No`, `Inpatient_No`, `Pathology_No`, `Imaging_No`, `Sample_No`, `Physical_Exam_No`, `MRN`, `Other_No`, `ID_Status`, `Note`.
+- Every current project workbook carries the `phi` sheet. It has one row per `person` row, in the person table's row order; `Patient_ID` = `uid` = `family_uid`. Identity values mirror the family `<family>\_PHI\<family>db`: the matching `id` row plus `id_number` values by kind (outpatient, inpatient, pathology, imaging, sample, mrn, other, phone), with the `id` table's own `*_no` and `phone` columns also included. Same-uid same-kind multiple values are de-duplicated, sorted and joined with `; `. `Name_Suffix`, `StudyDate` and `Physical_Exam_No` have no source and stay blank; `ID_Status` = `id.id_status`; `Note` = `id.note`. A person row with no `id` record remains in `phi` with blank identity fields. Values are mirrored as stored, without further masking or unmasking. The family `_PHI` library remains the identity source.
 - `phi` is fixed non-statistical: never in `settings.ini`, never read by the console, preview, export, or analysis, never offered as a sheet. Gate D101.
 - §P1 is not relaxed: `Name`, ID card, phone, and address never appear in `cln`, `rad`, `qc`, or `icc`. Analysis sheets keep the ID only.
 - `StudyDate` lives in `phi`, not in `cln`. Temporal analyses use derived intervals / durations in `cln` (for example `Time_to_Event` in months); never re-introduce a raw date into `cln`.
-- Existing projects are not given `phi` and are not stripped of those columns unless the owner names that tidying. A dated snapshot under `ref\data\` copies the whole workbook, so a snapshot that contains `phi` stays on this machine and is not sent out.
+- Per CC 2026-12-28, all current project workbooks carry the fixed `phi` sheet; the family `_PHI` library is retained, and the non-statistical `phi` rules above are unchanged. A dated snapshot under `ref\data\` copies the whole workbook, so a snapshot that contains `phi` stays on this machine and is not sent out.
 
 ### Standard value domains (v1)
 
