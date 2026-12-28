@@ -60,6 +60,20 @@ The same table (same cells) in two manuscripts is a Major until overlap is state
 
 The same biomarker and contrast with a conflicting *P* or effect across sister papers is a Major. Ask for a reconciliation note (different *n*, covariates, threshold, or subset) or an admission that the conflict is unresolved. Do not average the *P* values. Do not replace one paper's *P* with the other's.
 
+### Same-family exclusion comparison
+
+This comparison is part of QC-SIS. It is not a new fine id.
+
+- **Family code.** Identify the family by the `family` value in `_diseases.csv`, not by the author short code in front of the project name.
+- **Comparison range.** Other projects of the same family in `drafting`, `pre-submit`, and `reviewing`, and closed projects of that family in the family library.
+- **Same batch first.** Decide whether the projects used the same batch of data before comparing exclusions. Prefer a source relationship the projects already recorded, then align case IDs. When the ID spellings differ, use only an ID crosswalk that the project already has. Do not match cases by name. If the cases cannot be aligned, state that the same batch cannot be confirmed, and do not compare exclusions.
+- **Where exclusions come from.** `EXCLUDE_IDS`, `EXCLUDE_ROW`, and the exclusion file in `settings.ini`; the `exc` column of the main table; exclusion lists under `ref`; and cases that are in the shared source but are no longer in the analysis table. The `exc` column in `false_classification.xlsx` is a model misclassification list. Do not treat it as a cohort exclusion.
+- **Shared cases only.** Compare only the cases confirmed to be shared. Report a case that one project excluded while the other still keeps it in the analysis set, and report a shared case whose exclusion reasons differ. Different sample sizes are not a mismatch when the excluded cases are the same. The same sample size is a mismatch when the excluded cases differ.
+- **Roughly the same.** The common exclusions on the shared cohort should agree. A study-specific exclusion may differ, including poor image quality for one modality, a missing endpoint label, or a separate external-center or subgroup rule, when the exclusion reason or that study's design shows this. List those separately. If a difference cannot be shown to be study-specific, report it to 城城 and do not make the exclusions equal.
+- **Check and report only.** Full QC and lean QC only write comments. Do not copy exclusions from one project to another, and do not change data.
+- **Lean QC.** Lean QC runs this comparison only when the hand edit touched inclusion or exclusion, sample size, an exclusion list, or the analysis data (`00_orchestrator/workflows/qc-only.md`, lean branch).
+- **No comparison.** If the family has only one project, or shared data cannot be confirmed, say that there is no horizontal exclusion comparison, and run the existing QC.
+
 ### Inside one manuscript
 
 Use the check ids in `05_manuscript/qc/manuscript-local-qc.md`. Review actions:
