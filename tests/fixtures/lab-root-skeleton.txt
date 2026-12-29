@@ -44,6 +44,7 @@ harvest/HARVEST-STANDARD.md
 harvest/LEDGER.tsv
 harvest/methods-subtitle-variants/methods-subtitle-packs.md
 journals/index.csv
+journals/format-records/
 journals/journal-pattern-seeds-2023-2026.md
 journals/submission-prior.jsonl
 journals/whitelist-submitted.csv
