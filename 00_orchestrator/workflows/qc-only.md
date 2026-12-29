@@ -43,6 +43,20 @@ Shared by the full pack and the lean branch:
 
 The existing comment-ledger contract stays in force. This section adds the regression check against the modification records; it does not replace that contract.
 
+## Checked file and layout
+
+QC includes a layout check. QC still does not change layout.
+
+- **Full QC and lean QC check only the master.** The master is the current generic manuscript at the project root, with no journal short code in the file name. Check its layout against 城城's standard format.
+- **Standard format.** The standard is `{RULES}\projects\manuscript-docx.md` 「新写稿正文默认」 and `05_manuscript/advanced/Aitor-format.md`. The defaults are A4, 2.54 cm margins on all four sides, Normal style, Times New Roman 12 pt, 1.5 line spacing, space before and after the paragraph 0, justified alignment, and a page number centered in the footer. Do not use Heading 1/2/3, and do not add background fills, borders, or custom styles.
+- **Bold and italic.** The title, section headings, figure titles, and table notes follow the bold and italic marks in `Aitor-format.md`. Do not judge them by the bold and italic table in `05_manuscript/base/journal-format-compliance/references/house-style-defaults.md`. That table marks the title bold and italic, and the authors and affiliation italic, which differs from `Aitor-format.md`.
+- **Named file.** If 城城 names a specific file in the current turn, check that named file.
+- **Desktop copy.** A copy on the desktop is classified by whether it is the master or the submission version. Being on the desktop does not change which QC applies.
+- **Journal format is not the master standard.** A target-journal format copy may differ from the master. Full QC and lean QC do not judge the master by journal format. If the master was reformatted in place into journal format, report it and do not revert it.
+- **Full QC** checks the layout of the whole master.
+- **Existing structure checks stay.** Abstract labels, document order, and Methods subtitle order are still checked. This layout check adds typography and page layout. It does not replace those checks.
+- Full QC and lean QC still only write comments. Do not change layout. Do not open a new fine id.
+
 ## Comment policy (fail-only)
 
 - Write unresolved Word comments **only** for unreasonable / non-compliant hits.
@@ -88,6 +102,13 @@ It is not the pre-submission quick QC (`pre-submit-qc.md`): lean QC checks only 
 **Secondary wording checks**
 
 Other wording checks come after data and results, and only for problems that the changed place itself brings in: typos, banned terms, semicolons and slashes, and leftover placeholders in the change. If the response letter was also hand-edited, check the changed reply text, and check that the reviewer comments are still 100% verbatim. Do not rank these wording checks above data and results.
+
+**Layout**
+
+- Lean QC checks only the master, and checks layout only in the parts the hand edit touched. The standard format is the one named in "Checked file and layout".
+- If the hand edit changed only wording, do not expand untouched paragraphs into a whole-document layout check.
+- If the hand edit changed font, style, pagination, or figure or table placement, check those changes and what they pull in.
+- Lean QC still only writes comments. Do not change layout.
 
 **Out of scope**
 
