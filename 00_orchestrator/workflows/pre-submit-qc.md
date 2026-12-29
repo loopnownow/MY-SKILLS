@@ -33,6 +33,19 @@ For this check, the modification records are the ones this project already keeps
 
 The existing comment-ledger contract stays in force. This section adds the regression check against the modification records; it does not replace that contract.
 
+## Submission version and layout
+
+Quick QC includes a layout check. Quick QC still does not change layout.
+
+- **Quick QC checks only the submission version.** The submission version is the target-journal format copy in the submission package, or the file actually uploaded for submission. Check its layout against the format requirements stated by the target journal, including font, font size, line spacing, margins, abstract structure, figure and table placement, reference format, and line numbers when the journal requires them.
+- **Unstated items.** A format item that the journal does not state is not a failure against the house standard format.
+- **No separate format copy.** When the journal needs no separate format copy, the file being submitted is the master. Quick QC still checks that file as the submission version, against the target journal's stated format. It does not switch to judging the master by the house standard format.
+- **Named file.** If 城城 names a specific file in the current turn, check that named file.
+- **Desktop copy.** A copy on the desktop is classified by whether it is the master or the submission version. Being on the desktop does not change which QC applies.
+- **Cannot check.** If there is no target journal, or the submission version cannot be identified, report that the submission format cannot be checked. Do not substitute the master, unless the journal needs no separate format copy, or 城城 named the file.
+- Quick QC still reports only and adds no comments. Do not change layout. Do not open a new fine id.
+- The existing submission checks stay. This layout check adds the submission-format check. It does not replace those checks.
+
 ## Checks
 
 ### Upload files versus non-upload files
