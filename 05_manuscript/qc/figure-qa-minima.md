@@ -23,6 +23,8 @@ Short pass/fail only; no gallery/scripts.
 | II-3 | Global adjustments preferred; selective local edits that hide background/bands → FAIL | 05 |
 | II-4 | Raw ↔ processed link available or Word-commented as author input needed | 05 / user |
 
+**Final page size:** Check each figure at the final page size for font size, overlap, and consistency between the caption and the data. This stays in this figure QC and in the existing 02 and 05 figure checks. QC comments only and does not redraw the figure. Do not open a new fine id.
+
 **House rule (abbreviations / notes, once per manuscript):** Do not FAIL or comment a later figure or table solely because its legend or note omits an abbreviation expansion or the same explanatory note already given once in this manuscript. A unique abbreviation or note that has not yet appeared still belongs on that display. This is a lab house rule; it does not waive unique symbols, *n*, or tests, and it does not override a named journal's caption rule.
 
 **PASS:** FQ-* + applicable II-* clean or commented.
