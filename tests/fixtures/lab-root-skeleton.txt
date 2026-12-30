@@ -36,7 +36,6 @@ INDEX.md
 MOVED-FROM.md
 README.md
 STRUCTURE.md
-authors/authors.xlsx
 ethics/approvals-index.xlsx
 ethics/forms/registration-fixed-fields.md
 glossary/banks/review-text.jsonl
