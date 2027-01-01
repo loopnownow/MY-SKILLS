@@ -73,9 +73,6 @@ dict.db
 
 [.Del]
 _by-function/
-_keep-do-not-purge/_by-function/authors-retired-20261231/
-_keep-do-not-purge/_by-function/db-ethics-purge-20261113/
-_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-methods-20261023/study-design/fill-protocol/
 harvest-park/
 harvested/
 harvested/rounds/
