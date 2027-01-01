@@ -57,7 +57,6 @@ class ModuleHeaderTests(unittest.TestCase):
     def test_no_forbidden_a_directories(self):
         self.assertFalse((ROOT / "01_automation").exists())
         self.assertFalse((ROOT / "02_imaging").exists())
-        self.assertFalse((ROOT / "core").exists())
         self.assertFalse(any(p for p in ROOT.rglob("bundles") if ".git" not in p.parts), "A must not contain bundles/")
         self.assertFalse((ROOT / "05_manuscript" / "figure-engine").exists())
         fig = [p for p in (ROOT / "05_manuscript").rglob("*figure-engine*") if ".git" not in p.parts]

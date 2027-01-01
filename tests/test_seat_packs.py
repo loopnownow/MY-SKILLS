@@ -50,8 +50,6 @@ ALLOW_RETIRED_LINE = re.compile(
     r"do not |don't |must not|never |history|historical|legacy"
 )
 HIS_ASSIGN_RE = re.compile(r"^\s*(USERNAME|PASSWORD)\s*=", re.M)
-ID_TICK_RE = re.compile(r"`([0-9]{2}-[a-z0-9-]+|[a-z][a-z0-9-]*)`")
-FINE_ID_RE = re.compile(r"`([a-z][a-z0-9-]*)`")
 def iter_text_files():
     for p in ROOT.rglob("*"):
         if any(s in p.parts for s in SKIP_PARTS):
@@ -65,13 +63,6 @@ def iter_text_files():
         yield p
 def read(rel: str) -> str:
     return (ROOT / rel).read_text(encoding="utf-8")
-def registry_fine_ids() -> list[str]:
-    text = REG.read_text(encoding="utf-8")
-    # fine_ids: ... until reference_only: (v4) or proposals: (v3)
-    m = re.search(r"^fine_ids:\n(.*?)^(?:local_packs:|reference_only:|archived:|proposals:)", text, re.M | re.S)
-    self_block = m.group(1) if m else text
-    ids = re.findall(r"^\s+- id:\s*(\S+)\s*$", self_block, re.M)
-    return ids
 SKILLS = Path(__file__).resolve().parents[1]
 BASE_VOCAB = SKILLS / "05_manuscript" / "base"
 def lab_rules_read(*parts: str) -> str:

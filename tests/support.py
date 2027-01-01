@@ -151,16 +151,6 @@ def facility_split(value: str, aliases: dict | None = None) -> tuple[str, str] |
     return None
 
 
-def facility_aliases_raw() -> dict[str, str]:
-    """Aliases whose live target sits under a facility root (the unchecked set)."""
-    aliases = lab_aliases()
-    return {
-        key: str(value)
-        for key, value in aliases.items()
-        if facility_split(value, aliases) is not None
-    }
-
-
 def skeleton_sections() -> dict[str, list[str]]:
     """`{facility root: [path inside it, ...]}` from the committed skeleton."""
     sections: dict[str, list[str]] = {}
