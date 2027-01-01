@@ -28,6 +28,14 @@ No manuscript prose. Return a claim→ref table and a spot-check note.
 
 `level` is L1 metadata, L2 abstract or full text for numbers, L3 full text for guideline definitions and appraisals. `match` is yes, weaken, or fail.
 
+## Support records and writing models
+
+Keep two uses apart. A paper read as a model of how to write is a writing model. It is not evidence for a sentence unless it is also checked as support for that sentence.
+
+Each support record corresponds to one sentence in the manuscript. Give that record a stable `claim_id`, and keep the same id when the sentence is checked again. Record the check method with the existing levels: L1 metadata, L2 abstract or full text for numbers, L3 full text for guideline definitions and appraisals. Record whether the cited work supports that sentence in `match`.
+
+Do not start a separate evidence ledger or literature library for these records. Use the existing claim-to-reference table.
+
 ## Steps
 
 0. **Reference-list uniqueness.** Before the claim→ref table, extract the manuscript's numbered reference list and all in-text citation markers. Group entries by DOI, PMID, and normalized title/first author/year. The same work at two numbers is a **FAIL**, not an advisory. Keep one number, remove the duplicate entry, and renumber the remaining list and every in-text citation; verify the first-appearance order remains 1..N with no gaps. Return the renumbering to 05 for Track Changes. A reference defect found during 05/06/07 review is returned here and closed in the same revision round unless CC explicitly defers it.
