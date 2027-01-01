@@ -1,5 +1,7 @@
 # Changelog
 
+- 2027-01-01 t20270101b `00_orchestrator/gates.md`: `{lib_root}` absolute path now `D:\MyProjects\_DataBase` ({RAW}), not retired `_Library`. No fine-id change.
+
 - 2027-01-01 t20270101a retarget live library seats after `_Library` merge into `_DataBase`: `{lib_root}`/`{doc_root}` resolve to `D:\MyProjects\_DataBase`; prefixed seats (`_lab-ref-ranges`, `_glossary`, `_references`, `_ethics`, `_journals`, `_templates`, `_harvest`, `_test`, `_lit-bank`, `_scanner-registry`); library root docs under `_library\`; facility roots `_DataBase`/`.Del`/`.Mem`; CI skeleton regenerated. No fine-id change.
 
 - 2026-12-31 t3586u The library authors folder is retired and retained in `{DEL}\_keep-do-not-purge\_by-function\authors-retired-20261231\`. Title-page personnel continue to be recorded in the 工作单 sheet of `{mem_root}\人员.xlsx`. Removed the retired authors workbook from the lab-root skeleton. No fine-id change.
