@@ -6,7 +6,7 @@ outputs: ["skill_output"]
 owner: "06_review/base/simulate-reviewers/MODULE.md"
 ---
 
-# Nature Reviewer Assessment Skill
+# simulate-reviewers
 
 Thin contract for a multi-reviewer blind simulation. It holds the stance, the isolation rules, the bans, and the pointers. The generic review envelope is `06_review/base/peer-review/references/review-envelope.md`. Opener voice and comment habits are in `06_review/advanced/review.md`. Scores live in `06_review/qc/`. This pack sits beside `peer-review`. Isolation principles are also in `06_review/base/peer-review/references/external-principles.md`.
 
