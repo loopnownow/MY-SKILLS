@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use this reference after all individual reviewer reports are frozen and before the synthesis is written. Its role is to catch deterministic internal failures that independent reviewers may miss during claim-level assessment.
+Use this reference after all individual reviewer reports are frozen and before the synthesis is written. Its role is to catch deterministic internal failures that independent reviewers may miss while they assess claims.
 
 This audit is not a fourth reviewer report and does not create a consensus concern. Treat its findings as an editorial consistency layer. Include confirmed findings in the synthesis and risk section, label them as audit findings, and never feed them back into reviewer contexts.
 
@@ -18,7 +18,7 @@ This audit is not a fourth reviewer report and does not create a consensus conce
 
 Classify every audit result as one of:
 
-- `confirmed_internal_error`: arithmetic, ordering, bounds, unit, or direct contradiction is proved from supplied material.
+- `confirmed_internal_error`: arithmetic, ordering, bounds, unit, or a direct contradiction is proved from supplied material.
 - `aggregation_ambiguity`: numbers may be valid under another aggregation level, but the manuscript does not define it.
 - `provenance_gap`: a number, sample count, experimental unit, configuration, or selection rule lacks a traceable source.
 - `suspected_duplication`: repeated rows, values, or text patterns are implausible but not yet proved to be copy errors.
@@ -36,11 +36,11 @@ Check deterministic relations using only supplied values.
 
 - Sums of subgroup counts, tiles, patients, sites, events, or samples.
 - Percentages, retention ratios, rates, fold changes, and weighted means.
-- Mean minus baseline equals reported delta.
+- Mean minus baseline equals the reported delta.
 - Paired differences equal the compared quantities.
 - Ranges contain all reported values.
 - Standard deviations, standard errors, confidence intervals, and test statistics are internally plausible.
-- Percentages remain within 0 to 100 and probabilities within 0 to 1.
+- Percentages remain within 0 to 100, and probabilities remain within 0 to 1.
 - Counts remain integers where required.
 - Subgroup totals reconcile with full-cohort totals and exclusions.
 
@@ -68,9 +68,9 @@ If a metric is undefined in the manuscript, classify the issue as `aggregation_a
 Compare narrative claims directly with their displays.
 
 - Highest, lowest, best, worst, monotonic, always, only, and every-threshold statements.
-- Rank ordering and any claim that two methods exchange order.
+- Rank ordering, and any claim that two methods exchange order.
 - Every headline number in Abstract, Results, Discussion, and Conclusion.
-- Same quantity at different precision.
+- The same quantity reported at different precision.
 - Percentages, sample counts, and retention values across sections.
 - Table and figure calls resolving to the intended object.
 - Captions matching visible columns, rows, units, and aggregation.
@@ -108,7 +108,7 @@ Check whether every central comparison can be reconstructed.
 
 ### 6. Dispersion and sensitivity anomalies
 
-Flag but do not overclaim when:
+Flag, but do not overclaim, when:
 
 - One group has near-zero variance while a comparable group has large variance.
 - Standard deviation exceeds or approaches the mean for a bounded metric.

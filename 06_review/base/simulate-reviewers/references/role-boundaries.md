@@ -3,16 +3,16 @@
 ## Reviewer mutual blindness
 
 - Treat every reviewer as unable to see any other reviewer's report, notes, concern ledger, or recommendation.
-- Give all reviewers the same immutable manuscript/source packet and common journal criteria, plus only their own preassigned emphasis brief.
+- Give all reviewers the same immutable manuscript and source packet and the common journal criteria, plus only their own preassigned emphasis brief.
 - Use a separate context, subagent, process, or invocation for each reviewer. Do not claim mutual blindness when the execution environment cannot provide isolation.
 - Finalize and lock individual reports before any comparison. Natural overlap and disagreement must remain intact.
-- Create cross-review synthesis only in a separate post-review pass for the editor/author-facing package. Never feed that synthesis back to reviewers.
+- Create the cross-review synthesis only in a separate post-review pass for the editor-facing or author-facing package. Never feed that synthesis back to reviewers.
 - Do not use phrases such as `as Reviewer 1 noted`, `I agree with the other reviewer`, or `the reviewers collectively believe` inside an individual report.
 
 ## Allowed reviewer differences
 
 - Assign reviewer `emphasis` before any report is generated.
-- Valid emphasis patterns for this skill are limited to source-grounded axes such as:
+- Valid emphasis patterns for this skill are limited to the lab axes, such as:
   - `technical validity / technical failings emphasis`
   - `significance / originality emphasis`
   - `interdisciplinary readership / readability emphasis`
@@ -21,10 +21,10 @@
 ## Forbidden inventions
 
 - Do not invent reviewer identities, including:
-  - named disciplines not required by the source
+  - named disciplines that the local criteria do not require
   - `statistics reviewer`, `ethics reviewer`, `clinical reviewer`, `methods reviewer`, or similar role titles
   - seniority, geography, gender, institutional type, or prior relationship to the field
-- Do not claim the reviewers were chosen for reasons other than those stated in the source.
+- Do not claim the reviewers were chosen for reasons other than those stated in the local criteria.
 - Do not simulate confidential editor knowledge, hidden reviewer expertise, or access to related submissions unless the user explicitly supplied such information.
 
 ## Editor-versus-reviewer separation
@@ -42,9 +42,9 @@
 
 ## Output behaviour rules
 
-- Each reviewer should independently assess the same manuscript/source packet. Similarity is allowed and must not be optimized away.
+- Each reviewer should independently assess the same manuscript and source packet. Similarity is allowed and must not be optimized away.
 - Disagreement may arise from weighting or interpretation of the same supplied evidence, not from fabricated access to different facts.
-- If a requested evaluation would require a role the source does not define, keep the comment generic and evidence-based instead of creating a specialist persona.
+- If a requested evaluation would require a role the local criteria do not define, keep the comment generic and evidence-based instead of creating a specialist persona.
 
 ## Safe phrasing examples
 

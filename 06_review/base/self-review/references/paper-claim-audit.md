@@ -108,11 +108,11 @@ Write `PAPER_CLAIM_AUDIT.md` (and optional `.json` if useful) with:
 - After revision letter that changes numbers → re-run (handoff from `07_response/base/revise`)
 - Not on a wall-clock timer; re-fire only when paper or evidence changed
 
-## Cut from upstream (not in this pack)
+## Not kept in this pack
 
 - render-html pipeline as required step
 - file-hash / submission JSON validators / assurance-contract schemas
-- Codex-specific MCP reviewer wiring
+- reviewer wiring that depends on an external coding-agent tool connection
 - wandb / metrics.json as default evidence
 - Blocking submission gates inside this skill
 
