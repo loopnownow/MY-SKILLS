@@ -1,5 +1,7 @@
 # Changelog
 
+- 2027-01-01 t20270101d 课题申请和伦理申请的立论依据按 05 写作技能撰写；fill-protocol 只把写好的立论依据放进原模板；路由写明立论依据写作归 05，填表仍走 fill-protocol。
+
 - 2027-01-01 t20270101c retarget lit-bank under _references\_lit-bank and database archive root _lab -> .lab (skills docs, CI skeleton, facility cites). Keep _lab-ref-ranges unchanged. No fine-id change.
 
 - 2027-01-01 t20270101b `00_orchestrator/gates.md`: `{lib_root}` absolute path now `D:\MyProjects\_DataBase` ({RAW}), not retired `_Library`. No fine-id change.

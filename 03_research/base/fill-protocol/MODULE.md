@@ -36,6 +36,13 @@ formatting. This skill is the template-fill step after drafting: where
 this pack drafts content then lays it into the
 institutional template.
 
+## 立论依据
+
+- 课题申请和伦理申请的立论依据，正文按 `05_manuscript` 的写作技能撰写（`05_manuscript/base/write-paper/`）。
+- fill-protocol 只做填表：把已经写好的立论依据文字放进原模板的对应栏目。
+- 填表不改原模板的版式、样式、表格结构和页面设置。
+- 本条不把立论依据的起草留在 fill-protocol 内，也不授权直接改 live 技能。
+
 ## Core Principles (Do Not Violate)
 
 1. **Open the existing template — never create from scratch.** Use
