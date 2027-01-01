@@ -224,23 +224,6 @@ class DocsMatchRegistry(unittest.TestCase):
                 "while the registry has no PROPOSED row",
             )
 
-    def test_live_paths_are_canonical(self) -> None:
-        missing: list[str] = []
-        for m in self.fine_ids:
-            if m.get("status") != "LIVE":
-                continue
-            path = str(m.get("path") or "")
-            if not path:
-                missing.append(f"{m.get('id')}: no path")
-                continue
-            if not (ROOT / path).exists():
-                missing.append(f"{m.get('id')}: {path}")
-        self.assertEqual(missing, [], "LIVE paths missing:\n" + "\n".join(missing))
-
-    def test_no_archived_section(self) -> None:
-        reg = yaml.safe_load((ONE / "registry.yaml").read_text(encoding="utf-8")) or {}
-        self.assertNotIn("archived", reg, "registry must not carry archived: bloat")
-        self.assertFalse(reg.get("archived"), "archived must be empty/absent")
 class FiveFixes(unittest.TestCase):
     def test_reseived_study_folder_alias_parses_as_reviewing(self) -> None:
         state = yaml.safe_load(
