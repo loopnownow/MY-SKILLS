@@ -23,14 +23,16 @@ checkout can still opt out explicitly.
 |---|---|
 | `test_registry_contract.py` | registry mirrors, fine id paths, alias targets, ledger freshness, pack layout, headers, one H1 per file |
 | `test_gates_contract.py` | gate table / mmd parity, Mermaid node integrity, viz seat ban, state templates, verdict vocabulary, retired ids, seats, packs and absorption residue |
-| `test_paths_resolve.py` | documented paths and owners resolve; lab path aliases; license and NOTICE; raw-lab-path hygiene; cross-repo cites and layout |
+| `test_paths_resolve.py` | documented paths and owners resolve; bare relative pointers resolve from the citing file (else seat-prefixed); no external renderer; cross-repo cites and layout |
+| `test_lab_paths.py` | lab path aliases, fine-id board, license and NOTICE, raw-lab-path hygiene |
 | `test_frontmatter.py` | YAML / frontmatter parses, cited contract files exist |
 | `test_language_style.py` | language lint contract (vocabulary, sections, constructions) |
 | `test_seat_packs.py` | seat packs, routing, review interaction, pack dedupe |
 | `test_repo_hygiene.py` | BOM, empty stubs, retired folders, mount vocabulary, pack side docs, test index match, code boundary |
 | `test_live_prose.py` | banned leftover tokens, history wording, skill descriptions, old bucket paths, pointer-only stubs, retired lab tree, anchors, flow steps, punctuation wording |
 | `test_writing_refs.py` | Claim map, study-type route, figure/table plan, style QC metrics, method-experiment alignment, and intake brief; shared file and fine-id checks |
-| `test_script_contracts.py` | expanded STROBE spec, straight connectors, track-changes validator, paragraph-layer section rebuild and phrase counter |
+| `test_script_contracts.py` | track-changes validator, paragraph-layer section rebuild and phrase counter |
+| `test_draw_flowchart_scripts.py` | expanded STROBE spec, fail-closed n-audit, straight connectors, CLI writes / exits nonzero |
 | `test_section_refs.py` | in-repo section citations and live `{RULES}` section citations resolve to headings |
 
 Conventions: `unittest` only, `from __future__ import annotations`, constants at the
