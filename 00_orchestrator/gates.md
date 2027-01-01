@@ -189,7 +189,7 @@ Executor must not self-judge integrity (Type-B). Compose with G-FACT / G-LIT / I
 
 ### Research stage map + review-loop state (soft)
 
-Host-agnostic process standards only — do **not** install ARIS runtime / Codex MCP / `verify_paper_audits.sh`.
+These are lab process standards only. Do not install an external research runtime, a host connector, or an external paper-audit script.
 
 | Standard | Path |
 |---|---|
