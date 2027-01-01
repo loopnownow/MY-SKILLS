@@ -24,6 +24,14 @@ This figure should convince the reader that [claim] because [visual evidence] in
 
 If the contract cannot be written, the figure is not ready to draw. Route back to `write-paper` or `stats-analysis` to clarify the claim.
 
+## Reference choice and recorded drawing decisions
+
+Before choosing reference figures, record four separate dimensions: chart type, data modality, analysis task, and layout. A multi-panel arrangement is a layout, not a statistical chart type. After those dimensions are set, choose only a small number of reference figures, and record why each one was chosen.
+
+When the owner accepts or rejects a drawing, record the practice and the reason. Record the practice, not a one-time personal preference. Examples of recorded practices include clean colour, clear hierarchy, direct labels, and a local enlargement when accepted, and harsh colour, overlapping labels, heavy grids, and adjacent panels repeating the same chart when rejected. These notes do not change lab palettes, journal column widths, or live skill text. A live skill is updated only after the owner says 「进skills」.
+
+A multi-panel figure may use an asymmetric layout. Adjacent panels should not repeat the same chart. Target-journal size and panel-letter case still decide the final layout. For the Radiology series, still align panels on a grid with equal gutters.
+
 ## WALTER narration for each panel
 
 Use this lightweight narration to convert a chart into manuscript text:
@@ -76,6 +84,7 @@ Checklist:
 - Heatmap row/column labels are either legible, grouped, or moved to a supplemental table.
 - Panel letters are placed consistently and do not touch plot borders.
 - Exported SVG/PDF preserves text as text where possible; raster is at least 300 dpi.
+- After export, inspect edge clipping, whitespace that is too sparse or too crowded, and saturation. Export four enlarged crops of the figure and use them to check whether labels collide. Add these checks to this existing final-size inspection. Do not import an external gallery program, and do not require opening a browser gallery before drawing.
 
 If any item fails, revise layout, not just font size. Use a denser grid, better legend placement, shorter labels, panel splitting, or supplemental relocation.
 

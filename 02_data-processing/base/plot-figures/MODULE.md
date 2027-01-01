@@ -66,12 +66,13 @@ This pack also draws **flowcharts**: the study-workflow / patient-selection Figu
 
 0. Confirm the target venue before sizing (column widths and panel-letter case differ).
 1. For full sets, open `figure-intent-and-render-qa.md` and build the intent table.
+1a. When reference figures are used, record chart type, data modality, analysis task, and layout separately, and keep the choice reasons and any owner accept/reject notes, as specified in `references/figure-intent-and-render-qa.md`.
 2. Pick the chart for the message (`chart-types.md`). Patient selection → the flowchart rules below (`references/patient-flow.md`).
 3. Start the script with the rcParams preamble (`api.md`).
 4. Build panels; add CI, n, units; label via helpers — never hardcode `chr(65+i)` per script.
 5. Imaging panels: de-identify, windowing, scale bar.
 6. Export `.svg` (text-as-text) **and** a 300-600 dpi raster.
-7. QA at final print width.
+7. QA at final print width. Include the edge-clipping, whitespace, saturation, and four-crop label check in `references/figure-intent-and-render-qa.md`.
 8. Package the set (`references/figure-asset-package.md`): final vs raw two layers, inventory sheet,
    explicit gaps and suspect files.
 

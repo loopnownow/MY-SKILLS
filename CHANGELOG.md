@@ -1,5 +1,7 @@
 # Changelog
 
+- 2027-01-01 t20270101e plot-figures absorbs reference-choice and render-QA practices: before choosing reference figures, record chart type, data modality, analysis task, and layout separately, choose only a small number of references, and record why each was chosen. Record owner accept or reject practices and reasons, not a one-time personal preference, and do not change live skill text until the owner says 「进skills」. A multi-panel figure may use an asymmetric layout, and adjacent panels should not repeat the same chart; target-journal size and panel-letter case still decide the layout, and the Radiology series still aligns panels on a grid with equal gutters. Final-size render QA also inspects edge clipping, whitespace that is too sparse or too crowded, and saturation, and uses four enlarged crops to check whether labels collide. Updated `02_data-processing/base/plot-figures/MODULE.md` and `02_data-processing/base/plot-figures/references/figure-intent-and-render-qa.md`. No fine-id change.
+
 - 2027-01-01 t20270101d 课题申请和伦理申请的立论依据按 05 写作技能撰写；fill-protocol 只把写好的立论依据放进原模板；路由写明立论依据写作归 05，填表仍走 fill-protocol。
 
 - 2027-01-01 t20270101c retarget lit-bank under _references\_lit-bank and database archive root _lab -> .lab (skills docs, CI skeleton, facility cites). Keep _lab-ref-ranges unchanged. No fine-id change.
