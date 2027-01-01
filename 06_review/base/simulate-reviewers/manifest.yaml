@@ -1,15 +1,14 @@
-name: nature-reviewer
+name: simulate-reviewers
 version: 1.5.0
 description: >
-  Declarative manifest for the Nature-style reviewer assessment workflow. It
-  keeps the referee-facing SKILL.md compact while loading source basis, axes,
-  domain gates, report structure, role boundaries, and QA checks only when the
-  review stage requires them.
+  Load map for the lab multi-reviewer assessment. The referee-facing SKILL.md
+  stays short. Source basis, axes, domain gates, report structure, role
+  boundaries, and QA checks load only when that review stage needs them.
 
-# Design note: reviewer simulation should remain grounded, mutually blind,
-# and non-inventive.
-# The official/local criteria and QA checks are always relevant to final reports,
-# but domain-specific gates should only load for manuscripts in covered domains.
+# Design note: a simulated review stays tied to the supplied packet,
+# keeps reviewers mutually blind, and does not invent missing facts.
+# Local criteria and QA checks apply to the final reports.
+# Domain gates load only when the manuscript is in a covered domain.
 
 always_load:
   - references/editorial criteria and processes.md

@@ -43,9 +43,11 @@ Response strategy summary
 ## Response style
 
 ```text
-We agree that the original Introduction did not define this term clearly. We have revised the
-Introduction to define cross-domain calibration as adjustment of model output across datasets with
-different feature distributions. This change appears in the Introduction [location].
+Thank you for the suggestion. Cross-domain calibration means adjustment of model output
+across datasets with different feature distributions. The author notes report a definition
+in the Introduction, but the revised sentence and its location are not supplied. Keep the
+location as [location], and do not write the definition as a confirmed manuscript change
+until the revised passage is available.
 ```
 
-Do not invent line numbers.
+Do not invent line numbers. Do not open a resolved item with `We agree that`.

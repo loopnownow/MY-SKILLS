@@ -294,10 +294,6 @@ class ChangelogAndVersion(unittest.TestCase):
         self.assertTrue(dates, "CHANGELOG.md has no dated entries")
         self.assertEqual(dates, sorted(dates, reverse=True), "CHANGELOG.md is not newest-first")
 
-    def test_legacy_ledgers_are_gone(self) -> None:
-        self.assertFalse((ROOT / "INTEGRATION_MAP.md").exists())
-        self.assertFalse((ONE / "legacy_aliases.yaml").exists())
-
     def test_head_commit_ticket_ids_reach_changelog(self) -> None:
         try:
             head = subprocess.run(

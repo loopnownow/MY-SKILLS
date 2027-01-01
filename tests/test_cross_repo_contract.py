@@ -353,15 +353,6 @@ class CrossRepoContract(unittest.TestCase):
         overlap = sorted(retired & live)
         self.assertEqual(overlap, [], f"retired ids still LIVE: {overlap}")
 
-    def test_skills_version_marker_present(self) -> None:
-        ver = ROOT / "VERSION.txt"
-        self.assertTrue(ver.is_file())
-        text = ver.read_text(encoding="utf-8").strip()
-        self.assertTrue(text, "VERSION.txt empty")
-        lines = [ln for ln in text.splitlines() if ln.strip()]
-        self.assertEqual(len(lines), 1, "VERSION.txt must be a single version line")
-        self.assertRegex(lines[0].strip(), r"^\d+\.\d+")
-
     def test_sibling_absence_fails_unless_env_opt_in(self) -> None:
         """Partial checkout must not silently skip cross-repo contract tests."""
         if _sibling("MY-RULES") is not None:

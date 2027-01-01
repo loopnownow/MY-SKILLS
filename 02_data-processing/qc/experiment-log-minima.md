@@ -17,4 +17,4 @@
 **PASS:** EL-1-5 clean or commented.
 **FAIL:** invented conditions/results in the log, or PHI path → block until 02 / user clears.
 
-*Lab 02 coding-qc / G-PHI remain authoritative. No MCP absorb.*
+Lab 02 coding-qc and G-PHI remain the authority. This file does not add a connector.

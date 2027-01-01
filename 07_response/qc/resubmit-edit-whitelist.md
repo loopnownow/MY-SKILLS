@@ -2,7 +2,7 @@
 
 **Owner:** domain seat (canonical under `07_response/qc/resubmit-edit-whitelist.md`); 00 calls only. when a **text-only / venue-resubmit** microedit mode is declared (not a full rewrite).
 **Seats:** Aitee (05) applies allowed prose/TeX microedits; Victor (03) if cite changes are explicitly whitelisted; Lee (06) re-marks; Bai portal. Response letters stay **07**.
-Host-agnostic — **no** ARIS runtime / Overleaf lock-in.
+Lab process standards only: do not install an external runtime, and do not bind to Overleaf.
 **Compose:** `assurance-verdicts.md` · `05_manuscript/qc/venue-compliance-minima.md` · `venue-currency.md` · assurance layers via `06_review/qc/assurance-audit-chain.md`.
 
 ## When

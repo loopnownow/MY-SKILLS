@@ -3,14 +3,14 @@
 ## Core axes derived from the source
 
 - `originality`
-  - Ask whether the work appears to report original scientific research and whether the main results or conclusions seem genuinely new from the provided material.
+  - Ask whether the work appears to report original scientific research, and whether the main results or conclusions seem genuinely new from the provided material.
   - Flag when novelty is asserted but not well distinguished from prior work.
 - `scientific importance / significance`
   - Ask whether the work appears to be of outstanding scientific importance.
-  - Distinguish field-local usefulness from broader scientific importance.
+  - Distinguish usefulness inside the field from broader scientific importance.
 - `interdisciplinary readership interest`
   - Ask whether the conclusion appears interesting beyond the immediate specialty.
-  - Note whether the implications feel immediate and far-reaching versus narrow and incremental.
+  - Note whether the implications feel immediate and far-reaching, or narrow and incremental.
 - `technical soundness / technical failings`
   - Ask whether the authors' case is technically established from the evidence shown.
   - Identify concrete technical failings that must be addressed before the case is established.
@@ -25,10 +25,10 @@
   - Is the distinction from prior work explicit and credible in the supplied manuscript?
 - For `scientific importance / significance`:
   - Does the manuscript support a case for outstanding importance, or only competent incremental progress?
-  - Are the implications immediate and far-reaching, or mainly field-internal?
+  - Are the implications immediate and far-reaching, or mainly internal to the field?
 - For `interdisciplinary readership interest`:
   - Who outside the immediate area would care, and why?
-  - Is the conclusion framed in a way that broad scientific readers can grasp?
+  - Is the conclusion framed so that broad scientific readers can grasp it?
 - For `technical soundness / technical failings`:
   - Which parts of the causal or evidentiary chain are under-supported?
   - What missing controls, analyses, validations, or logic gaps currently weaken the authors' case?
@@ -42,7 +42,7 @@
 - `Reviewer 1` should usually foreground `technical soundness / technical failings`.
 - `Reviewer 2` should usually foreground `originality` plus `scientific importance / significance`.
 - `Reviewer 3` should usually foreground `interdisciplinary readership interest` plus `readability for nonspecialists`.
-- All three reviewers should still cover all axes briefly; the difference is weight, not scope omission.
+- All three reviewers should still cover all axes briefly. The difference is weight, not omission of scope.
 
 ## Missing-evidence handling
 
@@ -54,6 +54,5 @@
 
 ## Things this axis set must not do
 
-- Do not replace source-grounded axes with generic peer-review checklists unrelated to the local source.
-- Do not force exhaustive domain-specific methodological critique when the provided material does not support it.
-- Do not convert readability comments into copyediting line edits unless the user explicitly asks for that level of intervention.
+- Do not replace the lab axes grounded in the local criteria with a generic peer-review checklist that is unrelated to that local file.
+- Do not force an exhaustive domain-specific methodological critique when the provided material does not support it.

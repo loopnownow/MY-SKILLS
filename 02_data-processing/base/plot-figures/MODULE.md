@@ -122,7 +122,7 @@ Do not vendor a one-off assembly script, and do not copy unpublished manuscript 
 - Captions / display-item plan → `write-paper` (`05_manuscript/advanced/venue/nature-family-shape.md`)
 - Harsh read before submission → `self-review`
 
-Principles extracted from cross-package research (not a fine id; rule reference only): [external-principles.md](references/external-principles.md)
+Figure checks used before delivery (not a fine id; rule reference only): [external-principles.md](references/external-principles.md)
 
 ## On-demand references
 

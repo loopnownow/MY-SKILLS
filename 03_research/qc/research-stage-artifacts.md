@@ -1,12 +1,12 @@
 # Research stage map (W1→W3 · standards only)
 
 **Owner:** domain seat (canonical under `03_research/qc/research-stage-artifacts.md`); 00 calls only, at long research / exploration loops.
-Host-agnostic rewrite — **do not** install ARIS runtime, Codex MCP, or `verify_paper_audits.sh`.
+This file is the lab stage map. Do not install an external research runtime, a host connector, or an external paper-audit script.
 **Compose:** `assurance-verdicts.md` (effort vs assurance; who may ACCEPT) · `06_review/qc/assurance-audit-chain.md` · seats in `../../00_orchestrator/references/ownership-contract.md`.
 
 ## Stage map → lab seats
 
-| ARIS-ish stage | Lab alias | Primary artifact (contract) | Seat | Gate / station |
+| Research stage | Lab alias | Primary artifact (contract) | Seat | Gate / station |
 |---|---|---|---|---|
 | W1 Idea discovery | Idea | `IDEA` — ranked idea + hypothesis + novelty note (e.g. `IDEA_REPORT`) | Victor (03) / user pick | User approve before W1.5; Type-B ACCEPT not by executor alone |
 | W1 Design record (pre-stats) | Design | `DESIGN_STUDY` — `ref/design-study.md` (feasibility, blueprint, validation, next actions) plus `DESIGN_LOCK` — `ref/design-lock.md` (keywords, gap, hypothesis, partial citations, inclusion/exclusion, statistical path) | Victor (03) drafts; owner accepts the lock | Required before W1.5 / formal stats; missing or unaccepted lock stops G-STATS |
@@ -30,7 +30,7 @@ Optional W3: skip when user locks “idea/experiment only.” Do not invent a ne
 
 ## Resumable phase status (idea only)
 
-Persist ordered phases with status. Resume walks to the first **non-terminal** phase.
+Keep the phases in order, each with a status. On resume, continue from the first phase that is not yet finished.
 
 | status | Meaning | Who may set |
 |---|---|---|
@@ -39,7 +39,7 @@ Persist ordered phases with status. Resume walks to the first **non-terminal** p
 | **`accepted`** | Quality acquittal recorded | **Only** cross-seat / independent reviewer **or** deterministic verifier — never executor self-report |
 | `skipped` | Config says stage `NOT_APPLICABLE` | Executor (config) |
 
-`done` ≠ `accepted`. A `done`-but-unaccepted phase is **re-validated** on resume. See `assurance-verdicts.md` Type-B ACCEPT rule.
+`done` is not `accepted`. If a phase is `done` but not accepted, check it again on resume. See `assurance-verdicts.md` Type-B ACCEPT rule.
 
 ## Soft wiring (no new G-*)
 
@@ -51,4 +51,4 @@ Persist ordered phases with status. Resume walks to the first **non-terminal** p
 **PASS:** stage artifacts named; seats match ownership-contract; no self-ACCEPT on Type-B.
 **FAIL:** missing contract artifact or executor self-acquittal → rollback responsible seat / 00 recovery.
 
-*Lab seats + gates remain authoritative.*
+Lab seats and gates remain the authority.

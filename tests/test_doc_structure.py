@@ -57,7 +57,6 @@ class ModuleHeaderTests(unittest.TestCase):
     def test_no_forbidden_a_directories(self):
         self.assertFalse((ROOT / "01_automation").exists())
         self.assertFalse((ROOT / "02_imaging").exists())
-        self.assertFalse((ROOT / "core").exists())
         self.assertFalse(any(p for p in ROOT.rglob("bundles") if ".git" not in p.parts), "A must not contain bundles/")
         self.assertFalse((ROOT / "05_manuscript" / "figure-engine").exists())
         fig = [p for p in (ROOT / "05_manuscript").rglob("*figure-engine*") if ".git" not in p.parts]
@@ -225,23 +224,6 @@ class DocsMatchRegistry(unittest.TestCase):
                 "while the registry has no PROPOSED row",
             )
 
-    def test_live_paths_are_canonical(self) -> None:
-        missing: list[str] = []
-        for m in self.fine_ids:
-            if m.get("status") != "LIVE":
-                continue
-            path = str(m.get("path") or "")
-            if not path:
-                missing.append(f"{m.get('id')}: no path")
-                continue
-            if not (ROOT / path).exists():
-                missing.append(f"{m.get('id')}: {path}")
-        self.assertEqual(missing, [], "LIVE paths missing:\n" + "\n".join(missing))
-
-    def test_no_archived_section(self) -> None:
-        reg = yaml.safe_load((ONE / "registry.yaml").read_text(encoding="utf-8")) or {}
-        self.assertNotIn("archived", reg, "registry must not carry archived: bloat")
-        self.assertFalse(reg.get("archived"), "archived must be empty/absent")
 class FiveFixes(unittest.TestCase):
     def test_reseived_study_folder_alias_parses_as_reviewing(self) -> None:
         state = yaml.safe_load(

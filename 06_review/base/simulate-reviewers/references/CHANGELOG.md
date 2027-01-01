@@ -1,13 +1,13 @@
-# nature-reviewer Changelog
+# simulate-reviewers Changelog
 
 ## 1.5.0 - 2026-09-27
 
-This release adds a mandatory forensic consistency audit to the reviewer workflow. The audit supplements the three mutually blind reviewer reports and does not replace or modify them.
+This release adds a mandatory forensic consistency audit to the reviewer workflow. The audit sits beside the three mutually blind reviewer reports. It does not replace them and does not modify them.
 
 ### Added
 
 - New reference: `06_review/base/simulate-reviewers/references/forensic-consistency-audit.md`.
-- New post-review audit stage that runs only after every reviewer report is frozen and before synthesis.
+- New post-review audit stage. It runs only after every reviewer report is frozen, and before synthesis.
 - Audit coverage for arithmetic identities, totals, percentages, deltas, ranges, precision consistency, and subgroup reconciliation.
 - Audit coverage for metric bounds and identities under the stated aggregation level.
 - Audit coverage for pixel, tile, image, region, event, cluster, macro, and paired-unit definitions.
@@ -15,7 +15,7 @@ This release adds a mandatory forensic consistency audit to the reviewer workflo
 - Audit coverage for duplicate rows, identical intervals, suspiciously repeated outputs, dispersion anomalies, and influential groups.
 - Audit coverage for training, validation, test, continuation, placebo, support, query, and exclusion provenance.
 - Audit coverage for spatial, temporal, hierarchical, target, and subject leakage.
-- Reproducibility gate requiring existing headline numbers to reproduce before new experiments are used to support a paper.
+- Reproducibility gate that requires existing headline numbers to reproduce before new experiments are used to support a paper.
 - New evidence-status vocabulary:
   - `confirmed_internal_error`
   - `aggregation_ambiguity`
@@ -29,7 +29,7 @@ This release adds a mandatory forensic consistency audit to the reviewer workflo
 
 ### Changed
 
-- `SKILL.md` workflow now inserts the forensic audit between report freezing and synthesis.
+- The `SKILL.md` workflow now places the forensic audit between report freezing and synthesis.
 - `manifest.yaml` version updated from `1.4.0` to `1.5.0`.
 - `manifest.yaml` now routes to the forensic audit reference when arithmetic, aggregation, provenance, leakage, or reproduction checks are required.
 - `06_review/base/simulate-reviewers/references/reviewer-workflow.md` now defines the audit as a separate editorial pass and keeps audit findings separate from reviewer consensus.
@@ -63,9 +63,9 @@ The default reviewer count and report structure are unchanged. The main visible 
 
 - arithmetic, percentage, delta, range, and count consistency;
 - metric mathematical bounds and aggregation level;
-- body / table / figure numeric and ranking contradictions;
+- body, table, and figure numeric and ranking contradictions;
 - duplicate rows, identical intervals, dispersion anomalies, and high-impact groups;
-- train / validation / test / placebo / support / query and data leakage;
+- train, validation, test, placebo, support, query, and data leakage;
 - whether prior results can be reproduced before new experiments.
 
 Audit results do not feed back to reviewers and do not rewrite frozen reports. They enter synthesis and risk only, kept separate from reviewer consensus.

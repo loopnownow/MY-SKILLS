@@ -22,8 +22,6 @@ import yaml
 
 from tests.support import ONE, codes_root, require_resolved
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-
 
 def _resolve_script() -> Path | None:
     """The counter lives in MY-CODES (t1521u P3-C); resolve {CODES} from lab-paths."""

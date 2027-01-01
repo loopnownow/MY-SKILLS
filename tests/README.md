@@ -37,12 +37,7 @@ checkout can still opt out explicitly.
 | `test_qc_guards.py` | retired lab tree, anchors, flow steps, punctuation wording |
 | `test_skill_descriptions.py` | live frontmatter descriptions stay current-state (no history tags, dates, or change tickets) |
 | `test_history_policy.py` | live prose stays free of history wording and change ids (fixed manuals/audit/evidence exceptions preserved) |
-| `test_claim_map.py` | Claim Map file, hard constraints, write-paper / evidence pointers; not a new fine id |
-| `test_study_type.py` | Study-type route file, coarse classes, hard constraints, write-paper / route pointers; not a new fine id or second router |
-| `test_figure_table_plan.py` | Figure/table plan file, hard constraints, write-paper / route / Claim Map pointers; not a new fine id or QC gate |
-| `test_style_qc_metrics.py` | Style QC locatable metrics and section checks in existing style-qc.md; same QCV verdicts, not a second score or new fine id |
-| `test_method_experiment_align.py` | Method-experiment alignment file, two-way check, hard constraints, write-paper / QC pointers; not a new fine id or gate |
-| `test_intake_brief.py` | Intake Brief file, thin writing-entry summary, hard constraints, write-paper / route pointers; not a new form, fine id, or gate |
+| `test_writing_refs.py` | Claim map, study-type route, figure/table plan, style QC metrics, method-experiment alignment, and intake brief; shared file and fine-id checks |
 | `test_office_track_changes.py` | track-changes validator rejects a silent overwrite |
 | `test_draw_flowchart_scripts.py` | expanded STROBE spec, fail-closed n-audit, CLI writes / exits nonzero |
 | `test_vocab_harvest_sections.py` | paragraph-layer section rebuild and phrase counter |

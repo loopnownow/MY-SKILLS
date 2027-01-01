@@ -14,20 +14,20 @@
 ## Default execution order
 
 1. Identify the input package.
-   - Determine whether the user supplied a full manuscript, abstract-only draft, selected sections, figures, notes, or a pre-submission concept summary.
+   - Determine whether the user supplied a full manuscript, an abstract-only draft, selected sections, figures, notes, or a pre-submission concept summary.
 2. Build an immutable review packet.
-   - Include the supplied manuscript/source, verified source anchors, assessment boundary, and common journal criteria.
+   - Include the supplied manuscript or source, verified source anchors, the assessment boundary, and the common journal criteria.
    - Do not include suspected concerns, a shared interpretation, another report, or a draft synthesis.
 3. Define all reviewer emphasis briefs before review begins.
-   - Keep the source packet and report skeleton identical; vary only the declared emphasis.
+   - Keep the source packet and report skeleton identical. Vary only the declared emphasis.
 4. Generate each reviewer report in an isolated context.
-   - Give the reviewer only the immutable packet, common rules, report skeleton, and its own emphasis brief.
+   - Give the reviewer only the immutable packet, the common rules, the report skeleton, and its own emphasis brief.
    - Within that context, independently extract the central claim, key evidence, stated significance, implied audience, visible limitations, and missing material.
    - Independently apply `originality`, `scientific importance`, `interdisciplinary interest`, `technical soundness`, and `readability for nonspecialists`.
 5. Build one private concern ledger per reviewer.
    - Load `technical-concern-taxonomy.md` and mark each axis `APPLICABLE`, `NOT_APPLICABLE`, or `NOT_ASSESSABLE` without access to any other reviewer's ledger.
-   - Give every supported concern a reviewer-local issue key, `major` or `minor` severity, a blocking flag for Major Concerns, severity rationale, `claim_pointer`, `evidence_pointer`, and resolution test.
-   - Keep the ledger private to that reviewer; expose only the fields needed to make emitted concerns traceable.
+   - Give every supported concern a reviewer-local issue key, `major` or `minor` severity, a blocking flag for Major Concerns, a severity rationale, `claim_pointer`, `evidence_pointer`, and a resolution test.
+   - Keep the ledger private to that reviewer. Expose only the fields needed to make emitted concerns traceable.
 6. Freeze all reviewer reports.
    - Do not let reviewers read, cite, agree with, answer, or anticipate one another.
    - Do not redistribute, add, remove, or rephrase concerns after comparison merely to change overlap.
@@ -35,7 +35,7 @@
 7. Run the forensic consistency audit in a separate editorial pass after all reports are frozen.
    - Use `forensic-consistency-audit.md` to test arithmetic, metric bounds, aggregation level, prose-table ordering, duplicated displays, dispersion anomalies, provenance, leakage, and reproducibility gates.
    - Classify every result as confirmed internal error, aggregation ambiguity, provenance gap, suspected duplication, unresolved input needed, not assessable, or passed.
-   - Do not feed audit findings into reviewer contexts or edit frozen reports after comparison.
+   - Do not feed audit findings into reviewer contexts, and do not edit frozen reports after comparison.
 8. Generate a post-review synthesis in a separate context.
    - Summarize consensus blocking concerns, other major concerns, forensic consistency findings, the minor-revision checklist, points of emphasis divergence, and the most decision-relevant technical and significance risks.
    - Reconcile reviewer-local issue keys only now. Treat an issue as consensus only when at least two frozen reports independently raise the same underlying concern.
@@ -56,7 +56,7 @@
 ## Immutable review-packet checklist
 
 - Put only these common inputs into every isolated reviewer context:
-  - supplied manuscript/source material
+  - supplied manuscript or source material
   - verified section, figure, table, equation, page, or block anchors
   - assessment boundary and missing-file inventory
   - common journal criteria and report skeleton
@@ -86,7 +86,7 @@ resolution_test: Show an appropriate control or narrow the causal claim.
 reviewer_id: Reviewer 1
 ```
 
-- Use section headings and supplied figure/table identifiers before page or line numbers.
+- Use section headings and supplied figure or table identifiers before page or line numbers.
 - Use `location not provided` or `not assessable from supplied material` when an exact pointer cannot be verified.
 - Never infer an absent figure, analysis, control, or manuscript location.
 - Use `blocking: yes` only for a grounded Major Concern that prevents the current manuscript from
@@ -124,17 +124,17 @@ Confirmed or unresolved central findings belong in the synthesis and `Risk / uns
 ## Cross-review generation rule
 
 - Run synthesis only after all individual reports are final and locked.
-- Treat the synthesis as editor/author-facing; never send it back into any reviewer context.
-- The cross-review synthesis should consolidate, not average away, reviewer differences.
+- Treat the synthesis as editor-facing or author-facing. Never send it back into any reviewer context.
+- The cross-review synthesis should consolidate reviewer differences, not average them away.
 - A consensus item must map post hoc to equivalent concerns raised by at least two reviewer reports.
-- Preserve consequential single-reviewer concerns under weighting differences; do not drop them merely because they lack consensus.
+- Preserve consequential single-reviewer concerns under weighting differences. Do not drop them merely because they lack consensus.
 - It must separate:
   - shared strengths
   - consensus blocking concerns
   - other shared major concerns
   - minor revision checklist
   - differences in significance weighting
-  - differences in readership/readability judgment
+  - differences in readership or readability judgment
 
 ## Failure-safe behaviour
 

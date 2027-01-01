@@ -24,7 +24,7 @@
 ## What this is **not**
 
 - Not a new `G-*` gate for paper pipelines.
-- Not an absorb of autonovel / professor multi-agent scoring products.
+- Not an external multi-agent scoring product.
 - Not ethics locked-file editing (`{doc_ethics}`).
 
 **PASS:** GP-1-5 acknowledged for proposal tasks.

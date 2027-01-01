@@ -1,6 +1,6 @@
 <!--
 File role: rule reference (not a fine id)
-Purpose: record design principles found in cross-package research worth borrowing without adopting the whole package.
+Purpose: keep the response principles this lab uses for the revise step.
 -->
 
 # External principle reference for the response step

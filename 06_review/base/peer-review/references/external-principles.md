@@ -1,7 +1,7 @@
 # External principles for peer review
 
 File role: rule reference (not a fine id).
-Purpose: record design principles found in cross-package research that are worth borrowing without adopting the whole package.
+Purpose: keep the peer-review principles this lab uses for the review step.
 
 ## External principle reference for the review step
 
