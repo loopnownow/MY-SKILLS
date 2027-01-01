@@ -48,6 +48,6 @@
 - Stage map W1→W3 + artifact contracts → seats: `03_research/qc/research-stage-artifacts.md`
 - Review→fix→re-review + resumable `REVIEW_STATE`: `06_review/qc/review-loop-state.md` (Lee)
 - Resubmit edit-whitelist + failure ledger: `07_response/qc/resubmit-edit-whitelist.md`
-- Still **out of scope**: installing ARIS runtime / host MCP / `verify_paper_audits.sh` as-is
+- Still **out of scope**: installing an external research runtime, a host connector, or an external paper-audit script as-is
 
 *Lab layout + seats.*
