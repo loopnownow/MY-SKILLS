@@ -40,6 +40,16 @@ For final manuscript citation lists, run a fresh search and update the search da
 | `background` | Helps frame trend or clinical need |
 | `weak` | Related keywords but not useful for the project |
 
+## Reading depth after ranking
+
+After retrieval, keep a ranked candidate list. Rank it with the existing screening tiers, evidence level, and year rules. A candidate list is not a verified conclusion.
+
+Decide how many papers to read closely from the size of the question. From the ranked list, closely read the most important 3 to 5 papers. This close-read count does not replace the project-start target of about 30 related papers, and it does not replace the brainstorm rule of 1 to 2 closest comparator papers.
+
+Do not cite a candidate until the source has been read. If only the abstract is available, keep the existing full-text rule, and do not treat the abstract as a verified reading of the paper.
+
+Do not guess an abbreviation the owner did not use, and do not expand an abbreviation the owner did not use. Concept-combination search already in this file still applies.
+
 ## Appraisal during brainstorm / exploration
 
 When the owner is brainstorming, exploring a topic, or running question-to-reference R1-R2, literature search is mandatory. Do not lock a study design on an un-searched brainstorm.

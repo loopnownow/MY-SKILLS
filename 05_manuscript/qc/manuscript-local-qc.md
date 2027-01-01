@@ -155,6 +155,10 @@ Agent must not add new negative gap lists either (`was not tested / measured / e
 
 Layout order: the user's instruction this run, then the target journal guide, then `05_manuscript/advanced/Aitor-format.md` defaults. Paragraphs stay as paragraphs; new paragraphs only on topic change. Abstract labels, Methods/Results subheads, Highlights, and figure/table notes keep their format.
 
+#### rendered_page_check
+
+After the draft exists, inspect the actual rendered pages of the manuscript being checked. Record a blank page, a figure or table whose placement interrupts the argument, and the smallest text that is not readable on that rendered page. A dpi value does not replace this font-size check. Judge readability on the rendered page, at the size the page actually shows. This check only comments. It does not change layout, and it does not generate a clean version. Do not open a new fine id.
+
 #### repeated_disclaimer
 
 The same disclaimer or limitation sentence appears once. A second copy in the body or a legend is a fail. Collapse to one locus. Prefer **no** disclaimer/CYA/未做-class language in the body at all (AL-5 / `agent_disclaimer_and_incomplete_claims_banned`): if it must be recorded, one Word comment with suggested rewrite—not repeated body hedges.

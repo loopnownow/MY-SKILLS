@@ -51,6 +51,7 @@ Claim ID | Claim | Type | Evidence source | Statistical support | Strength | Wor
 | Wording level | keep / hedge / hypothesis / drop (observational findings stay *associated with* unless the design supports more) |
 | Manuscript location | Abstract, Introduction, Results, Discussion, Conclusions, or a named table/figure callout |
 | Limitation | Scope, confounding, or why a stronger verb is not allowed |
+| Disallowed interpretation | The reading this main result does not support, such as a causal, clinical, mechanism, or general claim beyond the design, cohort, analysis set, or supplied result. Record it for each main Results paragraph. This cell stays in the map or in a Word comment (author = executing seat name). Do not write the disallowed reading into the Results body. |
 | Status | open / keep / weaken / delete |
 
 Do not force every cell on every row. Introduction background usually needs a verified literature source, not a study statistic. Primary Results rows need this study's numbers.
@@ -69,6 +70,8 @@ Do not force every cell on every row. Introduction background usually needs a ve
 2. Split compound claims so each row has one core meaning.
 3. Point each row at a direct source. Literature gaps are raised through `evidence.md` (Part A): 03 searches, A 05 Accept / Weaken / Delete. 05 does not run a literature-research route of its own.
 4. Judge strength, then set wording to match. Place the claim in the fitting IMRAD slot.
+
+For each main Results paragraph, use the existing cells for the question it answers (Claim), where the evidence is (Evidence source), the conditions under which it holds (Limitation, or the analysis set already recorded), and the allowed wording (Wording level). Then fill Disallowed interpretation.
 5. Apply weaken / qualify / delete now for weak or conflicting rows.
 6. After the prose exists, the existing gates still run unchanged (see Call graph). This plan is an input, not their verdict.
 
