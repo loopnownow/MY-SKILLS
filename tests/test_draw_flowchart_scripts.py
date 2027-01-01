@@ -85,61 +85,61 @@ class ExpandedStrobeSpec(unittest.TestCase):
         spec.update(overrides)
         return spec
 
-    def test_audit_passes_and_writes_file(self) -> None:
+    def _case_audit_passes_and_writes_file(self) -> None:
         self.mod.draw_expanded_strobe(SPEC, self.out)
         self.assertTrue(self.out.is_file())
         self.assertGreater(self.out.stat().st_size, 0)
 
-    def test_screened_must_cover_arms(self) -> None:
+    def _case_screened_must_cover_arms(self) -> None:
         spec = self._spec(screened="Screened patients (n = 999)")
         with self.assertRaises(self.mod.AuditError):
             self.mod.draw_expanded_strobe(spec, self.out)
 
-    def test_downsample_must_reconcile_arm_and_cohort(self) -> None:
+    def _case_downsample_must_reconcile_arm_and_cohort(self) -> None:
         spec = copy.deepcopy(SPEC)
         spec["downsample"]["n"] = 30
         with self.assertRaises(self.mod.AuditError):
             self.mod.draw_expanded_strobe(spec, self.out)
 
-    def test_downsample_class_must_match_cohort_counts(self) -> None:
+    def _case_downsample_class_must_match_cohort_counts(self) -> None:
         spec = copy.deepcopy(SPEC)
         spec["downsample"]["class"] = "pp"
         with self.assertRaises(self.mod.AuditError):
             self.mod.draw_expanded_strobe(spec, self.out)
 
-    def test_analyzed_must_equal_cohort_sum(self) -> None:
+    def _case_analyzed_must_equal_cohort_sum(self) -> None:
         spec = self._spec(analyzed="171 patients analyzed")
         with self.assertRaises(self.mod.AuditError):
             self.mod.draw_expanded_strobe(spec, self.out)
 
-    def test_arm_count_must_balance(self) -> None:
+    def _case_arm_count_must_balance(self) -> None:
         spec = copy.deepcopy(SPEC)
         spec["presplit"]["training"]["non_pp"] = 90
         with self.assertRaises(self.mod.AuditError):
             self.mod.draw_expanded_strobe(spec, self.out)
 
-    def test_no_audit_flag_skips_arithmetic(self) -> None:
+    def _case_no_audit_flag_skips_arithmetic(self) -> None:
         spec = self._spec(analyzed="171 patients analyzed")
         self.mod.draw_expanded_strobe(spec, self.out, audit_n=False)
         self.assertTrue(self.out.is_file())
 
-    def test_refuses_type_a_layout(self) -> None:
+    def _case_refuses_type_a_layout(self) -> None:
         spec = self._spec(layout="strobe")
         with self.assertRaises(ValueError):
             self.mod.draw_expanded_strobe(spec, self.out, audit_n=False)
 
-    def test_refuses_pipeline_row(self) -> None:
+    def _case_refuses_pipeline_row(self) -> None:
         spec = self._spec(pipeline=["imaging", "model"])
         with self.assertRaises(ValueError):
             self.mod.draw_expanded_strobe(spec, self.out, audit_n=False)
 
-    def test_cohort_count_must_match_arms(self) -> None:
+    def _case_cohort_count_must_match_arms(self) -> None:
         spec = copy.deepcopy(SPEC)
         spec["splits"].append({"label": "External Cohort", "n": 10})
         with self.assertRaises(ValueError):
             self.mod.draw_expanded_strobe(spec, self.out, audit_n=False)
 
-    def test_cli_writes_and_fails_loud(self) -> None:
+    def _case_cli_writes_and_fails_loud(self) -> None:
         good = Path(self.tmp.name) / "spec.json"
         good.write_text(json.dumps(SPEC), encoding="utf-8")
         self.assertEqual(self.mod.main(["--json", str(good), "--out", str(self.out)]), 0)
@@ -151,6 +151,30 @@ class ExpandedStrobeSpec(unittest.TestCase):
         # MY-CODES cli.main 返回退出码（test_flowfigure_render 锁住该契约）；__main__ 负责 sys.exit。
         self.assertEqual(self.mod.main(["--json", str(bad), "--out", str(self.out)]), 1)
         self.assertEqual(self.out.stat().st_mtime_ns, kept, "审计失败不得覆盖已落盘图")
+    def test_expanded_strobe_spec_contract(self) -> None:
+        first = True
+        for label, case in (
+            ("test_audit_passes_and_writes_file", self._case_audit_passes_and_writes_file),
+            ("test_screened_must_cover_arms", self._case_screened_must_cover_arms),
+            ("test_downsample_must_reconcile_arm_and_cohort", self._case_downsample_must_reconcile_arm_and_cohort),
+            ("test_downsample_class_must_match_cohort_counts", self._case_downsample_class_must_match_cohort_counts),
+            ("test_analyzed_must_equal_cohort_sum", self._case_analyzed_must_equal_cohort_sum),
+            ("test_arm_count_must_balance", self._case_arm_count_must_balance),
+            ("test_no_audit_flag_skips_arithmetic", self._case_no_audit_flag_skips_arithmetic),
+            ("test_refuses_type_a_layout", self._case_refuses_type_a_layout),
+            ("test_refuses_pipeline_row", self._case_refuses_pipeline_row),
+            ("test_cohort_count_must_match_arms", self._case_cohort_count_must_match_arms),
+            ("test_cli_writes_and_fails_loud", self._case_cli_writes_and_fails_loud),
+        ):
+            with self.subTest(label):
+                if first:
+                    first = False
+                else:
+                    if hasattr(self, "tearDown"):
+                        self.tearDown()
+                    self.setUp()
+                case()
+
 
 
 # --- straight-connector gate (t2785u) -----------------------------------------
@@ -231,7 +255,7 @@ class StraightConnectors(unittest.TestCase):
         self.assertGreaterEqual(len(paths), 1, "no stroked connector paths found")
         return paths
 
-    def test_legacy_strobe_edges_are_straight(self) -> None:
+    def _case_legacy_strobe_edges_are_straight(self) -> None:
         codes = codes_root()
         if codes is None or not (codes / "modules" / "flowfigure" / "cli.py").is_file():
             self.skipTest("MY-CODES modules/flowfigure/cli.py missing")
@@ -258,7 +282,7 @@ class StraightConnectors(unittest.TestCase):
                 "default type A connector is curved; draw edges with a plain line",
             )
 
-    def test_type_b_expanded_edges_are_straight(self) -> None:
+    def _case_type_b_expanded_edges_are_straight(self) -> None:
         mod = _load(EXPANDED_NAME)
         paths = self._connectors(mod.draw_expanded_strobe, SPEC)
         for d in paths:
@@ -267,12 +291,28 @@ class StraightConnectors(unittest.TestCase):
                 "type B expanded connector is curved; draw edges with a plain line",
             )
 
-    def test_gate_flags_a_real_arc(self) -> None:
+    def _case_gate_flags_a_real_arc(self) -> None:
         """The gate must fail on a bent edge, or it proves nothing."""
         bent = "M 0 0 Q 50 20 100 0"
         self.assertGreater(_max_chord_deviation(bent), STRAIGHT_TOL_PX)
         straight = "M 0 0 Q 50 0 100 0"
         self.assertLess(_max_chord_deviation(straight), STRAIGHT_TOL_PX)
+    def test_straight_connectors_contract(self) -> None:
+        first = True
+        for label, case in (
+            ("test_legacy_strobe_edges_are_straight", self._case_legacy_strobe_edges_are_straight),
+            ("test_type_b_expanded_edges_are_straight", self._case_type_b_expanded_edges_are_straight),
+            ("test_gate_flags_a_real_arc", self._case_gate_flags_a_real_arc),
+        ):
+            with self.subTest(label):
+                if first:
+                    first = False
+                else:
+                    if hasattr(self, "tearDown"):
+                        self.tearDown()
+                    self.setUp()
+                case()
+
 
 
 # --- pack split-label contract ------------------------------------------------
@@ -281,7 +321,7 @@ class StraightConnectors(unittest.TestCase):
 
 
 class PackLabels(unittest.TestCase):
-    def test_pack_never_labels_an_internal_split_validation(self) -> None:
+    def _case_pack_never_labels_an_internal_split_validation(self) -> None:
         offenders = []
         for path in sorted(PACK.rglob("*.md")):
             text = path.read_text(encoding="utf-8", errors="ignore")
@@ -293,10 +333,13 @@ class PackLabels(unittest.TestCase):
             "internal split labelled 'Validation Cohort'; the pack splits are Training / Test",
         )
 
-    def test_pack_style_names_the_test_cohort(self) -> None:
+    def _case_pack_style_names_the_test_cohort(self) -> None:
         text = (PACK / "references" / "style.md").read_text(encoding="utf-8", errors="ignore")
         self.assertIn("Test Cohort", text)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_pack_labels_contract(self) -> None:
+        for label, case in (
+            ("test_pack_never_labels_an_internal_split_validation", self._case_pack_never_labels_an_internal_split_validation),
+            ("test_pack_style_names_the_test_cohort", self._case_pack_style_names_the_test_cohort),
+        ):
+            with self.subTest(label):
+                case()

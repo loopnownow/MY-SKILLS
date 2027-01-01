@@ -1,8 +1,9 @@
+from __future__ import annotations
+
 """Lab path aliases, fine-id board and raw-path hygiene.
 
 Merged from: `test_lab_paths_and_mounts.py`, `test_no_raw_lab_paths.py`.
 """
-from __future__ import annotations
 
 from pathlib import Path
 import ast
@@ -21,14 +22,14 @@ from tests.support import (
 )
 
 RULES_PATHS = rules_paths_file()
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "tests"}
+LAB_SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "tests"}
 RAW_RE = re.compile(r"[A-Za-z]:\\{1,2}(0Grok|0del|00db|00used|MyProjects\\+_Docs)\b")
-HIST_LINE = re.compile(
+LAB_HIST_LINE = re.compile(
     r"archived|historical|legacy|former|formerly|pruned|relocated|absorbed|retired|"
     r"勿建|do not recreate|归档|archive|archived|历史|historical|moved to",
     re.I,
 )
-ALLOW_FILES = {
+LAB_ALLOW_FILES = {
     "VERSION.txt",
     "CHANGELOG.md",
     "NOTICE",
@@ -36,7 +37,7 @@ ALLOW_FILES = {
 }
 
 class LabPaths(unittest.TestCase):
-    def test_aliases_file_and_required_keys(self) -> None:
+    def _case_aliases_file_and_required_keys(self) -> None:
         aliases = raw_lab_aliases()
         for key in (
             "lab_root",
@@ -53,7 +54,7 @@ class LabPaths(unittest.TestCase):
             self.assertIn(key, aliases)
             self.assertTrue(str(aliases[key]).strip())
 
-    def test_local_disk_aliases_exist_when_on_lab_machine(self) -> None:
+    def _case_local_disk_aliases_exist_when_on_lab_machine(self) -> None:
         aliases = lab_aliases()
         # Local disk aliases (drive-letter paths). Skip whole check if any D: root is missing.
         # RAW is required on the alias map.
@@ -79,6 +80,14 @@ class LabPaths(unittest.TestCase):
             p = Path(val)
             self.assertTrue(p.is_absolute(), f"{key} must be an absolute path, got {val!r}")
             self.assertTrue(p.exists(), f"{key} missing: {p}")
+    def test_lab_paths_contract(self) -> None:
+        for label, case in (
+            ("test_aliases_file_and_required_keys", self._case_aliases_file_and_required_keys),
+            ("test_local_disk_aliases_exist_when_on_lab_machine", self._case_local_disk_aliases_exist_when_on_lab_machine),
+        ):
+            with self.subTest(label):
+                case()
+
 class LicenseNotice(unittest.TestCase):
     def test_license_and_notice_exist(self) -> None:
         self.assertTrue((ROOT / "LICENSE").is_file())
@@ -105,13 +114,13 @@ class NoRawLabPaths(unittest.TestCase):
         for p in ROOT.rglob("*"):
             if not p.is_file() or p.suffix not in {".md", ".yaml", ".yml"}:
                 continue
-            if SKIP_DIRS & set(p.parts):
+            if LAB_SKIP_DIRS & set(p.parts):
                 continue
             rel = p.relative_to(ROOT).as_posix()
-            if rel in ALLOW_FILES:
+            if rel in LAB_ALLOW_FILES:
                 continue
             for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-                if HIST_LINE.search(line):
+                if LAB_HIST_LINE.search(line):
                     continue
                 if RAW_RE.search(line):
                     bad.append(f"{rel}:{i}: {line.strip()[:100]}")
@@ -123,7 +132,7 @@ class NoRawLabPaths(unittest.TestCase):
         )
 
 
-ALIAS_TOKEN = re.compile(r"\{([A-Za-z][A-Za-z0-9_]+)\}")
+LAB_ALIAS_TOKEN = re.compile(r"\{([A-Za-z][A-Za-z0-9_]+)\}")
 
 
 def _alias_tokens() -> dict[str, set[str]]:
@@ -133,13 +142,13 @@ def _alias_tokens() -> dict[str, set[str]]:
         for path in base.rglob("*"):
             if not path.is_file() or path.suffix.lower() not in {".md", ".yaml", ".yml", ".mmd", ".py"}:
                 continue
-            if SKIP_DIRS & set(path.parts):
+            if LAB_SKIP_DIRS & set(path.parts):
                 continue
             if path.name in {"lab-paths.yaml", "paths.yaml", "aliases.yaml"}:
                 continue
             rel = f"{base.name}/{path.relative_to(base).as_posix()}"
             text = path.read_text(encoding="utf-8", errors="ignore")
-            for token in ALIAS_TOKEN.findall(text):
+            for token in LAB_ALIAS_TOKEN.findall(text):
                 uses.setdefault(token, set()).add(rel)
     return uses
 
@@ -155,7 +164,7 @@ class AliasMapIsTight(unittest.TestCase):
     # Retired names may still appear in dated history lines (CHANGELOG.md).
     HISTORY_ONLY = {"code_06_review", "doc_xml", "code_md_bank"}
 
-    def test_no_dead_alias(self) -> None:
+    def _case_no_dead_alias(self) -> None:
         aliases = expand_aliases()
         uses = _alias_tokens()
         dead = sorted(name for name in aliases if name not in uses)
@@ -166,7 +175,7 @@ class AliasMapIsTight(unittest.TestCase):
             + "\n".join(f"  {name}: {aliases[name]}" for name in dead),
         )
 
-    def test_no_dangling_alias(self) -> None:
+    def _case_no_dangling_alias(self) -> None:
         aliases = expand_aliases()
         uses = _alias_tokens()
         dangling = sorted(
@@ -183,6 +192,14 @@ class AliasMapIsTight(unittest.TestCase):
             "(cite an existing alias, or add the alias):\n"
             + "\n".join(f"  {{{t}}}: {sorted(uses[t])[:3]}" for t in dangling),
         )
+    def test_alias_map_is_tight_contract(self) -> None:
+        for label, case in (
+            ("test_no_dead_alias", self._case_no_dead_alias),
+            ("test_no_dangling_alias", self._case_no_dangling_alias),
+        ):
+            with self.subTest(label):
+                case()
+
 
 
 LAB_MODULES_VERSION = re.compile(r"v?(\d+\.\d+\.\d+)")
@@ -215,7 +232,7 @@ class LabModulesVersionProse(unittest.TestCase):
         )
         return match.group(1) if match else None
 
-    def test_prose_states_one_version(self) -> None:
+    def _case_prose_states_one_version(self) -> None:
         seen: dict[str, list[str]] = {}
         for rel in VERSION_PROSE:
             text = (ROOT / rel).read_text(encoding="utf-8")
@@ -230,7 +247,7 @@ class LabModulesVersionProse(unittest.TestCase):
             + "\n".join(f"  {v}: {sites}" for v, sites in seen.items()),
         )
 
-    def test_prose_matches_library_when_repo_is_present(self) -> None:
+    def _case_prose_matches_library_when_repo_is_present(self) -> None:
         expected = self._library_version()
         if expected is None:
             self.skipTest("MY-CODES checkout not beside MY-SKILLS")
@@ -250,6 +267,14 @@ class LabModulesVersionProse(unittest.TestCase):
                         expected,
                         f"{rel}:{line_no} says {match.group(1)} but the library is {expected}",
                     )
+    def test_lab_modules_version_prose_contract(self) -> None:
+        for label, case in (
+            ("test_prose_states_one_version", self._case_prose_states_one_version),
+            ("test_prose_matches_library_when_repo_is_present", self._case_prose_matches_library_when_repo_is_present),
+        ):
+            with self.subTest(label):
+                case()
+
 
 
 PALETTE_MD = ROOT / "02_data-processing" / "base" / "plot-figures" / "references" / "lab-palettes.md"
