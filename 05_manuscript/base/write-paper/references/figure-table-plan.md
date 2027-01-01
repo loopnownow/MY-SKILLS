@@ -47,6 +47,10 @@ Status `awaiting data` means the display is needed but the real output is not in
 6. Choose the display type from the data type and the statistical aim, not from how elaborate the figure would look.
 7. Do not invent results, sample sizes, or graphics. Do not override a user-locked design or statistical plan.
 
+## Supplementary correspondence
+
+When a main-text sentence points to supplementary material, or a supplementary item supports a main-text claim, record both sides on the existing plan row or in a short note beside it: the body sentence or callout, the supplementary item, and whether the manuscript and the supplementary file agree on the claim, the number, and the label. Check from the body to the supplement, and from the supplement back to the body. A supplementary item that no body sentence uses, or a body pointer whose supplementary item is missing or disagrees, stays a comment (author = executing seat name). Do not invent the missing item. Do not add a ledger or a check script.
+
 ## Call graph
 
 | Direction | File | Role |
