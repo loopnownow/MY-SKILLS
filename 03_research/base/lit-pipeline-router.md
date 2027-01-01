@@ -1,7 +1,7 @@
 # Lit pipeline router (03 capability · thin)
 
 **Owner:** Victor / `03_research`. Not a cron product; thin pointer only.
-Short original router; no Feishu/Telegram delivery layer.
+This is a short lab router. It does not add a messaging or delivery layer.
 
 ## Pattern
 
@@ -20,5 +20,5 @@ multi-source search  →  score / filter  →  card / deep-read  →  archive no
 ## Explicit skip
 
 - Full cron / messaging delivery product
-- AutoResearchClaw pipeline orchestration
+- A full external literature-pipeline product
 - PRISMA-trAIce full engine (systematic review only as a **router row** via reporting-guideline router)
