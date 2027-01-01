@@ -1,6 +1,6 @@
 # DB ethics purge: reusable procedure
 
-Scripts park: `{DEL}\_keep-do-not-purge\_by-function\db-ethics-purge-20261113\` (read bodies only).
+Scripts park: read bodies only.
 
 **Source scripts:** purge_ethics.py + check_after.py.
 **Policy convention:** ethics is not ingested into a DB: ethics applications, approval letters, informed consents, and review forms must not enter a family library.
