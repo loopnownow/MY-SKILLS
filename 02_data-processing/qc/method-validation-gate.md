@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at Gate → 02 **only when** the packet validates / verifies / transfers an analytical procedure (HPLC, LC-MS, qPCR, ligand-binding, etc.).
 **Default for this lab:** **NOT_APPLICABLE** for radiology nomogram / radiomics / imaging-ML manuscripts that do not claim assay validation.
-**No** ICH/USP/CLSI clause text paste; **no** invented acceptance numbers; **no** validation scripts absorb.
+Do not paste ICH, USP, or CLSI clause text. Do not invent acceptance numbers. Do not add validation scripts.
 
 ## Hard rules
 

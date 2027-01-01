@@ -1,15 +1,13 @@
 # External principles for figure production
 
 File role: rule reference (not a fine id).
-Purpose: record design principles found in cross-package research that are worth borrowing
-without adopting the whole package. Stack these as gate rules on top of the fig-plot
-(make-figures) flow; do not call any external package.
+Purpose: keep the figure checks this lab uses before delivery.
+Add these checks on top of the plot-figures flow. Do not call an outside program.
 
 ## External principle reference for figure production
 
-This file is not a standalone skill. It holds two gate rules extracted from external-package
-research and stacked onto this skill's (fig-plot) figure flow. When producing figures, after
-the charts are done and before delivery, self-check against both rules below.
+This file is not a standalone skill. It holds two checks for the plot-figures flow.
+When producing figures, after the charts are done and before delivery, self-check against both rules below.
 
 ### Principle 1: Honest encoding is non-negotiable
 

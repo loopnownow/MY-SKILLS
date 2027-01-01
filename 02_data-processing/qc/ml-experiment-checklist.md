@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at Gate → 02 / G-STATS when the analysis is an ML / ablation / benchmark packet.
 **Domain gate:** Use when the project trains or compares models (radiomics ML, deep learning, classical ML). **NOT_APPLICABLE** for pure biostat / nomogram-only RAD runs without model ablations.
-Host-agnostic pass/fail only — **no** AutoResearchClaw pipeline / MCP / 23-stage runtime.
+This file is a pass or fail checklist only. Do not install an external experiment pipeline, a connector, or a staged runtime.
 
 ## Soft vs hard
 

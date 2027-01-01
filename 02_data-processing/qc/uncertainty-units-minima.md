@@ -2,7 +2,7 @@
 
 **Owner:** `00_orchestrator` at Gate → 02 / 05 when quantitative measurements carry units or ± uncertainty.
 **Compose:** `02_data-processing/qc/report-checks.md` (radiology reporting style) + `05_manuscript/qc/claim-number-align.md`.
-**No** pint / uncertainties CLI / Monte Carlo runtime absorb — checklist only.
+This file is a checklist only. It does not add a unit-conversion tool, an uncertainty library, or a Monte Carlo runtime.
 
 ## Domain gate
 
