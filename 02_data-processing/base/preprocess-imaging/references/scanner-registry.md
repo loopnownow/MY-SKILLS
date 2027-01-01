@@ -1,6 +1,6 @@
 # Scanner parameter registry
 
-This seat stays separate from `{lib_root}\lab-ref-ranges`: laboratory reference ranges do not enter the scanner registry. When writing Methods, check the manuscript-excerpt workbook first, then cross-check against the DICOM header summary; do not treat the csv as the only SSOT and overwrite the manuscript excerpt.
+This seat stays separate from `{lib_root}\_lab-ref-ranges`: laboratory reference ranges do not enter the scanner registry. When writing Methods, check the manuscript-excerpt workbook first, then cross-check against the DICOM header summary; do not treat the csv as the only SSOT and overwrite the manuscript excerpt.
 
 ## Two complementary pieces
 
@@ -14,6 +14,6 @@ Generator pointer: `{CODES}\tools\lab-reference\scanner_registry_build.py`. This
 1. When writing scanner parameters in Methods, check the xlsx registry first, then use the csv against the DICOM header summary.
 2. Derived parametric maps and MIP reconstructions from the same acquisition are already merged; avoid duplicate rows.
 3. Reconstructions with a different slice thickness / matrix / pitch should still be separate rows.
-4. Append a new scanner model or a new DICOM list as soon as it registers; for the review cadence see `{lib_root}\INDEX.md` Harvest watch.
+4. Append a new scanner model or a new DICOM list as soon as it registers; for the review cadence see `{lib_root}\_library\INDEX.md` Harvest watch.
 
 The workbook's numeric rows are the data body; this skill keeps only sheet names, column names, and usage.

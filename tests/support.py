@@ -51,7 +51,7 @@ def allow_missing_siblings() -> bool:
 # are used exactly as before.
 MOCK_ROOT_ENV = "MY_SKILLS_MOCK_ROOT"
 LAB_ROOT_SKELETON = ROOT / "tests" / "fixtures" / "lab-root-skeleton.txt"
-FACILITY_ROOTS = ("_Library", "_DataBase", ".Del", ".Mem")
+FACILITY_ROOTS = ("_DataBase", ".Del", ".Mem")
 RULES_PATHS_ENV = "RULES_PATHS"
 RULES_ROOT_ENV = "MY_RULES"
 
@@ -134,7 +134,7 @@ def mock_root() -> Path | None:
 def facility_split(value: str, aliases: dict | None = None) -> tuple[str, str] | None:
     """Split an alias value into `(facility root name, path inside it)`.
 
-    Returns None for aliases that live outside the four facility trees (git
+    Returns None for aliases that live outside the facility trees (git
     roots, MY-CODES, the lab workspace root itself), which CI checks for real.
     """
     aliases = lab_aliases() if aliases is None else aliases
@@ -311,7 +311,7 @@ def write_skeleton_from_lab_tree() -> list[str]:
     lines = [
         "# Lab facility-root skeleton (mock roots for the CI alias gate).",
         "#",
-        "# The four facility aliases (lib_root/doc_root, RAW, DEL, mem_root)",
+        "# Facility aliases (lib_root/doc_root/RAW share _DataBase; DEL; mem_root)",
         "# point at drive-letter trees a GitHub runner does not have. The alias gate in",
         "# test_paths_resolve.py skips a cite whenever its alias root is absent, so on CI",
         "# that gate used to pass without checking anything. CI sets MY_SKILLS_MOCK_ROOT",

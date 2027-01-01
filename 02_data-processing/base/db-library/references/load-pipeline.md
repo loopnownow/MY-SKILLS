@@ -261,7 +261,7 @@ DB5T_ROOT={RAW} python -B tools/db-library/db5t/gates.py <FAM>
 python -B tools/db-library/db5t/fix_sha.py <FAM|all>
 
 # structural self-check (37 items)
-python -B {doc_root}/test/structure_check.py
+python -B {doc_root}/_test/structure_check.py
 
 # contract: SCHEMA copy
 cp tools/db-library/db5t/schema-v1.md <批次目录>/SCHEMA-v1.md

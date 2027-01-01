@@ -132,7 +132,7 @@ When the user wants “recommend journals / JCR·JCI tiered selection / ease-of-
 
 - `03_research/base/find-journal/SKILL.md` (authoritative flow; Victor; version ≥ **1.14**; Gemini+ChatGPT)
 - `03_research/base/find-journal/references/AGENTS.md` (must stay consistent with SKILL/policy)
-- Curated table: `{doc_root}\journals\医学投稿推荐_JCR2026.xlsx`
+- Curated table: `{doc_root}\_journals\医学投稿推荐_JCR2026.xlsx`
 - Indices and modules: `03_research/base/find-journal/rules/jesi-model.md` (JESI/JEI / JDI / JCI-C / **MJF=MFI** / PAI), `modules.md`, `query-sources.md`
 - Persistence: `03_research/base/find-journal/rules/persistence.md` — **absorb / query / delete** table; submission URLs and advanced priors may be stored; annual IF/quartile/volume/APC etc. **QUERY ONLY** (do not write journal-pool CSVs); **Unknown ≠ Low Risk**; no fixed-weight policy (dynamic weighting)
 
@@ -152,7 +152,7 @@ Two pointers, no copied tables:
 | What | Where |
 |---|---|
 | Journal-family **writing** pattern table (SSOT) | `05_manuscript/base/write-paper/references/journal-patterns-2023-2026.md` |
-| Dated **selection priors** (seed PMIDs + 2026 tier examples, `as_of` 2026-10-16) | `{doc_root}\journals\journal-pattern-seeds-2023-2026.md` |
+| Dated **selection priors** (seed PMIDs + 2026 tier examples, `as_of` 2026-10-16) | `{doc_root}\_journals\journal-pattern-seeds-2023-2026.md` |
 
 This file owns only the trade-off "evidence strength vs journal preference" plus the tier logic and
 positioning rules below.
@@ -161,7 +161,7 @@ positioning rules below.
 
 ### Tier A: top clinical AI journals
 
-Examples: see the dated prior list (`{doc_root}\journals\journal-pattern-seeds-2023-2026.md`); take
+Examples: see the dated prior list (`{doc_root}\_journals\journal-pattern-seeds-2023-2026.md`); take
 current candidates from the pool (`{find_journal_submission}\index.csv`, `layer` column).
 
 Usually needs at least one of:

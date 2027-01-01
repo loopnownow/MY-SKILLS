@@ -1,6 +1,6 @@
 # Ethics approval letters and section-level retrieval
 
-Form fill retrieves from `{lib_root}\ethics\sections\` (field pointer + short quote); when the short quote is not enough, go back to `extract\briefs\`. When the two conflict, briefs wins. Approval-letter PDFs, filled protocol or informed-consent body text, full briefs and historical short quotes do not enter this skill. The cross-skill path and index column contract is in `{RULES}\library\library-taxonomy.md` §3.
+Form fill retrieves from `{lib_root}\_ethics\sections\` (field pointer + short quote); when the short quote is not enough, go back to `extract\briefs\`. When the two conflict, briefs wins. Approval-letter PDFs, filled protocol or informed-consent body text, full briefs and historical short quotes do not enter this skill. The cross-skill path and index column contract is in `{RULES}\library\library-taxonomy.md` §3.
 
 ## Approval letter paths and index
 

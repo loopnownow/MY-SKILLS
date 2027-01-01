@@ -45,7 +45,7 @@ Owner rule: `{RULES}\zones\zone-docs.md` §1 (H1–H4). Classify the batch first
 Repeatedly used, functionally similar one-off scripts are harvest objects (H1): extract the reusable procedure, interface and traps, and propose them to MY-CODES. Do not class them as H2 just because they were written or filed as one-offs. A truly single-use patch remains H2.
 
 Reusable how-to with no live fine id and no ready destination class is parked as 待定, not classed H2 and discarded. Do not invent a fine id (including a `vocab` id) to force a home.
-Glossary entries (including those with no `vocab` fine id) dest to the live `{doc_root}\glossary` folder. Writing still needs 「进库」 or 「放 _Library」.
+Glossary entries (including those with no `vocab` fine id) dest to the live `{doc_root}\_glossary` folder. Writing still needs 「进库」 or 「放 _Library」.
 
 ## 3 Tracks
 
@@ -130,7 +130,7 @@ route and the close. Nothing is absorbed before that review.
 |---|---|---|
 | a cross-skill rule, a gate, or a hard contract | `{RULES}`, by PR | owner approves the PR; this skill only proposes |
 | a reusable method for one fine id | `{SKILLS}`, as a thin digest or `bank-*.md` (the same draft may also dest to a library folder) | owner says 「进skills」, then a PR |
-| a durable library entry, or a library-shape / database criterion | the matching live `{doc_root}` folder in §3 (not `harvest\`); `{doc_root}\STRUCTURE.md` or `_DataBase` (root note, `_PHI` readme) when it is a shape or criterion | owner says 「进库」 or 「放 _Library」; `test\` takes QC rules and checks only |
+| a durable library entry, or a library-shape / database criterion | the matching live `{doc_root}` folder in §3 (not `harvest\`); `{doc_root}\_library\STRUCTURE.md` or `_DataBase` (root note, `_PHI` readme) when it is a shape or criterion | owner says 「进库」 or 「放 _Library」; `test\` takes QC rules and checks only |
 | a data body | its own SSOT | never into harvest, skills, or rules |
 | nothing reusable | discard; remaining bytes go to `harvested` | three checks, then `MOVED.tsv` |
 
@@ -151,7 +151,7 @@ goes to rules; otherwise it goes to skills. Do not copy tool variants: differenc
 
 ## 8 Round shape, and leaving the floor
 
-Round working directories live under `{DEL}`, not under `{doc_root}\harvest\`:
+Round working directories live under `{DEL}`, not under `{doc_root}\_harvest\`:
 
 ```text
 {DEL}\harvest-park\rounds\<YYYYMMDD><letter>-<slug>\
@@ -162,9 +162,9 @@ Round working directories live under `{DEL}`, not under `{doc_root}\harvest\`:
   tools\            optional reusable scan and triage scripts
 ```
 
-The collection standard stays at `{doc_root}\harvest\HARVEST-STANDARD.md`. The durable ledger is
-`{doc_root}\harvest\LEDGER.tsv` (one row per round). Do not create `{doc_root}\harvest\rounds\` or
-`{doc_root}\harvest\<lane>\` as a live working layer.
+The collection standard stays at `{doc_root}\_harvest\HARVEST-STANDARD.md`. The durable ledger is
+`{doc_root}\_harvest\LEDGER.tsv` (one row per round). Do not create `{doc_root}\_harvest\rounds\` or
+`{doc_root}\_harvest\<lane>\` as a live working layer.
 
 No mirrored source tree and no snapshot: the body points at the source with `MANIFEST.tsv` relative paths.
 An H3 batch that a live report, handoff, or rule still cites by literal path is not moved; `MANIFEST.tsv`
@@ -173,7 +173,7 @@ records `keep_due_to`. A batch already promoted is not harvested again: add a le
 
 After the authorized absorb is done (owner 「进skills」 or 「进库」 / 「放 _Library」, or an approved rules / codes destination), move the working directory from `{DEL}\harvest-park\rounds\<round>\` to
 `{DEL}\harvested\rounds\<round>\` (抽完即搬). Extraction and intake QC alone are not enough to move the folder. 待定 stays in the live harvest-park until a destination is assigned and absorbed. Record the left date and the harvested path on the ledger row at that time.
-Promoting a round still updates `{doc_root}\harvest\LEDGER.tsv` and the destinations, and still waits for the
+Promoting a round still updates `{doc_root}\_harvest\LEDGER.tsv` and the destinations, and still waits for the
 owner to say 「进skills」 or 「进库」 / 「放 _Library」, or to approve a rules / codes destination. After that absorb is done, then 抽完即搬. Promote does not itself move other trees,
 and must not empty `{DEL}`. Items already in `{DEL}\harvested` that were not absorbed into skills or `{doc_root}` should still be absorbed (H1 how-to only). Do not treat `_keep-do-not-purge` as a harvest drop, and do not auto-ingest H2, PHI, data tables, pictures, or database dumps. The ledger row records round / date / source / tracks / promote PR / left date /
 `{DEL}` path / owner wording / retro. Put the recomputable evidence summary in the PR description when promoting.
@@ -182,19 +182,19 @@ After the content has entered rules, skills, or `{doc_root}`, the owner may dele
 PHI / PII, name lists, image binaries, HIS scrape scripts, and unpublished full texts are H2: leave a
 decision row in `MANIFEST.tsv`, do not extract them.
 
-The machine gate for this layout is `{doc_root}\test\structure_check.py` S29 (`harvest-rounds`).
-S29 is aligned with this `{DEL}` working-directory policy: a `{doc_root}\harvest\rounds\` live floor is
+The machine gate for this layout is `{doc_root}\_test\structure_check.py` S29 (`harvest-rounds`).
+S29 is aligned with this `{DEL}` working-directory policy: a `{doc_root}\_harvest\rounds\` live floor is
 not required, and is a FAIL if it returns. The checker is read-only and does not move bytes.
 
 ## 9 Self-evolution (owner habits and round QC)
 
 - **Owner wording**: one ledger row per owner correction that changes harvest behaviour (date, owner wording,
   affected rule, round). Repeated wording becomes a proposal; a single event does not.
-- **Round retro**: the `retro` column of the round's `{doc_root}\harvest\LEDGER.tsv` row is filled when the
+- **Round retro**: the `retro` column of the round's `{doc_root}\_harvest\LEDGER.tsv` row is filled when the
   round is promoted or judged (gap, over-abstraction, wrong track, QC miss, candidate for a machine check),
   even if the folder is still on the harvest-park floor. A retro is written for the next owner reading the
   ledger, not for the current round.
-- **QC feeding back**: a miss that a script can decide becomes a gate in `{doc_root}\test\structure_check.py`, recorded in that
+- **QC feeding back**: a miss that a script can decide becomes a gate in `{doc_root}\_test\structure_check.py`, recorded in that
   checker itself with the incident it prevents; a miss that needs judgement stays a manual
   gate. First instance: S29 `harvest-rounds`, 2026-11-14, prevents promoted rounds and dead round pointers from
   coming back into the live floor.
@@ -204,13 +204,13 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 
 1. `sources\` is a durable park, not an empty folder: `{doc_lab_ste}`, `{doc_grants}`, `{doc_ethics}` still
    point into it. Never delete the folder; re-point the aliases before any move.
-2. Round directories are not a live SSOT under `{doc_root}\harvest`; see §8.
+2. Round directories are not a live SSOT under `{doc_root}\_harvest`; see §8.
 3. Never invent a track or a fine id.
 4. Never harvest a data body, full manuscript or grant text, or PHI. Author **A** comments and tracked changes are marks, not the body. Bot-named marks are not owner harvest. Do not rewrite existing `w:author` values.
 5. Never present an LLM hypothesis as lab practice.
 6. No mirror snapshots, no second evolution log, no fifth knowledge base.
 7. A round with no `evidence/` is not a finished round.
-8. 待定 is not H2: reusable how-to with no live fine id and no ready destination class is parked as 待定, not discarded. Do not invent a fine id to force a home. Glossary dests to `{doc_root}\glossary`.
+8. 待定 is not H2: reusable how-to with no live fine id and no ready destination class is parked as 待定, not discarded. Do not invent a fine id to force a home. Glossary dests to `{doc_root}\_glossary`.
 9. Absorb into skills or `{doc_root}` first, then move the round folder to `{DEL}\harvested\rounds\` (抽完即搬). Extraction and intake QC alone are not enough. 待定 stays in harvest-park until dest and absorb. Promote updates the ledger and destinations and still needs 「进skills」 or 「进库」. Do not empty `{DEL}` or invent closeout of other trees.
 
 ## 11 Pointers
@@ -218,8 +218,8 @@ not required, and is a FAIL if it returns. The checker is read-only and does not
 - Collection standard (disk SSOT): `HARVEST-STANDARD.md` under `{doc_skill_harvest}`.
 - Thin fine-id track card: `00_orchestrator/references/text-harvest-by-fine-id.md` (notes only; the files themselves land in `{DEL}`). Other tracks follow §3.
 - Rules gate: `{RULES}\core\skills.md` §3 and `{RULES}\zones\zone-docs.md` §3; source and stage authority: `{RULES}\zones\zone-projects.md` 「工作区关系：阶段 · 分流 · harvest · 冷库」.
-- Library-shape gates: `{doc_root}\test\structure_check.py` with `{doc_root}\STRUCTURE.md`; database
-  criteria: `{RAW}\README.md`. Durable ledger: `{doc_root}\harvest\LEDGER.tsv`. S29
+- Library-shape gates: `{doc_root}\_test\structure_check.py` with `{doc_root}\_library\STRUCTURE.md`; database
+  criteria: `{RAW}\README.md`. Durable ledger: `{doc_root}\_harvest\LEDGER.tsv`. S29
   (`harvest-rounds`) is aligned with the `{DEL}` working-directory policy in §8.
 - Task flow scheduling and the round review: 00 (`00_orchestrator/SKILL.md` §3). This body does not schedule.
 
@@ -233,7 +233,7 @@ These are cleanup methods, not a reason to empty `{DEL}`, and not a substitute f
 2. Then copy the Desktop or Downloads leftover into `{DEL}\_by-function\<batch>\` and write a batch README ledger (date in CST, source, dest, bytes, sha256, keep copy, reason).
 3. Only after that confirmation, remove the leftover from Desktop or Downloads (this is not a deletion of `{DEL}`).
 4. Leave `desktop.ini`, a Downloads `备忘录` folder, and unmatched or unverified files in place.
-5. An ethics scan whose compact file is already in `{lib_root}\ethics\approvals\` is a leftover only: do not ingest it again as a new approval. If a distinct scan file must be kept in the library, use a distinguishing `-scan` suffix and do not overwrite the existing compact file. A grant-application leftover already filed under `{lib_root}\_grants\<year>\` is likewise a leftover only.
+5. An ethics scan whose compact file is already in `{lib_root}\_ethics\approvals\` is a leftover only: do not ingest it again as a new approval. If a distinct scan file must be kept in the library, use a distinguishing `-scan` suffix and do not overwrite the existing compact file. A grant-application leftover already filed under `{lib_root}\_grants\<year>\` is likewise a leftover only.
 6. Do not empty `{DEL}`.
 
 ### Closeout `paper\` leftovers

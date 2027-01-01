@@ -7,7 +7,7 @@
 ## SSOT location (`{doc_root}`)
 
 ```
-{lib_root}\lit-bank\
+{lib_root}\_lit-bank\
   README.md
   index.csv                 # master ledger (one row per DOI)
 ```
@@ -16,7 +16,7 @@ Skills hold **this procedure only** — never mirror the CSV into MY-SKILLS. Cre
 
 ## Layout note
 
-On disk under `{lib_root}\lit-bank\` the `layer` field (`advanced|base`) is a **CSV column**, not a folder. Method docs: `{lib_root}\lit-bank\method-digest.md`.
+On disk under `{lib_root}\_lit-bank\` the `layer` field (`advanced|base`) is a **CSV column**, not a folder. Method docs: `{lib_root}\_lit-bank\method-digest.md`.
 
 ## Layers
 
@@ -87,7 +87,7 @@ Optional per-DOI note file (still no PDF): `advanced\<doi-or-slug>.md` or `base\
 
 ## Prefer-cite (standing)
 
-When drafting Introduction / Related Work / Discussion needs **group evidence**, **prefer citing `layer=advanced`** (owner-group published SCI in `{lib_root}\lit-bank\index.csv`) **before** external `layer=base`. Still verify claim↔source; do not invent results; do not dump the CSV into skills.
+When drafting Introduction / Related Work / Discussion needs **group evidence**, **prefer citing `layer=advanced`** (owner-group published SCI in `{lib_root}\_lit-bank\index.csv`) **before** external `layer=base`. Still verify claim↔source; do not invent results; do not dump the CSV into skills.
 
 ## Cite-time use
 
@@ -105,13 +105,13 @@ When drafting Introduction / Related Work / Discussion needs **group evidence**,
 ## ORCID / advanced publication pointer
 
 - ORCID iD (public): `0000-0001-5062-0230` — works via `https://pub.orcid.org/v3.0/0000-0001-5062-0230/works`
-- Data SSOT: `{lib_root}\lit-bank\index.csv` (`layer=advanced`). Skills hold **procedure only** — never mirror the paper list here.
-- ORCID iD roster: a table with an ORCID column designated by CC (not in the repo; take data from the `index.csv` and disposition ledger below). Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{lib_root}\lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
+- Data SSOT: `{lib_root}\_lit-bank\index.csv` (`layer=advanced`). Skills hold **procedure only** — never mirror the paper list here.
+- ORCID iD roster: a table with an ORCID column designated by CC (not in the repo; take data from the `index.csv` and disposition ledger below). Works backfill (2026-10-27 Asia/Shanghai): 48 ORCID work-groups → **42** already/newly in `index.csv`; disposition ledger `{lib_root}\_lit-bank\orcid-works-20261027\personal-works.csv` (+ README). CN journals excluded; SSRN/Research Square preprints noted, not ingested as SCI.
 - Prefer-cite: see section above (`layer=advanced` before `base`).
 
 ## Pointers
 
-- Script catalog + NET gate (26 one-shots, names only): `{lib_root}\lit-bank\method-digest.md` § Script catalog detail
+- Script catalog + NET gate (26 one-shots, names only): `{lib_root}\_lit-bank\method-digest.md` § Script catalog detail
 
 - Verify body: `03_research/base/verify-refs/`
 - Advanced verify protocol: `03_research/advanced/verify-refs.md`

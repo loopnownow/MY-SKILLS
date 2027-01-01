@@ -4,7 +4,7 @@
 
 | Need | Current SSOT | Notes |
 |---|---|---|
-| **Unified format** (manuscript / comments / response) | Skill `05_manuscript/advanced/Aitor-format.md`; gold docx `{doc_root}\templates\Aitor-format-gold-response.docx` | TNR 12 / 1.5 / before-after 0 / justify / LTR — **docx wins**; this map does not restate params |
+| **Unified format** (manuscript / comments / response) | Skill `05_manuscript/advanced/Aitor-format.md`; gold docx `{doc_root}\_templates\Aitor-format-gold-response.docx` | TNR 12 / 1.5 / before-after 0 / justify / LTR — **docx wins**; this map does not restate params |
 | **STE / controlled English** | skill `05_manuscript/base/vocab/L3/lab-ste.md` + `lab-ste-spec-digest.md` (+ L3 lexicons); full SPEC at `{doc_lab_ste}` (= `05_manuscript\advanced\lab-ste`) | STE = language only; no values / reference intervals |
 | **Revision pattern taxonomy** | Skill `05_manuscript/advanced/references/bank-patterns.md`; raw tag bank `pattern-cards.md` | cards are read-only — **do not hand-edit generated cards** |
 | **Revision unit cards** (before→after) | Read-only; do not regenerate |

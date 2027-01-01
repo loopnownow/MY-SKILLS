@@ -23,4 +23,4 @@ Scripts park: `{DEL}\_keep-do-not-purge\_by-function\db-ethics-purge-20261113\` 
 - This procedure touches the index of wrongly ingested ethics material inside a family library. It is not a {DEL} purge, and it is not authorization to delete approval-letter entities.
 - Backup files are unique or historical evidence; after landing as keep they stay H2 keep, and must not be dropped into harvested as harvest leftovers.
 - Do not expand approval-letter PDFs or informed-consent body text in chat or in reports.
-- A live path must not write ethics material back into a family db; the approval-letter SSOT is {lib_root}\ethics\.
+- A live path must not write ethics material back into a family db; the approval-letter SSOT is {lib_root}\_ethics\.

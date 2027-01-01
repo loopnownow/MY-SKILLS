@@ -8,7 +8,7 @@
 
 Workbook location, sheet names, and ini `INPUT` / ID alignment are prepared in `clean-data` per `02_data-processing/base/clean-data/references/main-workbook-format.md`; they are not this gate. Sample-flow and source-file read-only rules: `02_data-processing/base/stats-analysis/references/analysis-workflow.md` §2. Feasibility statuses in that file are not a new Gate id.
 
-Lab reference-interval comparison is **not** in this gate. That review is advanced + existing Hook C / UU-4: `02_data-processing/advanced/lab-ref-review.md` and `{lib_root}\lab-ref-ranges\qc\gate-hooks.md`.
+Lab reference-interval comparison is **not** in this gate. That review is advanced + existing Hook C / UU-4: `02_data-processing/advanced/lab-ref-review.md` and `{lib_root}\_lab-ref-ranges\qc\gate-hooks.md`.
 
 ## Must-check (PTH)
 

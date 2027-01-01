@@ -10,7 +10,7 @@
 
 ## Related (do not duplicate here)
 
-- Format gold parameters → `05_manuscript/advanced/Aitor-format.md` + `{doc_root}\templates\Aitor-format-gold-response.docx`
+- Format gold parameters → `05_manuscript/advanced/Aitor-format.md` + `{doc_root}\_templates\Aitor-format-gold-response.docx`
 - Authority map → `writing-rules-map.md`
 - Vocab / QC bans → `05_manuscript/base/vocab/`, `05_manuscript/qc/manuscript-local-qc.md`, `05_manuscript/qc/claim-number-align.md`
 

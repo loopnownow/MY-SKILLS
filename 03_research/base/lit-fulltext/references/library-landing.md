@@ -4,7 +4,7 @@ Policy for landing OA full text after retrieval: one file per paper, the file na
 
 ## Entity destination
 
-- Path: `{lib_root}\references\<L1>\<L2>\<DOI>.pdf`; a `/` in the DOI becomes `_` on disk (for example `10.1016/j.eurrad.2020.1089` → `10.1016_j.eurrad.2020.1089.pdf`).
+- Path: `{lib_root}\_references\<L1>\<L2>\<DOI>.pdf`; a `/` in the DOI becomes `_` on disk (for example `10.1016/j.eurrad.2020.1089` → `10.1016_j.eurrad.2020.1089.pdf`).
 - Flat within one family and level; do not split further by journal or year: the level is decided by L1/L2 alone.
 - Item without a DOI: `NOID_<sha8>_<slug>.pdf`, sha8 = the first 8 characters of sha256; L1/L2 go to the fallback layer `other/theses`.
 - A subproject holds only the pointer `ref\refer\DOI_<doi>.md`; no second PDF copy.
@@ -19,7 +19,7 @@ Every item is hashed with sha256 on intake and written into the index. Whether t
 
 ## Three counts stay in sync
 
-Entity file count = index row count = the count in `{lib_root}/INDEX.md`. Stop when the three differ, and reconcile before continuing; a written 行数 must carry a date, because it changes next round.
+Entity file count = index row count = the count in `{lib_root}/_library/INDEX.md`. Stop when the three differ, and reconcile before continuing; a written 行数 must carry a date, because it changes next round.
 
 ## Multiple versions of one paper keep the final version only
 

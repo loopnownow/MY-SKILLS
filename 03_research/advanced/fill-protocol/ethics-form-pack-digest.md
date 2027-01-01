@@ -9,7 +9,7 @@
 |---|---|
 | Durable original | a retired harvest-sources park under `{DEL}` |
 | HISTORIC park (cleared; do not resolve) | ~~`{DEL}\_by-project\library-methods-20261023\study-design\fill-protocol\`~~ |
-| Blank templates | `{doc_root}\templates\ethics-blank\` |
+| Blank templates | `{doc_root}\_templates\ethics-blank\` |
 | Filled/PHI | `{doc_ethics}\` (approval letters in `approvals\`, extracts in `extract\`; no ethics folder on the `_DataBase` side); **never GitHub** |
 | Seat | `03_research/advanced/fill-protocol/` (`README`, `checklist`, `form-boilerplate`) |
 
