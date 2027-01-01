@@ -58,24 +58,24 @@ def repo_yaml_files() -> list[Path]:
     return files
 
 class VisualizationContract(unittest.TestCase):
-    def test_contract_files_exist(self) -> None:
+    def _case_contract_files_exist(self) -> None:
         for rel in (
             "02_data-processing/advanced/visualization/visualization-architecture.md",
             "02_data-processing/advanced/visualization/visualization-source-contract.yaml",
         ):
             self.assertTrue((ROOT / rel).is_file(), rel)
 
-    def test_ir_schema_versions_are_fixed(self) -> None:
+    def _case_ir_schema_versions_are_fixed(self) -> None:
         built = load_generator().build()
         self.assertEqual(built["architecture"]["schema_version"], 1)
         self.assertEqual(built["workflow"]["schema_version"], 2)
         self.assertEqual(built["files"]["build-manifest.json"].count('"schema_version"'), 1)
 
-    def test_forbidden_fact_sources_are_listed(self) -> None:
+    def _case_forbidden_fact_sources_are_listed(self) -> None:
         text = (ROOT / "02_data-processing" / "advanced" / "visualization" / "visualization-source-contract.yaml").read_text(encoding="utf-8")
         for phrase in FORBIDDEN_FACT_SOURCES:
             self.assertIn(phrase, text)
-    def test_workflow_must_show_requires_07(self) -> None:
+    def _case_workflow_must_show_requires_07(self) -> None:
         mod = load_generator()
         built = mod.build()
         labels = [n["label"] for n in built["workflow"]["nodes"]]
@@ -89,7 +89,7 @@ class VisualizationContract(unittest.TestCase):
         self.assertNotIn("p04", ids)
         self.assertIn("p02_stats", ids)
 
-    def test_workflow_missing_07_fails_validate(self) -> None:
+    def _case_workflow_missing_07_fails_validate(self) -> None:
         mod = load_generator()
         arch = mod.architecture_ir()
         wf = mod.workflow_ir()
@@ -115,7 +115,7 @@ class VisualizationContract(unittest.TestCase):
             mod.validate_ir(arch, wf)
         self.assertIn("07", str(ctx.exception))
 
-    def test_workflow_missing_g07_fails_validate(self) -> None:
+    def _case_workflow_missing_g07_fails_validate(self) -> None:
         mod = load_generator()
         arch = mod.architecture_ir()
         wf = mod.workflow_ir()
@@ -147,14 +147,14 @@ class VisualizationContract(unittest.TestCase):
             mod.validate_ir(arch, wf)
         self.assertIn("G-07", str(ctx.exception))
 
-    def test_required_paths_are_reachable(self) -> None:
+    def _case_required_paths_are_reachable(self) -> None:
         mod = load_generator()
         arch = mod.architecture_ir()
         wf = mod.workflow_ir()
         # Positive: validate_ir itself enforces requiredPaths reachability.
         mod.validate_ir(arch, wf)
 
-    def test_required_path_edge_drop_fails_validate(self) -> None:
+    def _case_required_path_edge_drop_fails_validate(self) -> None:
         mod = load_generator()
         arch = mod.architecture_ir()
         wf = mod.workflow_ir()
@@ -172,7 +172,7 @@ class VisualizationContract(unittest.TestCase):
             msg,
         )
 
-    def test_duplicate_ids_fail_validate(self) -> None:
+    def _case_duplicate_ids_fail_validate(self) -> None:
         mod = load_generator()
         arch = mod.architecture_ir()
         wf = mod.workflow_ir()
@@ -194,7 +194,7 @@ class VisualizationContract(unittest.TestCase):
             mod.validate_ir(arch2, mod.workflow_ir())
         self.assertIn("duplicate", str(ctx.exception).lower())
 
-    def test_facts_from_ir_rejects_duplicate_ids(self) -> None:
+    def _case_facts_from_ir_rejects_duplicate_ids(self) -> None:
         mod = load_generator()
         wf = mod.workflow_ir()
         wf["nodes"].append(dict(wf["nodes"][0], id=wf["nodes"][0]["id"], lane="qc", col=0))
@@ -202,7 +202,7 @@ class VisualizationContract(unittest.TestCase):
             mod.facts_from_ir(mod.architecture_ir(), wf)
         self.assertIn("duplicate", str(ctx.exception).lower())
 
-    def test_extra_root_fails_validate(self) -> None:
+    def _case_extra_root_fails_validate(self) -> None:
         mod = load_generator()
         arch = mod.architecture_ir()
         wf = mod.workflow_ir()
@@ -227,7 +227,7 @@ class VisualizationContract(unittest.TestCase):
             str(ctx.exception),
         )
 
-    def test_extra_terminal_fails_validate(self) -> None:
+    def _case_extra_terminal_fails_validate(self) -> None:
         mod = load_generator()
         arch = mod.architecture_ir()
         wf = mod.workflow_ir()
@@ -261,7 +261,7 @@ class VisualizationContract(unittest.TestCase):
             str(ctx.exception),
         )
 
-    def test_allowed_root_must_remain_root(self) -> None:
+    def _case_allowed_root_must_remain_root(self) -> None:
         """Reverse check: allowedRoots member that gains an inbound edge must fail."""
         mod = load_generator()
         arch = mod.architecture_ir()
@@ -283,7 +283,7 @@ class VisualizationContract(unittest.TestCase):
             str(ctx.exception),
         )
 
-    def test_allowed_terminal_must_remain_terminal(self) -> None:
+    def _case_allowed_terminal_must_remain_terminal(self) -> None:
         """Reverse check: allowedTerminals member that gains an outbound edge must fail."""
         mod = load_generator()
         arch = mod.architecture_ir()
@@ -305,7 +305,7 @@ class VisualizationContract(unittest.TestCase):
             str(ctx.exception),
         )
 
-    def test_p07_done_bypass_while_keeping_ga07_fails(self) -> None:
+    def _case_p07_done_bypass_while_keeping_ga07_fails(self) -> None:
         """Negative: p07→done alongside ga07 must fail (G-07 bypass)."""
         mod = load_generator()
         arch = mod.architecture_ir()
@@ -327,7 +327,7 @@ class VisualizationContract(unittest.TestCase):
             str(ctx.exception),
         )
 
-    def test_out_rejects_path_inside_repo(self) -> None:
+    def _case_out_rejects_path_inside_repo(self) -> None:
         mod = load_generator()
         with self.assertRaises(mod.GateFailure) as ctx:
             mod.resolve_viz_out(ROOT)
@@ -337,7 +337,7 @@ class VisualizationContract(unittest.TestCase):
         with self.assertRaises(mod.GateFailure):
             mod.require_path_outside_repo(ROOT / ".", what="--delta-out")
 
-    def test_out_accepts_external_path(self) -> None:
+    def _case_out_accepts_external_path(self) -> None:
         import tempfile
         mod = load_generator()
         with tempfile.TemporaryDirectory() as td:
@@ -346,7 +346,7 @@ class VisualizationContract(unittest.TestCase):
             target = mod.out_fs_path(out, "workflow/status.html")
             self.assertTrue(str(target).startswith(str(out)))
 
-    def test_out_rejects_symlink_escape_into_repo(self) -> None:
+    def _case_out_rejects_symlink_escape_into_repo(self) -> None:
         import os
         import tempfile
         mod = load_generator()
@@ -360,6 +360,30 @@ class VisualizationContract(unittest.TestCase):
             with self.assertRaises(mod.GateFailure) as ctx:
                 mod.out_fs_path(td_path, "escape/architecture.json")
             self.assertIn("inside", str(ctx.exception).lower())
+    def test_visualization_contract_contract(self) -> None:
+        for label, case in (
+            ("test_contract_files_exist", self._case_contract_files_exist),
+            ("test_ir_schema_versions_are_fixed", self._case_ir_schema_versions_are_fixed),
+            ("test_forbidden_fact_sources_are_listed", self._case_forbidden_fact_sources_are_listed),
+            ("test_workflow_must_show_requires_07", self._case_workflow_must_show_requires_07),
+            ("test_workflow_missing_07_fails_validate", self._case_workflow_missing_07_fails_validate),
+            ("test_workflow_missing_g07_fails_validate", self._case_workflow_missing_g07_fails_validate),
+            ("test_required_paths_are_reachable", self._case_required_paths_are_reachable),
+            ("test_required_path_edge_drop_fails_validate", self._case_required_path_edge_drop_fails_validate),
+            ("test_duplicate_ids_fail_validate", self._case_duplicate_ids_fail_validate),
+            ("test_facts_from_ir_rejects_duplicate_ids", self._case_facts_from_ir_rejects_duplicate_ids),
+            ("test_extra_root_fails_validate", self._case_extra_root_fails_validate),
+            ("test_extra_terminal_fails_validate", self._case_extra_terminal_fails_validate),
+            ("test_allowed_root_must_remain_root", self._case_allowed_root_must_remain_root),
+            ("test_allowed_terminal_must_remain_terminal", self._case_allowed_terminal_must_remain_terminal),
+            ("test_p07_done_bypass_while_keeping_ga07_fails", self._case_p07_done_bypass_while_keeping_ga07_fails),
+            ("test_out_rejects_path_inside_repo", self._case_out_rejects_path_inside_repo),
+            ("test_out_accepts_external_path", self._case_out_accepts_external_path),
+            ("test_out_rejects_symlink_escape_into_repo", self._case_out_rejects_symlink_escape_into_repo),
+        ):
+            with self.subTest(label):
+                case()
+
 
 class YamlValid(unittest.TestCase):
     def test_all_repo_yaml_parses(self) -> None:

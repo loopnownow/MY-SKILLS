@@ -201,7 +201,7 @@ class Forbidden06StandaloneSheets(unittest.TestCase):
 class WorkflowLocation(unittest.TestCase):
     """SOPs live under 00_orchestrator/workflows/; no second SOP tree anywhere else."""
 
-    def test_sops_home_under_00(self) -> None:
+    def _case_sops_home_under_00(self) -> None:
         missing = [
             name
             for name in WORKFLOW_SOP_NAMES
@@ -214,7 +214,7 @@ class WorkflowLocation(unittest.TestCase):
             + "\n".join(missing),
         )
 
-    def test_no_secondary_workflow_dirs(self) -> None:
+    def _case_no_secondary_workflow_dirs(self) -> None:
         present = []
         for folder in ROOT.rglob("workflows"):
             if not folder.is_dir():
@@ -231,6 +231,14 @@ class WorkflowLocation(unittest.TestCase):
             "other workflows/ dirs must be whitelisted by role or removed:\n"
             + "\n".join(present),
         )
+    def test_workflow_location_contract(self) -> None:
+        for label, case in (
+            ("test_sops_home_under_00", self._case_sops_home_under_00),
+            ("test_no_secondary_workflow_dirs", self._case_no_secondary_workflow_dirs),
+        ):
+            with self.subTest(label):
+                case()
+
 
 class Qc00PointersOnly(unittest.TestCase):
     """00_orchestrator/qc must NOT exist; bodies live in 02-07/qc only."""
@@ -338,7 +346,7 @@ def _packs() -> list[Path]:
 class PackReferentialIntegrity(unittest.TestCase):
     """Every shipped pack script and worked example is cited inside its own pack."""
 
-    def test_pack_scripts_are_cited(self) -> None:
+    def _case_pack_scripts_are_cited(self) -> None:
         orphans: list[str] = []
         for pack in _packs():
             docs = [
@@ -358,7 +366,7 @@ class PackReferentialIntegrity(unittest.TestCase):
             "pack scripts no pack doc cites:\n" + "\n".join(orphans),
         )
 
-    def test_pack_examples_are_cited(self) -> None:
+    def _case_pack_examples_are_cited(self) -> None:
         orphans: list[str] = []
         for pack in _packs():
             docs = [d for d in pack.rglob("*.md") if d.is_file()]
@@ -376,7 +384,7 @@ class PackReferentialIntegrity(unittest.TestCase):
             "pack examples no pack doc cites:\n" + "\n".join(orphans),
         )
 
-    def test_pack_side_documents_are_cited(self) -> None:
+    def _case_pack_side_documents_are_cited(self) -> None:
         """Script notes and reference sidecars must be reachable from a pack doc."""
         orphans: list[str] = []
         for pack in _packs():
@@ -402,6 +410,15 @@ class PackReferentialIntegrity(unittest.TestCase):
             [],
             "pack side documents no pack doc cites:\n" + "\n".join(orphans),
         )
+    def test_pack_referential_integrity_contract(self) -> None:
+        for label, case in (
+            ("test_pack_scripts_are_cited", self._case_pack_scripts_are_cited),
+            ("test_pack_examples_are_cited", self._case_pack_examples_are_cited),
+            ("test_pack_side_documents_are_cited", self._case_pack_side_documents_are_cited),
+        ):
+            with self.subTest(label):
+                case()
+
 
 
 MOUNT_VOCAB = re.compile(r"\bNot mounted\b|\bmounted pack\b|\bmount_status\b")
@@ -473,3 +490,93 @@ class NoDatedTestFile(unittest.TestCase):
             p.name for p in TESTS_DIR.glob("test_*.py") if DATED_TEST.match(p.name)
         )
         self.assertEqual(dated, [], "dated one-off test files:\n" + "\n".join(dated))
+
+
+# --- merged from test_code_boundary.py ---
+
+"""Runnable code belongs in MY-CODES; MY-SKILLS keeps prose and its tests.
+
+Only the test tree may carry code here. A helper dropped into a pack or a
+skill-level tools/ directory would become a second source for executable
+behaviour, so this gate rejects it. In-pack scripts/ directories are gone too;
+their former pointer READMEs only repeated the MY-CODES mapping.
+"""
+
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CODE_SUFFIXES = {
+    ".py", ".pyw", ".ipynb",
+    ".js", ".mjs", ".cjs", ".ts",
+    ".ps1", ".sh", ".bat", ".cmd",
+}
+
+
+def _tracked_files() -> list[str]:
+    raw = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    return [p for p in raw.decode("utf-8", "replace").split("\0") if p]
+
+
+def _code_files(relpaths: list[str]) -> list[str]:
+    bad: list[str] = []
+    for rel in relpaths:
+        path = Path(rel)
+        if path.suffix.lower() not in CODE_SUFFIXES:
+            continue
+        if path.parts and path.parts[0] == "tests":
+            continue
+        bad.append(rel)
+    return sorted(bad)
+
+
+class CodeBoundary(unittest.TestCase):
+    def _case_code_only_under_tests(self) -> None:
+        violations = _code_files(_tracked_files())
+        self.assertEqual(
+            violations,
+            [],
+            "runnable code must live in MY-CODES (only tests/ may hold code in MY-SKILLS):\n"
+            + "\n".join(violations[:40]),
+        )
+
+    def _case_gate_catches_known_drift(self) -> None:
+        self.assertEqual(
+            _code_files(["05_manuscript/advanced/lab-ste/tools/build_spec_html.py"]),
+            ["05_manuscript/advanced/lab-ste/tools/build_spec_html.py"],
+        )
+        self.assertEqual(
+            _code_files(["02_data-processing/base/clean-data/scripts/helper.py"]),
+            ["02_data-processing/base/clean-data/scripts/helper.py"],
+        )
+        self.assertEqual(_code_files(["tests/test_x.py"]), [])
+        self.assertEqual(
+            _code_files(["05_manuscript/advanced/lab-ste/README.md"]), []
+        )
+
+    def _case_no_scripts_directories(self) -> None:
+        dirs: list[str] = []
+        skip_parts = {".git", "__pycache__", ".pytest_cache", "tests"}
+        for path in ROOT.rglob("scripts"):
+            if not path.is_dir() or set(path.parts) & skip_parts:
+                continue
+            dirs.append(path.relative_to(ROOT).as_posix())
+        self.assertEqual(
+            sorted(dirs),
+            [],
+            "scripts/ helpers and their pointer shells moved to MY-CODES:\n"
+            + "\n".join(sorted(dirs)),
+        )
+    def test_code_boundary_contract(self) -> None:
+        for label, case in (
+            ("test_code_only_under_tests", self._case_code_only_under_tests),
+            ("test_gate_catches_known_drift", self._case_gate_catches_known_drift),
+            ("test_no_scripts_directories", self._case_no_scripts_directories),
+        ):
+            with self.subTest(label):
+                case()

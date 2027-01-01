@@ -204,7 +204,7 @@ class RegistryMenu(unittest.TestCase):
 class ArchitectureSsot(unittest.TestCase):
     """README.md is an orientation page; routing and ownership stay in their SSOTs."""
 
-    def test_readme_points_at_its_ssots(self) -> None:
+    def _case_readme_points_at_its_ssots(self) -> None:
         text = read("README.md")
         for token in (
             "00_orchestrator/registry.yaml",
@@ -234,7 +234,7 @@ class ArchitectureSsot(unittest.TestCase):
         self.assertNotIn("role: default-candidate", text)
         self.assertNotIn("Default candidate: `Imbad0202", text)
 
-    def test_readme_does_not_duplicate_routing_and_qc_tables(self) -> None:
+    def _case_readme_does_not_duplicate_routing_and_qc_tables(self) -> None:
         text = read("README.md")
         for heading in (
             "## Skill selection",
@@ -248,6 +248,14 @@ class ArchitectureSsot(unittest.TestCase):
         self.assertIn("选刊 → `03_research`", read("00_orchestrator/references/fast-routing.md"))
         self.assertIn("03_research", read("00_orchestrator/registry.yaml"))
         self.assertIn("G-05", read("00_orchestrator/gates.md"))
+    def test_architecture_ssot_contract(self) -> None:
+        for label, case in (
+            ("test_readme_points_at_its_ssots", self._case_readme_points_at_its_ssots),
+            ("test_readme_does_not_duplicate_routing_and_qc_tables", self._case_readme_does_not_duplicate_routing_and_qc_tables),
+        ):
+            with self.subTest(label):
+                case()
+
 class RoutingFourTuple(unittest.TestCase):
     def test_find_journal_and_fill_protocol_stay_on_03(self) -> None:
         reg = yaml.safe_load(REG.read_text(encoding="utf-8"))
@@ -268,7 +276,7 @@ class RoutingFourTuple(unittest.TestCase):
         self.assertNotRegex(read("README.md"), r"(选刊|journal selection)\s*→\s*05")
         self.assertNotRegex(read("00_orchestrator/SKILL.md"), r"(选刊|journal selection)\s*→\s*05")
 class DiscoverySurface(unittest.TestCase):
-    def test_auto_discovery_rule_is_in_00(self) -> None:
+    def _case_auto_discovery_rule_is_in_00(self) -> None:
         zero = read("00_orchestrator/SKILL.md")
         life = read("00_orchestrator/references/session-pick.md")
         evo = read("00_orchestrator/references/skill-evolution.md")
@@ -279,9 +287,17 @@ class DiscoverySurface(unittest.TestCase):
         self.assertNotIn("and `skill-harvest` only", life)
         self.assertIn("skills.md", evo)
 
-    def test_live_docs_do_not_handwrite_52_fine(self) -> None:
+    def _case_live_docs_do_not_handwrite_52_fine(self) -> None:
         rel = "00_orchestrator/workflows/research-exploration-loop.md"
         self.assertNotRegex(read(rel), r"52 fine", rel)
+    def test_discovery_surface_contract(self) -> None:
+        for label, case in (
+            ("test_auto_discovery_rule_is_in_00", self._case_auto_discovery_rule_is_in_00),
+            ("test_live_docs_do_not_handwrite_52_fine", self._case_live_docs_do_not_handwrite_52_fine),
+        ):
+            with self.subTest(label):
+                case()
+
 class ReadmeSsot(unittest.TestCase):
     """CHG-20260913-002: README.md drifted to stale '30-id' wording while
     registry.yaml/README.md had already moved to v4 (10 coarse + 52
@@ -334,7 +350,7 @@ class DeAiAndFigures(unittest.TestCase):
         self.assertNotIn("draw-flowchart", stats_skill)
         self.assertNotIn("04-figure-engine", stats_skill)
 class OrchestratorLoop(unittest.TestCase):
-    def test_intent_chain_qc_in_skill(self) -> None:
+    def _case_intent_chain_qc_in_skill(self) -> None:
         zero = read("00_orchestrator/SKILL.md")
         low = zero.lower()
         self.assertIn("intent classify", low)
@@ -368,7 +384,7 @@ class OrchestratorLoop(unittest.TestCase):
             "ownership-contract should cover 05/06 citation-verify",
         )
 
-    def test_gates_and_handoff_exist(self) -> None:
+    def _case_gates_and_handoff_exist(self) -> None:
         gates = read("00_orchestrator/gates.md")
         for token in ("G0", "G-PHI", "G-STATS", "G-05", "G-06", "Development set", "VAL_MODE", "DeLong"):
             self.assertIn(token, gates)
@@ -380,7 +396,7 @@ class OrchestratorLoop(unittest.TestCase):
         self.assertIn("stage:", state)
         self.assertIn("defects:", state)
 
-    def test_sops_wired_by_html(self) -> None:
+    def _case_sops_wired_by_html(self) -> None:
         rad = read("00_orchestrator/workflows/statistics.md")
         sci = read("00_orchestrator/workflows/sci-manuscript.md")
         self.assertIn("sci-manuscript", rad)
@@ -390,16 +406,25 @@ class OrchestratorLoop(unittest.TestCase):
         self.assertIn("05_manuscript/base/vocab/L1/ban-phrases.md", sci)
         wf = read("00_orchestrator/workflows/README.md")
         self.assertIn("gates.md", wf)
+    def test_orchestrator_loop_contract(self) -> None:
+        for label, case in (
+            ("test_intent_chain_qc_in_skill", self._case_intent_chain_qc_in_skill),
+            ("test_gates_and_handoff_exist", self._case_gates_and_handoff_exist),
+            ("test_sops_wired_by_html", self._case_sops_wired_by_html),
+        ):
+            with self.subTest(label):
+                case()
+
 class AttributionAndFetch(unittest.TestCase):
 
-    def test_skill_level_prefix_rules(self) -> None:
+    def _case_skill_level_prefix_rules(self) -> None:
         style = read("06_review/base/peer-review/references/comment-delivery.md")
         self.assertIn("[Nature:simulate-reviewers]", style)
         self.assertIn("[source:in-pack-skill-id]", style)
         gates = read("00_orchestrator/gates.md")
         self.assertIn("skill-level prefix", gates)
 
-    def test_author_vs_prefix(self) -> None:
+    def _case_author_vs_prefix(self) -> None:
         text = read("06_review/base/peer-review/references/comment-delivery.md")
         self.assertIn("**author field**", text)
         self.assertIn("Author field ≠ source tag", text)
@@ -414,8 +439,16 @@ class AttributionAndFetch(unittest.TestCase):
         self.assertIn("skill-level prefix", gates)
         five = read("05_manuscript/SKILL.md")
         self.assertIn("New citation numbers", five)
+    def test_attribution_and_fetch_contract(self) -> None:
+        for label, case in (
+            ("test_skill_level_prefix_rules", self._case_skill_level_prefix_rules),
+            ("test_author_vs_prefix", self._case_author_vs_prefix),
+        ):
+            with self.subTest(label):
+                case()
+
 class ReviewInteract(unittest.TestCase):
-    def test_advanced_review_eight_sections(self) -> None:
+    def _case_advanced_review_eight_sections(self) -> None:
         text = read("06_review/advanced/review.md")
         delivery = read("06_review/base/peer-review/references/comment-delivery.md")
         envelope = read("06_review/base/peer-review/references/review-envelope.md")
@@ -435,7 +468,7 @@ class ReviewInteract(unittest.TestCase):
         self.assertIn("**word or sentence**", delivery)
         self.assertNotIn("mode-2-prereview.md", text)
 
-    def test_00_05_06_interact_rules(self) -> None:
+    def _case_00_05_06_interact_rules(self) -> None:
         zero = read("00_orchestrator/SKILL.md")
         self.assertIn("Plan card", zero)
         self.assertIn("G-LIT", zero)
@@ -452,7 +485,7 @@ class ReviewInteract(unittest.TestCase):
         resp = read("07_response/advanced/response.md")
         self.assertTrue(len(resp) > 50)
 
-    def test_evidence_request_protocol(self) -> None:
+    def _case_evidence_request_protocol(self) -> None:
         text = read("05_manuscript/base/write-paper/references/evidence.md")
         self.assertIn("Evidence Request", text)
         self.assertIn("Accept", text)
@@ -464,6 +497,15 @@ class ReviewInteract(unittest.TestCase):
         self.assertIn("base/write-paper/references/evidence.md", skill)
         gates = read("00_orchestrator/gates.md")
         self.assertIn("base/write-paper/references/evidence.md", gates)
+    def test_review_interact_contract(self) -> None:
+        for label, case in (
+            ("test_advanced_review_eight_sections", self._case_advanced_review_eight_sections),
+            ("test_00_05_06_interact_rules", self._case_00_05_06_interact_rules),
+            ("test_evidence_request_protocol", self._case_evidence_request_protocol),
+        ):
+            with self.subTest(label):
+                case()
+
 class LocalLinkHygiene(unittest.TestCase):
     def test_no_broken_relative_markdown_links(self) -> None:
         errors = []
@@ -508,7 +550,7 @@ class DeAI(unittest.TestCase):
         "Interestingly, we leverage a groundbreaking approach."
     )
 
-    def test_sample_hits_forbidden_table(self) -> None:
+    def _case_sample_hits_forbidden_table(self) -> None:
         table = (BASE_VOCAB / "vocab" / "L1" / "ban-phrases.md").read_text(encoding="utf-8").lower()
         hits = []
         for word in (
@@ -520,7 +562,7 @@ class DeAI(unittest.TestCase):
                 hits.append(word)
         self.assertGreaterEqual(len(hits), 6)
 
-    def test_compared_and_attenuated_wording(self) -> None:
+    def _case_compared_and_attenuated_wording(self) -> None:
         banned = (BASE_VOCAB / "vocab" / "L1" / "ban-phrases.md").read_text(encoding="utf-8")
         patterns = (BASE_VOCAB / "vocab" / "L1" / "patterns.md").read_text(encoding="utf-8")
         lang = lab_rules_read("05_manuscript", "advanced", "process", "citation-and-language.md")
@@ -534,21 +576,38 @@ class DeAI(unittest.TestCase):
         self.assertIn("attenuation correction", banned)
         self.assertIn("comparison word", banned)
 
-    def test_de_ai_is_advanced_not_a_fine_id(self) -> None:
+    def _case_de_ai_is_advanced_not_a_fine_id(self) -> None:
         five = lab_rules_read("05_manuscript", "SKILL.md")
         self.assertNotIn("05-de-ai", five)
         self.assertIn("write-paper", five)
         self.assertNotIn("05-write-manuscript", five)
         self.assertFalse((SKILLS / "05_manuscript" / "de-ai").exists())
         self.assertTrue((BASE_VOCAB / "vocab" / "L1" / "ban-phrases.md").is_file())
+    def test_de_ai_contract(self) -> None:
+        for label, case in (
+            ("test_sample_hits_forbidden_table", self._case_sample_hits_forbidden_table),
+            ("test_compared_and_attenuated_wording", self._case_compared_and_attenuated_wording),
+            ("test_de_ai_is_advanced_not_a_fine_id", self._case_de_ai_is_advanced_not_a_fine_id),
+        ):
+            with self.subTest(label):
+                case()
+
 class Aitor(unittest.TestCase):
-    def test_methods_have_no_citations(self) -> None:
+    def _case_methods_have_no_citations(self) -> None:
         text = lab_rules_read("05_manuscript", "advanced", "Aitor-format.md")
         self.assertIn("Methods: no citations", text)
 
-    def test_table1_is_training_vs_test(self) -> None:
+    def _case_table1_is_training_vs_test(self) -> None:
         text = lab_rules_read("05_manuscript", "advanced", "Aitor-format.md")
         self.assertRegex(text, r"Table 1\s*=\s*training vs test")
+    def test_aitor_contract(self) -> None:
+        for label, case in (
+            ("test_methods_have_no_citations", self._case_methods_have_no_citations),
+            ("test_table1_is_training_vs_test", self._case_table1_is_training_vs_test),
+        ):
+            with self.subTest(label):
+                case()
+
 class ValMode(unittest.TestCase):
     def test_test_set_does_not_reselect_features(self) -> None:
         text = lab_rules_read("02_data-processing", "advanced", "analysis", "pipeline.md")
@@ -557,7 +616,7 @@ class ValMode(unittest.TestCase):
         self.assertIn("no new screening", text)
         self.assertIn("\u4e0d\u91cd\u7b5b", text)
 class Routing(unittest.TestCase):
-    def test_index_seat_is_00_not_excel(self) -> None:
+    def _case_index_seat_is_00_not_excel(self) -> None:
         readme = (SKILLS / "README.md").read_text(encoding="utf-8")
         self.assertIn("00_orchestrator", readme)
         self.assertIn("registry / index / session-pick", readme)
@@ -571,7 +630,7 @@ class Routing(unittest.TestCase):
             r"Excel / \u6279\u5904\u7406 \u2192 `02_data-processing`",
         )
 
-    def test_figures_route_to_02(self) -> None:
+    def _case_figures_route_to_02(self) -> None:
         fast = lab_rules_read("00_orchestrator", "references", "fast-routing.md")
         self.assertIn("\u51fa\u56fe", fast)
         five = lab_rules_read("05_manuscript", "SKILL.md")
@@ -581,7 +640,7 @@ class Routing(unittest.TestCase):
         self.assertNotIn("04-fig-flow", five)
         self.assertNotIn("bundles/figure-engine", five)
 
-    def test_session_fine_id_pick(self) -> None:
+    def _case_session_fine_id_pick(self) -> None:
         one = lab_rules_read("00_orchestrator", "SKILL.md")
         zero = lab_rules_read("00_orchestrator", "SKILL.md")
         reg = lab_rules_read("00_orchestrator", "registry.yaml")
@@ -593,7 +652,7 @@ class Routing(unittest.TestCase):
         five = lab_rules_read("05_manuscript", "SKILL.md")
         self.assertIn("This-run pick", five)
 
-    def test_literature_to_03_response_to_07(self) -> None:
+    def _case_literature_to_03_response_to_07(self) -> None:
         zero = lab_rules_read("00_orchestrator", "SKILL.md")
         self.assertIn("Literature enters 03 only", zero)
         self.assertIn("Reviewer response enters 07 only", zero)
@@ -607,6 +666,16 @@ class Routing(unittest.TestCase):
         self.assertIn("after Lee pre-review or re-review only", gates)
         self.assertNotIn("after pre-review or reviewer response", gates)
         self.assertIn("07 / `07_response`", gates)
+    def test_routing_contract(self) -> None:
+        for label, case in (
+            ("test_index_seat_is_00_not_excel", self._case_index_seat_is_00_not_excel),
+            ("test_figures_route_to_02", self._case_figures_route_to_02),
+            ("test_session_fine_id_pick", self._case_session_fine_id_pick),
+            ("test_literature_to_03_response_to_07", self._case_literature_to_03_response_to_07),
+        ):
+            with self.subTest(label):
+                case()
+
 class LabSte(unittest.TestCase):
     def test_pointer_and_no_vendor(self) -> None:
         lab = (BASE_VOCAB / "vocab" / "L3" / "lab-ste.md").read_text(encoding="utf-8")
@@ -642,7 +711,7 @@ class LabSte(unittest.TestCase):
         )
         self.assertFalse((SKILLS / "lab-ste").exists())
 class RuleLanding(unittest.TestCase):
-    def test_new_references_exist_and_linked(self) -> None:
+    def _case_new_references_exist_and_linked(self) -> None:
         hm = ROOT / "00_orchestrator/references/handoff-monitor.md"
         se = ROOT / "00_orchestrator/references/skill-evolution.md"
         self.assertTrue(hm.is_file(), "handoff-monitor.md missing")
@@ -651,7 +720,7 @@ class RuleLanding(unittest.TestCase):
         self.assertIn("handoff-monitor.md", skill)
         self.assertIn("skill-evolution.md", skill)
 
-    def test_standing_delivery_drop_points(self) -> None:
+    def _case_standing_delivery_drop_points(self) -> None:
         sd = t("00_orchestrator/references/standing-delivery.md")
         # Drop points live in Rules; this file is a pointer only.
         self.assertIn("{RULES}\\zones\\zone-projects.md", sd)
@@ -667,17 +736,17 @@ class RuleLanding(unittest.TestCase):
         self.assertNotIn("## Reporting levels", sd)
         self.assertNotIn("## Project `ref/` subfolders", sd)
 
-    def test_manuscript_local_qc_bans(self) -> None:
+    def _case_manuscript_local_qc_bans(self) -> None:
         ml = t("05_manuscript/qc/manuscript-local-qc.md")
         for needle in ("cannot_invent", "Do not invent", "[Figure N near here]", "layout_priority"):
             self.assertIn(needle, ml, f"manuscript-local-qc missing {needle}")
 
-    def test_response_hard_rules(self) -> None:
+    def _case_response_hard_rules(self) -> None:
         rp = t("07_response/advanced/response.md")
         for needle in ("Please", "past tense", "ACCEPT-"):
             self.assertIn(needle, rp, f"response.md missing {needle}")
 
-    def test_workspace_layout_points_at_rules(self) -> None:
+    def _case_workspace_layout_points_at_rules(self) -> None:
         self.assertFalse((ROOT / "02_data-processing/advanced/workspace.md").is_file())
         skill = t("02_data-processing/SKILL.md")
         self.assertIn("{RULES}\\core\\workspace-layout.md", skill)
@@ -691,7 +760,7 @@ class RuleLanding(unittest.TestCase):
         self.assertNotIn("## A-class", sd)
         self.assertNotIn("## B-class", sd)
 
-    def test_ownership_dispatch(self) -> None:
+    def _case_ownership_dispatch(self) -> None:
         oc = t("00_orchestrator/references/ownership-contract.md")
         self.assertIn("## Dispatch", oc)
         self.assertIn("one executor", oc.lower())
@@ -701,10 +770,22 @@ class RuleLanding(unittest.TestCase):
         self.assertNotIn("| Role | Seat | Owns |", oc)
         self.assertNotIn("Single source for lab roles", oc)
         self.assertNotIn("Rule SSOT: `{RULES}\\My rule.md` §7", oc)
+    def test_rule_landing_contract(self) -> None:
+        for label, case in (
+            ("test_new_references_exist_and_linked", self._case_new_references_exist_and_linked),
+            ("test_standing_delivery_drop_points", self._case_standing_delivery_drop_points),
+            ("test_manuscript_local_qc_bans", self._case_manuscript_local_qc_bans),
+            ("test_response_hard_rules", self._case_response_hard_rules),
+            ("test_workspace_layout_points_at_rules", self._case_workspace_layout_points_at_rules),
+            ("test_ownership_dispatch", self._case_ownership_dispatch),
+        ):
+            with self.subTest(label):
+                case()
+
 
 
 class PreSubmitFrontmatter(unittest.TestCase):
-    def test_writing_checks_parse_and_cover_every_class(self) -> None:
+    def _case_writing_checks_parse_and_cover_every_class(self) -> None:
         data, body = embedded_frontmatter(WRITING, name="pre-submit-consistency")
         self.assertEqual(data["owner"], "05_manuscript")
         self.assertEqual(data["audience"], "Aitee")
@@ -720,7 +801,7 @@ class PreSubmitFrontmatter(unittest.TestCase):
         for cid in expected:
             self.assertIn(f"### {cid}", body)
 
-    def test_review_frontmatter_parse_and_load_order(self) -> None:
+    def _case_review_frontmatter_parse_and_load_order(self) -> None:
         data, body = embedded_frontmatter(REVIEW, name="cross-manuscript-qc")
         self.assertEqual(data["owner"], "06_review")
         self.assertEqual(data["audience"], "Lee")
@@ -736,8 +817,16 @@ class PreSubmitFrontmatter(unittest.TestCase):
             self.assertIn(cid, body)
         self.assertIn("Do not invent", body)
         self.assertIn("Chinese", body)
+    def test_pre_submit_frontmatter_contract(self) -> None:
+        for label, case in (
+            ("test_writing_checks_parse_and_cover_every_class", self._case_writing_checks_parse_and_cover_every_class),
+            ("test_review_frontmatter_parse_and_load_order", self._case_review_frontmatter_parse_and_load_order),
+        ):
+            with self.subTest(label):
+                case()
+
 class PreSubmitWiring(unittest.TestCase):
-    def test_parent_skills_load_the_checklists(self) -> None:
+    def _case_parent_skills_load_the_checklists(self) -> None:
         five = pre_submit_checks_read("05_manuscript/SKILL.md")
         six = pre_submit_checks_read("06_review/SKILL.md")
         stats_skill = pre_submit_checks_read("02_data-processing/SKILL.md")
@@ -748,7 +837,7 @@ class PreSubmitWiring(unittest.TestCase):
         self.assertIn("manuscript-local-qc.md", gates)
         self.assertIn("cross-manuscript-qc.md", gates)
 
-    def test_extended_advanced_files_hold_the_rules(self) -> None:
+    def _case_extended_advanced_files_hold_the_rules(self) -> None:
         # Wave2: stats-consistency + stats-checklist merged into report-checks.md
         stats = pre_submit_checks_read("02_data-processing/qc/report-checks.md")
         checklist = stats  # single current file holds both id tables
@@ -826,10 +915,18 @@ class PreSubmitWiring(unittest.TestCase):
         deai = (pre_submit_checks_BASE_VOCAB / "vocab" / "L1" / "ban-phrases.md").read_text(encoding="utf-8")
         self.assertIn("TRAIN_RATIO", deai)
         self.assertIn("approach", deai)
+    def test_pre_submit_wiring_contract(self) -> None:
+        for label, case in (
+            ("test_parent_skills_load_the_checklists", self._case_parent_skills_load_the_checklists),
+            ("test_extended_advanced_files_hold_the_rules", self._case_extended_advanced_files_hold_the_rules),
+        ):
+            with self.subTest(label):
+                case()
+
 class CitationVerifyRequired(unittest.TestCase):
     PHRASE = "call/require 03 citation-verify \u2014 do not self-certify lit"
 
-    def test_checklist_frontmatter_parses(self) -> None:
+    def _case_checklist_frontmatter_parses(self) -> None:
         path = ROOT / "03_research" / "advanced" / "verify-refs.md"
         data, body = embedded_frontmatter(path)
         # verify-refs opens with frontmatter; embedded helper still works
@@ -842,7 +939,7 @@ class CitationVerifyRequired(unittest.TestCase):
         self.assertIn("claim\u2192ref", body)
         self.assertIn(self.PHRASE, body)
 
-    def test_05_and_06_require_03_and_do_not_self_certify(self) -> None:
+    def _case_05_and_06_require_03_and_do_not_self_certify(self) -> None:
         for rel in (
             "03_research/SKILL.md",
             "05_manuscript/SKILL.md",
@@ -854,6 +951,14 @@ class CitationVerifyRequired(unittest.TestCase):
             "00_orchestrator/workflows/sci-manuscript.md",
         ):
             self.assertIn(self.PHRASE, pre_submit_checks_read(rel), rel)
+    def test_citation_verify_required_contract(self) -> None:
+        for label, case in (
+            ("test_checklist_frontmatter_parses", self._case_checklist_frontmatter_parses),
+            ("test_05_and_06_require_03_and_do_not_self_certify", self._case_05_and_06_require_03_and_do_not_self_certify),
+        ):
+            with self.subTest(label):
+                case()
+
 class WordTrackChangesOwnership(unittest.TestCase):
     """Aitee owns manuscript Track Changes. Lee comments; he does not self-revise."""
 
@@ -890,7 +995,7 @@ class WordTrackChangesOwnership(unittest.TestCase):
         CONTRACT,
     }
 
-    def test_contract_holds_full_sentences(self) -> None:
+    def _case_contract_holds_full_sentences(self) -> None:
         text = pre_submit_checks_read(self.CONTRACT)
         for phrase in self.PHRASES:
             self.assertIn(phrase, text, f"contract missing {phrase!r}")
@@ -899,11 +1004,11 @@ class WordTrackChangesOwnership(unittest.TestCase):
         self.assertIn("G-LIT", text)
         self.assertNotIn("G-CIT", text)
 
-    def test_wired_files_point_at_contract(self) -> None:
+    def _case_wired_files_point_at_contract(self) -> None:
         for rel in self.FILES:
             self.assertIn(self.POINTER, pre_submit_checks_read(rel), f"{rel} missing ownership pointer")
 
-    def test_full_sentences_appear_only_in_contract(self) -> None:
+    def _case_full_sentences_appear_only_in_contract(self) -> None:
         hits = {phrase: [] for phrase in self.PHRASES}
         try:
             tracked = subprocess.check_output(
@@ -936,7 +1041,7 @@ class WordTrackChangesOwnership(unittest.TestCase):
         leftover = {p: files for p, files in hits.items() if files}
         self.assertEqual(leftover, {}, msg=str(leftover))
 
-    def test_lee_does_not_apply_decidable_track_changes(self) -> None:
+    def _case_lee_does_not_apply_decidable_track_changes(self) -> None:
         retired = (
             "\u672a\u70b9\u5934\u4e0d\u6539\u7a3f",
             "\u7528\u6237\u786e\u8ba4\u540e\u518d\u7528\u4fee\u8ba2\u6a21\u5f0f\u6539\u4fe1\u5c01\u6b63\u6587",
@@ -955,8 +1060,18 @@ class WordTrackChangesOwnership(unittest.TestCase):
         self.assertIn("Lee · statement", mmd)
         self.assertLess(mmd.index("Lit05"), mmd.index("GA05{{G-05}}"))
         self.assertLess(mmd.index("Lit06"), mmd.index("GA06{{G-06}}"))
+    def test_word_track_changes_ownership_contract(self) -> None:
+        for label, case in (
+            ("test_contract_holds_full_sentences", self._case_contract_holds_full_sentences),
+            ("test_wired_files_point_at_contract", self._case_wired_files_point_at_contract),
+            ("test_full_sentences_appear_only_in_contract", self._case_full_sentences_appear_only_in_contract),
+            ("test_lee_does_not_apply_decidable_track_changes", self._case_lee_does_not_apply_decidable_track_changes),
+        ):
+            with self.subTest(label):
+                case()
+
 class AdvancedMirrorDedupe(unittest.TestCase):
-    def test_no_cross_file_long_paragraph(self) -> None:
+    def _case_no_cross_file_long_paragraph(self) -> None:
         seen: dict[str, str] = {}
         hits: list[str] = []
         skip = {".git", "__pycache__", ".pytest_cache", "fixtures"}
@@ -975,13 +1090,21 @@ class AdvancedMirrorDedupe(unittest.TestCase):
                 seen.setdefault(norm, rel)
         self.assertEqual(hits, [], "shared long paragraphs:\n" + "\n".join(hits[:10]))
 
-    def test_mirror_pairs_share_no_long_paragraph(self) -> None:
+    def _case_mirror_pairs_share_no_long_paragraph(self) -> None:
         problems = []
         for base_rel, advanced_rel in MIRRORS:
             shared = _paragraphs(ROOT / base_rel) & _paragraphs(ROOT / advanced_rel)
             for text in sorted(shared):
                 problems.append(f"{advanced_rel} duplicates {base_rel}: {text[:90]}")
         self.assertEqual(problems, [], "verbatim mirror:\n" + "\n".join(problems[:10]))
+    def test_advanced_mirror_dedupe_contract(self) -> None:
+        for label, case in (
+            ("test_no_cross_file_long_paragraph", self._case_no_cross_file_long_paragraph),
+            ("test_mirror_pairs_share_no_long_paragraph", self._case_mirror_pairs_share_no_long_paragraph),
+        ):
+            with self.subTest(label):
+                case()
+
 
 
 ADVANCED_VOCAB = ROOT / "05_manuscript" / "advanced" / "vocab"
@@ -1013,7 +1136,7 @@ def _load_harvest():
 class AdvancedL2PhraseTable(unittest.TestCase):
     """The owner's L2 table and its counter stay wired to the live vocab layers."""
 
-    def test_table_exists_with_tiers_and_columns(self) -> None:
+    def _case_table_exists_with_tiers_and_columns(self) -> None:
         text = ADVANCED_L2.read_text(encoding="utf-8")
         for needle in ("| A |", "| B |", "| C |", "| **Locked** |"):
             self.assertIn(needle, text)
@@ -1025,7 +1148,7 @@ class AdvancedL2PhraseTable(unittest.TestCase):
         # Banned words are never restated here; the yaml is the only authority.
         self.assertIn("05_manuscript/base/vocab/L1/ban-terms.yaml", text)
 
-    def test_base_readmes_point_at_the_advanced_table(self) -> None:
+    def _case_base_readmes_point_at_the_advanced_table(self) -> None:
         for rel in (
             "05_manuscript/base/vocab/README.md",
             "05_manuscript/base/vocab/MODULE.md",
@@ -1034,7 +1157,7 @@ class AdvancedL2PhraseTable(unittest.TestCase):
         ):
             self.assertIn("preferred-advanced.md", (ROOT / rel).read_text(encoding="utf-8"), rel)
 
-    def test_counter_is_cited_and_offline(self) -> None:
+    def _case_counter_is_cited_and_offline(self) -> None:
         cited = ADVANCED_L2.read_text(encoding="utf-8") + (
             ADVANCED_VOCAB / "README.md").read_text(encoding="utf-8")
         self.assertIn(HARVEST_SCRIPT_NAME, cited)
@@ -1053,7 +1176,7 @@ class AdvancedL2PhraseTable(unittest.TestCase):
         )
         self.assertNotIn("write_text(", source.split("def main")[0])
 
-    def test_one_span_is_counted_once_per_sentence(self) -> None:
+    def _case_one_span_is_counted_once_per_sentence(self) -> None:
         """An overlapping head/tail window must not double the count."""
         harvest = _load_harvest()
         # 7 CJK chars: the 8-char window trims to the same string as the 7-char one.
@@ -1062,7 +1185,7 @@ class AdvancedL2PhraseTable(unittest.TestCase):
         en = Counter(harvest.en_phrases("Thank you for the suggestion."))
         self.assertEqual(en["thank you for the suggestion"], 1, dict(en))
 
-    def test_doc_frequency_counts_papers_not_paragraphs(self) -> None:
+    def _case_doc_frequency_counts_papers_not_paragraphs(self) -> None:
         """One paper repeating a phrase ten times still counts as one paper.
 
         The phrase has to sit at a sentence edge: only edge windows are collected,
@@ -1082,12 +1205,24 @@ class AdvancedL2PhraseTable(unittest.TestCase):
         self.assertIn("this study has several limitations", occurrences,
                       "sentence-head openers must survive the tail filter")
 
-    def test_locked_rows_are_never_dropped_by_frequency(self) -> None:
+    def _case_locked_rows_are_never_dropped_by_frequency(self) -> None:
         """`could assist [task]` is a mandated replacement, so a 0 count keeps it."""
         text = ADVANCED_L2.read_text(encoding="utf-8")
         self.assertIn("could assist [task]", text)
         self.assertIn("| **Locked** |", text, "the Locked tier must be documented in the table")
         self.assertIn("Frequency never overrides a lock", text)
+    def test_advanced_l2_phrase_table_contract(self) -> None:
+        for label, case in (
+            ("test_table_exists_with_tiers_and_columns", self._case_table_exists_with_tiers_and_columns),
+            ("test_base_readmes_point_at_the_advanced_table", self._case_base_readmes_point_at_the_advanced_table),
+            ("test_counter_is_cited_and_offline", self._case_counter_is_cited_and_offline),
+            ("test_one_span_is_counted_once_per_sentence", self._case_one_span_is_counted_once_per_sentence),
+            ("test_doc_frequency_counts_papers_not_paragraphs", self._case_doc_frequency_counts_papers_not_paragraphs),
+            ("test_locked_rows_are_never_dropped_by_frequency", self._case_locked_rows_are_never_dropped_by_frequency),
+        ):
+            with self.subTest(label):
+                case()
+
 
 
 class BaseContractOnly(unittest.TestCase):
@@ -1098,7 +1233,7 @@ class BaseContractOnly(unittest.TestCase):
         if not any(part in SKIP_PARTS for part in p.parts)
     )
 
-    def test_every_base_module_declares_the_contract(self) -> None:
+    def _case_every_base_module_declares_the_contract(self) -> None:
         self.assertGreaterEqual(len(self.BASE_MODULES), 20)
         missing = []
         for path in ROOT.rglob("*/base/**/MODULE.md"):
@@ -1109,7 +1244,7 @@ class BaseContractOnly(unittest.TestCase):
                 missing.append(path.relative_to(ROOT).as_posix())
         self.assertEqual(missing, [], "base MODULE without a contract line: " + ", ".join(missing))
 
-    def test_qc_does_not_restate_the_fix_recipe(self) -> None:
+    def _case_qc_does_not_restate_the_fix_recipe(self) -> None:
         offenders = []
         for path in ROOT.rglob("*/qc/**/*.md"):
             if any(part in SKIP_PARTS for part in path.parts):
@@ -1118,7 +1253,7 @@ class BaseContractOnly(unittest.TestCase):
                 offenders.append(path.relative_to(ROOT).as_posix())
         self.assertEqual(offenders, [], "qc still carries a fix recipe column: " + ", ".join(offenders))
 
-    def test_runtime_docs_state_the_loop(self) -> None:
+    def _case_runtime_docs_state_the_loop(self) -> None:
         loops = (ROOT / "00_orchestrator/references/base-vs-advanced-top-loops.md").read_text(
             encoding="utf-8")
         flow = (ROOT / "00_orchestrator/runtime-flow.md").read_text(encoding="utf-8")
@@ -1126,6 +1261,15 @@ class BaseContractOnly(unittest.TestCase):
             self.assertIn("post-QC revise", text, label)
             self.assertIn("`advanced/`", text, label)
         self.assertNotIn("Advanced layers do not host long procedure bodies", loops)
+    def test_base_contract_only_contract(self) -> None:
+        for label, case in (
+            ("test_every_base_module_declares_the_contract", self._case_every_base_module_declares_the_contract),
+            ("test_qc_does_not_restate_the_fix_recipe", self._case_qc_does_not_restate_the_fix_recipe),
+            ("test_runtime_docs_state_the_loop", self._case_runtime_docs_state_the_loop),
+        ):
+            with self.subTest(label):
+                case()
+
 
 class ReviewerResponseEntryRouting(unittest.TestCase):
     """Active intake/entry files must not send reviewer response to 06 alone."""
