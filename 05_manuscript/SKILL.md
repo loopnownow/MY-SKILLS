@@ -90,6 +90,28 @@ Word counts, citation placement, typography, and Table 1 layout live only in **`
 
 Route / load order: `route.md`. Do not harvest or move rule bodies into the glossary seat from this skill.
 
+## 课题申请与伦理申请的立论依据
+
+课题申请和伦理申请的立论依据按 05 写作技能撰写。执行席为 Aitee。
+
+本节借用 05 引言的论证顺序，不把课题申请或伦理申请改写成 SCI 论文引言。
+
+按下列顺序组织立论依据：
+
+1. 疾病负担和临床意义。
+2. 指南或共识界定。
+3. 现行方法的不足。
+4. 本课题方法。
+5. 相关研究。
+6. 缺口与方法联系。
+7. 本课题要回答的问题。
+
+文献判断须有核实来源，不编造文献、卷、期、页码或 DOI。文献检索与核实归 03。缺少核实来源时标出待补，不自行补写著录。
+
+不把 SCI 引言的中文 800 字上限和 20 到 25 篇参考文献直接套到标书或伦理申请上。参考文献数量按申请要求和主人当轮指定。篇幅按扩展要求和申请书本节的实际需要安排，不套用 SCI 引言的字数上限。
+
+不改申请书原有版式。
+
 ## Not this skill
 
 - Pre-submission / simulated review / peer review → `06_review` (response -> `07_response`)

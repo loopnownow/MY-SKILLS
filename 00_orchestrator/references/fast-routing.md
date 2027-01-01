@@ -6,6 +6,7 @@ Chinese trigger aliases are kept so owner utterances still match; English is the
 - Excel / 批处理 → `02_data-processing` (batch processing; tables). Project folder layout → `{RULES}\core\workspace-layout.md`
 - Soft coding / 软编码 / dry-run / coding principles → `02_data-processing` (`02_data-processing/advanced/coding.md`)
 - Ethics application form / 伦理申请表 → Bai seats `03_research/base/fill-protocol` (path stays under 03; do not hand form-fill to Victor)
+- 课题申请和伦理申请的立论依据写作归 05；伦理申请表和基金申请的填表仍走 fill-protocol。
 - **`{doc_root}` library** lookup / search / inventory / locate approval letters or historical drafts → Victor (`03_research/advanced/docs-db.md`; Aitor routes only)
 - Lab extraction / HIS / 提取检验 → `02_data-processing` (`02_data-processing/advanced/extract.md`)
 - Translational / 转化 / reader study / prospective deploy / evidence-to-action → `03_research` (`design-study` § Clinical utility & translation)
