@@ -65,7 +65,7 @@ Default strategy:
 
 - Use `ACCEPT_TEXT`, `CLARIFY_EXISTING`, `AUTHOR_INPUT_NEEDED`, or `BLOCKING`.
 - Request repository, accession, DOI, license, access route, or restriction reason.
-- Coordinate with `nature-data` if the user asks for full data-availability wording.
+- If the user asks for full data-availability wording, use the lab data and code availability check in `05_manuscript/qc/data-code-availability.md`.
 
 ### Citation / positioning
 

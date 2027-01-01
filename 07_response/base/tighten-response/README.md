@@ -1,8 +1,8 @@
-# `nature-response` skill
+# `tighten-response` skill
 
 [English](references/README_EN.md)
 
-`nature-response` drafts, reviews, and revises revision-communication materials: mutually isolated point-by-point reviewer responses, revision cover letters, marked-up revision excerpts, and editable LaTeX templates.
+`tighten-response` drafts, reviews, and revises revision-communication materials: mutually isolated point-by-point reviewer responses, revision cover letters, marked-up revision excerpts, and editable LaTeX templates.
 
 ## What it is for
 

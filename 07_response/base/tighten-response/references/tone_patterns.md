@@ -1,10 +1,9 @@
 # Tone Transformation Patterns
 
-> Copyright (c) 2026 AIpoch (MIT). See `../LICENSE_NOTE.txt`.
 > On conflict with [tone-and-stance.md](tone-and-stance.md), **tone-and-stance.md wins**.
 > On-demand `tone-polish` catalog only. Point-by-point structure stays `revise`. This file does not replace the stance rules.
 
-This document catalogs common defensive or harsh language patterns in peer review responses and their polished academic alternatives.
+This catalog lists defensive or harsh wording in a response letter and the lab alternatives. Use it only for tone-polish of a letter that is already structured. Do not claim a manuscript change that the author has not confirmed. If a suggested sentence conflicts with tone-and-stance.md, keep tone-and-stance.md.
 
 ## Pattern Categories
 
@@ -31,7 +30,7 @@ Disagreement is acceptable; rudeness is not.
 | "This is not true." | "We respectfully suggest that the evidence may support an alternative conclusion..." |
 | "I disagree completely." | "Upon careful reconsideration, we maintain that..." |
 | "That's not right." | "We believe the data are best interpreted as..." |
-| "The reviewer misunderstood." | "We apologize for the lack of clarity; we have revised the text to clarify that..." |
+| "The reviewer misunderstood." | "The relevant passage was not clear enough. We clarify it here and, if the author confirms a manuscript change, give the revised location." |
 
 ### 3. Defensive Responses
 
@@ -39,8 +38,8 @@ Don't defend by pointing out what you already did.
 
 | ❌ Defensive | ✅ Polished |
 |-------------|------------|
-| "But we already explained this." | "We have now expanded our explanation in Section X to provide additional detail..." |
-| "We stated this clearly in the original." | "We have revised this section to enhance clarity regarding..." |
+| "But we already explained this." | "We answer the point directly and, if the presentation was unclear, clarify it. Name the manuscript location only when that location is known." |
+| "We stated this clearly in the original." | "We restate the point in the reply. A manuscript clarification is named only after the author confirms it." |
 | "This was mentioned on page X." | "To make this more prominent, we have added additional emphasis to the discussion on page X..." |
 | "We already discussed this limitation." | "We have expanded our discussion of this limitation to better address the reviewer's concern..." |
 | "This point was already made." | "We have strengthened the presentation of this point by..." |
@@ -63,7 +62,7 @@ Take responsibility for any misunderstanding.
 
 | ❌ Defensive | ✅ Polished |
 |-------------|------------|
-| "The reviewer didn't understand." | "We recognize that our explanation was insufficient; we have revised the text to clarify..." |
+| "The reviewer didn't understand." | "We treat the missed point as a presentation issue, answer it directly, and do not say that the reviewer failed to understand." |
 | "This was clear in the original." | "We have enhanced the clarity of this section by..." |
 | "The figure caption was clear." | "We have revised the figure caption to provide additional clarity..." |
 | "This is not our fault." | "We acknowledge this limitation and have added appropriate caveats to the Discussion..." |
@@ -104,9 +103,9 @@ Academic writing uses measured, precise language.
 
 **Template:**
 ```
-We thank the reviewer for this valuable suggestion. We have revised the
-[section] to [describe change]. Specifically, we have [specific action]
-(Page X, Lines Y-Z).
+We thank the reviewer for this suggestion. The reply states the specific change
+only when that change is confirmed, and gives the location only when it is known.
+If the change is not yet confirmed, mark it AUTHOR_INPUT_NEEDED.
 ```
 
 ### Partial Acceptance
@@ -215,7 +214,7 @@ Don't promise changes you won't make.
 - Improve overall flow
 
 ### Heavy Polish (Defensiveness 0.7+)
-- Complete restructuring of response
-- Add comprehensive acknowledgments
-- Multiple revision passes
-- Suggest alternative compromises
+- Soften confrontational wording throughout the existing reply
+- Keep the point-by-point structure; do not rebuild the letter
+- Add a short acknowledgment only where it does not replace the answer
+- Do not invent a compromise the author has not approved

@@ -7,8 +7,8 @@ apply to any prose — typographic (25), rhythmic (26), and syntactic (27); 22-2
 response-to-reviewers (R2R) letter patterns.
 
 Sources (grounding differs by pattern — treat accordingly):
-- Patterns 1-18: inherited lists — the thresholds they carry (em-dash per 1000 words,
-  overall density) are conventional, not measured on a medical-manuscript bank.
+- Patterns 1-18: the lab de-AI lists. The thresholds they once carried (em-dash per 1000 words,
+  overall density) are conventional, not measured on a medical-manuscript bank. Any em dash now fails.
 - Patterns 19-21, 22-24: observed in this user's own circulation and rebuttal rounds
   (senior-MA-reviewer comments; machine-drafted response letters).
 - Pattern 25: observed in a co-author's track-changed edits of AI-drafted prose.
@@ -283,7 +283,7 @@ AI uses "from X to Y" where X and Y are not on a meaningful continuum.
 
 AI uses em dashes far more frequently than human academic writers.
 
-**Threshold:** Any em dash fails (owner hard ban 2026-10-28; the upstream per-1000-word tolerance is superseded).
+**Threshold:** Any em dash fails (owner hard ban 2026-10-28; a per-1000-word tolerance is not used).
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -418,7 +418,7 @@ An AI-use disclosure belongs wherever the target journal asks for it, and journa
 some require it in Methods or Acknowledgments, others want it only in the cover letter, title
 page or submission form. The pattern is a disclosure in the wrong place for the target, or one
 repeated in several places when the journal asks for one. Take the location from the journal
-profile's `Disclosure location`; the upstream `check_classical_style.py` (`INBODY_AI_DISCLOSURE`)
+profile's `Disclosure location`; the classical-style disclosure checker (`INBODY_AI_DISCLOSURE`)
 is not shipped here (`MODULE.md` › Detector status), so check the body for a disclosure by hand
 and compare its location with the target.
 

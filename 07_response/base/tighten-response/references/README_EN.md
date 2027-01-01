@@ -1,8 +1,8 @@
-# `nature-response` Skill
+# `tighten-response` Skill
 
 [Chinese notes / README](../README.md)
 
-`nature-response` drafts, audits, and revises revision correspondence, including mutually isolated point-by-point reviewer responses, revision cover letters, red-marked manuscript excerpts, and editable LaTeX templates.
+`tighten-response` drafts, audits, and revises revision correspondence, including mutually isolated point-by-point reviewer responses, revision cover letters, red-marked manuscript excerpts, and editable LaTeX templates.
 
 ## What To Use It For
 
@@ -50,11 +50,11 @@
 - It does not turn the main text into a pre-emptive reviewer response or keep appending non-central robustness and recursive reconciliation prose to Results.
 - Tone-only softening of an existing draft is mode `tone-polish` in this pack. It does not rebuild point-by-point structure (`revise` owns that) and does not verify scientific accuracy.
 - Information that needs author confirmation is marked in Chinese rather than written as fact.
-- For pre-submission simulated review, use `nature-reviewer`.
+- For pre-submission simulated review, use `simulate-reviewers`.
 
 ## Related Skills
 
-- `nature-reviewer`: simulate reviewer comments before submission.
-- `nature-polishing`: polish reviewer-response and cover-letter English.
-- `nature-statistics`: handle statistical reviewer comments.
-- `nature-ref-verifier`: verify reference-error comments.
+- `simulate-reviewers`: simulate reviewer comments before submission.
+- `07_response/advanced/response.md`: letter voice for the response and the cover letter. Manuscript prose stays in `05_manuscript`.
+- Statistical reviewer comments are checked against the official results. Formal statistics stay in `02_data-processing`.
+- `verify-refs`: verify reference-error comments.

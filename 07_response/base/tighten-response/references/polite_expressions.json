@@ -1,9 +1,6 @@
 {
   "_meta": {
-    "source": "AIPOCH response-tone-polisher",
-    "license": "MIT",
-    "copyright": "Copyright (c) 2026 AIpoch",
-    "precedence": "On conflict, references/tone-and-stance.md wins. Point-by-point structure stays the revise fine id. Ignore this _meta key when reading phrase lists."
+    "precedence": "On conflict, references/tone-and-stance.md wins. Point-by-point structure stays the revise fine id. Ignore this _meta key when reading phrase lists. Do not claim a manuscript change the author has not confirmed."
   },
   "defensive_patterns": {
     "direct_refusal": {
@@ -42,8 +39,8 @@
         "We previously noted"
       ],
       "replacements": [
-        "We have now expanded our explanation to enhance clarity",
-        "We have revised this section to provide additional detail",
+        "We answer this point directly and clarify the presentation",
+        "If the author confirms a clarification, we name the revised location",
         "To improve clarity, we have added"
       ]
     },
@@ -55,7 +52,7 @@
         "This is not our fault"
       ],
       "replacements": [
-        "We apologize for the lack of clarity; we have revised",
+        "The relevant passage was not clear enough; we clarify it here",
         "We recognize that our explanation was insufficient; we have clarified",
         "We acknowledge this limitation and have addressed it"
       ]
@@ -116,8 +113,8 @@
   },
   "accepting_changes": {
     "simple": [
-      "We have revised the manuscript accordingly.",
-      "This has been addressed in the revised version.",
+      "The confirmed change is stated here, with its location when known.",
+      "The reply states what was changed only after the change is confirmed.",
       "We have incorporated this suggestion."
     ],
     "detailed": [
