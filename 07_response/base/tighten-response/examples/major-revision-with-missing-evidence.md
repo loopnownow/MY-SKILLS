@@ -1,6 +1,6 @@
 # Example: major revision with missing evidence
 
-This synthetic example shows how to avoid fabricated compliance when an author note is incomplete.
+This synthetic example shows how to avoid writing compliance that was not supplied when an author note is incomplete.
 
 ## Input
 
@@ -26,7 +26,7 @@ Response strategy summary
 - Major risks: validation results and statistical details are missing
 ```
 
-The response may mention `GSEXXXX` and `Fig. 5` because they were supplied. It must not invent:
+The reply may mention `GSEXXXX` and `Fig. 5` because they were supplied. The author notes report a change, but the revised artifact and the result summary are missing, so the status stays `REPORTED_DONE_UNVERIFIED`. The reply must not invent:
 
 - validation performance;
 - sample size;
@@ -46,7 +46,8 @@ Missing information / risk flags
 ## Response style
 
 ```text
-To address this concern, we added an independent validation analysis using dataset GSEXXXX,
-which is presented in Fig. 5. The final response requires the validation result summary and
-manuscript location before it can be marked ready_to_submit.
+Thank you for the comment. The author notes name an independent validation analysis
+using dataset GSEXXXX, presented in Fig. 5. The validation result summary and the
+manuscript location are still missing, so this point is not written as a confirmed
+completed revision and cannot be marked ready_to_submit.
 ```

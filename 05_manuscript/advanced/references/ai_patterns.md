@@ -1,21 +1,21 @@
 # AI Writing Pattern Reference for Medical/Radiology Manuscripts
 
-Detailed reference for the 27 AI writing patterns, with expanded examples and suggested
-rewrites specifically tailored for medical imaging and radiology research. Patterns 1-18 are
-the general set; 19-21 are senior-MA-reviewer red flags; 25-27 are style/structure tells that
-apply to any prose — typographic (25), rhythmic (26), and syntactic (27); 22-24 are
-response-to-reviewers (R2R) letter patterns.
+Lab reference for the 27 de-AI patterns used on medical imaging and radiology manuscripts.
+Patterns 1-18 are the general set. Patterns 19-21 are red flags a senior MA reviewer has
+marked. Patterns 25-27 are style and structure tells that apply to any prose: typographic (25),
+rhythmic (26), and syntactic (27). Patterns 22-24 apply to response-to-reviewers (R2R) letters.
 
 Sources (grounding differs by pattern — treat accordingly):
-- Patterns 1-18: the lab de-AI lists. The thresholds they once carried (em-dash per 1000 words,
-  overall density) are conventional, not measured on a medical-manuscript bank. Any em dash now fails.
+- Patterns 1-18: the lab de-AI lists, rewritten here for lab manuscript habits. Older
+  thresholds, including an em-dash count per 1000 words and an overall density score, were
+  conventional and were not measured on a medical-manuscript bank. Any em dash now fails.
 - Patterns 19-21, 22-24: observed in this user's own circulation and rebuttal rounds
   (senior-MA-reviewer comments; machine-drafted response letters).
 - Pattern 25: observed in a co-author's track-changed edits of AI-drafted prose.
 - Patterns 26-27: a prose-rhythm (26) and a prose-structure (27) tell, found when a
   native-fluent reader flagged AI-drafted argumentative prose that had already cleared the
   lexical and typographic sweeps.
-- Adapted for radiology/medical imaging context
+- Written for radiology and medical imaging manuscripts
 
 **How to read the GOOD columns.** A GOOD rewrite only removes or rephrases what the BAD text
 already says (SKILL.md Fix rules 1, 2 and 5). It never adds a number, a citation, a study name or
@@ -29,8 +29,8 @@ leaves the slot in place and flags it for the user. It never fills the slot itse
 
 ### Pattern 1: Significance Inflation
 
-AI inflates importance with vague claims about "broader impact" instead of stating specific
-clinical or scientific significance.
+Machine-drafted prose often raises the importance of a topic with a vague claim about broader
+impact, instead of stating the clinical or scientific point the manuscript can support.
 
 **Watch words:** pivotal, evolving landscape, underscores, highlights its importance, setting
 the stage for, deeply rooted, focal point, indelible mark, paradigm shift, unprecedented
@@ -43,16 +43,17 @@ the stage for, deeply rooted, focal point, indelible mark, paradigm shift, unpre
 | 4 | "Deep learning has made an indelible mark on medical image analysis" | "Deep learning has been applied to medical image analysis" |
 | 5 | "Setting the stage for transformative advances in precision radiology" | (delete) |
 
-**Radiology-specific note:** Radiology papers are particularly susceptible to this pattern
-in introductions discussing AI/deep learning. Delete the inflation. Where a specific metric or
-outcome belongs, take it from the manuscript's own Results or cited sources; if none is there,
-leave a bracketed slot for the author.
+**Radiology-specific note:** Introductions about AI or deep learning in radiology often carry
+this inflation. Delete the inflated claim. If a specific metric or outcome belongs there, take
+it from the manuscript Results or from a source the manuscript already cites. If neither is
+present, leave a bracketed slot for the author.
 
 ---
 
 ### Pattern 2: Notability Claims
 
-AI labels studies, institutions, or researchers with unearned superlatives.
+Machine-drafted prose often attaches an unearned superlative to a study, an institution, or a
+researcher.
 
 **Watch words:** landmark, renowned, prestigious, groundbreaking, impressive, seminal,
 pioneering, state-of-the-art
@@ -64,15 +65,15 @@ pioneering, state-of-the-art
 | 3 | "Using a state-of-the-art deep learning architecture" | "Using a [architecture named in Methods] model" |
 | 4 | "These impressive results demonstrate" | "These results show" |
 
-**Radiology-specific note:** "State-of-the-art" is especially overused in AI radiology papers.
-Name the architecture and training approach that Methods already states.
+**Radiology-specific note:** "State-of-the-art" is common in AI radiology drafts. Name the
+architecture and the training approach that Methods already states. Do not add a new name.
 
 ---
 
 ### Pattern 3: Superficial -ing Analyses
 
-AI appends "-ing" participial phrases to sentences, creating fake analytical depth without
-adding information.
+Machine-drafted prose often adds an "-ing" participial phrase at the end of a result sentence.
+The phrase sounds analytical, but it adds no information.
 
 **Watch words (at end of sentence):** highlighting, underscoring, emphasizing, showcasing,
 fostering, reflecting, contributing to, demonstrating, suggesting, indicating
@@ -85,14 +86,16 @@ fostering, reflecting, contributing to, demonstrating, suggesting, indicating
 | 4 | "Processing time decreased by 40%, showcasing the efficiency gains" | "Processing time decreased by 40%." |
 | 5 | "The false-positive rate decreased to 3.2%, reflecting improved specificity" | "The false-positive rate decreased to 3.2%." |
 
-**Fix strategy:** End the sentence at the data. Keep an interpretation only if the manuscript
-already makes it, as its own sentence; never derive a new figure from the numbers.
+**Fix strategy:** Stop the sentence at the result. Keep an interpretation only when the
+manuscript already makes it, and then as its own sentence. Never derive a new figure from the
+numbers.
 
 ---
 
 ### Pattern 4: Promotional Language
 
-AI uses adjectives and adverbs that promote rather than describe.
+Machine-drafted prose often uses adjectives and adverbs that promote the work instead of
+describing it.
 
 **Watch words:** remarkable, dramatic, stunning, profound, extraordinary, exceptional,
 breathtaking, robust (unless describing a statistical method), comprehensive, innovative,
@@ -106,15 +109,16 @@ novel (overused)
 | 4 | "The novel deep learning approach demonstrated exceptional performance" | "The proposed approach outperformed the baseline [difference and P value from Results]" |
 | 5 | "A robust and comprehensive evaluation was conducted" | "We evaluated the model [on the datasets named in Methods]" |
 
-**Radiology-specific note:** "Robust" is acceptable when describing a statistical method
-(e.g., "robust standard errors") but not as a general-purpose adjective for frameworks,
-pipelines, or results.
+**Radiology-specific note:** "Robust" is acceptable for a statistical method
+(including "robust standard errors"), but not as a general adjective for a framework,
+a pipeline, or a result.
 
 ---
 
 ### Pattern 5: Vague Attributions
 
-AI attributes claims to unnamed sources instead of citing specific studies.
+Machine-drafted prose often attributes a claim to an unnamed source instead of a study the
+sentence already cites.
 
 **Watch words:** Studies have shown, Experts argue, Some researchers, It is widely accepted,
 Several publications, The literature suggests, It has been reported, Research indicates
@@ -127,15 +131,16 @@ Several publications, The literature suggests, It has been reported, Research in
 | 4 | "Research indicates that prompt engineering affects LLM output quality" | "Prompt engineering affects LLM output quality [CITE NEEDED]" |
 | 5 | "It has been reported that CAD systems reduce reading time" | "CAD systems reduce reading time [CITE NEEDED]" |
 
-**Fix strategy:** Name the specific study only when the sentence already carries its citation;
-a de-AI pass never adds a citation. If the attribution has no citation, flag it for the user
-to fill in with `[CITE NEEDED]`.
+**Fix strategy:** Name the specific study only when the sentence already carries its citation.
+A de-AI pass never adds a citation. If the attribution has no citation, flag it for the user
+with `[CITE NEEDED]`.
 
 ---
 
 ### Pattern 6: Formulaic Challenges Sections
 
-AI produces template limitation/future-work sections that could apply to any paper.
+Machine-drafted limitation and future-work passages often use a template that could close any
+paper.
 
 **Watch words:** Despite these limitations, Future outlook, Continues to provide valuable
 insights, Further research is warranted, More studies are needed
@@ -147,9 +152,9 @@ insights, Further research is warranted, More studies are needed
 | 3 | "More studies are needed to fully understand the potential of this approach" | (delete, or flag: [specific next study — author to supply]) |
 | 4 | "Despite challenges, the future of AI in radiology is promising" | (delete) |
 
-**Fix strategy:** Delete the formula. A specific limitation, its consequence and the study design
-that would address it come from the author. If the manuscript does not already state them, leave
-a bracketed slot and flag it for the user. Never write one.
+**Fix strategy:** Delete the formula. A specific limitation, its consequence, and the study
+design that would address it come from the author. If the manuscript does not already state
+them, leave a bracketed slot and flag it for the user. Never write one.
 
 ---
 
@@ -157,8 +162,8 @@ a bracketed slot and flag it for the user. Never write one.
 
 ### Pattern 7: AI Vocabulary Words
 
-Words whose frequency increased markedly in post-2023 AI-generated text. Their presence
-at high density signals AI authorship.
+Some words appear much more often in machine-drafted text. A high density of them is a
+de-AI signal, not a reason to change a number or a claim.
 
 **High-signal words to eliminate or replace:**
 
@@ -195,13 +200,14 @@ at high density signals AI authorship.
 | "This crucial finding underscores the pivotal role of AI" | "This finding supports the use of AI" |
 | "We delved into the intricate interplay between image quality and model performance" | "We examined how image quality affected model performance" |
 
-**Rule:** If more than 3 of these words appear in a single page, the section needs revision.
+**Rule:** If more than 3 of these words appear on a single page, revise that section. Do not
+replace a term that is a locked method name.
 
 ---
 
 ### Pattern 8: Copula Avoidance (Avoiding "is")
 
-AI substitutes elaborate verb constructions for simple "is/are."
+Machine-drafted prose often replaces a plain "is" or "are" with a longer verb phrase.
 
 **Watch words:** serves as, stands as, marks, represents [a], boasts, features, offers [a],
 constitutes, functions as
@@ -218,7 +224,7 @@ constitutes, functions as
 
 ### Pattern 9: Negative Parallelisms
 
-AI overuses "Not only X but also Y" constructions.
+Machine-drafted prose often uses "Not only X but also Y" where a plain "and" is enough.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -232,7 +238,8 @@ AI overuses "Not only X but also Y" constructions.
 
 ### Pattern 10: Rule of Three Overuse
 
-AI forces ideas into groups of exactly three.
+Machine-drafted prose often forces ideas into groups of exactly three, even when the content
+does not have three parts.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -241,15 +248,15 @@ AI forces ideas into groups of exactly three.
 | 3 | "clinical, technical, and educational implications" | Group naturally: state the specific implications rather than labeling categories |
 | 4 | "sensitivity, specificity, and accuracy" repeated 5 times | Report each metric where relevant; do not always bundle all three |
 
-**Detection method:** Search for the pattern `X, Y, and Z` -- if it appears more than 3 times
-in a section, the author (or AI) is forcing triples.
+**Detection method:** Search for the pattern `X, Y, and Z`. If it appears more than 3 times
+in a section, the triples are being forced.
 
 ---
 
 ### Pattern 11: Synonym Cycling (Elegant Variation)
 
-AI avoids repeating the same word by cycling through synonyms, which creates inconsistency
-in medical writing where precision matters.
+Machine-drafted prose often rotates synonyms to avoid repeating a word. In medical writing
+that rotation changes the meaning, because the terms are not interchangeable.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -260,14 +267,14 @@ in medical writing where precision matters.
 | 5 | "model... algorithm... system... tool... framework" | "model" (if it is a model) |
 
 **Radiology-specific note:** Inconsistent terminology is a real problem in radiology
-manuscripts. "Lesion" and "finding" have different meanings; "examination" and "image"
-are not interchangeable. Pick the most precise term and use it consistently.
+manuscripts. "Lesion" and "finding" are not the same. "Examination" and "image" are not
+interchangeable. Pick the precise term and keep it.
 
 ---
 
 ### Pattern 12: False Ranges
 
-AI uses "from X to Y" where X and Y are not on a meaningful continuum.
+Machine-drafted prose uses "from X to Y" where X and Y are not ends of one continuum.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -281,7 +288,7 @@ AI uses "from X to Y" where X and Y are not on a meaningful continuum.
 
 ### Pattern 13: Em Dash Overuse
 
-AI uses em dashes far more frequently than human academic writers.
+Machine-drafted prose uses em dashes more often than lab manuscript prose allows.
 
 **Threshold:** Any em dash fails (owner hard ban 2026-10-28; a per-1000-word tolerance is not used).
 
@@ -295,7 +302,8 @@ AI uses em dashes far more frequently than human academic writers.
 
 ### Pattern 14: Title Case in Headings
 
-AI capitalizes all major words in section headings. Most medical journals use sentence case.
+Machine-drafted prose often capitalizes every major word in a section heading. Most medical
+journals use sentence case.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -303,22 +311,22 @@ AI capitalizes all major words in section headings. Most medical journals use se
 | 2 | "Deep Learning Model Architecture" | "Deep learning model architecture" |
 | 3 | "Inter-Reader Agreement Assessment" | "Inter-reader agreement assessment" |
 
-**Note:** Follow the target journal's style guide. Most radiology journals (Radiology, AJR,
+**Note:** Follow the target journal style. Most radiology journals (Radiology, AJR,
 European Radiology) use sentence case for section headings.
 
 ---
 
 ### Pattern 15: Curly Quotation Marks
 
-ChatGPT and similar tools produce curly (smart) quotes. Many journal submission systems
+Machine-drafted text often uses curly quotation marks. Many journal submission systems
 and LaTeX workflows expect straight quotes.
 
 | BAD | GOOD |
 |-----|------|
-| \u201csensitivity\u201d | "sensitivity" |
-| \u2018specificity\u2019 | 'specificity' |
+| “sensitivity” | "sensitivity" |
+| ‘specificity’ | 'specificity' |
 
-**Fix:** Find-and-replace all curly quotes with straight quotes before submission.
+**Fix:** Replace curly quotes with straight quotes before submission.
 
 ---
 
@@ -326,7 +334,7 @@ and LaTeX workflows expect straight quotes.
 
 ### Pattern 16: Filler Phrases
 
-Empty phrases that add words without adding meaning.
+These phrases add words and do not add meaning.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -339,14 +347,14 @@ Empty phrases that add words without adding meaning.
 | 7 | "The model has the ability to detect" | "The model can detect" |
 | 8 | "In the context of emergency radiology" | "In emergency radiology" |
 
-**Detection method:** Search for "It is" at sentence start, "In order to," "Due to the fact,"
-"With respect to," "has the ability to," "In the context of."
+**Detection method:** Search for "It is" at the start of a sentence, "In order to," "Due to the fact,"
+"With respect to," "has the ability to," and "In the context of."
 
 ---
 
 ### Pattern 17: Excessive Hedging
 
-AI stacks multiple hedging words, making claims weaker than the evidence supports.
+Machine-drafted prose often stacks hedges, so the claim becomes weaker than the evidence.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -355,16 +363,18 @@ AI stacks multiple hedging words, making claims weaker than the evidence support
 | 3 | "These findings seem to indicate that AI may perhaps assist" | "These findings indicate that AI assists" (if the data supports it) |
 
 **Calibration guide for radiology manuscripts:**
-- Strong evidence (p < 0.001, large effect, prospective design): State as fact. "AI improved detection."
-- Moderate evidence (p < 0.05, moderate effect, retrospective): Single hedge. "AI may improve detection."
-- Weak evidence (trend, small sample, pilot, single-center): Measured hedge. "These preliminary results suggest AI may improve detection."
-- Exploratory (secondary analysis, post hoc): Explicit qualifier. "In exploratory analysis, AI-assisted reading was associated with higher sensitivity."
+- Strong evidence (p < 0.001, large effect, prospective design): State the finding directly. "AI improved detection."
+- Moderate evidence (p < 0.05, moderate effect, retrospective): One hedge. "AI may improve detection."
+- Weak evidence (trend, small sample, pilot, single-center): A measured hedge. "These preliminary results suggest AI may improve detection."
+- Exploratory (secondary analysis, post hoc): An explicit qualifier. "In exploratory analysis, AI-assisted reading was associated with higher sensitivity."
+
+Do not drop a calibrated Discussion hedge that the lab format requires.
 
 ---
 
 ### Pattern 18: Generic Positive Conclusions
 
-AI ends papers with content-free optimistic statements.
+Machine-drafted papers often end with an optimistic sentence that does not state a finding.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -374,9 +384,9 @@ AI ends papers with content-free optimistic statements.
 | 4 | "These findings open new avenues for research" | (delete) |
 | 5 | "This work lays the foundation for future innovations" | (delete) |
 
-**Fix strategy:** Delete. If the paragraph is then left without a closing sentence, end on a
-finding or next step the manuscript already states, or leave `[CONCLUSION — author to supply]`
-and flag it for the user.
+**Fix strategy:** Delete the generic close. If the paragraph then has no closing sentence,
+end on a finding or a next step the manuscript already states, or leave
+`[CONCLUSION — author to supply]` and flag it for the user.
 
 ---
 
@@ -384,7 +394,9 @@ and flag it for the user.
 
 ### Pattern 19: § (Section-Sign) Marker
 
-AI models frequently use the `§` symbol to point to sections in the body text. A senior MA reviewer recognizes this immediately as an "AI pattern" — a LaTeX-style notation that is almost never used in Korean or US medical-journal manuscripts.
+Machine-drafted text often uses the `§` symbol to point to a section in the body. A senior MA
+reviewer treats this as an AI pattern. It is a LaTeX-style mark and is almost never used in
+Korean or US medical-journal manuscripts.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -399,7 +411,9 @@ AI models frequently use the `§` symbol to point to sections in the body text. 
 
 ### Pattern 20: Methods/Results Self-Reference Parenthetical
 
-Self-reference parentheticals of the form `(Methods §X)`, `(Results §Y)`, `(Methods, Section 2.3)`. Frequently co-occurs with Pattern 19 (§). A reviewer judges that there is no need to cross-reference one's own section.
+Self-reference parentheticals look like `(Methods §X)`, `(Results §Y)`, or `(Methods, Section 2.3)`.
+They often appear with Pattern 19 (§). A reviewer does not need the manuscript to point back
+to its own section in that form.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -408,19 +422,19 @@ Self-reference parentheticals of the form `(Methods §X)`, `(Results §Y)`, `(Me
 | 3 | "As shown in Table 1 (Methods)..." | "As shown in Table 1..." |
 
 **Detection:** `grep -inE "\((Methods|Results|Discussion|Introduction)\s*§" manuscript.md` → 0 lines.
-**Fix strategy:** Delete the parenthetical when the flow is self-evident. When an explicit pointer is needed, shorten to "(Methods)" or "(see Methods)".
+**Fix strategy:** Delete the parenthetical when the flow is already clear. When a pointer is needed, shorten it to "(Methods)" or "(see Methods)".
 
 ---
 
 ### Pattern 21: AI Disclosure Boilerplate (Body)
 
-An AI-use disclosure belongs wherever the target journal asks for it, and journals disagree:
-some require it in Methods or Acknowledgments, others want it only in the cover letter, title
-page or submission form. The pattern is a disclosure in the wrong place for the target, or one
-repeated in several places when the journal asks for one. Take the location from the journal
-profile's `Disclosure location`; the classical-style disclosure checker (`INBODY_AI_DISCLOSURE`)
-is not shipped here (`MODULE.md` › Detector status), so check the body for a disclosure by hand
-and compare its location with the target.
+An AI-use disclosure belongs where the target journal asks for it, and journals differ.
+Some require it in Methods or Acknowledgments. Others want it only in the cover letter, the
+title page, or the submission form. The pattern is a disclosure in the wrong place for the
+target, or the same disclosure repeated when the journal asks for one place. Take the location
+from the journal profile's `Disclosure location`. The classical-style disclosure checker
+(`INBODY_AI_DISCLOSURE`) is not shipped here (`MODULE.md` › Detector status), so check the
+body by hand and compare its location with the target.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -429,19 +443,19 @@ and compare its location with the target.
 | 3 | A required disclosure reworded into something vaguer ("Language editing was performed") so the tool is not named | Never. Name the tool and the tasks wherever the journal requires disclosure |
 
 **Detection:** `grep -inE "artificial intelligence disclosure|generative ai was not used|ai acknowledg(e)?ment" manuscript.md` → 0 lines in the body, unless the journal profile's `Disclosure location` puts it there.
-**Fix strategy:** Remove from the body → keep only on the submission form / cover letter. Exception only when the journal requires an in-body statement.
+**Fix strategy:** Remove it from the body and keep it only on the submission form or cover letter, unless the journal requires an in-body statement.
 
 ---
 
 ### Pattern 25: Inline-Emphasis Over-Use (Typographic Over-Signposting)
 
-LLM-drafted prose italicises words the sentence already stresses. A human copy-editor strips
-almost all of it — which is how this pattern was found, in a co-author's track-changed edits of
-an AI-drafted section. Unlike Patterns 19-21 this is not senior-MA-specific; it applies to any
-prose, including response letters.
+Machine-drafted prose italicizes words that the sentence already stresses. A human copy-editor
+removes almost all of that emphasis. This pattern was found in a co-author's track-changed
+edits of an AI-drafted section. Unlike Patterns 19-21, it is not limited to senior MA review.
+It applies to any prose, including response letters.
 
 **Watch for:** single-word italics (*into*, *passive*, *same*, *not*), whole-clause italics
-(*a redesign of the relationship itself*), bold used mid-paragraph to signpost a phrase.
+(*a redesign of the relationship itself*), and bold used mid-paragraph to signpost a phrase.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -451,25 +465,24 @@ prose, including response letters.
 
 **Legitimate italics — never strip these:** statistical symbols (*P*, *t*, *n*, *F*, *r*),
 Latin (*in vivo*, *et al.*, *post hoc*), gene and species names (*BRCA1*, *E. coli*), journal
-titles. A **bold run-in subheading** at line start is correct Nature/npj style
+titles. A **bold run-in subheading** at the start of a line is correct Nature/npj style
 (`05_manuscript/base/vocab/L1/patterns.md` Tier 1) and is not counted.
 
 **Detection (manual — detector not shipped, see `MODULE.md` › Detector status):** count
-non-allowlisted *italic* spans per 1,000 body words → `EMPHASIS_OVERUSE` (Minor). Bold is deliberately excluded so the gate does not fight the run-in-subheading rule. Fires
+non-allowlisted *italic* spans per 1,000 body words → `EMPHASIS_OVERUSE` (Minor). Bold is deliberately excluded so the gate does not fight the run-in-subheading rule. It fires
 only when density and raw count both clear a floor, so one stray italic in a short note is
-never flagged. A whole-clause italic span carries an escalation note — it is the strongest tell.
+never flagged. A whole-clause italic span carries an escalation note, because it is the strongest tell.
 
 **Fix strategy:** Delete the emphasis and let word order carry the stress. If the sentence
-genuinely needs the contrast, rewrite it so the contrast is structural rather than typographic.
+needs the contrast, rewrite it so the contrast is in the structure, not in the type.
 
 ### Pattern 26: Aphorism Density (Every Sentence Lands, None Explains)
 
-LLM-drafted argumentative prose writes in epigrams. Each sentence is built to be quotable,
-and the sentences that merely carry information forward — the ones a human writer puts
-between the good lines — are missing. Two co-occurring signals make this measurable: the
-**negative definition** (`X is not Y` as a whole short sentence) and a high share of **very
-short declaratives** used as punchlines. Found when an external reader said a heavily
-revised draft was "clearer, but still reads like AI", and the cause turned out to be rhythm
+Machine-drafted argumentative prose often writes in short quotable lines. The sentences that
+carry information from one point to the next are missing. Two signals make this checkable:
+the **negative definition** (`X is not Y` as a whole short sentence) and a high share of
+**very short declaratives** used as punchlines. This was found when an external reader said a
+heavily revised draft was "clearer, but still reads like AI", and the cause was rhythm
 rather than grammar.
 
 **Watch for:** "Authority is not cognition." "Involvement is not independence." "It did
@@ -488,35 +501,35 @@ and the short-declarative share 0.94-10.47%. A manuscript at 2% and 24% is outsi
 range on both axes.
 
 **Detection (manual — detector not shipped, see `MODULE.md` › Detector status):** rate of
-negative-definition sentences and share of very short declaratives → `APHORISM_DENSITY` (Minor). Fires only when BOTH rates clear thresholds set above the
+negative-definition sentences and share of very short declaratives → `APHORISM_DENSITY` (Minor). It fires only when both rates clear thresholds set above the
 observed published maxima, so ordinary emphatic prose does not trip it. Use `--calibrate`
-to regenerate thresholds on your own bank; the shipped numbers come from argumentative
-Perspectives and another genre may sit elsewhere.
+to regenerate thresholds on your own bank. The shipped numbers come from argumentative
+Perspectives, and another genre may sit elsewhere.
 
-**Fix strategy:** Do not delete the epigrams — two or three are what a reader remembers.
-Absorb most of them into the neighbouring sentence and write back the explanatory sentence
+**Fix strategy:** Do not delete the short lines. Two or three are what a reader remembers.
+Absorb most of them into the neighbouring sentence, and write back the explanatory sentence
 that was compressed out. Deleting them instead of absorbing them shortens the prose further
 and makes the problem worse.
 
 ### Pattern 27: Antithesis-and-Cleft Density (Structural AI Tells)
 
-LLM-drafted argumentative prose over-builds two marked constructions that no per-instance
-rule can flag, because each single occurrence is grammatical and often functional:
+Machine-drafted argumentative prose overuses two constructions. Each single use can be
+grammatical and sometimes useful, so one instance is not enough to flag:
 
 - **antithesis parallelism** — "authority *rather than* cognition", "*not* a check *but* a
   second road", "involvement, *not* independence".
 - **cleft / pseudo-cleft** — sentence-initial "*What* matters *is* …", "*It is* X *that* …".
 
-One of each is legitimate; a run of them is an epigram machine. Found when a native-fluent
-co-author's comprehension review flagged prose that had already cleared the em-dash, passive
-and vocabulary sweeps (Patterns 7, 13) — the residue was structural, not lexical (one draft
-carried 28 "rather than" and roughly ten sentence-initial clefts). Unlike Pattern 26
-(whole-sentence negative definitions), this counts *within-sentence* antithesis markers and
-fronting constructions, and is a density measure — never a single instance.
+One of each can be legitimate. A run of them is a structural tell. This was found when a
+native-fluent co-author's comprehension review flagged prose that had already cleared the
+em-dash, passive, and vocabulary checks (Patterns 7 and 13). The residue was structural, not
+lexical. One draft carried 28 "rather than" and about ten sentence-initial clefts. Unlike
+Pattern 26, which counts whole-sentence negative definitions, this counts antithesis markers
+and fronting inside the sentence. It is a density measure, never a single instance.
 
 **Watch for:** "X rather than Y" (the dominant tic), "not X but Y", "X, not Y", "What X is
-Y", "It is X that Y". Do NOT touch "instead of" — it is the functional, non-decorative
-sibling of "rather than" and its presence is not a tell.
+Y", "It is X that Y". Do not touch "instead of". It is the functional sibling of "rather
+than", and its presence is not a tell.
 
 | # | BAD (antithesis / cleft density) | GOOD (plain construction) |
 |---|---|---|
@@ -525,19 +538,19 @@ sibling of "rather than" and its presence is not a tell.
 | 3 | "It is the disagreement that informs, not the agreement." | "Disagreement between the two readers is what carries the information here." |
 
 **Calibration.** Across this toolkit's three published-quality demo manuscripts, "rather
-than" runs 1.4-3.8 per 1,000 body words and sentence-initial clefts are absent. The gate's
+than" runs 1.4-3.8 per 1,000 body words, and sentence-initial clefts are absent. The gate
 thresholds (antithesis 6.0 / 1,000, cleft 2.5 / 1,000, each behind a raw-count floor) sit
-above that range, so a lone functional "rather than" or one pseudo-cleft never trips it.
+above that range, so one functional "rather than" or one pseudo-cleft never trips it.
 
 **Detection (manual — detector not shipped, see `MODULE.md` › Detector status):** per-1,000-word
 rates of antithesis and cleft constructions →
 `ANTITHESIS_DENSITY` / `CLEFT_DENSITY` (both Minor, independent). Each fires only when the
-per-1,000 rate AND the raw count both clear a floor, so functional use in ordinary prose does
+per-1,000 rate and the raw count both clear a floor, so functional use in ordinary prose does
 not trip it.
 
-**Fix strategy (M2 heuristic):** For each negative/antithesis construction, delete the
-negative half and rewrite the clause in the positive. If a fact disappears the contrast was
-functional — keep it; if nothing disappears it was decoration — cut it. Judge by the
+**Fix strategy (M2 heuristic):** For each negative or antithesis construction, delete the
+negative half and rewrite the clause in the positive. If a fact disappears, the contrast was
+functional, so keep it. If nothing disappears, it was decoration, so cut it. Judge by the
 manuscript's overall rate, not instance by instance, and keep two or three for emphasis.
 Rewrite clefts in plain subject-verb order ("What matters is X" → "X matters").
 
@@ -546,33 +559,34 @@ Rewrite clefts in plain subject-verb order ("What matters is X" → "X matters")
 
 ## Response-Letter Patterns (R2R)
 
-These three patterns are specific to response-to-reviewers (R2R) letters and editor cover
-letters. They rarely appear in manuscript bodies but dominate machine-drafted rebuttals,
-where the model narrates the editing process instead of the science. Apply them whenever the
-text under review is a response letter or cover letter. See the revise skill's
-`07_response/base/revise/references/response.md` for full before/after skeletons. Examples below are synthetic
-(a fictional deep-learning lung-nodule CT study).
+These three patterns belong to response-to-reviewers (R2R) letters and editor cover
+letters. They rarely appear in manuscript bodies, but they are common in machine-drafted
+replies, where the draft narrates the editing process instead of the science. Apply them
+whenever the text under review is a response letter or a cover letter. See
+`07_response/base/revise/references/response.md` for before and after skeletons. The examples
+below are synthetic (a fictional deep-learning lung-nodule CT study).
 
-**Related (triage, not a fixed-string pattern):** *defensive over-elaboration* — pre-emptive
-cross-reviewer lobbying ("Reviewers 2 and 3 also accepted this"), defensive meta-comments ("we
-confirm this is unchanged and not softened"), manufactured paragraphs answering a satisfied
-reviewer, or a separate cover letter on an R2+ round when its content belongs in the
-response-letter head — is a succinctness / round-discipline issue, not a regex pattern, and is
-most common on R2+ rounds. The normative guidance lives in the revise skill (Step 5 +
-Response-Letter Voice), its `07_response/base/revise/references/response.md`, and the `rebuttal-letter-style` rule;
-de-AI only cross-references it (no hard fail, no detection regex added here).
+**Related (triage, not a fixed-string pattern):** *defensive over-elaboration* includes
+pre-emptive cross-reviewer lobbying ("Reviewers 2 and 3 also accepted this"), defensive
+meta-comments ("we confirm this is unchanged and not softened"), manufactured paragraphs
+answering a satisfied reviewer, or a separate cover letter on an R2+ round when its content
+belongs in the response-letter head. That is a succinctness and round-discipline issue, not a
+regex pattern, and it is most common on R2+ rounds. The normative guidance lives in the revise
+skill (Step 5 + Response-Letter Voice), its `07_response/base/revise/references/response.md`,
+and the response-letter style rule. De-AI only points to it. There is no hard fail and no
+detection regex here.
 
 ### Pattern 22: Editing-Mechanism / Change-Log Narration
 
-The response prose narrates *how the text was edited* — what was added, where, how many phrases
-were swapped, which pass produced it — instead of stating what changed and why. The reviewer
-reads this as auto-generated and as checklist-clearing rather than scientific engagement.
+The reply narrates *how the text was edited*: what was added, where, how many phrases were
+swapped, or which pass produced it. It does not state what changed and why. A reviewer reads
+that as an auto-generated checklist rather than a scientific answer.
 
 **Scope — this targets editing-mechanism narration only (avoid over-flagging):** narrating a
 *new analysis you ran* ("we performed a sensitivity analysis restricted to one eye per patient,
-and the result held") is the science the reviewer asked for — never flag it. Likewise "we added
+and the result held") is the science the reviewer asked for. Never flag it. Likewise "we added
 a sentence to the Methods: '...'", structured `Response:` / `Changes made:` blocks, and
-`Original → Revised` before/after pairs are normal human conventions. The tell is the *editing
+`Original → Revised` before/after pairs are normal conventions. The tell is the *editing
 mechanism* layered on top, not the act of describing, quoting, or locating a change.
 
 **Watch phrases (the tell):** version-prefixed edits ("v2 Methods adds one sentence"), "we
@@ -581,18 +595,18 @@ revision changes", bare "No further manuscript change" stubs, "reframed via the 
 
 | # | BAD (editing-mechanism) | GOOD (substantive / science) |
 |---|---|---|
-| 1 | "v2 Methods adds one sentence: '...'. This is a short visible clarification rather than only in the Limitations." | "We agree the design is observational; we have added to the Methods: '...'" |
-| 2 | "We softened six over-interpretive phrases in Results and Discussion." | "We have rephrased the over-interpretive passages; for example, '...' now reads '...'." |
-| 3 | "No further manuscript change was applied." | "The existing Discussion text already addresses this; the relevant statement is '...'." |
+| 1 | "v2 Methods adds one sentence: '...'. This is a short visible clarification rather than only in the Limitations." | "Thank you for the comment. The design is observational. If the author confirms the Methods sentence, quote it and name the location." |
+| 2 | "We softened six over-interpretive phrases in Results and Discussion." | "Thank you for the comment. If the author confirms the rephrasing, quote the old wording and the new wording." |
+| 3 | "No further manuscript change was applied." | "Thank you for the comment. Answer the point directly. Do not narrate that no further change was applied." |
 
 **Detection (triage, not auto-fail):** `grep -inE "v[0-9]+ .*(add|demote|soften|reframe)|softened [0-9a-z]+ phrases|no further (manuscript )?change|grep-and-soften|vocabulary cascade|demoted .* at all [0-9]+" response_to_reviewers.md` — review each hit and flag only genuine editing-mechanism narration, never analysis narration or quoted additions.
-**Fix strategy:** Delete the mechanism narration. State the substantive change and quote the new sentence; omit how it was found or made.
+**Fix strategy:** Delete the mechanism narration. State the substantive change and quote the new sentence only when the author confirms it. Omit how the edit was found or made.
 
 ### Pattern 23: Internal Line-Number Reference Tone
 
-Pointing reviewers to internal draft/markdown line numbers ("(line 43)", "at lines 43, 49,
-58, 60, 77-79"). These never match the reviewer's view of the revised manuscript and read as
-a diff log. Section names are what authors actually use.
+Pointing reviewers to internal draft or markdown line numbers ("(line 43)", "at lines 43, 49,
+58, 60, 77-79") does not match the reviewer's view of the revised manuscript. It reads as a
+diff log. Authors name the section instead.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -600,18 +614,20 @@ a diff log. Section names are what authors actually use.
 | 2 | "Single-sentence clarifications were added at lines 43, 49, 58, 60, and 77-79." | "We added short clarifications to the Methods covering the design, the intervention, and the outcome definitions." |
 | 3 | "v2 line 127 retains this sentence and adds the adjustment after it." | "In the Results (Between-group comparison) we retained the original sentence and added the adjustment immediately after." |
 
-**Not a tell:** a **revised-manuscript** page/line ("page 7, lines 177-178") when the letter
-states once that all page/line numbers refer to the revised manuscript the reviewer is reading.
+Use the GOOD wording only when the author confirms that clarification or addition.
+
+**Not a tell:** a **revised-manuscript** page or line ("page 7, lines 177-178") when the letter
+states once that all page and line numbers refer to the revised manuscript the reviewer is reading.
 The tell is the *internal draft* line number that will not match the reviewer's PDF.
 
 **Detection:** `grep -inE "\(line [0-9]+|at lines? [0-9]+|line [0-9]+(-|-)[0-9]+" response_to_reviewers.md` → review each hit; keep only those that demonstrably point to the revised manuscript.
-**Fix strategy:** Replace internal/draft line numbers with a section name; keep revised-manuscript page/line only if it matches what the reviewer sees.
+**Fix strategy:** Replace internal or draft line numbers with a section name. Keep a revised-manuscript page or line only if it matches what the reviewer sees.
 
 ### Pattern 24: Tooling / Scaffolding Leak
 
-Exposing internal tooling, verification mechanics, or draft scaffolding to the reviewer:
-grep counts, internal FIX/category codes, references to "the circulated bundle" or "the
-internal supplementary index", or `§` self-references carried into the response letter.
+The reply exposes internal tooling, verification mechanics, or draft scaffolding to the
+reviewer: grep counts, internal FIX or category codes, "the circulated bundle", "the
+internal supplementary index", or a `§` self-reference carried into the response letter.
 
 | # | BAD | GOOD |
 |---|-----|------|
@@ -620,8 +636,8 @@ internal supplementary index", or `§` self-references carried into the response
 | 3 | "These strings remain only in the internal supplementary index, which is not part of the circulated bundle." | (delete — never reference internal scaffolding to a reviewer) |
 | 4 | "as reframed in §Discussion" | "as reframed in the Discussion" |
 
-**Detection (triage, except `§`):** `grep -inE "grep verification|grep-and-soften|circulated bundle|internal (supplementary )?index|FIX-[0-9]|vocabulary cascade|§" response_to_reviewers.md cover_letter.md` — only `§` is a hard 0 (always a tell). The other terms can rarely be legitimate (e.g., "a cascade detector", "we grep-checked our own data pipeline"), so confirm each hit is an internal-tooling reference before flagging.
-**Fix strategy:** Strip confirmed references to internal tooling, verification passes, and draft scaffolding. The reviewer should see only the science and the substantive changes.
+**Detection (triage, except `§`):** `grep -inE "grep verification|grep-and-soften|circulated bundle|internal (supplementary )?index|FIX-[0-9]|vocabulary cascade|§" response_to_reviewers.md cover_letter.md` — only `§` is a hard 0 (always a tell). The other terms can rarely be legitimate (including "a cascade detector" or "we grep-checked our own data pipeline"), so confirm each hit is an internal-tooling reference before flagging.
+**Fix strategy:** Remove confirmed references to internal tooling, verification passes, and draft scaffolding. The reviewer should see the science and the substantive changes only. Do not write an internal source name in the reply.
 
 ---
 
@@ -629,8 +645,8 @@ internal supplementary index", or `§` self-references carried into the response
 
 ### Abstract (ALL patterns)
 
-The abstract is the most visible section and the most likely to be checked for AI writing.
-Apply all applicable patterns (1-21 and 25) with zero tolerance.
+The abstract is the most visible section and the one most likely to be checked for AI writing.
+Apply every applicable pattern (1-21 and 25). Do not leave a known hit.
 
 **Common abstract issues:**
 - Pattern 1 in the Background sentence.
@@ -639,36 +655,37 @@ Apply all applicable patterns (1-21 and 25) with zero tolerance.
 
 ### Introduction (Patterns 1, 2, 5, 7, 12)
 
-- Opening paragraph: Check for significance inflation (Pattern 1) and AI vocabulary (Pattern 7).
-- Literature review paragraph: Check for vague attributions (Pattern 5).
-- Gap statement: Check for notability claims (Pattern 2).
+- Opening paragraph: check significance inflation (Pattern 1) and AI vocabulary (Pattern 7).
+- Literature review paragraph: check vague attributions (Pattern 5).
+- Gap statement: check notability claims (Pattern 2).
 
 ### Methods (Patterns 8, 16)
 
-- Methods should be the most straightforward section. Watch for copula avoidance ("serves as
+- Methods should stay direct. Watch for copula avoidance ("serves as
   the reference standard" instead of "is the reference standard") and filler phrases.
+- Methods may stay predominantly passive. Do not force active voice in Methods.
 
 ### Results (Patterns 3, 4, 6, 10, 11)
 
-- After every statistical result, check for appended -ing clauses (Pattern 3).
+- After every statistical result, check for an appended -ing clause (Pattern 3).
 - Check for promotional adjectives before numbers (Pattern 4).
 - Check for synonym cycling of key terms (Pattern 11).
 
 ### Discussion (Patterns 1, 5, 6, 17, 18)
 
-- First paragraph: Check for significance inflation (Pattern 1).
-- Comparison paragraphs: Check for vague attributions (Pattern 5).
-- Limitations: Check for formulaic language (Pattern 6).
-- Final paragraph: Check for generic conclusions (Pattern 18) and excessive hedging (Pattern 17).
+- First paragraph: check significance inflation (Pattern 1).
+- Comparison paragraphs: check vague attributions (Pattern 5).
+- Limitations: check formulaic language (Pattern 6).
+- Final paragraph: check generic conclusions (Pattern 18) and stacked hedges (Pattern 17).
 
 ### Conclusion (Patterns 1, 18)
 
 - The conclusion should be 1-3 sentences stating the main finding and its specific implication.
-- No significance inflation, no generic optimism.
+- No significance inflation, and no generic optimism.
 
 ### Meta-analysis / systematic review (Patterns 19, 20, 21)
 
-- Methods: `§` markers (19), self-reference parentheticals (20) and AI-disclosure boilerplate
+- Methods: `§` markers (19), self-reference parentheticals (20), and AI-disclosure boilerplate
   (21) are senior-MA-reviewer red flags.
 - Discussion: self-reference parentheticals (19, 20) are especially common when discussing methods.
 
@@ -678,12 +695,13 @@ Apply all applicable patterns (1-21 and 25) with zero tolerance.
 
 ### Response to Reviewers / Cover letter (Patterns 22, 23, 24 — plus 13, 16, 19)
 
-- Response letters and cover letters are reviewer-facing argument, not change-logs. The
-  dominant AI-tell here is the editing-mechanism register (Pattern 22), internal draft
-  line-number pointers (Pattern 23), and tooling/scaffolding leaks (Pattern 24).
-- Also sweep for em dashes (13), filler phrases (16), and `§` markers (19).
+- Response letters and cover letters are reviewer-facing argument, not change logs. The
+  main AI tell here is editing-mechanism narration (Pattern 22), internal draft
+  line-number pointers (Pattern 23), and tooling or scaffolding leaks (Pattern 24).
+- Also check em dashes (13), filler phrases (16), and `§` markers (19).
 - Patterns 1-18 still apply where relevant, but 22-24 are the highest-yield checks for this
   document type.
+- Do not claim a manuscript change the author has not confirmed. Point-by-point structure stays `revise`.
 
 ---
 
@@ -699,7 +717,7 @@ Run this checklist on the final manuscript before submission:
 - [ ] No "not only X but also Y" (allow max 1 total)
 - [ ] No generic positive conclusions ("paves the way," "the future looks bright")
 - [ ] Consistent terminology throughout (no synonym cycling)
-- [ ] Em dashes: fewer than 2 per 1000 words
+- [ ] Em dashes: any em dash fails
 - [ ] Hedging calibrated to evidence level (no stacked hedges)
 - [ ] Filler phrases eliminated ("It is important to note that," "In order to")
 - [ ] Straight quotation marks (not curly)

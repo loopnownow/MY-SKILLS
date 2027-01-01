@@ -11,37 +11,37 @@
 7. [Etiquette failures that survive editing](#7-etiquette-failures-that-survive-editing)
 8. [Delivery gate](#8-compile-and-delivery-gate)
 
-Use this file when a revision package is being finalized, re-edited after an earlier draft, or
-audited before submission. It covers the failures that are **mechanically verifiable** and that
-survive an editorial read: the manuscript and the response letter drifting apart, red marking that
-misrepresents what changed, numbers that do not reconcile, and terminology that fragments across
+Use this file when a revision package is being finalized, edited again after an earlier draft, or
+checked before submission. It covers failures that can be checked mechanically and that
+survive an editorial read: the manuscript and the reply drifting apart, red marking that
+misstates what changed, numbers that do not reconcile, and terminology that splits across
 rounds.
 
-`07-qa-checklist.md` asks whether the response is complete, honest, and well-toned. This file asks
-whether the shipped files actually agree with each other. Run both.
+`07-qa-checklist.md` asks whether the reply is complete, honest, and well toned. This file asks
+whether the files that go out still agree with each other. Run both.
 
-The core rule: **a revision package's files are coupled artifacts** — the marked manuscript, the
-response letter, and, when the owner names one, the clean manuscript. An edit to any one of them
-can silently invalidate the others. Never edit the manuscript without re-running the checks below.
+The core rule: **a revision package's files are coupled artifacts**. Those files are the marked manuscript, the
+reply, and, when the owner names one, the clean manuscript. An edit to any one of them
+can silently invalidate the others. Never edit the manuscript without running the checks below again.
 
 ## 1. The coupling rule
 
-Response letters quote manuscript text. Every quote is a promise that the manuscript reads exactly
-that way. Any later edit to a quoted passage must be mirrored in the letter, or a reviewer
-comparing the two finds a mismatch and starts doubting everything else.
+A reply quotes manuscript text. Each quotation says that the manuscript reads exactly
+that way. A later edit to a quoted passage must be mirrored in the reply, or a reviewer
+comparing the two finds a mismatch.
 
 Checks:
 
-- Every quoted passage in the letter appears **verbatim** in the expanded manuscript source,
+- Every quoted passage in the reply appears **verbatim** in the expanded manuscript source,
   including statically named `\\input{...}` and `\\include{...}` files.
-- Editing a quoted manuscript sentence triggers a letter update in the same commit, not later.
-- Whitespace, hyphenation, and unit changes count — `4.5 cm` in the letter against `45 mm` in the
+- Editing a quoted manuscript sentence triggers a reply update in the same change, not later.
+- Whitespace, hyphenation, and unit changes count. `4.5 cm` in the reply against `45 mm` in the
   manuscript is a mismatch.
-- Where the letter resolves a cross-reference for readability (`Table \ref{tab:x}` printed as
+- Where the reply resolves a cross-reference for readability (`Table \ref{tab:x}` printed as
   `Table 1`), record that substitution with a repeated `--substitution SOURCE=RENDERED` argument so
   the automated check does not flag it every round.
 
-Script the check rather than eyeballing it. Resolve the script relative to this skill directory,
+Script the check rather than reading it by eye. Resolve the script relative to this skill directory,
 then pass the actual package paths:
 
 ```bash
@@ -60,13 +60,13 @@ manuscript, compares the number of `\\ReviewerComment` and `\\AuthorResponse` bl
 `\\deletedtext` / `\\deleted` passages from the marked copy, and, when `--clean` and
 `--marked` are supplied, confirms that clean and marked sources otherwise have the same text
 after revision markup is removed. Use repeated
-`--quote-macro NAME` arguments when a project defines a different quote macro and repeated
+`--quote-macro NAME` arguments when a project defines a different quote macro, and repeated
 `--substitution SOURCE=RENDERED` arguments for deliberate rendered substitutions. Use `--json` for
 machine-readable findings. A non-zero exit status means the package still contains a mechanical
 mismatch.
 
-Re-run it after **every** manuscript edit. It does not replace compiled-PDF page checks, color
-inspection, citation/reference diagnostics, or editorial judgement. Those remain manual gates in
+Run it again after **every** manuscript edit. It does not replace compiled-PDF page checks, color
+inspection, citation or reference diagnostics, or editorial judgement. Those remain manual gates in
 the sections below.
 
 ## 2. Red marking must have a baseline
@@ -75,32 +75,31 @@ Red means "changed in this revision". The baseline is the **archived original su
 what feels new.
 
 - Keep the submitted version on disk (`main_R0_backup.tex` or equivalent) and diff against it.
-- Marking unchanged text red inflates the apparent revision and is caught the moment a reviewer
-  opens the marked manuscript.
+- Marking unchanged text red makes the revision look larger than it is, and a reviewer sees that on opening the marked manuscript.
 - Leaving genuinely new text unmarked hides work the reviewer asked for.
-- Sentences reworded from the original are a judgement call; be consistent within a package and
+- A sentence reworded from the original is a judgement call. Be consistent within a package, and
   lean toward marking substantive rewording, not cosmetic edits.
 
-When the letter reproduces **existing** manuscript text for the reviewer's convenience, give it a
-visually distinct, non-red style (plain italic) and state in the letter preamble that plain italic
-means unchanged text. Reproducing unchanged text in the same red italic used for new text is a
-misrepresentation even when the surrounding prose is honest.
+When the reply reproduces **existing** manuscript text for the reviewer's convenience, give it a
+visually distinct, non-red style (plain italic) and state in the reply preamble that plain italic
+means unchanged text. Reproducing unchanged text in the same red italic used for new text
+misstates the revision, even when the surrounding prose is honest.
 
 ## 3. Deletions ripple
 
-Removing content is more dangerous than adding it, because the letter keeps describing what is no
-longer there. After any deletion, grep the letter for prose that describes the deleted item.
+Removing content is more dangerous than adding it, because the reply can keep describing what is no
+longer there. After any deletion, search the reply for prose that describes the deleted item.
 
 Failure patterns seen in practice:
 
-- A table row is dropped, but the letter still says "the table reports all four factors named by the
+- A table row is dropped, but the reply still says "the table reports all four factors named by the
   reviewer". Fix the sentence, or point to wherever the fourth factor now lives.
 - A citation group is trimmed, and the reference list shrinks in a round where reviewers asked for
-  **more** references. Decide whether to explain the net change in the letter.
-- A sentence is deleted from the manuscript, but the letter still quotes it and still claims it was
+  **more** references. Decide whether to explain the net change in the reply.
+- A sentence is deleted from the manuscript, but the reply still quotes it and still claims it was
   added in response to a comment.
-- A quantity is deleted from a table, but the letter's prose still cites that table as the source.
-- Deleting a sentence can orphan the sentence that introduced it — check that the surviving opening
+- A quantity is deleted from a table, but the reply still cites that table as the source.
+- Deleting a sentence can leave the sentence that introduced it without a referent. Check that the surviving opening
   still refers to something present ("This decomposition is actionable" after the only sentence
   about the decomposition was cut).
 
@@ -110,20 +109,20 @@ Do not write "two sentences have been added", "three new references", or "the fo
 Splitting one sentence into three, or dropping an item, silently falsifies the count, and a reviewer
 who counts finds the discrepancy.
 
-Prefer "a short passage", "a dedicated item", "the sentences quoted below". If a count must appear,
+Prefer "a short passage", "a dedicated item", or "the sentences quoted below". If a count must appear,
 verify it against the manuscript at the end of every round.
 
 ## 5. Location references are volatile
 
 Page numbers change whenever the manuscript reflows, including from edits far away in the document.
-Adding a reference can add a page to the bibliography; shortening a paragraph can pull a section back
+Adding a reference can add a page to the bibliography. Shortening a paragraph can pull a section back
 a page.
 
-- Re-verify **every** page and section reference in the letter after **every** recompile, not once
+- Recheck **every** page and section reference in the reply after **every** recompile, not once
   at the end.
-- Verify by extracting text per page from the compiled PDF and asserting that the quoted phrase
+- Verify by extracting text per page from the compiled PDF and checking that the quoted phrase
   actually falls on the claimed page, rather than trusting the number written earlier.
-- Section numbers are more stable than page numbers; prefer them when the journal allows.
+- Section numbers are more stable than page numbers. Prefer them when the journal allows.
 - Never invent line numbers.
 
 ```bash
@@ -132,33 +131,33 @@ pdftotext -f 8 -l 8 main.pdf - | grep -c "phrase the letter places on page 8"
 
 ## 6. Manuscript self-consistency and terminology drift
 
-A revision round is when manuscript-internal drift is both introduced and catchable. Run the full
+A revision round is when drift inside the manuscript is both introduced and catchable. Run the full
 sweep from `06_review/qc/forensic-consistency.md`: headline counts that do not reconcile with the
 Methods, one metric reported at two precisions, superlatives contradicted by the paper's own tables,
-over- and under-claiming, terminology and unit variants accumulated across rounds, and tense
+over-claiming and under-claiming, terminology and unit variants accumulated across rounds, and tense
 parallelism inside the conclusion items.
 
 Two points are specific to a revision package:
 
-- **Every fix that lands inside red-marked text must be mirrored in the letter's quotes** (section 1).
-  A terminology sweep is exactly the kind of low-attention edit that desynchronizes a package,
-  because the edits feel too small to be worth re-checking.
-- **The letter must not promise text the manuscript lacks.** If the letter says "this point is now
+- **Every fix that lands inside red-marked text must be mirrored in the reply quotations** (section 1).
+  A terminology sweep is the kind of small edit that desynchronizes a package,
+  because the edits feel too small to be worth checking again.
+- **The reply must not promise text the manuscript lacks.** If the reply says "this point is now
   also stated in the Abstract" and quotes a sentence, that sentence must exist in the abstract. This
-  is the single most damaging failure in a response package: it is trivially checkable, and it reads
-  as fabricated compliance rather than as an oversight.
+  is the most damaging failure in a response package. It is easy to check, and it reads
+  as compliance that was not actually made.
 
 A related trap: prose added in response to a comment often restates what the neighbouring sentence
-already said, or repeats numbers already given in a table quoted right below it in the letter. After
-drafting a response, re-read the manuscript passage in place and cut the restatement.
+already said, or repeats numbers already given in a table quoted just below it in the reply. After
+drafting a reply, reread the manuscript passage in place and cut the restatement.
 
 ## 7. Etiquette failures that survive editing
 
-Two wording patterns pass a normal read and still damage the response:
+Two wording patterns pass a normal read and still damage the reply:
 
 - **"Already" constructions.** "The tested configuration is already specified in Section 2" tells the
   reviewer they failed to read. Reframe as author-side work: "To make these boundaries concrete, we
-  reproduce below the sentences of Section 2 that define the tested configuration." See
+  quote below the sentences of Section 2 that define the tested configuration." Quote existing text only as existing text, and do not claim a new revision unless the author confirms it. See
   `tone-and-stance.md`.
 - **Cross-reviewer references.** "This comment coincides with Comment 4 of Reviewer 1 and is
   addressed by the sentences quoted above" breaks isolation. Each reviewer's section must stand
@@ -169,27 +168,27 @@ Two wording patterns pass a normal read and still damage the response:
 
 - When the owner names a clean copy, the marked and clean manuscripts must differ **only** in color.
   Verify with a full text diff of the two PDFs, not by inspection.
-- Generate the requested clean copy by toggling the mark-up macro, never by hand-deleting markers.
+- Generate the requested clean copy by toggling the mark-up macro, never by deleting markers by hand.
 - Colored table or figure environments need their color removed separately from the mark-up macro.
 - Confirm the requested clean copy actually has no colored text by rendering the page with the most
   red and checking it, since a text diff cannot see color.
-- Compile both files with the project's own engine; do not silently substitute one.
+- Compile both files with the project's own engine. Do not silently substitute one.
 - Zero compile errors, zero undefined citations, zero undefined references.
-- Bibliography entry count matches expectations after any citation change.
-- Every reviewer comment has exactly one response — assert the counts match per reviewer.
+- The bibliography entry count matches expectations after any citation change.
+- Every reviewer comment has exactly one reply. Assert that the counts match per reviewer.
 
 ## 9. Audit order
 
-Run in this order; later steps depend on earlier ones being stable.
+Run in this order. Later steps depend on earlier ones being stable.
 
-1. Manuscript self-consistency and terminology sweep (section 6, and the shared sweep it points to) — fix content before formatting, and repeat until a pass finds nothing new.
-2. Sync every letter quote affected by step 1 (section 1).
+1. Manuscript self-consistency and terminology sweep (section 6, and the shared sweep it points to). Fix content before formatting, and repeat until a pass finds nothing new.
+2. Sync every reply quotation affected by step 1 (section 1).
 3. Recompile.
-4. Re-verify page and section references (section 5).
-5. Re-run the verbatim quote check (section 1).
+4. Recheck page and section references (section 5).
+5. Run the verbatim quotation check again (section 1).
 6. Etiquette and isolation pass (section 7).
 7. Generate the clean copy only when the owner named one this turn, then run the delivery gate (section 8).
 8. Package.
 
-Steps 3 to 5 repeat after every subsequent edit, however small. An edit that removes one sentence
-changes pagination, which invalidates the page references verified in the previous round.
+Steps 3 to 5 repeat after every later edit, however small. An edit that removes one sentence
+changes pagination, which invalidates the page references checked in the previous round.

@@ -2,22 +2,22 @@
 
 [Chinese notes / README](../README.md)
 
-`tighten-response` drafts, audits, and revises revision correspondence, including mutually isolated point-by-point reviewer responses, revision cover letters, red-marked manuscript excerpts, and editable LaTeX templates.
+`tighten-response` tightens, audits, and revises revision correspondence, including mutually isolated point-by-point reviewer replies, revision cover letters, red-marked manuscript excerpts, and editable LaTeX templates. The point-by-point skeleton stays with `revise`.
 
 ## What To Use It For
 
-- Parse editor decision letters, revision emails, and reviewer reports.
-- Confirm whether the decision is Major Revision or Minor Revision before applying the corresponding revision strategy.
+- Read editor decision letters, revision emails, and reviewer reports.
+- Confirm whether the decision is Major Revision or Minor Revision before applying the matching revision strategy.
 - Split comments into stable IDs such as `E.1`, `R1.1`, and `R2.3`.
-- Treat different reviewers as mutually blind by default. Keep a master tracker internally while giving each reviewer a standalone response that reveals no other reviewer's comments, IDs, recommendation, or response text.
-- Answer repeated concerns fully for each reviewer. Reconcile conflicting requests only in the internal/editor master without telling one reviewer what another requested.
-- Build response strategy, manuscript-change actions, and evidence needs for each comment.
-- Track response action, task progress, and package readiness separately, with inspectable evidence for completed work.
-- Draft formal, restrained, submission-ready English point-by-point responses and cover letters.
-- Audit rebuttal drafts for missed replies, defensive tone, unsupported claims, and missing line numbers.
-- When a reviewer misses material already present in the manuscript, treat it as a clarity problem and improve the presentation instead of replying that it was already stated.
-- Answer the reviewer fully in the letter but keep manuscript changes to what readers need for the central inference; every new main-text sentence triggers a replacement, compression, deletion, or SI-relocation check to prevent revision accretion.
-- Mechanically check LaTeX revision packages for quoted-text drift, comment-response count mismatches, and clean-versus-marked manuscript text drift.
+- Treat different reviewers as mutually blind by default. Keep a master tracker internally, and give each reviewer a standalone reply that reveals no other reviewer's comments, IDs, recommendation, or reply text.
+- Answer a repeated concern fully for each reviewer. Reconcile conflicting requests only in the internal or editor master, without telling one reviewer what another requested.
+- For each comment, record the reply strategy, the manuscript-change action, and the evidence still needed.
+- Track the reply action, the task progress, and the package readiness separately, and require inspectable evidence before work is marked done.
+- Draft restrained English point-by-point replies and cover letters in the lab letter voice. Do not state a manuscript change the author has not confirmed.
+- Audit a draft reply for a missed point, a defensive tone, an unsupported claim, and a missing location.
+- When a reviewer misses material already in the manuscript, treat it as a clarity problem and improve the presentation. Do not reply that it was already stated.
+- Answer the reviewer fully in the letter, and keep manuscript changes to what readers need for the central inference. Every new main-text sentence is checked for replacement, compression, deletion, or a move to the supplement, so the revision does not grow by accretion.
+- Check a LaTeX revision package for quotation drift, a mismatch between comment and reply counts, and drift between a clean copy the owner named and the marked manuscript.
 
 ## Typical Requests
 
@@ -27,28 +27,28 @@
 
 ## What You Need To Provide
 
-- Editor decision letter, reviewer comments, revision requirements, or existing rebuttal draft.
-- If the decision letter does not state it, whether this is a Major Revision or Minor Revision.
+- The editor decision letter, reviewer comments, revision requirements, or an existing reply draft.
+- If the decision letter does not state it, whether this is a Major Revision or a Minor Revision.
 - Completed or planned experiments, analyses, figures, line numbers, and manuscript-change locations.
-- Target journal, manuscript ID, title, and required submission files.
+- The target journal, manuscript ID, title, and required submission files.
 
 ## Outputs
 
-- Response strategy summary.
-- Separate point-by-point response letters for each reviewer, a revision cover letter, or a LaTeX response package.
-- An author/editor master tracker clearly labelled as not reviewer-facing.
-- Manuscript-change checklist, missing-information checklist, and risk notes.
-- Per-item tracker with work status, required input, expected output, and finalization-blocking state.
-- Optional red-marked manuscript excerpts; manuscript text must come from the author.
-- A mechanical package-consistency report; compiled page locations, colors, citations, and references still require final PDF verification.
+- A response strategy summary.
+- Separate point-by-point replies for each reviewer, a revision cover letter, or a LaTeX response package.
+- An author or editor master tracker clearly labelled as not reviewer-facing.
+- A manuscript-change checklist, a missing-information checklist, and risk notes.
+- A per-item tracker with work status, required input, expected output, and whether the item blocks finalization.
+- Optional red-marked manuscript excerpts. Manuscript text must come from the author.
+- A mechanical package-consistency report. Compiled page locations, colors, citations, and references still need a final PDF check.
 
 ## Boundaries
 
-- The skill does not invent experiments, analyses, line numbers, figures, statistical results, or editor requirements.
-- It does not use cross-reviewer phrases such as "another reviewer also noted" or "see our response to Reviewer 2" in a reviewer-facing response.
-- It does not rebuke reviewers with "we already stated this". It answers directly, clarifies the presentation, and identifies the revised location.
-- It does not turn the main text into a pre-emptive reviewer response or keep appending non-central robustness and recursive reconciliation prose to Results.
-- Tone-only softening of an existing draft is mode `tone-polish` in this pack. It does not rebuild point-by-point structure (`revise` owns that) and does not verify scientific accuracy.
+- This pack does not invent experiments, analyses, line numbers, figures, statistical results, or editor requirements.
+- It does not use cross-reviewer phrases such as "another reviewer also noted" or "see our response to Reviewer 2" in a reviewer-facing reply.
+- It does not rebuke reviewers with "we already stated this". It answers directly, clarifies the presentation, and names the revised location only when that clarification is confirmed.
+- It does not turn the main text into a pre-emptive reviewer reply, or keep appending non-central robustness and reconciliation prose to Results.
+- Tone-only softening of an existing draft is mode `tone-polish` in this pack. It does not rebuild point-by-point structure (`revise` owns that) and does not verify scientific accuracy. If a tone phrase conflicts with `tone-and-stance.md`, tone-and-stance wins.
 - Information that needs author confirmation is marked in Chinese rather than written as fact.
 - For pre-submission simulated review, use `simulate-reviewers`.
 

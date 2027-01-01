@@ -4,7 +4,7 @@
 
 ## Academic override (mandatory for SCI manuscripts)
 
-General de-AI lists were written for general prose. For Aitor imaging SCI:
+A general de-AI pass is aimed at ordinary prose. For Aitor imaging SCI manuscripts, apply these overrides:
 
 1. **Do not** insert colloquial "you" / room-narrator voice into Methods/Results/Discussion.
 2. **Methods** may stay predominantly **passive** (lab house style) — do not force active voice in Methods.

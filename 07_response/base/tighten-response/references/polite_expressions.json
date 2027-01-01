@@ -12,9 +12,9 @@
         "This is not possible"
       ],
       "replacements": [
-        "We have carefully considered this suggestion and respectfully maintain our original approach",
-        "Upon thorough evaluation, we believe our current approach is appropriate",
-        "We respectfully decline to make this change because"
+        "Thank you for the suggestion. We keep the present approach because",
+        "Thank you for the suggestion. The present approach matches the evidence we can show",
+        "Thank you for the suggestion. We do not make this change because"
       ]
     },
     "confrontational": {
@@ -26,9 +26,9 @@
         "The reviewer is mistaken"
       ],
       "replacements": [
-        "We respectfully offer a different interpretation",
-        "We note that an alternative view may be warranted",
-        "Upon careful reconsideration, we maintain that"
+        "Thank you for the comment. The manuscript evidence supports a different reading",
+        "Thank you for the comment. The available results support an alternative reading",
+        "Thank you for the comment. We keep the present interpretation because"
       ]
     },
     "defensive": {
@@ -39,9 +39,9 @@
         "We previously noted"
       ],
       "replacements": [
-        "We answer this point directly and clarify the presentation",
-        "If the author confirms a clarification, we name the revised location",
-        "To improve clarity, we have added"
+        "Thank you for the inquiry. We answer this point directly",
+        "If the author confirms a clarification, we quote it and name the revised location",
+        "We state the point in the reply. A manuscript clarification is named only after the author confirms it"
       ]
     },
     "blame_shifting": {
@@ -52,9 +52,9 @@
         "This is not our fault"
       ],
       "replacements": [
-        "The relevant passage was not clear enough; we clarify it here",
-        "We recognize that our explanation was insufficient; we have clarified",
-        "We acknowledge this limitation and have addressed it"
+        "Thank you for the inquiry. The relevant passage was not clear enough, and we answer the point here",
+        "Thank you for the inquiry. The earlier wording did not make this distinction clear. Name a clarification only if the author confirms it",
+        "Thank you for the comment. We admit this limitation. Name any added limitation only if the author confirms it"
       ]
     },
     "dismissive": {
@@ -66,86 +66,86 @@
         "It is evident that"
       ],
       "replacements": [
-        "While we appreciate this suggestion, we believe the current presentation is appropriate",
-        "We have considered this and maintain that",
-        "We note that"
+        "Thank you for the suggestion. The present presentation is appropriate because",
+        "Thank you for the comment. We keep the present approach because",
+        "The results show that"
       ]
     }
   },
   "polite_acknowledgments": {
     "standard": [
-      "We thank the reviewer for this insightful observation.",
-      "We appreciate the reviewer's careful attention to this detail.",
-      "We are grateful for this constructive feedback.",
-      "We value this thoughtful comment.",
-      "Thank you for raising this important point."
+      "Thank you for the suggestion.",
+      "Thanks for the suggestion.",
+      "Thank you for the inquiry.",
+      "Thank you for the comment.",
+      "Thank you for pointing this out."
     ],
     "major_comment": [
-      "We are grateful for this significant observation.",
-      "This is an excellent and important point.",
-      "We deeply appreciate this critical feedback."
+      "We thank the reviewer for this comment.",
+      "Thank you for the comment.",
+      "Thank you for the inquiry."
     ],
     "minor_comment": [
-      "Thank you for this helpful suggestion.",
-      "We appreciate this refinement.",
-      "This is a valuable correction."
+      "Thank you for the suggestion.",
+      "Thanks for the suggestion.",
+      "Thank you for pointing this out."
     ]
   },
   "respectful_disagreement": {
     "opening": [
-      "We respectfully offer an alternative interpretation.",
-      "Upon careful reconsideration, we believe that",
-      "While we appreciate this perspective, we respectfully note that",
-      "We respectfully maintain our position that",
-      "We believe an alternative approach may be warranted because"
+      "Thank you for the comment. The manuscript evidence supports a different reading.",
+      "Thank you for the comment. We keep the present interpretation because",
+      "Thank you for the comment. We acknowledge this point, and the available results support",
+      "Thank you for the comment. We maintain that",
+      "Thank you for the suggestion. The present approach is kept because"
     ],
     "rationale": [
-      "our data strongly support the current interpretation",
-      "the established methodology in this field supports our approach",
-      "the specific constraints of our study necessitate this approach",
-      "additional analysis (described below) confirms our original conclusion"
+      "our data support the current interpretation",
+      "the method used in this study supports the present approach",
+      "the design of this study sets this boundary",
+      "the confirmed analysis supports the present conclusion"
     ],
     "closing": [
-      "We hope this explanation adequately addresses the reviewer's concern.",
-      "We have added further discussion of this point to the manuscript.",
-      "We believe this approach best serves the scientific integrity of the study."
+      "End with one short sentence that restates the answer or the remaining limit.",
+      "Name further discussion only if the author confirms that manuscript sentence.",
+      "Keep the closing tied to the evidence, not to a claim that the manuscript improved."
     ]
   },
   "accepting_changes": {
     "simple": [
       "The confirmed change is stated here, with its location when known.",
       "The reply states what was changed only after the change is confirmed.",
-      "We have incorporated this suggestion."
+      "If the suggestion was taken and the author confirms it, quote the new sentence and name the location."
     ],
     "detailed": [
-      "We have expanded the {section} section to include {detail} (Page {page}, Lines {lines}).",
-      "We have added {content} as suggested (Page {page}).",
-      "The {section} has been revised to clarify {point} (Lines {lines})."
+      "If the author confirms the expansion, quote the new sentence in the {section} section and name the location.",
+      "If the author confirms the addition, quote {content} and name the location.",
+      "If the author confirms the revision, quote the revised {section} sentence that clarifies {point}."
     ]
   },
   "explaining_limitations": {
     "sample_size": [
-      "We acknowledge that our sample size is limited; however, it is consistent with similar studies in this field.",
-      "While we recognize the constraint of our sample size, our power analysis indicates adequate statistical power.",
-      "We have added a discussion of this limitation to the manuscript."
+      "We admit that the sample size is limited. State the boundary from the study design.",
+      "We admit the sample-size constraint. Give a power result only when that result is supplied.",
+      "Name a limitation discussion only if the author confirms that manuscript sentence."
     ],
     "methodological": [
       "This methodological choice reflects the trade-off between {factor1} and {factor2}.",
-      "We selected this approach because {rationale}, while acknowledging that {alternative} is also valid.",
-      "We have added appropriate caveats regarding this methodological choice."
+      "We selected this approach because {rationale}, and we admit that {alternative} is also valid.",
+      "Name a caveat about this methodological choice only if the author confirms it."
     ],
     "general": [
-      "We acknowledge this limitation and have addressed it by {action}.",
-      "We recognize this constraint and have noted it in the Discussion section.",
-      "This limitation is now explicitly discussed in the revised manuscript."
+      "We admit this limitation. State the confirmed action only if the author confirms it.",
+      "We admit this constraint. Name the Discussion sentence only if the author confirms it.",
+      "Say that the limitation is discussed in the revised manuscript only when that sentence is confirmed."
     ]
   },
   "clarification_phrases": [
-    "To enhance clarity, we have",
-    "We have revised this section to more clearly state that",
-    "The text now explicitly states",
-    "We have clarified this point by",
-    "For improved clarity, we have added"
+    "Answer the point directly in the reply.",
+    "If the author confirms a revision, quote the sentence that states",
+    "Quote the confirmed sentence. Do not say the text now states it unless that sentence is confirmed.",
+    "If the author confirms a clarification, quote it and name the location.",
+    "Do not say a clarity sentence was added unless the author confirms it."
   ],
   "location_indicators": [
     "(Page {page}, Lines {start}-{end})",
