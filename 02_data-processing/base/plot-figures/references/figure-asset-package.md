@@ -42,6 +42,7 @@ One row per figure or panel: `图 | 目录 | 文件数 | 大小 | 置信 | 文�
 2. Every junction resolves and the canonical library still exists under its original name.
 3. The inventory sheet is current: row count, sizes, confidence marks.
 4. Gap and suspect rows are shown to the user, not resolved silently.
+5. For supplementary figures and tables, check correspondence with main-text claims in both directions: each supplementary item cited by a main-text claim is present, and each supplementary item names the main-text claim it supports. Record either missing direction in the inventory column `文内对应`. Do not resolve a gap silently.
 
 ## 5. Visual contact sheet and status roll-up (optional QA)
 

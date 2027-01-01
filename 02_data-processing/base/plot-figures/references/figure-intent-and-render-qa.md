@@ -85,6 +85,8 @@ Checklist:
 - Panel letters are placed consistently and do not touch plot borders.
 - Exported SVG/PDF preserves text as text where possible; raster is at least 300 dpi.
 - After export, inspect edge clipping, whitespace that is too sparse or too crowded, and saturation. Export four enlarged crops of the figure and use them to check whether labels collide. Add these checks to this existing final-size inspection. Do not import an external gallery program, and do not require opening a browser gallery before drawing.
+- Before delivery, check that text in the exported SVG or PDF is still text and that the fonts are embedded. Outlined text, or a font that is not embedded, fails this check. This check does not change lab palettes.
+- Judge the minimum font size on the actual page after the figure is placed and scaled. A high dpi does not substitute for font size. The existing floor remains about 7 pt at final print size.
 
 If any item fails, revise layout, not just font size. Use a denser grid, better legend placement, shorter labels, panel splitting, or supplemental relocation.
 
