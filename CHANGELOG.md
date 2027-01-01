@@ -1,5 +1,7 @@
 # Changelog
 
+- 2027-01-01 t20270101c retarget lit-bank under _references\_lit-bank and database archive root _lab -> .lab (skills docs, CI skeleton, facility cites). Keep _lab-ref-ranges unchanged. No fine-id change.
+
 - 2027-01-01 t20270101b `00_orchestrator/gates.md`: `{lib_root}` absolute path now `D:\MyProjects\_DataBase` ({RAW}), not retired `_Library`. No fine-id change.
 
 - 2027-01-01 t20270101a retarget live library seats after `_Library` merge into `_DataBase`: `{lib_root}`/`{doc_root}` resolve to `D:\MyProjects\_DataBase`; prefixed seats (`_lab-ref-ranges`, `_glossary`, `_references`, `_ethics`, `_journals`, `_templates`, `_harvest`, `_test`, `_lit-bank`, `_scanner-registry`); library root docs under `_library\`; facility roots `_DataBase`/`.Del`/`.Mem`; CI skeleton regenerated. No fine-id change.

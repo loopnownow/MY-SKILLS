@@ -18,7 +18,7 @@
 
 ### 1.1 `map.csv` (13 fixed columns)
 
-Column definitions are in contract 1 of `{RULES}\database\db-build-contract.md`. The filename is exactly `map.csv` (the directory name already holds the slug); at startup it lands in `{RAW}\_lab\db-runtime\db5t\_work\<slug>\`, and at closeout it follows the library (see §8 of `{RULES}\database\db-library-layout.md`). Writing points:
+Column definitions are in contract 1 of `{RULES}\database\db-build-contract.md`. The filename is exactly `map.csv` (the directory name already holds the slug); at startup it lands in `{RAW}\.lab\db-runtime\db5t\_work\<slug>\`, and at closeout it follows the library (see §8 of `{RULES}\database\db-library-layout.md`). Writing points:
 
 - `src_header` holds the **verbatim text in the source file** (it may be Chinese; this is the only place Chinese is allowed); `target_column` holds English.
 - Multi-row header: `src_header_row` holds the starting row, `src_column` holds the concatenated sub-column (`行1|行2`).
@@ -27,7 +27,7 @@ Column definitions are in contract 1 of `{RULES}\database\db-build-contract.md`.
 - Enum: `enum_values` holds English (`Male|Female|Missing` for Sex; legacy DB-layer `M|F|U` stays for now and is mapped via `meta`); the Chinese mapping goes into `transform`, for example `enum(Male:男/男性/M;Female:女/女性/F;Missing:其它,U,-)`.
 - `expect_rows` is for closeout reconciliation and must not be estimated: count it from the source file.
 
-### 1.2 `qc_codes.tsv` (family level, lands in `{RAW}\_lab\db-runtime\db5t\_work\<family>\`)
+### 1.2 `qc_codes.tsv` (family level, lands in `{RAW}\.lab\db-runtime\db5t\_work\<family>\`)
 
 | Column | Meaning |
 |---|---|
@@ -295,7 +295,7 @@ When moving a whole `retired-<日期>\<fam>\<slug>\<slug>db` into the new schema
 | Modality columns | the old library has non-7-modality tables such as `_modules_nmr`, `_modules_qpcr`, `_modules_plate` | clone the `_modules_radiomics` table and indexes via `sqlite_master.sql`, changing only the table name and modality suffix; two tables of one modality (for example `nmr`/`nmr2`) both map to `_modules_mri` |
 | Several tables from one source | several tables of one source file merge into the same target table | `fill.py`'s 「按 src_id 清表」 runs only once (a `cleaned` set), otherwise the second pass deletes the first |
 | Empty table / empty column | the map has it but the target table lacks the column, or the source sheet has a header only | `fill.py` prints a skip notice and continues; do not let `executemany([])` raise `near ")": syntax error` |
-| Old value table with `feature IS NULL` | the new table has `feature` NOT NULL | copy the old library to `{RAW}\_lab\db-runtime\replay\<fam>\<slug>\src\` and delete those rows there (do not change the retired library in place); the deleted value rows are recorded as `qc(ROWS_DROPPED)` |
+| Old value table with `feature IS NULL` | the new table has `feature` NOT NULL | copy the old library to `{RAW}\.lab\db-runtime\replay\<fam>\<slug>\src\` and delete those rows there (do not change the retired library in place); the deleted value rows are recorded as `qc(ROWS_DROPPED)` |
 | Old module rows hanging on placeholder identities | the old library hung examinations on a 9-segment placeholder uid absent from `person` | add the `person` row in the copy (`id_status='label_only'`, note `repaired: module owner missing from person`) and keep the examination and values |
 | Family-level `subject_types` | `mkid` wrote per slug, so a later one overwrote an earlier one | changed to a union merge; after replay, re-check once more against the majority `id_status` of each library's person |
 | Segment | the 0 segment = a person identity key exists, the 8 segment = animal, the 9 segment = label only | the old library often shows 「0 段 label_only」 and 「9 段却有号码」; align once with the renumbering script, then run gates |
@@ -304,7 +304,7 @@ When moving a whole `retired-<日期>\<fam>\<slug>\<slug>db` into the new schema
 | Time-column semantics | `followup_month`/`relative_day` had no `time_origin` in the old library | add `unit` and `time_origin:<基准>` to the dict, otherwise D55 reports |
 | Closeout order | `fill` → `mkid` → write qc → `fix_sha` → `gates` | writing qc changes the library, so sha must be computed last |
 
-Replay and repair scripts live per batch in `{RAW}\_lab\db-runtime\replay\` (`replay_all.py` / `renumber.py` / `fixmeta.py` / `repair.py` / `add_qc.py`) and **do not enter the three repos**; they depend on the two constants `RETIRED` and `STAGE`, which change with a new batch.
+Replay and repair scripts live per batch in `{RAW}\.lab\db-runtime\replay\` (`replay_all.py` / `renumber.py` / `fixmeta.py` / `repair.py` / `add_qc.py`) and **do not enter the three repos**; they depend on the two constants `RETIRED` and `STAGE`, which change with a new batch.
 
 ## 13 Cleaning adjudication handbook (measured 2026-11-28; follow it)
 
