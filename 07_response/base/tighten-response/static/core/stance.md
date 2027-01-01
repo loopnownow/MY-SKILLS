@@ -31,7 +31,7 @@ The master tracker is for the editor or for internal author checking. Each revie
 - When manuscript text is edited, work on a backup copy of the original manuscript and mark changed passages in red. An existing `.docx` response letter is edited with Track Changes.
 - In the reply, after the answer, any pasted revised manuscript text must be italic. Quote that sentence only when the author has confirmed it.
 - Do not claim a manuscript change the author has not confirmed. Past tense is only for a change already landed and confirmed.
-- If a tone phrase conflicts with `references/tone-and-stance.md`, keep tone-and-stance.
+- If a tone phrase conflicts with `07_response/base/tighten-response/references/tone-and-stance.md`, keep tone-and-stance.
 
 ## Red lines
 
