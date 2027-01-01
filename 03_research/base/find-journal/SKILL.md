@@ -4,7 +4,7 @@ description: Recommend medical journals from the user's JCR2026 curated pool and
 metadata:
   type: workflow
   version: "1.20"
-  source_table: '{doc_root}\journals\医学投稿推荐_JCR2026.xlsx'
+  source_table: '{doc_root}\_journals\医学投稿推荐_JCR2026.xlsx'
   owner: "03_research/base/find-journal/MODULE.md"
   seat_route: Victor
   home: 03_research/base/find-journal
@@ -79,4 +79,4 @@ Minimum: the manuscript (or its abstract + design), and the target layer order d
 
 New JCR workbook → follow `rules/annual-update.md` (July, after the JCR release); keep `rules/policy.md` unless blacklist/layers/10-per-layer rules also change. Advice provenance: merged Gemini + ChatGPT private advice; absorb/query/delete table in `rules/persistence.md`.
 
-Central journal-pool columns and year-refresh landing in `{lib_root}\journals`: [references/library-journal-pool.md](references/library-journal-pool.md).
+Central journal-pool columns and year-refresh landing in `{lib_root}\_journals`: [references/library-journal-pool.md](references/library-journal-pool.md).

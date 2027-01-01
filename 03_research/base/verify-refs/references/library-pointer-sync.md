@@ -6,7 +6,7 @@ The library entity, the index row, and the project-side pointer are three positi
 
 - A pointer `DOI_<doi>.md` sits at the same level as the entity, in the same directory; a `/` in the DOI becomes `_` on disk, for example `DOI_10.1016_s0140-6736(10)60279-6.md`.
 - The pointer `.md` shares the entity's name with a different extension; that is by design, so do not unify them into same-name files.
-- A DOI-less item `NOID_<sha8>_<slug>.pdf` goes to `other/theses`; after intake the count in `{lib_root}/INDEX.md` is synced.
+- A DOI-less item `NOID_<sha8>_<slug>.pdf` goes to `other/theses`; after intake the count in `{lib_root}/_library/INDEX.md` is synced.
 
 ## DOI correction, three-part sync
 

@@ -11,7 +11,7 @@ Runtime pools are one table; per-project journal notes live in `ref/citation`.
 - List gates: `data/2026/` (blacklist / graylist / whitelist-bmc-medicine / submission-urls) - in this pack.
 - Runtime selection pools: `{find_journal_submission}` = `{find_journal_submission}` - `index.csv` (`layer`, `jif_2025`, `jcr_year`, `l1`, `l2`, `whitelist`, `queried_at`), `index.xlsx`, `l1-l2-map.csv`; archive under `journals\archive\<year>\`.
 - Submitted / review-invite whitelist + priors: `{find_journal_submission}` (review-invite / reviewed + JCR quartile also seed `whitelist-submitted.csv`).
-- Curated xlsx: `{lib_root}\journals\医学投稿推荐_JCR2026.xlsx` (`{lib_root}\journals\`, not in git).
+- Curated xlsx: `{lib_root}\_journals\医学投稿推荐_JCR2026.xlsx` (`{lib_root}\_journals\`, not in git).
 - Per-project candidates: `<project>/ref/citation/journals.csv` + `_notes.md`.
 - Ethics approvals (batch numbers / validity) are outside this pack: `{doc_ethics_approvals}` + `{doc_ethics_index}`.
 

@@ -60,7 +60,7 @@ Record only. Do not auto-pick numbers. Blank stays blank or becomes one question
 |---|---|---|
 | **Hook A** (`LAB-RI` / G-FACT pre-06) | Integrity / G-FACT pre-06; manuscript states a “normal range”, “reference interval” / “reference range” / “normal value”, or a unit for a lab/clinical indicator | `LAB-RI-MISMATCH` or `LAB-UNIT-MISMATCH`: quote claim, cite nearest KB `record_id`, note population/assay caveat. Do **not** insert KB numbers. |
 
-Lab-ref soft-check contract (detect only; **never** auto-edit manuscript numbers): `{lib_root}\lab-ref-ranges\qc\gate-hooks.md`. Soft only — never auto-rewrite from the lab-ref KB.
+Lab-ref soft-check contract (detect only; **never** auto-edit manuscript numbers): `{lib_root}\_lab-ref-ranges\qc\gate-hooks.md`. Soft only — never auto-rewrite from the lab-ref KB.
 
 G-FACT is fact-lineage completeness after 02 HTML and again after the current manuscript (per `{RULES}\projects\project-ref-layout.md`), and before 06 only if numbers are cited. 02 exit is not a G-FACT. 03 exit is not a G-FACT. There is no G-02 and no G-03. Visualization gates `G-VIZ-01` / `G-VIZ-02` are domain-held by `02_data-processing/advanced/visualization/`; 00 does not route them.
 
@@ -211,4 +211,4 @@ Standard: `02_data-processing/qc/pre-stats-table-hygiene.md`. No new `G-*` id.
 | **Pass** | The workspace review ledger and hygiene evidence table exist, or the packet is documented `NOT_APPLICABLE`. 00 S2 has recorded PASS / WARN / FAIL / UNVERIFIABLE / `NOT_APPLICABLE` (never a silent PASS). Missingness inventory, dtype/format uniformity, and structural plausibility flags have been reviewed; no silent repairs; ledger do-not-re-review / re-review-corrected-only rules respected. |
 | **Fail →** | 02 Loopnow / `clean-data` repairs. Do not start formal tests, and do not run **G-STATS**, until this pass completes or is documented `NOT_APPLICABLE`. |
 
-This gate does **not** compare values to laboratory reference intervals. Lab-RI review stays on the existing soft-check contract (`{lib_root}\lab-ref-ranges\qc\gate-hooks.md`, Hook C / UU-4) plus `02_data-processing/advanced/lab-ref-review.md`: detect only, never auto-rewrite numbers. Live roots are `{lab_root}` at `D:\MyProjects` and `{lib_root}` at `D:\MyProjects\_Library`. Official digest: `{lib_root}\lab-ref-ranges\method-digest.md`.
+This gate does **not** compare values to laboratory reference intervals. Lab-RI review stays on the existing soft-check contract (`{lib_root}\_lab-ref-ranges\qc\gate-hooks.md`, Hook C / UU-4) plus `02_data-processing/advanced/lab-ref-review.md`: detect only, never auto-rewrite numbers. Live roots are `{lab_root}` at `D:\MyProjects` and `{lib_root}` at `D:\MyProjects\_Library`. Official digest: `{lib_root}\_lab-ref-ranges\method-digest.md`.

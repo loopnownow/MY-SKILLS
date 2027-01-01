@@ -4,7 +4,7 @@ Use: when writing or reviewing, check whether the dependent variable can be chec
 
 ## Workbook contract
 
-Workbook SSOT: `{lib_root}\lab-ref-ranges\lab-reference-ranges.xlsx`, consistent with `schema.yaml`. Six sheets: `01_query` / `02_alias_map` / `03_sources` / `04_gaps` / `05_dictionary` / `06_qc_rules`.
+Workbook SSOT: `{lib_root}\_lab-ref-ranges\lab-reference-ranges.xlsx`, consistent with `schema.yaml`. Six sheets: `01_query` / `02_alias_map` / `03_sources` / `04_gaps` / `05_dictionary` / `06_qc_rules`.
 
 - `record_id` pattern: `^(LAB|CLN|PTH)\d{2}-\d{2}([a-z0-9-]*)?$`.
 - Enums: `category` = lab|clinical|pathology|score; `context` = ri_normal|cohort_control|cohort_disease|study_cutoff|path_category; `population` by region or `unspecified`; `confidence` = quoted|mapped|lit_filled|gap; `source_tier` separates the manuscript, papers, site protocols, guidelines and the literature; `check_role` = unit_guard|physio_ceiling|claim_crosscheck|display_only.

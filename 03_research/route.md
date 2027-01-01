@@ -93,7 +93,7 @@ Multi-center content (design patterns, center-aware split, harmonisation, report
 | Location | What |
 |---|---|
 | `03_research/base/find-journal/` | Victor seats engine |
-| Runtime pools | `{find_journal_submission}` (`{lib_root}\journals`) — pools flat under `journals\` |
+| Runtime pools | `{find_journal_submission}` (`{lib_root}\_journals`) — pools flat under `journals\` |
 | `<project>/ref/` | Per-project submitted lists -- never in MY-SKILLS |
 
 Call order: `advanced/journal-selection.md` → `03_research/base/find-journal/SKILL.md`. Format after choice → `05_manuscript/base/journal-format-compliance/` (+ companion `05_manuscript/base/write-paper/` styles).

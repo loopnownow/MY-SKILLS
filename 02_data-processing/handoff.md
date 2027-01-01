@@ -24,4 +24,4 @@ top layer stays route/handoff + true advanced files.
 
 After an analysis-ready clinical table, 00 S2 runs `qc/pre-stats-table-hygiene.md` before formal tests
 (specialists do not self-invoke `qc/`). When lab analyte columns exist, review them in
-`advanced/lab-ref-review.md` against `{lib_root}\lab-ref-ranges\` (detect only; never auto-rewrite).
+`advanced/lab-ref-review.md` against `{lib_root}\_lab-ref-ranges\` (detect only; never auto-rewrite).

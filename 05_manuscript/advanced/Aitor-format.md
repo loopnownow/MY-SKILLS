@@ -5,19 +5,19 @@
 **Writing-prep pointers only (not a second format):** before drafting, load `05_manuscript/base/write-paper/references/intake-brief.md`, `05_manuscript/base/write-paper/references/study-type.md`, and `05_manuscript/base/write-paper/references/claim-map.md`, then `05_manuscript/base/write-paper/references/figure-table-plan.md` and `05_manuscript/base/write-paper/references/method-experiment-align.md`, as already routed in `05_manuscript/route.md` and `write-paper`. Style metrics stay in `05_manuscript/qc/style-qc/`. This file remains the house-shape SSOT; do not copy those rule bodies here.
 
 **Blank manuscript template (new SCI paper: copy, then fill):**
-`{doc_root}\templates\SCI-manuscript-scaffold.docx` (**blank SCI manuscript skeleton**; A4 + 2.54 cm, TNR 12 / 1.5, comments in the existing scaffold may still show author **A** and must not be rewritten, new comments use the executing seat name, no Heading 1/2/3, no yellow fill. Start a new paper from this one only)
+`{doc_root}\_templates\SCI-manuscript-scaffold.docx` (**blank SCI manuscript skeleton**; A4 + 2.54 cm, TNR 12 / 1.5, comments in the existing scaffold may still show author **A** and must not be rewritten, new comments use the executing seat name, no Heading 1/2/3, no yellow fill. Start a new paper from this one only)
 
-Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy named `SCI-manuscript-blank.docx` may also sit in `{doc_root}\templates`; it is the same file, not a second template. Point every fill at **scaffold** and do not edit the two apart.
+Canonical name is **`SCI-manuscript-scaffold.docx`**. An identical alias copy named `SCI-manuscript-blank.docx` may also sit in `{doc_root}\_templates`; it is the same file, not a second template. Point every fill at **scaffold** and do not edit the two apart.
 
 **Gold reference (reply letter: Word typography and page geometry):**
-`{doc_root}\templates\Aitor-format-gold-response.docx` (**reply letter / typography gold reference**; not a new-paper starter template: it governs font size, margins and comment author)
+`{doc_root}\_templates\Aitor-format-gold-response.docx` (**reply letter / typography gold reference**; not a new-paper starter template: it governs font size, margins and comment author)
 
 **Gold reference (reply-letter template, Markdown):**
 `07_response/advanced/references/response-letter-template-digest.md` (Markdown template digest; authoritative)
 （digest: `07_response/advanced/references/response-letter-template-digest.md`）
 
 **Voice and revision marks (same Aitor-format, do not fork):**
-`{doc_root}\templates\Aitor-format-gold-response.docx` (typography reference: A4, 2.54 cm margins, TNR 12, 1.5 spacing, existing comments may still show author **A** and must not be rewritten; new comments use the executing seat name).
+`{doc_root}\_templates\Aitor-format-gold-response.docx` (typography reference: A4, 2.54 cm margins, TNR 12, 1.5 spacing, existing comments may still show author **A** and must not be rewritten; new comments use the executing seat name).
 
 Later-polish live files follow `Manuscript_<project-slug>_V<major>.<minor>.docx` or `_R<round>.<minor>.docx` (Rules SSOT) in the outcome folder. Use them for de-pipeline + number realignment only; **do not copy** sentence fusion, em-dash, internal `development`/`validation`, or disclaimer stacks.
 
@@ -38,7 +38,7 @@ Voice and de-AI lists stay in `05_manuscript/route.md` + `05_manuscript/base/voc
 
 - Write or revise an SCI paper → follow this file.
 - **Hard gate (Rules SSOT):** do not change the original manuscript layout + new-draft body defaults → `{RULES}\projects\manuscript-docx.md` §1 版式. Detailed typography practice stays in this file and `05_manuscript/base/journal-format-compliance/references/house-style-defaults.md`.
-- **New blank paper** → copy `{doc_root}\templates\SCI-manuscript-scaffold.docx` into the outcome folder as `Manuscript_<slug>_V1.1.docx`, then fill it. Do not invent numbers or ethics Date/NO to fill the skeleton. Fill slots and their order: § Blank SCI manuscript skeleton (below).
+- **New blank paper** → copy `{doc_root}\_templates\SCI-manuscript-scaffold.docx` into the outcome folder as `Manuscript_<slug>_V1.1.docx`, then fill it. Do not invent numbers or ethics Date/NO to fill the skeleton. Fill slots and their order: § Blank SCI manuscript skeleton (below).
 - Numbers only from the latest `*-results.html` / fixed tables. **Never invent** *n*, AUC, CI, *P*, ethics Date/NO, DOI, or unmade experiments. Never change an AUC/CI/*P* without re-reading that file. For ROC rows, take the **nomogram** (Combined) line, not a leftover pipeline `Combined` figure label that disagrees with Results.
 - Canonical filename (standing, Rules SSOT): `Manuscript_<project-slug>_V<major>.<minor>.docx` (e.g. `Manuscript_lxf_PP_V1.1.docx` pre-submit) or `Manuscript_<project-slug>_R<round>.<minor>.docx` (e.g. `Manuscript_lxf_PP_R1.1.docx` after comments), plus same-token `Comments_` / `Response_` / `Supplementary_` for that R (or P) round. Prefer `.docx`; md/pdf companions share the stem. **Root holds the latest versioned manuscript:** `Manuscript_<slug>_{V|R|P}<x>[.<y>][_tracked].docx` (`_tracked` = marks kept); edit the versioned file in place. A `Manuscript_<slug>_clean.docx` (latest, all revisions accepted, no marks, no version number) is generated only when the owner names a clean version this turn (`{RULES}\projects\manuscript-docx.md` §M5), and is not regenerated automatically. Older versioned copies, older tracked copies and root PDFs → `ref/tmp/` (kept, not deleted, not `{DEL}`). Authoritative → `{RULES}\projects\project-ref-layout.md` (SCI 稿件文件名).
 - Embed current figures from the subproject `PNG/` (the paper must contain images).
@@ -279,7 +279,7 @@ Do **not** compress Discussion by page quota (no “cut to 1.5 pages”). Length
 
 ## Blank SCI manuscript skeleton (SCI-manuscript-scaffold.docx)
 
-Fill-slot map for the blank manuscript at `{doc_root}\templates\SCI-manuscript-scaffold.docx`, for radiomics / clinical-plus-imaging prediction papers. This is **not** a second format: it is the slot checklist used to enrich that docx from corpus (agents). Page, typography, bans, quotas, bold marks, and the Methods fixed order above are unchanged and still govern. Spelling: **preprocessing**, **NRI/IDI** (never NIR). **Results subtitles follow the Methods order. Some Methods steps produce no Results; leave those without a Results subtitle.**
+Fill-slot map for the blank manuscript at `{doc_root}\_templates\SCI-manuscript-scaffold.docx`, for radiomics / clinical-plus-imaging prediction papers. This is **not** a second format: it is the slot checklist used to enrich that docx from corpus (agents). Page, typography, bans, quotas, bold marks, and the Methods fixed order above are unchanged and still govern. Spelling: **preprocessing**, **NRI/IDI** (never NIR). **Results subtitles follow the Methods order. Some Methods steps produce no Results; leave those without a Results subtitle.**
 
 Placeholders are the only fill values allowed in the skeleton: `[PLACEHOLDER: …]`. Never bake a real IRB number, AUC, scanner serial, or DOI into this skill as a required value. Jinshan defaults already in the title-page table and the scanner pair in Methods may stay as defaults; every project-specific value stays a placeholder until verified against the source.
 
@@ -364,7 +364,7 @@ Data availability · Code availability · Acknowledgments · Funding · Conflict
 
 ### Corpus enrich note (agents)
 
-When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized scaffolds only; write an optional `{doc_root}\templates\EXTRACT-LOG.md` beside the templates recording what each extract came from; do not hard-code one project's ethics, device, or results into the blank; keep Aitor-format typography and the bold marks above.
+When enriching `SCI-manuscript-scaffold.docx` from corpus: extract generalized scaffolds only; write an optional `{doc_root}\_templates\EXTRACT-LOG.md` beside the templates recording what each extract came from; do not hard-code one project's ethics, device, or results into the blank; keep Aitor-format typography and the bold marks above.
 
 ---
 

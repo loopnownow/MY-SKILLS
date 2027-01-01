@@ -1,6 +1,6 @@
 # 12-24 month AI/radiogenomics study roadmap
 
-> **Snapshot note:** the filename marks the planning window / evidence-collection period, not 「当期实证」. Re-verify the specific numbers against the authors' statements and the latest journal information before citing them. The topic templates (disease → endpoint pairings) are a market snapshot in `{doc_root}\templates\design\ai-radiogenomics-topic-templates.md` (`as_of` 2026-10).
+> **Snapshot note:** the filename marks the planning window / evidence-collection period, not 「当期实证」. Re-verify the specific numbers against the authors' statements and the latest journal information before citing them. The topic templates (disease → endpoint pairings) are a market snapshot in `{doc_root}\_templates\design\ai-radiogenomics-topic-templates.md` (`as_of` 2026-10).
 
 Use this reference when a team wants a realistic publication plan for radiology AI, deep radiomics, or radiogenomics rather than a one-off model. It is best for teams with access to clinical imaging and at least some labels, clinical variables, molecular data, or external collaborators.
 
@@ -35,7 +35,7 @@ The strongest 12-24 month projects usually have:
 ## Topic templates with high fit
 
 Dated topic→endpoint pairings are a snapshot, not method: open
-`{doc_root}\templates\design\ai-radiogenomics-topic-templates.md` (`as_of` 2026-10). Pick a pairing
+`{doc_root}\_templates\design\ai-radiogenomics-topic-templates.md` (`as_of` 2026-10). Pick a pairing
 from there, then run it through the staged plan below; never treat the pairing as evidence that the
 data support it.
 

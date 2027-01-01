@@ -54,11 +54,11 @@ ALLOW_OWNER_VALUES: set[str] = set()
 HIST = re.compile(r"deleted|removed|former|archived|retired|no external renderer", re.I)
 ALLOW_FILES = {"CHANGELOG.md"}
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache"}
-ALLOW_MISSING.add(r"{doc_root}\templates\EXTRACT-LOG.md")  # optional write target; may not exist yet
+ALLOW_MISSING.add(r"{doc_root}\_templates\EXTRACT-LOG.md")  # optional write target; may not exist yet
 # Explicit "do NOT create" ban in `00_orchestrator/harvest/SKILL.md` §8: round working directories
-# live under `{DEL}`, so a `{doc_root}\harvest\rounds\` floor must stay absent. Both cites are the
+# live under `{DEL}`, so a `{doc_root}\_harvest\rounds\` floor must stay absent. Both cites are the
 # ban itself (a negative example), not a pointer; they cannot resolve by design.
-ALLOW_MISSING.add("{doc_root}\\harvest\\rounds\\")
+ALLOW_MISSING.add("{doc_root}\\_harvest\\rounds\\")
 
 ALIASES = facility_aliases()
 ALIAS_TOKEN = re.compile(r"\{([A-Za-z0-9_]+)\}([^`]*)")
@@ -114,7 +114,7 @@ def _alias_problems(rel: str, tok: str) -> list[str]:
         # files only when the real {doc_root} tree is present.
         if key == "doc_root" and not any(
             (root / marker).exists()
-            for marker in ("STRUCTURE.md", "harvest", "templates")
+            for marker in ("_library", "_harvest", "_templates", "README.md")
         ):
             continue
         if not (root / rest).exists():
@@ -398,7 +398,7 @@ class AliasGateIsLive(unittest.TestCase):
     """The facility alias gate must actually check something.
 
     `_alias_problems` returns early whenever an alias root is absent, so on a
-    runner that has no `D:\\MyProjects\\_Library` (and no `_DataBase`, `.Del`,
+    runner that has no `D:\\MyProjects\\_DataBase` (and no `.Del`,
     `.Mem`) every alias pointing under those trees went unchecked: the gate was
     green because it did nothing. CI sets MY_SKILLS_MOCK_ROOT and repoints those
     aliases at a materialized mock tree; these tests pin both halves of the fix
@@ -447,7 +447,7 @@ class AliasGateIsLive(unittest.TestCase):
             self.skipTest(f"{MOCK_ROOT_ENV} set; nothing to verify against")
         real = _raw_aliases()
         lab_root = Path(_slash(str(real.get("lab_root", ""))))
-        if not (lab_root / "_Library").is_dir():
+        if not (lab_root / "_DataBase").is_dir():
             self.skipTest(f"lab facility roots absent ({lab_root}); skip off non-lab host")
         missing: list[str] = []
         for name, entries in skeleton_sections().items():

@@ -1,5 +1,7 @@
 # Changelog
 
+- 2027-01-01 t20270101a retarget live library seats after `_Library` merge into `_DataBase`: `{lib_root}`/`{doc_root}` resolve to `D:\MyProjects\_DataBase`; prefixed seats (`_lab-ref-ranges`, `_glossary`, `_references`, `_ethics`, `_journals`, `_templates`, `_harvest`, `_test`, `_lit-bank`, `_scanner-registry`); library root docs under `_library\`; facility roots `_DataBase`/`.Del`/`.Mem`; CI skeleton regenerated. No fine-id change.
+
 - 2026-12-31 t3586u The library authors folder is retired and retained in `{DEL}\_keep-do-not-purge\_by-function\authors-retired-20261231\`. Title-page personnel continue to be recorded in the 工作单 sheet of `{mem_root}\人员.xlsx`. Removed the retired authors workbook from the lab-root skeleton. No fine-id change.
 
 - 2026-12-30 t3560u submission and revision folders use English paths: under `ref\submission-<short>\`, the original submission is `submission\` and revisions are `revision-1\`, `revision-2\`, `revision-3\`. Each of those folders is flat, and figures are not placed in `figs`. The manuscript keeps both a tracked copy `Manuscript.docx` and a clean copy `Manuscript_clean.docx`. File names in those folders do not carry a version number; the matching master version is recorded in `ref\manuscript-revision.md`. Updated in `00_orchestrator/references/submission-portal.md`. No fine-id change.

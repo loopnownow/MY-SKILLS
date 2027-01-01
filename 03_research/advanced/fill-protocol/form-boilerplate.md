@@ -3,8 +3,8 @@
 The fixed field rules, the five site names and the fixed 6-item materials checklist are **institution
 facts** at:
 
-`{doc_root}\ethics\forms\registration-fixed-fields.md` (`as_of` 2026-11) — re-check it against the
-blank template in `{doc_root}\templates\ethics-blank\` before each fill.
+`{doc_root}\_ethics\forms\registration-fixed-fields.md` (`as_of` 2026-11) — re-check it against the
+blank template in `{doc_root}\_templates\ethics-blank\` before each fill.
 
 What lives in the skill: the fill mechanics (`03_research/base/fill-protocol/MODULE.md`), the
 default-pack self-check (`checklist.md`) and the per-form tips (`ethics-form-pack-digest.md`).

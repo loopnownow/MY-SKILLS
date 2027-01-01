@@ -10,7 +10,7 @@ All three items are mandatory for intake; a missing item stays project-side:
 2. L1/L2 level.
 3. `source_project` registration (which project this reference was collected for).
 
-Only when all three are present, write `references\index.csv` and sync the `{lib_root}/INDEX.md` count (verify the total after +N).
+Only when all three are present, write `references\index.csv` and sync the `{lib_root}/_library/INDEX.md` count (verify the total after +N).
 
 ## L1/L2 follows the family taxonomy
 

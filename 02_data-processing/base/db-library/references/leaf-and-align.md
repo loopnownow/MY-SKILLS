@@ -27,7 +27,7 @@ Runnable scripts live in the code repo at `tools/db-library/lab-align/` (`align_
 - A value outside the healthy reference interval does not mean the unit is wrong, and does not mean the data is dirty (legitimate deviation in a disease cohort is reported as a count only). Do not manufacture a false unit mix with 「p50 对参考区间」 or an over-wide bimodal threshold.
 - Name-based alignment must look at value shape first: when the name matches but the values are mostly text, staging, or censored, do not write them into the lab canonical.
 - At minimum, distinguish these naming gaps: `kb_gap`, `alias_only`, `non_lab_numeric` (routed to an imaging-type field, not part of lab alignment), `needs_definition` (a ratio with undefined semantics; never map it wrongly onto an existing test item), `non_lab_text`.
-- If the reference-interval knowledge base still holds two sets of bounds for the same analyte, decide between them before opening the soft gate; do not use both. Filling gaps in `{lib_root}\lab-ref-ranges` requires separate written authorization.
+- If the reference-interval knowledge base still holds two sets of bounds for the same analyte, decide between them before opening the soft gate; do not use both. Filling gaps in `{lib_root}\_lab-ref-ranges` requires separate written authorization.
 
 ## Related
 

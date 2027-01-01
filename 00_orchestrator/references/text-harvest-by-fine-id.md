@@ -1,6 +1,6 @@
 # text-harvest-by-fine-id
 
-**Standing:** harvest tracks are not fine-id-only. A draft may sit on a live fine id, a destination class (rules / live `{doc_root}` folders / codes), or 待定 (procedure: `00_orchestrator/harvest/SKILL.md` §3). This file remains the thin card for **fine-id** tracks. Reusable how-to with no live fine id and no ready destination class is 待定, not H2. Do not invent a fine id. Glossary may dest to `{doc_root}\glossary`. A draft may also dest to a library folder.
+**Standing:** harvest tracks are not fine-id-only. A draft may sit on a live fine id, a destination class (rules / live `{doc_root}` folders / codes), or 待定 (procedure: `00_orchestrator/harvest/SKILL.md` §3). This file remains the thin card for **fine-id** tracks. Reusable how-to with no live fine id and no ready destination class is 待定, not H2. Do not invent a fine id. Glossary may dest to `{doc_root}\_glossary`. A draft may also dest to a library folder.
 
 **Standing:** when the owner gives free-form text to harvest onto a fine-id track, classify by **fine-ID** and extract only three buckets per track.
 
@@ -20,8 +20,8 @@
 | Lane | Primary | Secondary | Last resort |
 |---|---|---|---|
 | `calc-sample-size` | **LLM-derived** (formula / assumption set / worked example) | — | own archives |
-| `design-study` | **LLM-derived** | `{lib_root}\\references` method sections | our own published methods |
-| `plot-figures` | **our published Figure 1** (`{lib_root}\\references` full text) | — | — |
+| `design-study` | **LLM-derived** | `{lib_root}\_references` method sections | our own published methods |
+| `plot-figures` | **our published Figure 1** (`{lib_root}\_references` full text) | — | — |
 | `track-changes` | **Owner comments and tracked changes** in our manuscripts / replies (author **A**; live stage or closeout `paper\`) | project `ref\\review` | — |
 
 **LLM-sourced drafts are not evidence of our practice.** Header must carry `evidence_type: AI hypothesis` and
@@ -29,7 +29,7 @@
 DOIs. Promotion needs owner approval plus a real verification run. Figure-derived lanes record **layout
 parameters and criteria only** — never copy the image (copyright) — and cite the source DOI in the draft.
 
-Disk SSOT: `{doc_root}\\harvest\\HARVEST-STANDARD.md` §7 + §8.
+Disk SSOT: `{doc_root}\_harvest\HARVEST-STANDARD.md` §7 + §8.
 
 | Bucket | Store |
 |---|---|

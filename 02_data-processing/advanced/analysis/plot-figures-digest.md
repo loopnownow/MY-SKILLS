@@ -18,7 +18,7 @@ Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` (figures l
 
 ## Flowcharts (Figure 1 types A / B / C)
 
-Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archived under `{doc_root}\harvest\`. **Not** a new registry fine-id. Cap stays in-repo `base/plot-figures`.
+Bank proposal source: Downloads `Grok会话-技能草案-20261024.md` → archived under `{doc_root}\_harvest\`. **Not** a new registry fine-id. Cap stays in-repo `base/plot-figures`.
 
 ### elements
 - Figure 1 **default (type A)** = study workflow: screen → exclude → enrolled → Training | Test, then **continue** with analysis steps under Training when the study figure has them (e.g. univariate/multivariate → Nomogram / Discrimination / Calibration / Usefulness), plus a Validation arrow from Test into the nomogram box.

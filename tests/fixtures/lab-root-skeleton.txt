@@ -1,6 +1,6 @@
 # Lab facility-root skeleton (mock roots for the CI alias gate).
 #
-# The four facility aliases (lib_root/doc_root, RAW, DEL, mem_root)
+# Facility aliases (lib_root/doc_root/RAW share _DataBase; DEL; mem_root)
 # point at drive-letter trees a GitHub runner does not have. The alias gate in
 # test_paths_resolve.py skips a cite whenever its alias root is absent, so on CI
 # that gate used to pass without checking anything. CI sets MY_SKILLS_MOCK_ROOT
@@ -17,72 +17,64 @@
 # to fake CI green. A facility cite missing from this file reddens CI on purpose:
 # either the cite is wrong, or the path is real and belongs here.
 
-[_Library]
-ethics/
-ethics/approvals/
-ethics/sections/
-glossary/
-glossary/banks/
-harvest/
-journals/
-lab-ref-ranges/
-lit-bank/
-references/
-scanner-registry/
-templates/
-templates/ethics-blank/
-test/
-INDEX.md
-MOVED-FROM.md
-README.md
-STRUCTURE.md
-ethics/approvals-index.xlsx
-ethics/forms/registration-fixed-fields.md
-glossary/banks/review-text.jsonl
-harvest/HARVEST-STANDARD.md
-harvest/LEDGER.tsv
-harvest/methods-subtitle-variants/methods-subtitle-packs.md
-journals/index.csv
-journals/format-records/
-journals/journal-pattern-seeds-2023-2026.md
-journals/submission-prior.jsonl
-journals/whitelist-submitted.csv
-journals/医学投稿推荐_JCR2026.xlsx
-lab-ref-ranges/lab-reference-ranges.xlsx
-lab-ref-ranges/method-digest.md
-lab-ref-ranges/qc/gate-hooks.md
-lit-bank/index.csv
-lit-bank/method-digest.md
-lit-bank/orcid-works-20261027/personal-works.csv
-lit-bank/papers-card-schema.md
-references/index.csv
-scanner-registry/method-digest.md
-templates/Aitor-format-gold-response.docx
-templates/SCI-manuscript-scaffold.docx
-templates/design/ai-radiogenomics-topic-templates.md
-test/structure_check.py
-
-_grants/
-_reviews/
-_teach/
-_med/
-
 [_DataBase]
-README.md
-dict.db
+_ethics/
+_ethics/approvals/
+_ethics/sections/
+_glossary/
+_glossary/banks/
+_grants/
+_harvest/
+_journals/
+_journals/format-records/
+_lab-ref-ranges/
 _lab/db-runtime/acceptance-20261114/
 _lab/db-runtime/replay/
 _lab/doc-word/
 _lab/doc-word/03-research/grants/
+_lit-bank/
+_references/
+_reviews/
+_scanner-registry/
+_templates/
+_templates/ethics-blank/
+_test/
+README.md
+_ethics/approvals-index.xlsx
+_ethics/forms/registration-fixed-fields.md
+_glossary/banks/review-text.jsonl
+_harvest/HARVEST-STANDARD.md
+_harvest/LEDGER.tsv
+_harvest/methods-subtitle-variants/methods-subtitle-packs.md
+_journals/index.csv
+_journals/journal-pattern-seeds-2023-2026.md
+_journals/submission-prior.jsonl
+_journals/whitelist-submitted.csv
+_journals/医学投稿推荐_JCR2026.xlsx
+_lab-ref-ranges/lab-reference-ranges.xlsx
+_lab-ref-ranges/method-digest.md
+_lab-ref-ranges/qc/gate-hooks.md
 _lab/doc-word/03-research/grants/_digests/grant-fulltext-skeleton.md
 _lab/doc-word/03-research/grants/_digests/grant-index-digest.md
+_library/INDEX.md
+_library/MOVED-FROM.md
+_library/STRUCTURE.md
+_lit-bank/index.csv
+_lit-bank/method-digest.md
+_lit-bank/orcid-works-20261027/personal-works.csv
+_lit-bank/papers-card-schema.md
+_references/index.csv
+_scanner-registry/method-digest.md
+_templates/Aitor-format-gold-response.docx
+_templates/SCI-manuscript-scaffold.docx
+_templates/design/ai-radiogenomics-topic-templates.md
+_test/structure_check.py
+dict.db
 
 [.Del]
 _by-function/
-_keep-do-not-purge/_by-function/20261129-intake/_lab/originals/_Docs-library-methods-20261023/lit-corpus-method/
+_keep-do-not-purge/_by-function/authors-retired-20261231/
 _keep-do-not-purge/_by-function/db-ethics-purge-20261113/
-_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/
-_keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-figures-20261023/
 _keep-do-not-purge/_by-function/harvest-park-retired-20261114/harvest-sources-park/library-methods-20261023/study-design/fill-protocol/
 harvest-park/
 harvested/

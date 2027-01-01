@@ -16,7 +16,7 @@ Never invent a style-file name by bumping a year in an old filename.
 
 ## Local journal format record
 
-Journal format requirements are kept locally in `{lib_root}\journals\format-records\`, so they are not looked up every time. Use the local record in ordinary runs.
+Journal format requirements are kept locally in `{lib_root}\_journals\format-records\`, so they are not looked up every time. Use the local record in ordinary runs.
 
 - A journal that was selected records only the journal name, ISSN, official author-instructions URL, check date, and article type.
 - A journal that was submitted also records the layout itself: font, font size, line spacing, margins, abstract structure, reference format, figure and table placement, and the line numbers and word counts the journal requires. It also keeps an excerpt or page copy of the instructions as checked at that time, for later comparison. When article types of the same journal have different formats, record them separately by article type.

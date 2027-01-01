@@ -2,7 +2,7 @@
 
 **Standing rule:** searching / looking up / inventorying `{doc_root}` / `{lib_root}` is **Victor's** job. Aitor routes and monitors.
 
-**Map first:** live tops are listed in `{doc_root}\README.md` + `{doc_root}\STRUCTURE.md`.
+**Map first:** live tops are listed in `{doc_root}\README.md` + `{doc_root}\_library\STRUCTURE.md`.
 
 ## When
 
@@ -14,7 +14,7 @@ Owner (or Aitor handoff) asks to 查 / 找 / 检索 / 盘点 / 定位 (search / 
 | `lit-bank\` | Bibliographic `index.csv` (NLM citations, result/conclusion, themes) + rebuild-method digest |
 | `journals\` | Journal pool `index.csv`, `l1-l2-map.csv`, submitted whitelist, submission priors, journal-pattern snapshot |
 | `ethics\` | Approval letters (with PHI), `approvals-index.xlsx`, extract/sections, `forms\` fixed form fields |
-| `lab-ref-ranges\` / `scanner-registry\` | Reference-interval / scanner-parameter workbooks + each method digest (`{lib_root}\lab-ref-ranges\method-digest.md`, `{lib_root}\scanner-registry\method-digest.md`) |
+| `lab-ref-ranges\` / `scanner-registry\` | Reference-interval / scanner-parameter workbooks + each method digest (`{lib_root}\_lab-ref-ranges\method-digest.md`, `{lib_root}\_scanner-registry\method-digest.md`) |
 | `glossary\` | In-house writing corpus in four layers + `banks\` evidence layer |
 | `templates\` | Gold templates (Aitor-format, ethics-blank, STROBE) + `design\` snapshot |
 | `test\` / `harvest\` | bank QC (`{code_bank_qc}`) / harvest ledger |
@@ -25,10 +25,10 @@ Word originals live outside this tree: `{doc_word_archive}`.
 
 ## How
 
-1. Start from `{doc_root}\README.md` + `{doc_root}\STRUCTURE.md` + the relevant `index.csv` / `<topic>\INDEX.md`.
+1. Start from `{doc_root}\README.md` + `{doc_root}\_library\STRUCTURE.md` + the relevant `index.csv` / `<topic>\INDEX.md`.
 2. Prefer filename + index hits; open files only as needed (read-only).
 3. Reply in Chinese: **paths first**, then 2-6 lines of what was found; list approval numbers for ethics.
-4. `{lib_root}\ethics`: minimize PHI in chat; never commit ethics originals to GitHub.
+4. `{lib_root}\_ethics`: minimize PHI in chat; never commit ethics originals to GitHub.
 5. Missing file → say absent; never invent a path or a value.
 
 ## Out of scope
