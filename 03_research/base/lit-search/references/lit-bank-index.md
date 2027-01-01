@@ -1,4 +1,4 @@
-# Bibliography library (`{lib_root}\_lit-bank`)
+# Bibliography library (`{lib_root}\_references\_lit-bank`)
 
 `lit-bank\index.csv` is the single formal entry point for bibliography; this library stores no PDF. The authoritative pointers for the identity gate and the window details remain the lit-bank READMEs. Do not write bibliography rows, author identifiers, or ledger body text into the skill.
 

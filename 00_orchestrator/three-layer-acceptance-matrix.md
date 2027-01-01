@@ -90,7 +90,7 @@ Additional requirement: every artifact also records "which files were loaded" (a
 
 ## 9 Measured snapshot (2026-11-14, single run)
 
-Baseline main `c7781a0`; old tip `04a4c35`; artifacts in a throwaway directory (`{RAW}\_lab\db-runtime\acceptance-20261114\`), not in the repo. Scoring was self-scored by the same model and not blind, so it is directional evidence only.
+Baseline main `c7781a0`; old tip `04a4c35`; artifacts in a throwaway directory (`{RAW}\.lab\db-runtime\acceptance-20261114\`), not in the repo. Scoring was self-scored by the same model and not blind, so it is directional evidence only.
 
 | Task | Science hits (arm A and arm B) | house delta (arm A to arm B) | Criterion that triggered FAIL |
 |---|---|---|---|

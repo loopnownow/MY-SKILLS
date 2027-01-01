@@ -23,4 +23,4 @@ Capability body: [MODULE.md](MODULE.md). Do not duplicate it here.
 - Record mutually contradictory findings in `ref/refer/contradictions.md` (template: [references/contradictions.md](references/contradictions.md)) and/or the Evidence Pack `conflicts_with` field. Do not collapse disputes into consensus prose.
 - Obtain full text when it is available (`lit-fulltext`). If it is not, keep the abstract and bibliographic record. Important items without full text must be reported to the owner for the owner to provide, then landed in the library. Do not drop those records.
 
-Bibliographic intake in `{lib_root}\_lit-bank`: [references/lit-bank-index.md](references/lit-bank-index.md).
+Bibliographic intake in `{lib_root}\_references\_lit-bank`: [references/lit-bank-index.md](references/lit-bank-index.md).

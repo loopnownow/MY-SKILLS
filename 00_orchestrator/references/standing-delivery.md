@@ -27,5 +27,5 @@ Disease shortcode + family L1 SSOT: `_DataBase\_diseases.csv` (`family` column).
 
 Pointer only. **Retention of ethics material** → `{RULES}\library\library-taxonomy.md` §3:
 approval-letter originals with date ≥ 2023-11-10 only into `{lib_root}\_ethics\approvals\` (no ethics folder kept on the `_DataBase` side);
-clinical protocol + ICF keep all there; any remaining `_DataBase\_lab\ethics` content moves to `.Del` (Bai moves disk).
+clinical protocol + ICF keep all there; any remaining `_DataBase\.lab\ethics` content moves to `.Del` (Bai moves disk).
 `{lib_root}\_ethics\approvals` remains library SSOT for indexed approval-letter PDF.
