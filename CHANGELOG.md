@@ -1,5 +1,7 @@
 # Changelog
 
+- 2027-01-02 t20270102a when HEAD is a merge commit, the ticket check reads task ids from the merged branch commits that are not on the first parent, and still requires those ids in CHANGELOG.md. A non-merge HEAD still checks its own commit message. No fine-id change.
+
 - 2027-01-01 t20270101l drop the three stale .Del/_keep-do-not-purge paths from tests/fixtures/lab-root-skeleton.txt after those folders were moved under harvested. The skill text citations of the old locations were already removed. No fine-id change.
 
 - 2027-01-01 t20270101h rewrite remaining absorbed 05 and 07 body text into lab habits, keeping directories, files, fine ids, section headings, item order, and routes. The tighten-response package descriptions, workflow, references, examples, templates, and tone catalog now follow lab reply habits: point-by-point structure stays revise, tone conflicts defer to tone-and-stance, and a reply does not claim a manuscript change the author has not confirmed. ai_patterns.md pattern explanations and examples are rewritten in lab de-AI wording, with the 27 pattern numbers and structure kept. LICENSE_NOTE and NOTICE stay in place. The nature-response trigger stays. No fine-id change.

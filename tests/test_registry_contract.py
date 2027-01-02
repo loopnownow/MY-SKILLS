@@ -321,24 +321,47 @@ class ChangelogAndVersion(unittest.TestCase):
         self.assertTrue(dates, "CHANGELOG.md has no dated entries")
         self.assertEqual(dates, sorted(dates, reverse=True), "CHANGELOG.md is not newest-first")
 
+    def _git(self, args: list[str]) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["git", *args],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+
     def _case_head_commit_ticket_ids_reach_changelog(self) -> None:
         try:
-            head = subprocess.run(
-                ["git", "log", "-1", "--format=%B"],
-                cwd=str(ROOT),
-                capture_output=True,
-                text=True,
-                timeout=15,
-                check=False,
-            )
+            parents = self._git(["rev-list", "--parents", "-n", "1", "HEAD"])
         except (OSError, subprocess.SubprocessError):
             self.skipTest("git unavailable")
-        if head.returncode != 0:
+        if parents.returncode != 0:
             self.skipTest("git log unavailable")
-        ticket_ids = sorted({m.group(1) for m in TICKET_RE.finditer(head.stdout)})
-        self.assertTrue(
-            ticket_ids, "no ticket id (tNNNNu or round tYYYYMMDDx) in HEAD commit message"
-        )
+        ids = parents.stdout.split()
+        # ids[0] is HEAD; a merge commit has two or more parents.
+        if len(ids) >= 3:
+            try:
+                merged = self._git(["log", "--format=%B", ids[2], "--not", ids[1]])
+            except (OSError, subprocess.SubprocessError):
+                self.skipTest("git unavailable")
+            if merged.returncode != 0:
+                self.skipTest("git log unavailable")
+            message = merged.stdout
+            missing_msg = (
+                "no ticket id (tNNNNu or round tYYYYMMDDx) in the merged branch commits"
+            )
+        else:
+            try:
+                head = self._git(["log", "-1", "--format=%B"])
+            except (OSError, subprocess.SubprocessError):
+                self.skipTest("git unavailable")
+            if head.returncode != 0:
+                self.skipTest("git log unavailable")
+            message = head.stdout
+            missing_msg = "no ticket id (tNNNNu or round tYYYYMMDDx) in HEAD commit message"
+        ticket_ids = sorted({m.group(1) for m in TICKET_RE.finditer(message)})
+        self.assertTrue(ticket_ids, missing_msg)
         ledger = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         missing = [f"t{ticket}" for ticket in ticket_ids if f"t{ticket}" not in ledger]
         self.assertEqual(missing, [], "HEAD ticket ids missing from CHANGELOG.md: " + ", ".join(missing))
